@@ -1,5 +1,5 @@
 // Плашка «такой сайт для вашего бизнеса» на кейсах g.a.d. (04.10, docs/ВИДЕО-РАЗБОР-2026-10-04.md, «Упаковка»).
-// Подключается одной строкой на /cases/gad-…/ и /demo/gad-…/: <script src="https://smirnov-artur.github.io/plashka.js" defer></script>
+// Подключается одной строкой на /cases/gad-…/ и /demo/gad-…/: <script src="https://goncharov-artur.github.io/plashka.js" defer></script>
 // Показ: заход с любым ?src= (через 2,5 с) или телефон после половины прокрутки. Крестик — больше не показывать (localStorage).
 // Клики и показ шлются тем же пикселем, что и переходы: gad-production.ru/px?...&k=<кнопка>, отчёт zapad/perehody.py.
 (function () {
