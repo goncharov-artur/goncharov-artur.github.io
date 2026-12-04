@@ -109,10 +109,10 @@ a.cta:hover{opacity:.9}
 <div class="lines" id="lines"></div>
 </div>
 
-<a class="cta" id="cta" href="https://t.me/smirnovarturr?text=" target="_blank" rel="noopener">Получить точный расчёт</a>
+<a class="cta" id="cta" href="https://t.me/goncharovarturr?text=" target="_blank" rel="noopener">Получить точный расчёт</a>
 <div class="gad-foot">
   <a href="https://smirnov-artur.github.io/demo/kalk/ru/">← Все калькуляторы</a> ·
-  Telegram <a href="https://t.me/smirnovarturr" target="_blank" rel="noopener">@smirnovarturr</a>
+  Telegram <a href="https://t.me/goncharovarturr" target="_blank" rel="noopener">@goncharovarturr</a>
 </div>
 </main>
 <script>
@@ -151,7 +151,7 @@ function calc(){
   <div><span>Монтаж 15 %</span><span>${fmt(montage)}</span></div>
   <div><span>Демонтаж старого</span><span>${fmt(demontage)}</span></div>`;
  const text=`Окно ${wd}×${ht} мм, площадь ${area.toFixed(2)} м², створок ${$('sash').value}. Расчёт: ${fmt(total)}`;
- $('cta').href='https://t.me/smirnovarturr?text='+encodeURIComponent(text);
+ $('cta').href='https://t.me/goncharovarturr?text='+encodeURIComponent(text);
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
 calc();

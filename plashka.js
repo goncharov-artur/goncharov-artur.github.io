@@ -19,7 +19,7 @@
     ? { t: 'Такой сайт для вашего бизнеса — от 15&nbsp;000&nbsp;₽, 5–7 дней',
         b: [['max', 'Написать в MAX', 'https://max.ru/u/f9LHodD0cOIMR2bjYkF5W52F58UVcSSkA4J80AyBbUl_fCEugAMeFqDb4LQ'], ['mail', 'Почта', mail]], x: 'Закрыть' }
     : { t: 'A site like this for your business — from $290, 5–7 days',
-        b: [['tg', 'Telegram', 'https://t.me/smirnovarturr'], ['mail', 'Email', mail]], x: 'Close' };
+        b: [['tg', 'Telegram', 'https://t.me/goncharovarturr'], ['mail', 'Email', mail]], x: 'Close' };
 
   var shown = false;
   function show() {
