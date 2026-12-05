@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интеграция ГИИС ДМДК с 1С: обработка под вашу базу — g.a.d.</title>
+<meta name="description" content="ГИИС ДМДК возвращает изделия из 1С с ошибкой? Обработка под вашу базу: у ювелира цены и 1 554 изделия ушли в заявление на вывоз с 0 ошибок в тот же вечер. 12 000 ₽, другие задачи от 5 000 ₽, оплата после результата.">
+<link rel="canonical" href="https://gad-production.ru/dmdk-1c/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ГИИС ДМДК и 1С: было 1 554 ошибки, стало 0">
+<meta property="og:description" content="Обработка 1С под ГИИС ДМДК для ювелира: цены из продажи, изделия в заявление на вывоз. 12 000 ₽, оплата после результата.">
+<meta property="og:url" content="https://gad-production.ru/dmdk-1c/">
+<meta property="og:image" content="https://gad-production.ru/dmdk-1c/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cz.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Обработка 1С для ГИИС ДМДК","serviceType":"Интеграция ГИИС ДМДК с 1С","areaServed":"RU","url":"https://gad-production.ru/dmdk-1c/",
+"provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d.","email":"artur@gad-production.ru","url":"https://gad-production.ru/"},
+"description":"Внешняя обработка для ювелирной 1С: передача цен изделий и прикрепление изделий к заявлению в ГИИС ДМДК. Оплата после результата.",
+"offers":{"@type":"Offer","priceCurrency":"RUB","price":"12000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":5000,"maxPrice":12000}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Вы настраиваете транспортный модуль ГИИС ДМДК и stunnel?","acceptedAnswer":{"@type":"Answer","text":"У ювелира обмен 1С с ГИИС ДМДК уже работал: подпись и связь штатные, обработка шла поверх них. Если обмен не идёт совсем, сначала посмотрим, где обрыв: сертификат, модуль или настройки, и скажем, возьмёмся ли и за сколько. Посмотреть — бесплатно."}},
+{"@type":"Question","name":"Какая 1С нужна?","acceptedAnswer":{"@type":"Answer","text":"Делали на ювелирной конфигурации ЮТД 10.7, платформа 8.3.25, тонкий клиент. Другие ювелирные конфигурации и 1С:Розницу смотрим по снимку окна «Справка → О программе»."}},
+{"@type":"Question","name":"Сколько изделий потянет?","acceptedAnswer":{"@type":"Answer","text":"У ювелира в одном документе продажи было 1 554 изделия. Цены обработка отправляет пакетами по 50, ждёт ответа по каждому и отправленный пакет повторно не шлёт."}},
+{"@type":"Question","name":"Не уйдёт ли что-то в госсистему по ошибке?","acceptedAnswer":{"@type":"Answer","text":"Сначала кнопка «Проверить без отправки»: она считает строки, номера и повторы и ничего не отправляет. Кнопка отправки неактивна, пока вы не отметите, что сверили всё с личным кабинетом."}},
+{"@type":"Question","name":"Кто подписывает?","acceptedAnswer":{"@type":"Answer","text":"Вы, своей ЭЦП, штатными средствами 1С. Заявление в личном кабинете тоже подписываете и отправляете сами."}},
+{"@type":"Question","name":"А если ГИИС ДМДК вернёт другую ошибку?","acceptedAnswer":{"@type":"Answer","text":"Пришлите текст ошибки дословно и снимок экрана. Скажем, где причина: в 1С, в настройках обмена или в самих документах, и сколько стоит исправить. Платите после результата в ГИИС ДМДК."}}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="#chto">Что такое ДМДК</a><a href="#sluchaj">Случай</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a></nav>
+    <a class="btn" data-goal="dmdk_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%93%D0%98%D0%98%D0%A1%20%D0%94%D0%9C%D0%94%D0%9A%20%D0%B8%201%D0%A1.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%D0%94%D0%9C%D0%94%D0%9A%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w hero">
+  <div class="intro">
+    <p class="what">Ювелирам и их 1С-никам</p>
+    <h1>ГИИС ДМДК не принимает изделия из 1С? Сделаем обработку под вашу базу</h1>
+    <p class="lead">Заявление собрано в 1С, а госсистема возвращает изделия с ошибкой. Руками через личный кабинет — то же самое.</p>
+    <p class="aud">Так было у ювелира с 1&nbsp;554 изделиями на вывоз. В тот же вечер после нашей обработки — 0 ошибок.</p>
+  </div>
+  <div class="cta-box">
+    <div class="cta"><a class="btn btn-act" data-goal="dmdk_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%93%D0%98%D0%98%D0%A1%20%D0%94%D0%9C%D0%94%D0%9A%20%D0%B8%201%D0%A1.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%D0%94%D0%9C%D0%94%D0%9A%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="dmdk_mail" href="mailto:artur@gad-production.ru?subject=%D0%93%D0%98%D0%98%D0%A1%20%D0%94%D0%9C%D0%94%D0%9A%20%D0%B8%201%D0%A1%20%E2%80%94%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0">или на почту</a></div>
+    <p class="note">Пришлите текст ошибки из ДМДК и какая у вас 1С. Посмотрим бесплатно и назовём цену до работы.</p>
+  </div>
+  <figure class="desk" aria-label="Ответ ГИИС ДМДК: первая отправка и отправка с ценами">
+    <div class="otvet">
+      <header><b>Первая отправка: изделия без цен</b><span>03.11.2026 · 1&nbsp;554 изделия</span></header>
+      <dl><dt>Принято</dt><dd class="bad">0</dd><dt>С ошибкой</dt><dd class="bad">1&nbsp;554</dd><dt>Ожидают ответа</dt><dd>0</dd></dl>
+      <blockquote>В партии на импорт/экспорт должна быть указана стоимость в валюте контракта</blockquote>
+      <p>Валюта контракта — рубль. Руками через личный кабинет — та же ошибка.</p>
+    </div>
+    <div class="otvet">
+      <header><b>Отправка с ценами из продажи</b><span>тот же вечер</span></header>
+      <dl><dt>Цены изделий</dt><dd class="ok">переданы</dd><dt>Ошибок при прикреплении к заявлению</dt><dd class="ok">0</dd></dl>
+      <p>Клиент: «это прекрасно».</p>
+    </div>
+    <figcaption>Цифры из протокола отправки в деле клиента. Номера заявления, контракта и изделий не показываем.</figcaption>
+  </figure>
+  <dl class="terms">
+    <dt>Цена</dt><dd><b class="nb">12&nbsp;000&nbsp;₽</b> стоила обработка у ювелира. Другая задача с ДМДК — <span class="nb">от 5&nbsp;000&nbsp;₽</span>, цену называем до работы.</dd>
+    <dt>Оплата</dt><dd>После результата в ГИИС ДМДК. Не прошло — не платите.</dd>
+    <dt>Подпись</dt><dd>Ваша ЭЦП, штатный обмен 1С. Постоянный доступ к базе не нужен.</dd>
+  </dl>
+  <p class="trust"><b>Артур Гончаров, g.a.d.</b><span>Самозанятый: договор и акт по запросу, на каждую оплату чек «Мой налог».</span></p>
+</div>
+
+<section class="w sec" id="chto" aria-labelledby="h-1">
+  <h2 id="h-1"><span class="n">1.</span>Что такое ГИИС ДМДК и где 1С спотыкается</h2>
+  <div class="txt">
+    <p>ГИИС ДМДК — государственная система учёта драгоценных металлов и камней. Её ведёт Пробирная палата. У каждого ювелирного изделия там свой номер — УИН, и операции с изделиями проходят через эту систему.</p>
+    <p>Ювелирные конфигурации 1С умеют обмениваться с ГИИС ДМДК: подпись и связь штатные. Спотыкается обмен, когда система требует то, чего в документе 1С нет, или когда изделий так много, что руками в личном кабинете их не прикрепить. Тогда нужна обработка: она берёт недостающее из вашей же базы и отправляет как положено.</p>
+    <p>Не знаете, где причина? Пришлите текст ошибки дословно. Скажем, в чём дело: в 1С, в настройках обмена или в самих документах.</p>
+  </div>
+</section>
+
+<section class="w sec" id="sluchaj" aria-labelledby="h-2">
+  <h2 id="h-2"><span class="n">2.</span>Случай ювелира: 1&nbsp;554 изделия на вывоз</h2>
+  <article class="case" aria-label="Случай ювелира">
+    <div class="pasp"><span class="no">03.11.2026</span>
+      <dl><dt>Где</dt><dd>Ювелирная торговля, вывоз изделий</dd><dt>1С</dt><dd>ЮТД&nbsp;10.7, платформа 8.3.25, тонкий клиент</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> после результата</dd></dl>
+    </div>
+    <div>
+      <h3>«Госсистема вернула все изделия до одного»</h3>
+      <div class="row"><span>Было</span><div><p>К заявлению на госконтроль при вывозе нужно прикрепить 1&nbsp;554 изделия из одного документа продажи. ГИИС ДМДК вернула всё: принято 0, с ошибкой 1&nbsp;554, у всех одна ошибка: нет цены в валюте контракта. Прикрепили изделие руками через личный кабинет — та же ошибка. Пока изделий нет в заявлении, госконтроль не пройти.</p><p>А цена каждого изделия всё это время лежала в 1С, в документе продажи.</p></div></div>
+      <div class="row"><span>Сделали</span><div><p>Внешнюю обработку, которую клиент открывает сам под своим пользователем через «Файл → Открыть». Порядок работы:</p>
+        <ol class="plan" style="margin-top:8px">
+          <li><div><b>Выбрать документ продажи и номер заявления</b></div></li>
+          <li><div><b>Проверить без отправки</b><span>1&nbsp;554 строки, 1&nbsp;554 разных номера, повторов 0. В госсистему ничего не уходит.</span></div></li>
+          <li><div><b>Передать цены</b><span>Сначала цену одного изделия, сверить её в личном кабинете, потом остальные — пакетами по 50, с ожиданием ответа по каждому. Отправленный пакет повторно не уходит.</span></div></li>
+          <li><div><b>Прикрепить изделия к заявлению</b></div></li>
+        </ol>
+        <p>Подпись и связь с госсистемой штатные, подписывает клиент своей ЭЦП. Кнопка отправки неактивна, пока он не отметит, что сверил всё с личным кабинетом.</p></div></div>
+      <div class="row itog"><span>Итог</span><div><p>В тот же вечер — 0 ошибок. Клиент: <q>это прекрасно</q>. Само заявление он подписывает и отправляет сам.</p></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="w sec" id="cena" aria-labelledby="h-3">
+  <h2 id="h-3"><span class="n">3.</span>Сколько стоит</h2>
+  <table class="tbl">
+    <thead><tr><th scope="col">Задача</th><th scope="col">Цена</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Цены из продажи и 1&nbsp;554 изделия в заявление на вывоз<span class="m">случай выше, ЮТД</span></th><td class="p">12&nbsp;000&nbsp;₽</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Ваша задача с ГИИС ДМДК<span class="m">обычно 5&nbsp;000–12&nbsp;000&nbsp;₽, называем до работы</span></th><td class="p">от 5&nbsp;000&nbsp;₽</td></tr></tfoot>
+  </table>
+  <p class="sub">Посмотреть задачу и назвать цену — бесплатно. Названная цена потом не меняется. Платите после результата в ГИИС ДМДК.</p>
+</section>
+
+<section class="w sec" id="kak" aria-labelledby="h-4">
+  <h2 id="h-4"><span class="n">4.</span>Как проходит</h2>
+  <ol class="plan">
+    <li><div><b>Присылаете текст ошибки и какая 1С</b><span>Дословно из протокола или снимком экрана, плюс окно «Справка → О программе».</span></div></li>
+    <li><div><b>Называем цену и срок</b><span>До работы. Посмотреть — бесплатно.</span></div></li>
+    <li><div><b>Делаем и пробуем без отправки</b><span>На копии базы или кнопкой «Проверить без отправки».</span></div></li>
+    <li><div><b>Отправляем вместе на сеансе</b><span>AnyDesk или RuDesktop, подписываете своей ЭЦП. Платите после результата.</span></div></li>
+  </ol>
+</section>
+
+<section class="w sec" id="voprosy" aria-labelledby="h-5">
+  <h2 id="h-5"><span class="n">5.</span>Вопросы</h2>
+  <div class="faq">
+    <details><summary>Вы настраиваете транспортный модуль ГИИС ДМДК и stunnel?</summary><p>У ювелира обмен 1С с ГИИС ДМДК уже работал: подпись и связь штатные, обработка шла поверх них. Если обмен не идёт совсем, сначала посмотрим, где обрыв: сертификат, модуль или настройки, и скажем, возьмёмся ли и за сколько. Посмотреть — бесплатно.</p></details>
+    <details><summary>Какая 1С нужна?</summary><p>Делали на ювелирной конфигурации ЮТД&nbsp;10.7, платформа 8.3.25, тонкий клиент. Другие ювелирные конфигурации и 1С:Розницу смотрим по снимку окна «Справка → О программе».</p></details>
+    <details><summary>Сколько изделий потянет?</summary><p>У ювелира в одном документе продажи было 1&nbsp;554 изделия. Цены обработка отправляет пакетами по 50, ждёт ответа по каждому и отправленный пакет повторно не шлёт.</p></details>
+    <details><summary>Не уйдёт ли что-то в госсистему по ошибке?</summary><p>Сначала кнопка «Проверить без отправки»: она считает строки, номера и повторы и ничего не отправляет. Кнопка отправки неактивна, пока вы не отметите, что сверили всё с личным кабинетом.</p></details>
+    <details><summary>Кто подписывает?</summary><p>Вы, своей ЭЦП, штатными средствами 1С. Заявление в личном кабинете тоже подписываете и отправляете сами.</p></details>
+    <details><summary>А если ГИИС ДМДК вернёт другую ошибку?</summary><p>Пришлите текст ошибки дословно и снимок экрана. Скажем, где причина: в 1С, в настройках обмена или в самих документах, и сколько стоит исправить. Платите после результата в ГИИС ДМДК.</p></details>
+  </div>
+</section>
+
+<section class="w sec" id="napisat" aria-labelledby="h-6">
+  <h2 id="h-6"><span class="n">6.</span>Написать</h2>
+  <div class="final">
+    <p>Пришлите текст ошибки из ДМДК и какая у вас 1С. Отвечаю сам — Артур Гончаров.</p>
+    <div class="cta"><a class="btn btn-act" data-goal="dmdk_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%93%D0%98%D0%98%D0%A1%20%D0%94%D0%9C%D0%94%D0%9A%20%D0%B8%201%D0%A1.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%D0%94%D0%9C%D0%94%D0%9A%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="dmdk_mail" href="mailto:artur@gad-production.ru?subject=%D0%93%D0%98%D0%98%D0%A1%20%D0%94%D0%9C%D0%94%D0%9A%20%D0%B8%201%D0%A1%20%E2%80%94%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0">artur@gad-production.ru</a></div>
+    <p class="see">Другие обработки 1С под Честный знак: сроки годности, коды из Беларуси с партиями, ВСД на складе, коды из PDF — <a href="../1c-chestnyj-znak/">пять случаев и цены</a>.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>1С и Честный знак: <a href="../1c-chestnyj-znak/">все обработки</a> · <a href="../osu-1c/">Партии молочки</a></span><span><a href="../">ИИ-менеджер для оптовиков на 1С</a></span><span>Яндекс Метрика — только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<script src="../cz.js"></script>
+<script src="../metka.js"></script>
+</body>
+</html>

@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка файла с кодами маркировки Честного знака — бесплатно</title>
+<meta name="description" content="Бесплатная проверка CSV или TXT с кодами маркировки перед загрузкой в УПД, 1С или отчёт о нанесении: русские буквы, потерянный GS, обрезанный хвост, пробелы, повторы. Файл не уходит с вашего компьютера.">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/kody-v-upd/">
+<meta property="og:title" content="Проверка файла с кодами маркировки — бесплатно">
+<meta property="og:description" content="Найдёт русскую букву вместо латинской, потерянный GS, обрезанный хвост и повторы. Покажет строку и причину. Файл не уходит с компьютера.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gad-production.ru/instrumenty/kody-v-upd/og.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Проверка файла с кодами маркировки","url":"https://gad-production.ru/instrumenty/kody-v-upd/","applicationCategory":"BusinessApplication","operatingSystem":"Любой браузер","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d."}}
+</script>
+<style>
+/* «Папка сделки»: светлая бумага, Golos Text, шкала 14/16/18/20/32/46, жёлтое — одна главная кнопка на экран. */
+:root{
+  --page:#FFFFFF; --desk:#ECEEF0; --slot:#F5F6F7;
+  --ink:#15171A; --ink2:#454A52; --meta:#5B616A;
+  --rule:#D6D9DD; --rule2:#AEB4BB;
+  --act:#FFD43B; --act-h:#F2C200; --act-line:#D9AE00;
+  --link:#1A56B8; --ok:#1E7B3A; --bad:#9A2A1F; --bad-bg:#FBEFED; --amber:#7A5300;
+  --r:4px; --r-btn:6px;
+  --e1:0 0 0 1px rgba(21,23,26,.10),0 1px 2px rgba(21,23,26,.06);
+  --e2:0 0 0 1px rgba(21,23,26,.12),0 2px 4px rgba(21,23,26,.05),0 14px 30px -12px rgba(21,23,26,.25);
+  --f:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--f);color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:1280px;margin:0 auto;padding:0 20px}
+@media (min-width:760px){.w{padding:0 40px}}
+.nb{white-space:nowrap}
+
+/* шапка */
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink)}
+.brand b{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:16px;color:var(--meta);padding-left:12px;border-left:1px solid var(--rule2)}
+.top nav{display:flex;gap:24px;margin-left:auto;font-size:16px}
+.top nav a{color:var(--ink2);text-decoration:none;padding:10px 0}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:44px;font-size:16px;padding:0 16px;white-space:nowrap}
+@media (max-width:899px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.brand span{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r-btn);font:600 18px/1.2 var(--f);text-decoration:none;color:var(--ink);border:1px solid var(--rule2);background:#fff;text-align:center}
+.btn:hover{border-color:var(--ink)}
+.btn-act{background:var(--act);border-color:var(--act-line)}
+.btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
+
+/* вступление */
+.intro{padding-top:32px;padding-bottom:24px;max-width:900px}
+.what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:12px}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.lead{font-size:20px;margin-top:20px;max-width:780px}
+@media (max-width:520px){.intro{padding-top:24px;padding-bottom:20px}h1{padding-bottom:16px}.lead{font-size:18px;margin-top:16px}}
+.private{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--ok);margin-top:14px;font-weight:500}
+.private::before{content:"";flex:0 0 10px;height:10px;border-radius:2px;background:currentColor;transform:translateY(1px)}
+
+/* инструмент на «столе» */
+.desk{background:var(--desk);padding:16px 12px;margin:0 -20px}
+@media (min-width:760px){.desk{margin:0;border-radius:6px;padding:24px}}
+.panel{background:#fff;border-radius:var(--r);box-shadow:var(--e2);padding:20px 16px}
+@media (min-width:760px){.panel{padding:28px}}
+.panel + .panel{margin-top:16px}
+.drop{border:1.5px dashed var(--rule2);border-radius:var(--r);padding:20px 16px;background:var(--slot)}
+@media (min-width:760px){.drop{padding:28px}}
+.drop.dragging{border-color:var(--ink);background:#fff}
+.drop h2{font-size:20px;line-height:1.3;font-weight:650;border:0;padding:0}
+.hint{color:var(--meta);font-size:16px}
+.drop .hint{margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop .actions{margin-top:18px}
+button,select{font:inherit}
+.panel button{min-height:48px;border-radius:var(--r-btn);padding:8px 18px;border:1px solid var(--rule2);background:#fff;color:var(--ink);font:600 16px/1.2 var(--f);cursor:pointer}
+.panel button:hover:not(:disabled){border-color:var(--ink)}
+.panel button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel button.primary:hover:not(:disabled){background:#2B2F35}
+.panel #upload{background:var(--act);border-color:var(--act-line);color:var(--ink)}
+.panel #upload:hover{background:var(--act-h)}
+.panel button.quiet{border-color:transparent;background:transparent;color:var(--link);padding-left:8px;padding-right:8px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.panel button.quiet:hover:not(:disabled){text-decoration-thickness:2px;border-color:transparent}
+.panel button:disabled{opacity:.5;cursor:default}
+textarea,select{border:1px solid var(--rule2);border-radius:var(--r);background:#fff;color:var(--ink)}
+select{min-height:48px;padding:6px 10px;max-width:100%;font-size:16px}
+textarea{display:block;width:100%;min-height:150px;padding:12px;resize:vertical;font:16px/1.5 var(--mono)}
+#paste{margin-top:20px}
+#paste label{font-size:16px}
+#paste textarea{margin:6px 0 10px}
+.settings{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:end}
+.settings label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%;font-size:16px;color:var(--ink2)}
+.settings .checkbox{display:flex;gap:10px;align-items:center;min-height:48px;color:var(--ink)}
+.checkbox input{width:20px;height:20px;accent-color:var(--ink)}
+#mode-settings{margin-top:20px}
+#settings{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+#message{margin-top:12px;overflow-wrap:anywhere;font-size:16px}
+#message:empty{display:none}
+.error{color:var(--bad)}
+
+/* результат */
+#results h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.source{margin-top:10px;overflow-wrap:anywhere;font-size:14px}
+#use-short-mode{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin:20px 0 16px}
+.stats>div{padding:10px 0;border-top:1px solid var(--rule)}
+.stats dt{font-size:14px;color:var(--meta);line-height:1.3}
+.stats dd{margin:0;font:650 32px/1.2 var(--f)}
+.stats .valid dd{color:var(--ok)}
+.stats .invalid dd{color:var(--bad)}
+.stats .changed dd{color:var(--amber)}
+.downloads{margin:14px 0 8px}
+#results details{padding:14px 0;border-bottom:1px solid var(--rule)}
+#results summary{cursor:pointer;font-weight:650;font-size:18px}
+.reason-list{margin:8px 0 0;padding-left:22px;font-size:16px;color:var(--ink2)}
+.table-controls{margin:24px 0 8px;justify-content:space-between}
+.table-controls h3{font-size:20px;font-weight:650}
+.table-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:16px}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r)}
+#results table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+#results th,#results td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--rule)}
+#results thead th{font-size:14px;font-weight:600;color:var(--meta);background:var(--slot);border-bottom:1px solid var(--ink)}
+#results tbody tr:last-child td{border-bottom:0}
+#results tbody tr.bad{background:var(--bad-bg)}
+td.line{white-space:nowrap;font-family:var(--mono);font-size:14px}
+td.code{width:47%}
+td.code code{display:block;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+td.code .hint{display:block;margin-top:4px;font-size:14px}
+td.notes{min-width:150px}
+td.notes span{display:block}
+.changed-note{color:var(--amber)}
+.pages{justify-content:flex-end;margin-top:8px}
+.pages .hint{font-size:14px}
+#gtin-panel .table-wrap{margin-top:10px;max-height:350px}
+#gtin-panel th{position:sticky;top:0}
+#gtin-body{font-family:var(--mono);font-size:14px}
+#legend,#empty-rows{font-size:14px;margin-bottom:8px}
+@media (max-width:650px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .table-controls{align-items:start}
+  td.notes{min-width:110px}
+  #results th,#results td{padding:8px}
+}
+@media (max-width:470px){
+  #row-wrap thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #row-wrap table,#row-wrap tbody{display:block}
+  #row-wrap tr{display:grid;grid-template-columns:minmax(42px,auto) minmax(0,1fr);padding:8px 10px;border-bottom:1px solid var(--rule)}
+  #row-wrap tr:last-child{border-bottom:0}
+  #row-wrap td{padding:3px 6px;border:0}
+  #row-wrap td.line{grid-column:1;grid-row:1;text-align:right}
+  #row-wrap td.code{grid-column:2;grid-row:2;width:auto}
+  #row-wrap td.notes{grid-column:2;grid-row:1;min-width:0}
+}
+@media (max-width:400px){.drop .actions button,.downloads button{width:100%}}
+
+/* разделы под инструментом */
+.sec{padding-top:56px;padding-bottom:16px}
+.sec h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+.sec h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
+.sub{color:var(--ink2);max-width:780px;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+@media (max-width:520px){.cta .btn-act{width:100%}}
+.terms{display:grid;grid-template-columns:minmax(118px,30%) 1fr;font-size:16px;margin-top:20px;max-width:900px}
+.terms dt,.terms dd{padding:12px 0;border-top:1px solid var(--rule)}
+.terms dt{font-weight:600;padding-right:16px}
+.terms dd{color:var(--ink2)}
+.terms dt:last-of-type,.terms dd:last-of-type{border-bottom:1px solid var(--rule)}
+.gl{display:grid;grid-template-columns:minmax(118px,30%) 1fr;font-size:16px;margin-top:20px;max-width:900px}
+.gl dt,.gl dd{padding:12px 0;border-top:1px solid var(--rule)}
+.gl dt{font-weight:600;padding-right:16px}
+.gl dd{color:var(--ink2)}
+.limits{margin-top:20px;max-width:900px;font-size:16px;color:var(--ink2)}
+.limits p+p{margin-top:10px}
+.limits details{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.limits summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:18px}
+.limits details p{margin-top:10px}
+@media (max-width:520px){.terms,.gl{grid-template-columns:1fr}.terms dd,.gl dd{border-top:0;padding-top:0}}
+
+footer.foot{border-top:1px solid var(--rule);padding:20px 0 40px;margin-top:64px;font-size:14px;color:var(--meta)}
+footer.foot .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="#chto-proveryaet">Что проверяет</a><a href="../../kody/" data-cel="instr_kody_na_kody">Коды в УПД под ключ</a></nav>
+    <a class="btn" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D1%84%D0%B0%D0%B9%D0%BB%20%D1%81%20%D0%BA%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%BC%20%D0%B4%D0%BB%D1%8F%20%D0%A3%D0%9F%D0%94." target="_blank" rel="noopener" data-cel="instr_kody_tg">Написать в Telegram</a>
+  </div>
+</header>
+<main>
+  <div class="w"><div class="intro">
+    <p class="what">Бесплатно · Честный знак</p>
+    <h1>Проверка файла с кодами маркировки</h1>
+    <p class="lead">Перед загрузкой в УПД, 1С или отчёт о нанесении. Найдёт русские буквы, потерянный разделитель, обрезанный хвост и повторы, покажет строку и причину.</p>
+    <p class="private">Файл не уходит с вашего компьютера: проверка идёт прямо в браузере.</p>
+  </div></div>
+
+  <div class="w"><div class="desk">
+  <section class="panel" aria-labelledby="input-title">
+    <div class="drop" id="drop">
+      <h2 id="input-title">Файл с кодами</h2>
+      <p class="hint" id="file-hint">Перетащите сюда или загрузите. CSV или TXT, до 50&nbsp;000 строк.</p>
+      <div class="actions">
+        <button type="button" id="upload" aria-describedby="file-hint">Загрузить файл</button>
+        <input type="file" id="file" accept=".csv,.txt" hidden>
+        <button type="button" id="paste-toggle" aria-controls="paste" aria-expanded="false">Вставить</button>
+        <button type="button" class="quiet" id="example">Попробовать на примере</button>
+      </div>
+    </div>
+    <form id="paste" hidden>
+      <label for="paste-text"><strong>Текст с кодами</strong></label>
+      <textarea id="paste-text" wrap="off" spellcheck="false" placeholder="Вставьте коды по одному на строку или скопируйте таблицу"></textarea>
+      <button type="submit" class="primary">Проверить текст</button>
+    </form>
+    <div id="mode-settings" class="settings">
+      <label>Что в файле
+        <select id="code-mode">
+          <option value="auto">Автоматически</option>
+          <option value="full">Полные коды (с хвостом 91/92 или 93)</option>
+          <option value="short">Короткие коды идентификации, без хвоста</option>
+        </select>
+      </label>
+    </div>
+    <div id="settings" class="settings" hidden>
+      <label id="encoding-label" hidden>Кодировка файла
+        <select id="encoding">
+          <option value="auto">Автоматически</option>
+          <option value="utf-8">UTF‑8</option>
+          <option value="windows-1251">Windows‑1251</option>
+        </select>
+      </label>
+      <label>Разделитель столбцов
+        <select id="delimiter">
+          <option value="auto">Автоматически</option>
+          <option value="plain">Без разделителя</option>
+          <option value=",">Запятая</option>
+          <option value=";">Точка с запятой</option>
+          <option value="tab">Табуляция</option>
+        </select>
+      </label>
+      <label>Столбец с кодом
+        <select id="column"></select>
+      </label>
+      <label class="checkbox"><input type="checkbox" id="header"> Первая запись — заголовок</label>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" class="panel" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Результат проверки</h2>
+    <p id="source" class="source hint"></p>
+    <p id="format-summary" class="source hint" role="status" hidden></p>
+    <button type="button" class="quiet" id="use-short-mode" hidden>Выбрать короткий режим</button>
+    <dl class="stats">
+      <div><dt>Всего строк с данными</dt><dd id="total">0</dd></div>
+      <div class="valid"><dt>Годных по формату</dt><dd id="valid">0</dd></div>
+      <div class="invalid"><dt>С ошибками</dt><dd id="invalid">0</dd></div>
+      <div class="changed"><dt>С правками</dt><dd id="changed">0</dd></div>
+    </dl>
+    <p class="hint">В очищенный файл попадут только строки, прошедшие проверку, по одному экземпляру каждого кода.</p>
+    <div class="actions downloads">
+      <button type="button" class="primary" id="download-clean">Скачать очищенный</button>
+      <button type="button" id="download-errors">Скачать список ошибок</button>
+      <button type="button" id="download-gtin">Скачать сводку по GTIN</button>
+    </div>
+    <details id="reasons-panel" open><summary>Причины ошибок</summary><ul id="reasons" class="reason-list"></ul></details>
+    <details id="gtin-panel">
+      <summary id="gtin-summary">Количество по GTIN</summary>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Количество по GTIN">
+        <table><thead><tr><th scope="col">GTIN</th><th scope="col">Кодов в очищенном файле</th></tr></thead><tbody id="gtin-body"></tbody></table>
+      </div>
+      <div class="actions pages" id="gtin-pages">
+        <button type="button" id="gtin-back" aria-label="Предыдущая страница GTIN">←</button>
+        <span id="gtin-page" class="hint" aria-live="polite"></span>
+        <button type="button" id="gtin-next" aria-label="Следующая страница GTIN">→</button>
+      </div>
+    </details>
+    <div class="actions table-controls">
+      <h3 id="row-title">Строки файла</h3>
+      <label for="filter">Показать
+        <select id="filter">
+          <option value="review">Ошибки и правки</option>
+          <option value="all">Все строки</option>
+          <option value="duplicate">Повторы</option>
+          <option value="error">Только ошибки</option>
+          <option value="change">Только правки</option>
+          <option value="short" id="short-filter" hidden>Короткие, без хвоста</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint" id="legend">⟦GS⟧ — невидимый разделитель GS (символ с кодом 29), ␠ — пробел. Строки считаются от начала файла или вставки.</p>
+    <p class="hint" id="empty-rows" hidden></p>
+    <div class="table-wrap" id="row-wrap" tabindex="0" role="region" aria-labelledby="row-title">
+      <table role="table" aria-describedby="legend"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Строка</th><th role="columnheader" scope="col">Код</th><th role="columnheader" scope="col">Результат</th></tr></thead><tbody role="rowgroup" id="row-body"></tbody></table>
+    </div>
+    <div class="actions pages" id="row-pages">
+      <button type="button" id="row-back" aria-label="Предыдущая страница строк">←</button>
+      <span id="row-page" class="hint" aria-live="polite"></span>
+      <button type="button" id="row-next" aria-label="Следующая страница строк">→</button>
+    </div>
+  </section>
+  </div></div>
+
+  <section class="w sec" id="dalshe" aria-labelledby="h-d">
+    <h2 id="h-d"><span class="n">1.</span>Нашли ошибки или не знаете, что с ними делать</h2>
+    <p class="sub">Сделаем файл за вас: коды для УПД, для загрузки в 1С или для печати этикеток. Достанем коды из PDF, уберём повторы и битые строки. Грузите сами, своей подписью.</p>
+    <dl class="terms">
+      <dt>Цена</dt><dd><b>3&nbsp;000&nbsp;₽</b> за файл под вашу задачу. Цена не меняется после начала работы.</dd>
+      <dt>Срок</dt><dd>Обычно за один рабочий день.</dd>
+      <dt>Как платить</dt><dd>Сначала пробный файл на несколько кодов. Встал, тогда платите и получаете весь файл. Чек самозанятого.</dd>
+    </dl>
+    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D1%84%D0%B0%D0%B9%D0%BB%20%D1%81%20%D0%BA%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%BC%20%D0%B4%D0%BB%D1%8F%20%D0%A3%D0%9F%D0%94." target="_blank" rel="noopener" data-cel="instr_kody_tg">Написать в Telegram</a><a class="alt" href="../../kody/" data-cel="instr_kody_na_kody">Подробнее о файлах для УПД</a></div>
+    <p class="hint" style="margin-top:14px">Или почтой: <a href="mailto:artur@gad-production.ru?subject=%D0%A4%D0%B0%D0%B9%D0%BB%20%D1%81%20%D0%BA%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8" data-cel="instr_kody_mail">artur@gad-production.ru</a>. Отвечаю сам, Артур Гончаров.</p>
+  </section>
+
+  <section class="w sec" id="chto-proveryaet" aria-labelledby="h-c">
+    <h2 id="h-c"><span class="n">2.</span>Что проверяет и что значат слова</h2>
+    <dl class="gl">
+      <dt>Код маркировки</dt><dd>Строка под квадратным штрихкодом: 01, номер товара, 21, серийный номер, а у полного кода ещё хвост.</dd>
+      <dt>GTIN</dt><dd>Номер товара из 14 цифр после 01. Последняя цифра контрольная, её тоже проверяем.</dd>
+      <dt>Хвост</dt><dd>Код проверки в конце: 93 или пара 91 и 92. Если хвост обрезан, отчёт о нанесении вернётся с ошибкой формата.</dd>
+      <dt>GS</dt><dd>Невидимый разделитель между частями полного кода. При копировании он легко теряется, и код перестаёт читаться.</dd>
+      <dt>Русская буква</dt><dd>С, Е, Х, О, Р, А, К, М, Т, В, Н русские выглядят как латинские. Код с такой буквой не примут.</dd>
+      <dt>Короткий код</dt><dd>Код без хвоста: 01, GTIN, 21 и серийный номер. Для многих товарных групп в УПД передают именно его.</dd>
+    </dl>
+    <div class="limits">
+      <p>Страница проверяет запись кода. Подлинность, статус в обороте, владельца кода и то, примет ли файл ваш ЭДО или СУЗ, отсюда не видно.</p>
+      <p>Если файл большой: до 50&nbsp;000 строк считается за доли секунды. Ничего не исправляется молча, каждая правка показана в строке.</p>
+      <details>
+        <summary>Какие форматы кодов поддерживаются</summary>
+        <p>В коротком режиме проверяются GTIN (01) и серийный номер (21) длиной от 1 до 20 знаков. Для полных кодов с полем 93 либо парой 91 и 92 проверяются серийные номера на 6, 13 и 20 знаков, для 6 знаков также поле веса 3103 после 93.</p>
+        <p>Если часть серийного номера похожа на хвост с потерянным разделителем, выберите режим вручную: поле выбора стоит над результатом.</p>
+        <p>Формат кодов по товарным группам есть в <a href="https://docs.crpt.ru/gismt/%D0%A4%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%8B_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D1%85_%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D0%BC%D1%8B%D1%85_%D0%9A%D0%9C_%D0%9A%D0%98/" target="_blank" rel="noopener">справке Честного знака</a>, загрузка кодов в УПД из CSV описана в <a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B5_%D0%9A%D0%98_%D0%B2_%D0%A3%D0%9F%D0%94_%D0%B8%D0%B7_CSV/" target="_blank" rel="noopener">инструкции для ЭДО Лайт</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="w"><span>g.a.d. © 2026 · Артур Гончаров</span><span><a href="../../kody/">Коды Честного знака в УПД</a> · <a href="../../kassa/">Касса не бьёт марку</a></span><span>Яндекс Метрика — только с вашего согласия, без записи содержимого страницы · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<script id="marking-core">
+const Marking = (() => {
+  const GS = "\x1d";
+  const LIMIT = 50_000;
+  const SERIAL_LENGTHS = [6, 13, 20];
+  const MAX_SERIAL_LENGTH = 20;
+  const HEAD = /^(?:\x5dd2)?01/;
+  const X82 = /^[A-Za-z0-9!"%&'()*+,./:;<=>?_\-]+$/;
+  const INVISIBLE = /[\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/u;
+  const LINEBREAK = /[\r\n\u0085\u2028\u2029]/;
+  const LABEL = {
+    csv: "Нарушено оформление кавычек в CSV",
+    empty: "Столбец с кодом пуст",
+    gtin: "После 01 нужны 14 цифр GTIN",
+    checksum: "Неверная контрольная цифра GTIN",
+    ai21: "После GTIN отсутствует поле 21",
+    serial: "Недопустимая длина серийного номера (21)",
+    serialFormat: "Длина поля 21 вне поддерживаемых вариантов",
+    gs21: "Нет символа GS после серийного номера (21)",
+    gs91: "Нет символа GS между полями 91 и 92",
+    gs93: "Нет символа GS между полями 93 и 3103",
+    tail: "Отсутствует или оборван хвост с кодом проверки",
+    unexpectedTail: "Найден хвост с кодом проверки. Выберите режим полных кодов или автоматический режим",
+    format: "Структура хвоста вне поддерживаемых форматов",
+    short91: "Поле 91 короче 4 символов",
+    short92: "Поле 92 короче минимальной поддерживаемой длины (44 символа)",
+    partial92: "Длина поля 92 между 44 и 88 знаками. Возможно, хвост обрезан",
+    short93: "Поле 93 короче 4 символов",
+    weight: "После 3103 нужны 6 цифр веса",
+    cyrillic: "Кириллица в коде",
+    whitespace: "Пробел или табуляция внутри кода",
+    linebreak: "Перевод строки внутри поля с кодом",
+    splitLine: "Похоже, код разорван переводом строки",
+    invisible: "Невидимый или управляющий символ в коде",
+    charset: "Символ вне набора GS1 из 82 знаков",
+    duplicate: "Повтор кода"
+  };
+
+  function decodeFile(buffer, preference = "auto") {
+    const bytes = new Uint8Array(buffer);
+    if ((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff)) {
+      throw new Error("Файл в UTF‑16. Сохраните его как UTF‑8 или Windows‑1251.");
+    }
+    if (preference !== "windows-1251") {
+      try {
+        return {
+          text: new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+          encoding: "UTF‑8",
+          bom: bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf
+        };
+      } catch {
+        if (preference === "utf-8") throw new Error("Файл не удалось прочитать как UTF‑8. Попробуйте Windows‑1251.");
+      }
+    }
+    return { text: new TextDecoder("windows-1251").decode(bytes), encoding: "Windows‑1251", bom: false };
+  }
+
+  function checkLimit(text) {
+    const endings = /\r\n|[\r\n]/g;
+    let count = 0;
+    let end = 0;
+    while (endings.exec(text)) {
+      count += 1;
+      if (count > LIMIT) break;
+      end = endings.lastIndex;
+    }
+    if (count + Number(end < text.length) > LIMIT) {
+      throw new Error("Больше 50 000 строк. Разделите файл или текст на части.");
+    }
+  }
+
+  function parseRecords(text, delimiter, sampleLimit = Infinity) {
+    const records = [];
+    let fields = [];
+    let quoted = false;
+    let closed = false;
+    let wrapped = false;
+    let padding = true;
+    let malformed = false;
+    let start = 0;
+    let quoteStart = 0;
+    let quoteEnd = 0;
+    let line = 1;
+    let firstLine = 1;
+    let emptyLines = 0;
+
+    function finishField(end) {
+      const raw = text.slice(start, end);
+      const value = closed
+        ? text.slice(start, quoteStart) + text.slice(quoteStart + 1, quoteEnd).replaceAll('""', '"') + text.slice(quoteEnd + 1, end)
+        : raw;
+      fields.push({ raw, value, wrapped: closed, malformed: malformed || quoted });
+      start = end + 1;
+      quoted = closed = wrapped = malformed = false;
+      padding = true;
+    }
+
+    function finishRecord(end) {
+      finishField(end);
+      if (fields.length > 1 || /[^ \t]/.test(fields[0].raw)) {
+        records.push({ fields, firstLine, lastLine: line });
+      } else {
+        emptyLines += 1;
+      }
+      fields = [];
+    }
+
+    for (let index = 0; index < text.length; index += 1) {
+      const char = text[index];
+      if (char === "\r" || char === "\n") {
+        const inField = quoted;
+        if (!inField) finishRecord(index);
+        if (char === "\r" && text[index + 1] === "\n") index += 1;
+        line += 1;
+        if (!inField) {
+          start = index + 1;
+          firstLine = line;
+          if (records.length === sampleLimit) return { records, emptyLines };
+        }
+      } else if (quoted) {
+        if (char === '"') {
+          if (text[index + 1] === '"') index += 1;
+          else {
+            quoted = false;
+            closed = true;
+            quoteEnd = index;
+          }
+        }
+      } else if (char === delimiter) {
+        finishField(index);
+      } else if (!wrapped && padding && char === '"') {
+        quoteStart = index;
+        quoted = wrapped = true;
+        padding = false;
+      } else if (char !== " " && char !== "\t") {
+        padding = false;
+        if (closed) malformed = true;
+      }
+    }
+    if (start < text.length || fields.length) finishRecord(text.length);
+    return { records, emptyLines };
+  }
+
+  function checkDigit(body) {
+    const sum = Array.from(body).reduce((total, digit, i) => total + Number(digit) * (i % 2 ? 1 : 3), 0);
+    return String((10 - sum % 10) % 10);
+  }
+
+  // Marker spellings help locate a missing separator, but only ASCII 29 is accepted.
+  function boundary(text) {
+    if (text.startsWith(GS)) return { real: true, rest: text.slice(1) };
+    return { real: false, rest: text.replace(/^(?:<GS>|\[GS\]|\{GS\}|␝|\\x1d|\\u001d|GS)(?=9[123]|3103)/i, "") };
+  }
+
+  function tailIssues(tail, serialLength) {
+    const issues = [];
+    if (tail.startsWith("93")) {
+      const data = tail.slice(2);
+      if (data.length < 4 || (data.indexOf(GS) >= 0 && data.indexOf(GS) < 4)) return ["short93"];
+      if (data.length === 4) return issues;
+      const weight = boundary(data.slice(4));
+      if (serialLength === 6 && weight.rest.startsWith("3103")) {
+        if (!weight.real) issues.push("gs93");
+        if (!/^3103[0-9]{6}$/.test(weight.rest)) issues.push("weight");
+        return issues;
+      }
+      return ["format"];
+    }
+    if (!tail.startsWith("91")) return [!tail || tail === "9" ? "tail" : "format"];
+
+    const data = tail.slice(2);
+    const earlyGS = data.indexOf(GS);
+    if (data.length < 4 || (earlyGS >= 0 && earlyGS < 4)) return ["short91"];
+    const signature = boundary(data.slice(4));
+    if (!signature.rest.startsWith("92")) {
+      return [signature.rest === "" || signature.rest === "9" ? "tail" : "format"];
+    }
+    if (!signature.real) issues.push("gs91");
+    const value = signature.rest.slice(2);
+    if (value.includes(GS)) issues.push("format");
+    else if (value.length < 44) issues.push("short92");
+    else if (serialLength === 13 && value.length > 44 && value.length < 88) issues.push("partial92");
+    else if (value.length !== 44 && !(value.length === 88 && serialLength === 13)) issues.push("format");
+    return issues;
+  }
+
+  function inspectFullBody(body) {
+    const firstGS = body.indexOf(GS);
+    const lengths = new Set(SERIAL_LENGTHS);
+    if (firstGS >= 0) lengths.add(firstGS);
+    const candidates = [];
+    for (const length of lengths) {
+      const serial = body.slice(0, length);
+      if (serial.length !== length || serial.includes(GS)) continue;
+      const suffix = body.slice(length);
+      const separator = boundary(suffix);
+      const knownTail = /^(?:91|93)/.test(separator.rest);
+      const hasBoundary = separator.rest.length < suffix.length;
+      if (!hasBoundary && !knownTail) continue;
+      const issues = tailIssues(separator.rest, length);
+      const intact = !issues.length && SERIAL_LENGTHS.includes(length);
+      if (length < 1 || length > MAX_SERIAL_LENGTH) issues.push("serial");
+      else if (!SERIAL_LENGTHS.includes(length)) issues.push("serialFormat");
+      if (!separator.real) issues.push("gs21");
+      const score = issues.length * 3 + Number(!separator.real) + Number(!knownTail) * 3;
+      const hasTail = knownTail || (hasBoundary && separator.rest.startsWith("92"));
+      candidates.push({ issues, score, hasTail, hasBoundary, intact });
+    }
+    candidates.sort((a, b) => a.score - b.score);
+    return candidates[0];
+  }
+
+  function validateCode(field, mode = "auto") {
+    const raw = field?.raw ?? "";
+    let code = field?.value ?? "";
+    const changes = [];
+    const issues = new Set();
+    if (field?.malformed) issues.add("csv");
+    if (field?.wrapped) changes.push("Сняты кавычки CSV");
+    const trimmed = code.replace(/^[ \t]+|[ \t]+$/g, "");
+    if (trimmed !== code) changes.push("Убраны пробелы или табуляция по краям");
+    code = trimmed;
+    if (code.startsWith("]d2")) {
+      code = code.slice(3);
+      changes.push("Убран префикс сканера ]d2");
+    }
+    if (!code) issues.add("empty");
+    else {
+      if (LINEBREAK.test(code)) issues.add("linebreak");
+      if (/[^\S\r\n\u0085\u2028\u2029\ufeff]/u.test(code)) issues.add("whitespace");
+      if (/\p{Script=Cyrillic}/u.test(code)) issues.add("cyrillic");
+      const payload = code.replaceAll(GS, "");
+      if (Array.from(payload).some(char => INVISIBLE.test(char) && !LINEBREAK.test(char) && char !== "\t")) {
+        issues.add("invisible");
+      }
+      const permitted = payload.replace(/[\p{Script=Cyrillic}\s\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/gu, "");
+      if (permitted && !X82.test(permitted)) issues.add("charset");
+    }
+
+    const gtin = /^01([0-9]{14})/.exec(code)?.[1] ?? "";
+    let kind = "";
+    if (code && !gtin) issues.add("gtin");
+    if (gtin) {
+      if (checkDigit(gtin.slice(0, 13)) !== gtin[13]) issues.add("checksum");
+      if (code.slice(16, 18) !== "21") issues.add("ai21");
+      else {
+        const body = code.slice(18);
+        const full = inspectFullBody(body);
+        const shortLength = body.length >= 1 && body.length <= MAX_SERIAL_LENGTH;
+        const includesGS = body.includes(GS);
+        // Without a separator the same bytes can be a serial or a tail with lost GS.
+        const hasTail = full?.hasTail && (full.hasBoundary || !shortLength || (mode !== "short" && full.intact));
+        if (hasTail) kind = "full";
+        else if (shortLength && !includesGS) kind = "short";
+
+        if (mode === "short" || (mode === "auto" && (kind === "short" || !full))) {
+          if (hasTail) issues.add("unexpectedTail");
+          else {
+            if (!shortLength) issues.add("serial");
+            if (includesGS) issues.add("invisible");
+          }
+        } else {
+          for (const issue of full?.issues ?? [body ? "tail" : "serial"]) issues.add(issue);
+        }
+      }
+    }
+    return { raw, code, gtin, kind, changes, issues: [...issues] };
+  }
+
+  function headerType(value) {
+    const key = value.trim().toLowerCase().replace(/[ _-]+/g, " ");
+    if (/^(?:код(?: маркировки| идентификации| ки| км)?|ки|км|киз|sgtin|datamatrix|data matrix|code|marking code|cis|uit)$/.test(key)) return "code";
+    if (/^(?:gtin|гтин|артикул|наименование|товар|код товара|описание|количество|номер|строка|статус|qty|id|sku|name|status|номер строки|серийный номер)$/.test(key)) return "other";
+    return "";
+  }
+
+  function describeColumns(records) {
+    const first = records[0]?.fields ?? [];
+    const headings = first.map(field => headerType(field.value));
+    const hasHeader = headings.some(Boolean) &&
+      !first.some(field => HEAD.test(field.value.replace(/^[ \t]+/, "")));
+    const scores = [];
+    const widths = new Map();
+    const data = hasHeader ? records.slice(1) : records;
+    for (const record of data) {
+      const width = record.fields.length;
+      widths.set(width, (widths.get(width) ?? 0) + 1);
+      record.fields.forEach((field, column) => {
+        const value = field.value.replace(/^[ \t]+/, "");
+        const score = scores[column] ?? { hits: 0, valid: 0 };
+        if (HEAD.test(value)) {
+          score.hits += /^01[0-9]{14}21/.test(value.replace(/^\x5dd2/, "")) ? 3 : 1;
+          if (!validateCode(field).issues.length) score.valid += 1;
+        }
+        scores[column] = score;
+      });
+    }
+    let best = -Infinity;
+    let column = 0;
+    const width = Math.max(first.length, scores.length);
+    for (let index = 0; index < width; index += 1) {
+      const score = scores[index] ?? { hits: 0, valid: 0 };
+      const rank = 10 * score.valid + score.hits + Number(hasHeader && headings[index] === "code") * 4;
+      if (rank > best) {
+        best = rank;
+        column = index;
+      }
+    }
+    const regular = Math.max(0, ...Array.from(widths, ([size, count]) => size > 1 ? count : 0));
+    const strength = Math.max(0, best) / Math.max(1, data.length);
+    const tabular = regular / Math.max(1, data.length);
+    const confidence = strength + (data.length > 1 && tabular >= .65 ? 1 + tabular : 0) +
+      (hasHeader && first.length > 1 ? 1 : 0);
+    return { hasHeader, column, width, confidence, allValid: data.length > 0 && scores[column]?.valid === data.length };
+  }
+
+  function loadTable(text, choice = "auto") {
+    checkLimit(text);
+    let delimiter = choice;
+    if (choice === "auto") {
+      let confidence = -Infinity;
+      for (const candidate of ["", "\t", ";", ","]) {
+        const sample = parseRecords(text, candidate, 80);
+        const columns = describeColumns(sample.records);
+        // A comma or semicolon may be part of a valid serial in one-code-per-line text.
+        if (candidate === "" && columns.allValid) {
+          delimiter = candidate;
+          break;
+        }
+        const score = columns.confidence;
+        if (score > confidence) {
+          confidence = score;
+          delimiter = candidate;
+        }
+      }
+    }
+    const parsed = parseRecords(text, delimiter);
+    const columns = describeColumns(parsed.records);
+    return { ...parsed, ...columns, delimiter };
+  }
+
+  function analyze(table, column = table.column, hasHeader = table.hasHeader, mode = "auto") {
+    const records = hasHeader ? table.records.slice(1) : table.records;
+    const rows = records.map(record => ({
+      ...validateCode(record.fields[column], mode),
+      firstLine: record.firstLine,
+      lastLine: record.lastLine
+    }));
+    for (let index = 0; index + 1 < rows.length; index += 1) {
+      const first = rows[index];
+      const second = rows[index + 1];
+      if (first.code.startsWith("01") && (first.issues.length || first.kind === "short") && second.code && second.issues.length &&
+          first.lastLine + 1 === second.firstLine && !first.changes.length && !second.changes.length &&
+          !first.issues.includes("csv") && !second.issues.includes("csv")) {
+        const joined = first.code + second.code;
+        const combined = validateCode({ raw: joined, value: joined }, mode);
+        if (!combined.issues.length && (first.issues.length || combined.kind === "full")) {
+          first.issues.push("splitLine");
+          second.issues.push("splitLine");
+          first.kind = second.kind = "";
+        }
+      }
+    }
+    const firstByCode = new Map();
+    for (const row of rows) {
+      if (!row.code) continue;
+      const first = firstByCode.get(row.code);
+      if (!first || (first.issues.length && !row.issues.length)) firstByCode.set(row.code, row);
+    }
+    const clean = [];
+    const reasons = new Map();
+    const counts = new Map();
+    const kinds = { full: 0, short: 0 };
+    let changed = 0;
+    for (const row of rows) {
+      if (row.kind) kinds[row.kind] += 1;
+      const reference = firstByCode.get(row.code);
+      if (reference && reference !== row) {
+        row.duplicateOf = reference;
+        row.issues.push("duplicate");
+      }
+      if (row.changes.length) changed += 1;
+      for (const issue of row.issues) reasons.set(issue, (reasons.get(issue) ?? 0) + 1);
+      if (row.issues.length) continue;
+      clean.push(row.code);
+      counts.set(row.gtin, (counts.get(row.gtin) ?? 0) + 1);
+    }
+    const gtins = [...counts].sort(([a], [b]) => a.localeCompare(b));
+    const bad = rows.length - clean.length;
+    return { rows, clean, reasons, gtins, bad, changed, kinds };
+  }
+
+  function visible(value) {
+    return value.replace(/ |[\p{Cc}\p{Cf}\p{White_Space}\p{Default_Ignorable_Code_Point}]/gu, char => {
+      if (char === GS) return "⟦GS⟧";
+      if (char === " ") return "␠";
+      if (char === "\r") return "⟦CR⟧";
+      if (char === "\n") return "⟦LF⟧";
+      if (char === "\t") return "⟦TAB⟧";
+      return "⟦U+" + char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") + "⟧";
+    });
+  }
+
+  function lineLabel(row) {
+    return row.firstLine === row.lastLine ? String(row.firstLine) : row.firstLine + "–" + row.lastLine;
+  }
+
+  function issueLabel(issue, row) {
+    if (issue !== "duplicate") return LABEL[issue];
+    const label = { short: "Повтор короткого кода", full: "Повтор полного кода" }[row.kind] ?? LABEL.duplicate;
+    return label + " (строка " + lineLabel(row.duplicateOf) + ")";
+  }
+
+  function csvField(value) {
+    let text = String(value);
+    if (/^\s*[=+\-@＝＋－＠]/u.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
+
+  function errorFile(result) {
+    const lines = [["Строка", "Ошибки", "Правки", "Исходное поле", "После правок", "В очищенном файле"]];
+    for (const row of result.rows) {
+      if (!row.issues.length && !row.changes.length) continue;
+      lines.push([
+        lineLabel(row), row.issues.map(issue => issueLabel(issue, row)).join(" · "), row.changes.join(" · "),
+        visible(row.raw), row.changes.length ? visible(row.code) : "", row.issues.length ? "Нет" : "Да"
+      ]);
+    }
+    return "\ufeff" + lines.map(line => line.map(csvField).join(";")).join("\r\n") + "\r\n";
+  }
+
+  function gtinFile(result) {
+    return "\ufeffGTIN;Количество\r\n" + result.gtins.map(([gtin, count]) => gtin + ";" + count + "\r\n").join("");
+  }
+
+  function cleanFile(result) {
+    return result.clean.length ? result.clean.join("\n") + "\n" : "";
+  }
+
+  function example() {
+    const gtin = "09520000000424";
+    const inCode = serial => "01" + gtin + "21" + serial;
+    const first = inCode("Demo01") + GS + "93Test";
+    return [
+      "№;Код маркировки",
+      "1;" + first,
+      "2;" + first,
+      "3;" + inCode("Demo02") + "93Test",
+      "4;" + inCode("Dеmo03") + GS + "93Test",
+      "5;" + inCode("Demo04") + GS + "93Te",
+      '6;"  ' + inCode("Demo05") + GS + '93Test  "'
+    ].join("\r\n");
+  }
+
+  return { GS, LABEL, decodeFile, loadTable, analyze, visible, lineLabel, issueLabel, errorFile, gtinFile, cleanFile, example };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const number = new Intl.NumberFormat("ru-RU");
+  const pageSize = 40;
+  const delimiterNames = { "": "без разделителя", ",": "запятая", ";": "точка с запятой", "\t": "табуляция" };
+  const state = { input: null, table: null, result: null, filtered: [], rowPage: 0, gtinPage: 0, request: 0 };
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function message(text, error = false) {
+    $("message").className = error ? "error" : "hint";
+    $("message").textContent = text;
+  }
+
+  function refreshColumns(selected) {
+    const first = $("header").checked ? state.table.records[0]?.fields : null;
+    const list = document.createDocumentFragment();
+    for (let index = 0; index < state.table.width; index += 1) {
+      const heading = first?.[index]?.value.trim();
+      const label = String(index + 1) + (heading ? " · " + heading.slice(0, 65) : "");
+      list.append(new Option(label, String(index)));
+    }
+    $("column").replaceChildren(list);
+    $("column").value = String(selected);
+  }
+
+  function rebuild() {
+    $("results").hidden = true;
+    state.result = null;
+    state.table = null;
+    const { name, buffer, text } = state.input;
+    $("settings").hidden = false;
+    $("encoding-label").hidden = !buffer;
+    $("column").disabled = $("header").disabled = true;
+    try {
+      const decoded = buffer ? Marking.decodeFile(buffer, $("encoding").value) : { text };
+      const selection = $("delimiter").value;
+      const delimiter = selection === "plain" ? "" : selection === "tab" ? "\t" : selection;
+      const table = Marking.loadTable(decoded.text, delimiter);
+      if (!table.records.length) throw new Error("Здесь нет строк с кодами.");
+      state.table = table;
+      state.source = [
+        name, decoded.encoding, decoded.bom ? "метка UTF‑8 BOM снята при чтении" : "",
+        delimiterNames[table.delimiter],
+        table.emptyLines ? "пропущено пустых строк · " + number.format(table.emptyLines) : ""
+      ].filter(Boolean).join("  /  ");
+      $("header").checked = table.hasHeader;
+      $("column").disabled = $("header").disabled = false;
+      refreshColumns(table.column);
+      $("filter").value = "review";
+      recalculate();
+    } catch (error) {
+      message(error.message, true);
+    }
+  }
+
+  function setInput(input) {
+    state.input = input;
+    $("encoding").value = $("delimiter").value = "auto";
+    rebuild();
+  }
+
+  function recalculate() {
+    if (!state.table) return;
+    const mode = $("code-mode").value;
+    const result = Marking.analyze(state.table, Number($("column").value), $("header").checked, mode);
+    state.result = result;
+    state.gtinPage = 0;
+    $("total").textContent = number.format(result.rows.length);
+    $("valid").textContent = number.format(result.clean.length);
+    $("invalid").textContent = number.format(result.bad);
+    $("changed").textContent = number.format(result.changed);
+    $("source").textContent = state.source;
+    const { full, short } = result.kinds;
+    const mixed = mode === "auto" && full > 0 && short > 0;
+    const suggestShort = mode === "auto" && full === 0 && short > 0;
+    const summary = $("format-summary");
+    summary.hidden = !(mixed || suggestShort);
+    summary.textContent = "";
+    if (mixed) {
+      const unknown = result.rows.length - full - short;
+      summary.textContent = "С хвостом — " + number.format(full) + " · Короткие, без хвоста — " + number.format(short) +
+        (unknown ? " · Тип не определён — " + number.format(unknown) : "");
+    }
+    if (suggestShort) summary.textContent = "Распознаны только короткие коды, для которых достаточно полей 01 и 21.";
+    $("use-short-mode").hidden = !suggestShort;
+    $("short-filter").hidden = short === 0;
+    if (!short && $("filter").value === "short") $("filter").value = "review";
+    $("download-clean").disabled = !result.clean.length;
+    $("download-errors").disabled = !(result.bad || result.changed);
+    $("download-gtin").disabled = !result.gtins.length;
+    const reasons = [...result.reasons].sort((a, b) => b[1] - a[1]);
+    $("reasons").replaceChildren(...(reasons.length
+      ? reasons.map(([reason, count]) => element("li", Marking.LABEL[reason] + " · " + number.format(count)))
+      : [element("li", result.rows.length ? "Ошибок формата нет." : "Выберите строки с данными.")]));
+    $("gtin-summary").textContent = "Количество по GTIN · " + number.format(result.gtins.length);
+    renderGtins();
+    filterRows();
+    $("results").hidden = false;
+    message(result.rows.length ? "" : "После заголовка нет строк с данными. Проверьте настройки столбца и заголовка.");
+  }
+
+  function filterRows() {
+    if (!state.result) return;
+    const filters = {
+      review: row => row.issues.length || row.changes.length,
+      all: () => true,
+      error: row => row.issues.length,
+      change: row => row.changes.length,
+      duplicate: row => row.duplicateOf,
+      short: row => row.kind === "short"
+    };
+    state.filtered = state.result.rows.filter(filters[$("filter").value]);
+    state.rowPage = 0;
+    renderRows();
+  }
+
+  function pagination(prefix, page, length) {
+    const totalPages = Math.ceil(length / pageSize);
+    $(prefix + "-pages").hidden = totalPages < 2;
+    $(prefix + "-back").disabled = page <= 0;
+    $(prefix + "-next").disabled = page + 1 >= totalPages;
+    $(prefix + "-page").textContent = totalPages
+      ? "Страница " + number.format(page + 1) + " из " + number.format(totalPages)
+      : "Нет записей";
+  }
+
+  function renderRows() {
+    const fragment = document.createDocumentFragment();
+    const start = state.rowPage * pageSize;
+    for (const row of state.filtered.slice(start, start + pageSize)) {
+      const tr = document.createElement("tr");
+      tr.setAttribute("role", "row");
+      if (row.issues.length) tr.className = "bad";
+      const code = element("td", "", "code");
+      code.append(element("code", Marking.visible(row.raw) || "—"));
+      if (row.changes.length) {
+        code.append(element("span", "После правок", "hint"), element("code", Marking.visible(row.code) || "—"));
+      }
+      const notes = element("td", "", "notes");
+      if (row.kind === "short") notes.append(element("span", "Короткий, без хвоста", "hint"));
+      for (const issue of row.issues) notes.append(element("span", Marking.issueLabel(issue, row)));
+      for (const change of row.changes) notes.append(element("span", change, "changed-note"));
+      if (!row.issues.length) notes.append(element("span", "В очищенном файле"));
+      tr.append(element("td", Marking.lineLabel(row), "line"), code, notes);
+      for (const cell of tr.children) cell.setAttribute("role", "cell");
+      fragment.append(tr);
+    }
+    $("row-body").replaceChildren(fragment);
+    const empty = !state.filtered.length;
+    $("row-wrap").hidden = empty;
+    $("empty-rows").hidden = !empty;
+    $("empty-rows").textContent = empty ? "По выбранному фильтру строк нет." : "";
+    pagination("row", state.rowPage, state.filtered.length);
+  }
+
+  function renderGtins() {
+    const fragment = document.createDocumentFragment();
+    const start = state.gtinPage * pageSize;
+    for (const [gtin, count] of state.result.gtins.slice(start, start + pageSize)) {
+      const row = document.createElement("tr");
+      row.append(element("td", gtin), element("td", number.format(count)));
+      fragment.append(row);
+    }
+    if (!state.result.gtins.length) {
+      const row = document.createElement("tr");
+      const cell = element("td", "Нет годных кодов");
+      cell.colSpan = 2;
+      row.append(cell);
+      fragment.append(row);
+    }
+    $("gtin-body").replaceChildren(fragment);
+    pagination("gtin", state.gtinPage, state.result.gtins.length);
+  }
+
+  async function readFile(file) {
+    if (!file) return;
+    const request = ++state.request;
+    if (!/\.(csv|txt)$/i.test(file.name)) {
+      message("Выберите файл с расширением .csv или .txt.", true);
+      return;
+    }
+    $("results").hidden = $("settings").hidden = true;
+    message("Читаем файл…");
+    try {
+      const buffer = await file.arrayBuffer();
+      if (request === state.request) setInput({ name: file.name, buffer });
+    } catch {
+      if (request === state.request) message("Не удалось прочитать файл. Загрузите его ещё раз.", true);
+    }
+  }
+
+  function download(content, name, type) {
+    const url = URL.createObjectURL(new Blob([content], { type: type + ";charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  $("upload").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", () => {
+    readFile($("file").files[0]);
+    $("file").value = "";
+  });
+  const drop = $("drop");
+  document.addEventListener("dragover", event => {
+    if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+  });
+  document.addEventListener("drop", event => {
+    if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+  });
+  drop.addEventListener("dragover", event => {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    event.dataTransfer.dropEffect = "copy";
+    drop.classList.add("dragging");
+  });
+  drop.addEventListener("dragleave", event => {
+    if (!drop.contains(event.relatedTarget)) drop.classList.remove("dragging");
+  });
+  drop.addEventListener("drop", event => {
+    drop.classList.remove("dragging");
+    const files = event.dataTransfer.files;
+    if (files.length === 1) readFile(files[0]);
+    else if (files.length > 1) message("Перетащите один файл за раз.", true);
+  });
+  $("paste-toggle").addEventListener("click", () => {
+    $("paste").hidden = !$("paste").hidden;
+    $("paste-toggle").setAttribute("aria-expanded", String(!$("paste").hidden));
+    if (!$("paste").hidden) $("paste-text").focus();
+  });
+  $("paste").addEventListener("submit", event => {
+    event.preventDefault();
+    state.request += 1;
+    setInput({ name: "Вставленный текст", text: $("paste-text").value });
+  });
+  $("example").addEventListener("click", () => {
+    state.request += 1;
+    $("code-mode").value = "auto";
+    setInput({ name: "Пример с выдуманными кодами", text: Marking.example() });
+  });
+  $("code-mode").addEventListener("change", recalculate);
+  $("use-short-mode").addEventListener("click", () => {
+    $("code-mode").value = "short";
+    $("code-mode").focus();
+    recalculate();
+  });
+  $("encoding").addEventListener("change", rebuild);
+  $("delimiter").addEventListener("change", rebuild);
+  $("column").addEventListener("change", recalculate);
+  $("header").addEventListener("change", () => {
+    refreshColumns(Number($("column").value));
+    recalculate();
+  });
+  $("filter").addEventListener("change", filterRows);
+  for (const [prefix, key, render] of [["row", "rowPage", renderRows], ["gtin", "gtinPage", renderGtins]]) {
+    $(prefix + "-back").addEventListener("click", () => { state[key] -= 1; render(); });
+    $(prefix + "-next").addEventListener("click", () => { state[key] += 1; render(); });
+  }
+  $("download-clean").addEventListener("click", () => download(Marking.cleanFile(state.result), "kody-ochishchennye.txt", "text/plain"));
+  $("download-errors").addEventListener("click", () => download(Marking.errorFile(state.result), "oshibki-i-pravki.csv", "text/csv"));
+  $("download-gtin").addEventListener("click", () => download(Marking.gtinFile(state.result), "kolichestvo-po-gtin.csv", "text/csv"));
+})();
+</script>
+<!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:0;background:#f2c230;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<script>
+function cel(n){ try { if (window.ym) ym(114021303, 'reachGoal', n); } catch (e) {} }
+document.addEventListener('click', function(ev){
+  var a = ev.target.closest && ev.target.closest('[data-cel]'); if (a) cel(a.getAttribute('data-cel'));
+});
+(function(){
+  var K='gad_ck', v=null;
+  try { v = localStorage.getItem(K); } catch (e) {}
+  function ymLoad(){
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114021303', 'ym');
+    ym(114021303, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  }
+  if (v === '1') { ymLoad(); return; }
+  if (v === '0') return;
+  function show(){
+    var b = document.getElementById('gad-ck'); if (!b) return;
+    b.hidden = false;
+    b.addEventListener('click', function(ev){
+      var a = ev.target.getAttribute && ev.target.getAttribute('data-ck'); if (a === null) return;
+      try { localStorage.setItem(K, a); } catch (e) {}
+      b.hidden = true; if (a === '1') ymLoad();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
+</script>
+<!-- /Yandex.Metrika -->
+<script>
+// Цель «проверил файл» — один раз за визит, по любому способу ввода.
+(function(){
+  var done=false;
+  function once(){ if(!done){ done=true; cel('instr_kody_proverka'); } }
+  document.getElementById('example').addEventListener('click', once);
+  document.getElementById('file').addEventListener('change', once);
+  document.getElementById('paste').addEventListener('submit', once);
+  document.getElementById('drop').addEventListener('drop', once);
+})();
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
