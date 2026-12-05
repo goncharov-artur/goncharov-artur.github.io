@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Расценка заявки · Владивосток</title>
+<style>
+:root{--paper:#f3f5f2;--white:#fff;--ink:#172a27;--muted:#4e625c;--line:#d6e0d9;--green:#17654d;--green-deep:#104c3a;--dark:#173c33;--soft:#e6f1e9;--warn:#795020;--warn-bg:#f9efdd;--red:#933829;--radius:18px;--mono:Consolas,"Courier New",monospace}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0}button,input,textarea,select{font:inherit}button,select{cursor:pointer}a{color:var(--green-deep);text-underline-offset:3px}input,textarea,select{min-width:0;max-width:100%}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #227b5c;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.mast{border-bottom:1px solid var(--line);background:#f8faf7}
+.mast .wrap,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast .wrap{min-height:67px}.brand{display:flex;align-items:center;gap:11px;font-weight:720;letter-spacing:-.02em}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--green);color:white;flex:none}.ico{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.place,.kicker,.metric-cap,.overline,.line-no{font:700 11px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.place{display:inline-flex;align-items:center;gap:7px;color:var(--green-deep);border:1px solid var(--line);padding:7px 10px;border-radius:6px;white-space:nowrap}.place .ico{width:13px;height:13px}
+.hero{padding-block:58px 29px}.kicker{display:flex;align-items:center;gap:10px;color:var(--green);margin-bottom:13px}.kicker::before{content:"";width:20px;height:2px;background:var(--green)}
+h1{max-width:850px;font:750 clamp(38px,5.25vw,72px)/1.01 "Segoe UI",Arial,sans-serif;letter-spacing:-.068em;text-wrap:balance}
+.hero p{margin-top:17px;color:var(--muted);max-width:660px;font-size:clamp(16px,1.7vw,19px)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:23px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.044em;line-height:1.15}h3{font-size:17px;line-height:1.3;letter-spacing:-.016em}
+.muted,.hint{color:var(--muted)}.hint{font-size:13px}.intro{margin-bottom:10px}
+textarea,.field{display:block;width:100%;border:1px solid #c7d5cc;background:#f8faf8;color:var(--ink);border-radius:9px;padding:10px 12px}
+textarea{resize:vertical;min-height:142px;font:14px/1.65 var(--mono);tab-size:4}
+textarea::placeholder{color:#546961}.field{min-height:42px}
+.actions,.inline,.choice-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid transparent;border-radius:8px;background:var(--green);color:white;padding:8px 13px;font-weight:680;line-height:1.25;text-decoration:none;text-align:center}
+.btn:hover{background:var(--green-deep)}.btn[disabled]{opacity:.66;cursor:progress}.secondary{background:white;border-color:#c7d5cc;color:var(--green-deep)}.secondary:hover{background:var(--soft)}.small{min-height:36px;font-size:13px;padding:6px 10px}
+.text-btn{border:0;background:none;color:var(--green-deep);font-weight:680;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}.text-btn:hover{color:var(--green)}
+.file-types{font:12px var(--mono);color:var(--muted)}.privacy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.privacy .ico{width:15px;height:15px}.jump{margin-left:auto;font-weight:650}
+.side{display:grid;gap:13px;min-width:0}.ledger{position:relative;overflow:hidden;background:var(--dark);color:white;border-radius:var(--radius);padding:20px 21px}
+.ledger::after{content:"";position:absolute;inset:0 0 0 auto;width:76px;background:repeating-linear-gradient(90deg,transparent 0 9px,#ffffff14 9px 10px);pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000)}
+.ledger-head{display:flex;align-items:center;gap:8px;color:#c5ded1}.ledger-head .ico{width:16px;height:16px}.amount{font-size:clamp(34px,4.4vw,47px);font-weight:730;line-height:1.09;letter-spacing:-.055em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:5px 0 7px}.ledger p{color:#d2e6da;font-size:13px;max-width:43ch}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff35;margin-top:13px;padding-top:11px;gap:9px}.metric-num{display:block;font:700 21px/1.2 var(--mono);color:white}.metric-cap{font-size:10px;color:#c5ded1;letter-spacing:.02em;overflow-wrap:anywhere}
+.source{padding:15px 17px}.source-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}.dot{width:8px;height:8px;background:#a66b27;border-radius:50%;flex:none}.source p{font-size:13px;color:var(--muted);margin-bottom:5px}.source a,.source button{font-size:13px}
+.price-panel{margin-top:12px}.price-panel p{max-width:77ch}.mapping{margin-top:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:12px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin:9px 0}.fields label{min-width:0;display:block;font-size:13px;font-weight:650}.fields label span{display:block;margin-bottom:4px}
+.check{display:flex;align-items:flex-start;gap:7px;color:var(--muted);font-size:13px;margin:7px 0}.check input{accent-color:var(--green);margin-top:3px}
+.notice{margin-top:9px;color:var(--green-deep);font-size:13px;overflow-wrap:anywhere}.notice.error{color:var(--red)}
+.result{margin-top:25px}.results-head{display:flex;align-items:end;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.results-head p{margin-top:5px}
+.table{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white}
+.table-head,.item{display:grid;grid-template-columns:38px minmax(0,1.2fr) minmax(95px,.55fr) minmax(0,1.25fr) minmax(80px,.46fr);gap:12px;padding:12px 16px}
+.table-head{background:#e8eee8;color:var(--green-deep);font-weight:700;font-size:12px}
+.item{border-top:1px solid var(--line);align-items:start;overflow-wrap:anywhere}.item:first-of-type{border-top:0}
+.line-no{color:var(--green);margin-top:4px}.item-name{font-weight:680;line-height:1.35}.item-name+p{margin-top:4px}.qty,.line-total{font-variant-numeric:tabular-nums;font-weight:680}.line-total{color:var(--green-deep)}.amount-label{display:none}.item aside{grid-column:2/-1}
+.badge{display:inline-block;font-size:12px;line-height:1.25;font-weight:680;border-radius:5px;padding:4px 7px;background:var(--soft);color:var(--green-deep)}.badge.warn{color:var(--warn);background:var(--warn-bg)}.row-hint{margin-top:4px}
+details{min-width:0}summary{cursor:pointer;color:var(--green-deep);font-size:13px;font-weight:680;width:fit-content}details[open] summary{margin-bottom:7px}
+.alternatives{display:grid;gap:7px;margin:6px 0;min-width:0}.option{display:block;border:1px solid var(--line);padding:8px;border-radius:8px;background:#f8faf8;font-size:13px}.option:has(:checked){background:var(--soft);border-color:#5b977b}.option label{display:flex;align-items:flex-start;gap:6px;cursor:pointer;font-weight:680}.option input{accent-color:var(--green);margin:3px 0 0;flex:none}.option small{display:block;padding-left:19px;color:var(--muted);font-size:12px}.option a{display:inline-block;margin-left:19px}.option .remove{margin-left:19px;font-size:12px}
+.edit{margin-top:7px}.edit form{background:var(--paper);padding:9px;border-radius:8px}.form-heading{font-size:13px;font-weight:680}.empty{padding:21px;color:var(--muted)}
+.next{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#e8eee8}.next p{font-size:14px}
+.foot{padding-block:19px 26px;color:var(--muted);font-size:12px}.signature{font:700 13px var(--mono);letter-spacing:.07em;color:var(--green-deep)}
+@media(max-width:780px){.wrap{width:calc(100% - 36px)}.hero{padding-block:37px 24px}.workbench{grid-template-columns:minmax(0,1fr)}.table-head{display:none}.item{grid-template-columns:24px minmax(0,1fr) minmax(68px,auto);gap:9px}.item .supplier{grid-column:2/-1}.line-total{grid-column:2/-1}.line-total:has(.no-total){display:none}.amount-label{display:inline}.item aside{grid-column:2/-1}.item .qty{text-align:right}}
+@media(max-width:420px){.wrap{width:calc(100% - 26px)}.mast .wrap{min-height:60px}.mast .brand{gap:7px;font-size:14px}.mark{width:29px;height:29px}.place{padding:5px 6px;font-size:10px;letter-spacing:.025em;gap:4px}.panel{padding:14px}.ledger{padding:16px}.source{padding:13px}.item{padding:11px 9px}.hero h1{font-size:38px;letter-spacing:-.057em}.foot{padding-block:14px 20px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+ <symbol id="i-total" viewBox="0 0 24 24"><path d="M5 5h14M5 19h14M8 8l5 4-5 4m7 0h3"/></symbol>
+</svg>
+<header class="mast"><div class="wrap"><div class="brand"><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg></span> Расценка заявки</div><span class="place"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Владивосток</span></div></header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="main-title">
+  <div class="kicker">Снабжение · материалы и инструмент</div>
+  <h1 id="main-title">Расценить заявку без поиска по каждой строке</h1>
+  <p>«На это много времени уходит». Вставьте список как есть. Количество и единицы разберутся по строкам, а какой аналог брать — решите вы.</p>
+ </section>
+ <div class="workbench">
+  <section class="panel" aria-labelledby="input-title">
+   <div class="panel-head"><h2 id="input-title">Заявка на материалы</h2><button class="text-btn" type="button" id="example">Подставить вашу заявку</button></div>
+   <p class="hint intro">Вставьте текст из переписки или строки из таблицы. Со скриншота сначала скопируйте текст.</p>
+   <textarea id="request" aria-label="Текст заявки" spellcheck="false" placeholder="Кабель (гибкий) 3х2,5 — 90 м.п.&#10;УШМ 4шт&#10;Вилка разборная — 20 шт"></textarea>
+   <div class="actions">
+    <button class="btn" type="button" id="run">Разобрать заявку <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="btn secondary" type="button" id="upload-request"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> Загрузить файл</button>
+    <input type="file" id="request-file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+    <span class="file-types">Excel · CSV · TXT</span>
+   </div>
+   <div id="request-map" hidden></div>
+   <p id="request-note" class="notice" role="status" hidden></p>
+   <div class="privacy"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> <span>файл не уходит с вашего компьютера</span><a class="jump" href="#results" id="jump" hidden>К разбору ↓</a></div>
+  </section>
+  <div class="side">
+   <section class="ledger" aria-labelledby="total-title">
+    <div class="ledger-head"><svg class="ico" aria-hidden="true"><use href="#i-total"/></svg><h2 class="overline" id="total-title">Сумма по выбранному</h2></div>
+    <div class="amount" id="total" aria-live="polite">—</div>
+    <p id="total-note">Цены не подставлены.</p>
+    <div class="metrics">
+     <div><span class="metric-num" id="count-lines">0</span><span class="metric-cap">В разборе</span></div>
+     <div><span class="metric-num" id="count-priced">0</span><span class="metric-cap">Посчитано</span></div>
+     <div><span class="metric-num" id="count-review">0</span><span class="metric-cap">Уточнить</span></div>
+    </div>
+   </section>
+   <section class="panel source" aria-labelledby="source-title">
+    <div class="source-top"><span class="dot" aria-hidden="true"></span><h3 id="source-title">Лемана ПРО · Владивосток</h3></div>
+    <p>Сайт Лемана ПРО просит отключить VPN, а Технониколь не открыл доступ. Актуальные цены не подтверждены. Цены других городов не подставляем.</p>
+    <div class="inline"><a href="https://vladivostok.lemanapro.ru/" target="_blank" rel="noopener noreferrer">Открыть каталог ↗</a><button type="button" class="text-btn" id="toggle-price" aria-controls="price-panel" aria-expanded="false">Добавить прайс</button></div>
+   </section>
+  </div>
+ </div>
+ <section class="panel price-panel" id="price-panel" hidden aria-labelledby="price-title">
+  <div class="panel-head"><h2 id="price-title">Прайс Лемана ПРО</h2><button type="button" class="text-btn" id="close-price">Свернуть</button></div>
+  <p class="hint intro">Возьмите цены в рублях из своего списка по Владивостоку. Нужны название товара, цена, единица продажи и ссылка на карточку в этом регионе. Цены считаются по вашему списку и не сверяются с сайтом.</p>
+  <textarea id="prices" spellcheck="false" aria-label="Таблица прайса" placeholder="Наименование&#9;Цена&#9;Ед.&#9;Ссылка"></textarea>
+  <div class="actions"><button type="button" class="btn" id="run-prices">Применить прайс</button><button type="button" class="btn secondary" id="upload-price"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> Загрузить прайс</button><button type="button" class="text-btn" id="clear-price" hidden>Убрать прайс</button><input id="price-file" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden></div>
+  <div id="price-map" hidden></div><p id="price-note" class="notice" role="status" hidden></p>
+ </section>
+ <section class="result" id="results" aria-labelledby="results-title">
+  <div class="results-head"><div><h2 id="results-title">Разбор по позициям</h2><p class="hint" id="results-detail">Первые 20 позиций заявки</p></div></div>
+  <div class="table">
+   <div class="table-head" aria-hidden="true"><span>№</span><span>Из заявки</span><span>Количество</span><span>Вариант поставщика</span><span>Сумма</span></div>
+   <div id="rows"><p class="empty">Вставьте заявку, чтобы увидеть разбор строк.</p></div>
+  </div>
+  <div class="next" id="next" hidden><p id="next-text"></p><a class="btn small" href="https://t.me/gonartur" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </section>
+</main>
+<footer class="wrap foot"><span class="signature">g.a.d.</span><span>Демо для снабжения</span></footer>
+<script>
+'use strict';
+const EXAMPLE = `Клей для керамогранита - 4 паллета
+Перчатки - 500 пар
+Мешки под мусор - 800 шт
+Кабель (гибкий) 3х2,5 - 90 м.п.
+Кабель (гибкий) 2х1,5 - 100 м.п.
+Вилка разборная - 20 шт
+Розетка 3-ная на удлинитель - 20 шт
+Лезвия для ножа 25 мм - 15 УП
+Лезвия для ножа 20 мм - 15 УП
+Пистолет под пену - 10 шт
+Очиститель пены - 10 бал.
+Уголок штукатурный - 100 шт
+Саморез 11 мм (Чёрный, с маленькой шляпкой) - 500 шт
+Саморез по ГКЛ 32 мм - 3000 шт
+Жилет отражающий - 40 шт
+Каска рабочего - 20 шт
+П-образный, стартовый молдинг, для откосов - 200 шт
+Рулетка 3 м.п. - 15 шт
+Скотч малярный - 100 рул
+П профиль пластик белый 10мм внутренний
+градусники 8-10 шт`;
+const $ = id => document.getElementById(id);
+const MAX = 20;
+const host = 'vladivostok.lemanapro.ru';
+const nf = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4});
+const rub = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2});
+const spaces = /[ \u00a0\u202f]/g;
+const numSource = String.raw`(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?`;
+const unitSource = String.raw`(?:штук(?:а|и)?|шт\.?|пар(?:а|ы)?|палл?ет(?:а|ы|ов)?|паллет[а-я]*|упак(?:овка|овки|овок)?\.?|уп\.?|комплект(?:а|ов)?|компл?\.?|баллон(?:а|ов)?|бал\.?|рулон(?:а|ов)?|рул\.?|пог\.?\s*м\.?|м\s*\.?\s*п\.?|м²|м2|кв\.?\s*м\.?|м³|м3|куб\.?\s*м\.?|метр(?:а|ов)?|м\.?|кг\.?|г\.?|литр(?:а|ов)?|л\.?)`;
+const unitExact = new RegExp('^'+unitSource+'$','iu');
+const numberExact = new RegExp('^'+numSource+'$','u');
+const tail = String.raw`(?:\s*[,.;])?\s*$`;
+const splitName = /\s+[-–—]\s*|[-–—]\s+/u;
+const ambiguous = /(?:^|\s)(?:кододки|лилки|мцсп|мцп|тонкорез|либо|или)(?=\s|$|[,.()])/iu;
+const state = {rows:[],count:0,catalog:[],requestLabel:'',priceLabel:''};
+
+function node(tag,cls='',label=''){
+ const out=document.createElement(tag); if(cls) out.className=cls; if(label) out.textContent=label; return out;
+}
+function button(label,fn,cls='text-btn'){
+ const out=node('button',cls,label); out.type='button';out.addEventListener('click',fn);return out;
+}
+function notice(id,message='',error=false){
+ const out=$(id);out.hidden=!message;out.classList.toggle('error',error);out.textContent=message;
+ if(id==='request-note'&&error&&state.count) out.append(' Ниже — последний успешный разбор.');
+}
+function unit(value){
+ const s=String(value??'').trim().toLowerCase().replace(/[.\s]/g,'');
+ if (/^шт(?:ук[аи]?)?$/.test(s)) return 'шт';
+ if (/^пар[аы]?$/.test(s)) return 'пар';
+ if (/^пал{1,2}ет[а-я]*$/.test(s)) return 'паллета';
+ if (/^(уп|упак|упаковк[аи]|упаковок)$/.test(s)) return 'уп';
+ if (/^ком(?:пл?)?(?:ект[а-я]*)?$/.test(s)) return 'компл';
+ if (/^бал(?:лон[а-я]*)?$/.test(s)) return 'бал';
+ if (/^рул(?:он[а-я]*)?$/.test(s)) return 'рул';
+ if (/^(м|мп|погм|метр[а-я]*)$/.test(s)) return 'м';
+ if (/^(м2|м²|квм)$/.test(s)) return 'м²';
+ if (/^(м3|м³|кубм)$/.test(s)) return 'м³';
+ if (/^л(?:итр[а-я]*)?$/.test(s)) return 'л';
+ return s;
+}
+function positive(text){
+ const clean=String(text??'').trim();if(!numberExact.test(clean)) return null;
+ const n=Number(clean.replace(spaces,'').replace(',','.'));return n>0&&n<=1e9?n:null;
+}
+function quantityCell(value){
+ const s=String(value??'').trim();
+ const paired=s.match(new RegExp('^('+numSource+')\\s*('+unitSource+')$','iu'));
+ if(paired) return {n:positive(paired[1]),u:unit(paired[2])};
+ return {n:positive(s),u:''};
+}
+function cleanLine(raw){
+ return String(raw??'').replace(/^\s*\[\d{1,2}[./]\d{1,2}[^\]\n]*\]\s*[^:\n]{1,60}:\s*/u,'')
+  .replace(/^\s*(?:[•·*]\s*|\d{1,3}[.)]\s+|[-–—]\s+)/u,'').trim();
+}
+function structuralLine(s){
+ return !s||/^(?:всего|итого)(?:$|[\s:])/iu.test(s)||/^(?:заявка(?:\s+(?:на|по)\b[^:]*)?|инструменты?|расходники|наименование|материалы|переслано)\s*[:.]?$/iu.test(s)||/^\d{1,2}:\d{2}(?:\s*[AP]M)?$/i.test(s)||/^заявка\s+(?:на|по)\s+[^\d]*[.:]?$/iu.test(s);
+}
+function parseLine(raw){
+ const s=cleanLine(raw);
+ if(structuralLine(s)) return null;
+ let nm=s,n=null,u='',issue='';
+ const range=new RegExp('('+numSource+')\\s*(?:[-–—]|до)\\s*('+numSource+')\\s*('+unitSource+')?'+tail,'iu');
+ const rm=s.match(range);
+ const leftRange=rm?s.slice(0,rm.index).trim():'';
+ const rangeIsQuantity=rm&&leftRange&&(/\s$/u.test(s.slice(0,rm.index)))&&(!leftRange.endsWith('мм')||!/^м\.?$/iu.test(rm[3]||''));
+ if(rangeIsQuantity){nm=leftRange.replace(/\s*[-–—:]\s*$/u,'');issue='Уточните точное количество вместо диапазона.';}
+ else{
+  const forward=s.match(new RegExp('(?:^|\\s|[-–—])('+numSource+')\\s*('+unitSource+')'+tail,'iu'));
+  const reverse=s.match(new RegExp('\\s('+unitSource+')\\s*('+numSource+')'+tail,'iu'));
+  const bare=s.match(new RegExp('^(.+?)(?:'+splitName.source+')('+numSource+')'+tail,'u'));
+  const glued=s.match(new RegExp('^(.+?)[–—]('+numSource+')'+tail,'u'));
+  if(forward&&s.slice(0,forward.index).trim()){
+   nm=s.slice(0,forward.index).replace(/\s*[-–—:]\s*$/u,'').trim();n=positive(forward[1]);u=unit(forward[2]);
+   if(new RegExp('\\s'+numSource+'\\s*'+unitSource+'\\s+(?:по|в)\\s*$','iu').test(nm)){
+    nm=s;n=null;u='';issue='В строке несколько количеств. Уточните, сколько заказать.';
+   }else if(/^(м|л|г|кг|м²|м³)$/.test(u)&&!splitName.test(s.slice(0,forward.index+1))&&!/\s[-–—]\s*\d/u.test(s)&&!/[—–]/u.test(forward[0])){
+    nm=s;n=null;u='';issue='Неясно, это размер товара или количество. Уточните.';
+   }
+  }else if(reverse&&s.slice(0,reverse.index).trim()){nm=s.slice(0,reverse.index).trim();n=positive(reverse[2]);u=unit(reverse[1]);}
+  else if(bare||glued){const m=bare||glued;nm=m[1].trim();n=positive(m[2]);}
+  else {
+   const inner=[...s.matchAll(new RegExp('(?:\\s|[-–—])('+numSource+')\\s*('+unitSource+')(?=[,.]?\\s+\\S)','giu'))];
+   if(inner.length){
+    if(inner.length===1){const m=inner[0],known=unit(m[2]);if(!['м','л','г','кг','м²','м³'].includes(known)){n=positive(m[1]);u=known;}}
+    issue='Проверьте уточнение после количества.';
+   }
+  }
+ }
+ if(!issue&&!n) issue='Уточните количество.';
+ if(!issue&&!u) issue='Уточните единицу заявки.';
+ return makeRow(nm||s,n,u,s,issue);
+}
+function makeRow(name,n,u,raw,issue=''){
+ return {name,n,u,raw,issue,unclear:ambiguous.test(name),manual:[],selected:'',fixed:false};
+}
+function records(text,sep){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}
+   else if(c==='"') quoted=false;else cell+=c;
+  }else if(c==='"'&&!cell){quoted=true;}
+  else if(c===sep){row.push(cell.trim());cell='';}
+  else if(c==='\n'){rows.push([...row,cell.trim()]);row=[];cell='';}
+  else cell+=c;
+ }
+ if(quoted) return null;
+ if(row.length||cell) rows.push([...row,cell.trim()]);
+ return rows.filter(r=>r.some(Boolean));
+}
+const preferred={name:['наименование','наименование товара','наименование материала','наименование материалов','название','название товара','материал','материалы','товар','товары','позиция','номенклатура','описание','product','name','item'],qty:['количество','количество шт','количество товара','кол во','колво','кол','qty','quantity','объем'],unit:['ед','ед изм','единица','единица измерения','ед измерения','единицы измерения','единица продажи','unit','uom','ед м'],price:['цена','цена руб','цена за единицу','цена за ед','стоимость за единицу','розничная цена','price'],url:['ссылка','ссылка на товар','ссылка на карточку','ссылка на сайт','адрес','url','link']};
+const normal=s=>String(s??'').toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/gu,' ').trim();
+const findCol=(row,key)=>row.findIndex(v=>preferred[key].includes(normal(v)));
+function readTable(text,kind,extension=''){
+ const clean=String(text??'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+ if(!clean) throw Error('Нет данных. Вставьте строки или выберите непустой файл.');
+ if(/\x00|\uFFFD/u.test(clean)||/[\x01-\x08\x0b\x0c\x0e-\x1f]/u.test(clean)) throw Error('Не удалось прочитать текст. Сохраните файл как CSV (UTF-8) или TXT.');
+ let best=null,score=0,broken=false;
+ for(const sep of ['\t',';',',']){
+  if(!clean.includes(sep)) continue;
+  const rows=records(clean,sep);
+  if(!rows){broken=true;continue;}
+  const sample=rows.slice(0,30);
+  const expected=kind==='price'?['name','price','unit','url']:['name','qty','unit'];
+  const hs=Math.max(...sample.slice(0,8).map(r=>expected.filter(k=>findCol(r,k)>=0).length));
+  const counts=new Map();
+  for(const r of sample){if(r.length>=2&&r.length<=70) counts.set(r.length,(counts.get(r.length)||0)+1);}
+  const max=Math.max(0,...counts.values());
+  const looksSeparated=sep==='\t'||extension==='csv'||extension==='tsv'||kind==='price'||hs>=2;
+  const looksLikeColumns=max>=2&&sample.some(r=>r.length>=2&&r.some(c=>positive(c)||unitExact.test(c))&&r.some(c=>/[а-я]{2}/iu.test(c)&&!unitExact.test(c)));
+  if(!max||!(looksSeparated||(sep===';'&&looksLikeColumns))) continue;
+  if(sep===','&&!looksSeparated) continue;
+  const strength=hs*12+max*2+(sep==='\t'?4:0)+(max===sample.length?2:0)-(sample.length-max);
+  if(strength>score){score=strength;best=rows;}
+ }
+ if(best) return {rows:best};
+ if(kind==='price'||extension==='csv'||extension==='tsv'){
+  if(broken) throw Error('В таблице не закрыты кавычки. Проверьте разделители и попробуйте снова.');
+  if(kind==='price') throw Error('Не вижу столбцов прайса. Вставьте таблицу с названием, ценой, единицей и ссылкой.');
+ }
+ if(extension==='tsv') throw Error('Не вижу столбцов. В TSV они разделяются табуляцией.');
+ return {lines:clean.includes('\n')?clean.split(/\n|;\s*(?=[А-Яа-я])/u):clean.split(/;\s*/u)};
+}
+function analyze(rows,kind){
+ const keys=kind==='price'?['name','price','unit','url']:['name','qty','unit'];
+ const head=rows.slice(0,12).findIndex(r=>findCol(r,'name')>=0&&keys.slice(1).some(k=>findCol(r,k)>=0));
+ const columnTitles=rows[head<0?0:head]||[];
+ const map=Object.fromEntries(keys.map(k=>[k,head<0?-1:findCol(columnTitles,k)]));
+ const hasAll=kind==='price'?keys.every(k=>map[k]>=0):map.name>=0&&map.qty>=0&&map.unit>=0;
+ return {keys,head,map,columnTitles,hasAll};
+}
+function chooseTable(rows,kind,label,sheets=null,force=false){
+ const box=$(kind+'-map');
+ const a=analyze(rows,kind);
+ const width=Math.max(0,...rows.slice(0,300).map(r=>r.length));
+ if(!width) throw Error('На листе нет данных. Выберите другой лист или файл.');
+ if(width>100) throw Error('Слишком много столбцов. Оставьте столбцы, нужные для расчёта.');
+ if(kind==='price'&&width<4&&!sheets) throw Error('В прайсе нужны четыре столбца: название, цена, единица и ссылка.');
+ box.replaceChildren();box.hidden=false;box.className='mapping';
+ const form=node('form');
+ const title=node('div','form-heading',a.hasAll?'Столбцы найдены':'Выберите нужные столбцы');
+ form.append(title);
+ if(sheets&&sheets.names.length>1){
+  const group=node('div','fields'),lab=node('label'),select=node('select','field');
+  lab.append(node('span','','Лист Excel'),select);group.append(lab);form.append(group);
+  sheets.names.forEach((s,i)=>{const o=node('option','',s);o.value=i;select.append(o);});select.value=sheets.current;
+  select.addEventListener('change',()=>{
+   try{const j=Number(select.value);chooseTable(sheets.get(j),kind,label,{...sheets,current:j},true);notice(kind+'-note','Выберите столбцы и подтвердите разбор.');}
+   catch(e){notice(kind+'-note',e.message,true);}
+  });
+ }
+ const fields=node('div','fields'),selects={};
+ const labels={name:'Наименование',qty:'Количество',unit:'Единица',price:'Цена, ₽',url:'Ссылка'};
+ for(const key of a.keys){
+  const lab=node('label'),select=node('select','field');
+  const empty=node('option','',kind==='request'&&key!=='name'?'В строке / не указано':'Выберите столбец');empty.value='-1';select.append(empty);
+  for(let i=0;i<width;i++){
+   const first=a.columnTitles[i];
+   const o=node('option','',(i+1)+' · '+(first?String(first).slice(0,95):'без названия'));o.value=i;select.append(o);
+  }
+  select.value=String(a.map[key]);selects[key]=select;lab.append(node('span','',labels[key]),select);fields.append(lab);
+ }
+ form.append(fields);
+ const check=node('label','check'),skip=node('input');skip.type='checkbox';skip.checked=a.head>=0;
+ check.append(skip,document.createTextNode(a.head>0?'Пропустить заголовок и строки выше':'Пропустить первую строку (заголовки)'));form.append(check);
+ const run=node('button','btn secondary small',kind==='price'?'Подтвердить прайс':'Подтвердить столбцы');run.type='submit';form.append(run);box.append(form);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  try{
+   const map=Object.fromEntries(a.keys.map(k=>[k,Number(selects[k].value)]));
+   const picked=Object.values(map).filter(v=>v>=0);
+   if(map.name<0||(kind==='price'&&picked.length<4)) throw Error('Выберите '+(kind==='price'?'все четыре столбца.':'столбец с наименованием.'));
+   if(new Set(picked).size!==picked.length) throw Error('Для каждого поля выберите отдельный столбец.');
+   applyTable(rows.slice(skip.checked?Math.max(a.head,0)+1:0),kind,map,label);
+  }catch(err){notice(kind+'-note',err.message,true);}
+ });
+ if(a.hasAll&&!force) form.requestSubmit();
+ else notice(kind+'-note','Выберите столбцы и подтвердите разбор.');
+}
+function fromColumns(r,m){
+ const name=String(r[m.name]??'').trim();if(structuralLine(name)) return null;
+ const q=quantityCell(r[m.qty]),u=unit(r[m.unit])||q.u;
+ if(m.qty<0){
+  const parsed=parseLine(name);
+  if(parsed&&parsed.n&&u) return makeRow(parsed.name,parsed.n,u,name,'');
+  return parsed;
+ }
+ return makeRow(name,q.n,u,[name,r[m.qty],r[m.unit]].filter(Boolean).join(' · '),!q.n?'Уточните количество в таблице.':!u?'Уточните единицу заявки.':'');
+}
+function applyTable(rows,kind,m,label){
+ if(kind==='request'){
+  const clean=rows.map(r=>fromColumns(r,m)).filter(Boolean);
+  setRows(clean,label);
+ }else{
+  const usable=[],seen=new Set();let rejected=0;
+  for(const r of rows){
+   const name=String(r[m.name]??'').trim();
+   if(!name||structuralLine(name)) continue;
+   const price=readPrice(r[m.price]),u=unit(r[m.unit]),link=regionLink(r[m.url]);
+   if(!price||!u||!link){rejected++;continue;}
+   if(seen.has(link)) continue;seen.add(link);
+   usable.push({id:'c'+usable.length,name,price,u,link,key:productKey(name)});
+  }
+  if(!usable.length) throw Error('Нет подходящих строк. Проверьте цену, единицу и ссылку на карточку Лемана ПРО Владивосток.');
+  state.catalog=usable;state.priceLabel=label;
+  for(const row of state.rows) if(row.selected.startsWith('c')) row.selected='';
+  $('clear-price').hidden=false;
+  notice('price-note','В прайсе '+nf.format(usable.length)+' поз. Лемана ПРО Владивосток.'+(rejected?' Пропущено строк без цены, единицы или региональной ссылки: '+nf.format(rejected)+'.':''));
+  render();
+ }
+}
+function setRows(rows,label){
+ if(!rows.length) throw Error('Не нашли позиций. Проверьте текст или выберите столбец с наименованием.');
+ state.rows=rows.slice(0,MAX);state.count=rows.length;state.requestLabel=label;
+ notice('request-note',(label?label+' · ':'')+'Найдено позиций: '+nf.format(rows.length)+'.');
+ render();
+}
+function parseInput(text,kind,label='',extension=''){
+ const box=$(kind+'-map');box.hidden=true;box.replaceChildren();
+ const data=readTable(text,kind,extension);
+ if(data.rows) chooseTable(data.rows,kind,label);
+ else setRows(data.lines.map(parseLine).filter(Boolean),label);
+}
+let xlsxLoading;
+function excel(){
+ if(window.XLSX) return Promise.resolve(window.XLSX);
+ if(xlsxLoading) return xlsxLoading;
+ xlsxLoading=new Promise((resolve,reject)=>{
+  const script=node('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';script.referrerPolicy='no-referrer';
+  const fail=()=>{clearTimeout(timer);script.remove();xlsxLoading=null;reject(Error('Не удалось подключить чтение Excel. Проверьте интернет или сохраните таблицу в CSV.'));};
+  const timer=setTimeout(fail,9000);script.onload=()=>{if(!window.XLSX){fail();return;}clearTimeout(timer);resolve(window.XLSX);};script.onerror=fail;document.head.append(script);
+ });
+ return xlsxLoading;
+}
+function decodeText(buffer){
+ const arr=new Uint8Array(buffer);
+ if(arr[0]===255&&arr[1]===254) return new TextDecoder('utf-16le').decode(buffer);
+ if(arr[0]===254&&arr[1]===255) return new TextDecoder('utf-16be').decode(buffer);
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(buffer);}
+ catch{return new TextDecoder('windows-1251').decode(buffer);}
+}
+async function loadFile(file,kind){
+ if(!file) return;
+ const note=kind+'-note',busy=$(kind==='price'?'upload-price':'upload-request');
+ busy.disabled=true;
+ const box=$(kind+'-map');box.hidden=true;box.replaceChildren();
+ try{
+  if(!file.size) throw Error('Файл пустой. Выберите файл с данными.');
+  if(file.size>15*1024*1024) throw Error('Файл больше 15 МБ. Сохраните нужный лист отдельно или вставьте строки.');
+  const ext=file.name.split('.').pop().toLowerCase();
+  if(!['xlsx','xls','csv','tsv','txt'].includes(ext)) throw Error('Подойдут Excel, CSV, TSV или TXT. Со скриншота сначала скопируйте текст.');
+  const buffer=await file.arrayBuffer();
+  if(ext==='xlsx'||ext==='xls'){
+   const arr=new Uint8Array(buffer),zip=arr[0]===80&&arr[1]===75,ole=arr[0]===208&&arr[1]===207&&arr[2]===17&&arr[3]===224;
+   const biff=arr[0]===9&&[0,2,4,8].includes(arr[1]);
+   if(ext==='xlsx'?!zip:(!ole&&!biff)) throw Error('Файл не похож на Excel. Откройте его и сохраните заново или выгрузите в CSV.');
+   notice(note,'Открываем Excel…');
+   const x=await excel();
+   let wb;try{wb=x.read(buffer,{type:'array',dense:true,sheetRows:kind==='price'?12002:10002});}catch{throw Error('Не удалось прочитать Excel. Попробуйте сохранить файл заново или выгрузить в CSV.');}
+   const names=wb.SheetNames;
+   if(!names.length) throw Error('В книге нет листов с данными.');
+   const get=i=>excelRows(x,wb.Sheets[names[i]]);
+   let current=0,rows=get(0);
+   while(!rows.length&&current+1<names.length) rows=get(++current);
+   if(!rows.length) throw Error('В книге нет строк с данными.');
+   if(kind==='request'&&names.length===1&&rows.every(r=>r.length<=1)) setRows(rows.map(r=>parseLine(r[0])).filter(Boolean),file.name);
+   else chooseTable(rows,kind,file.name,{names,current,get});
+  }else{
+   const value=decodeText(buffer);
+   parseInput(value,kind,file.name,ext);
+   $(kind==='price'?'prices':'request').value=value;
+  }
+ }catch(err){notice(note,err.message||'Не удалось открыть файл.',true);}
+ finally{busy.disabled=false;}
+}
+function excelRows(x,sheet){
+ if(!sheet?.['!ref']) return [];
+ const rows=x.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:true,raw:false});
+ const start=x.utils.decode_range(sheet['!ref']).s;
+ const dense=Array.isArray(sheet);
+ for(let r=0;r<rows.length;r++){
+  for(let c=0;c<rows[r].length;c++){
+   const cell=dense?sheet[start.r+r]?.[start.c+c]:sheet[x.utils.encode_cell({r:start.r+r,c:start.c+c})];
+   if(cell?.l?.Target&&regionLink(cell.l.Target)) rows[r][c]=cell.l.Target;
+  }
+  while(rows[r].length&&!String(rows[r].at(-1)).trim()) rows[r].pop();
+ }
+ return rows.filter(r=>r.some(v=>String(v).trim()));
+}
+function contextError(kind,fn){try{fn();}catch(e){notice(kind+'-note',e.message,true);}}
+function regionLink(value){
+ try{
+  const u=new URL(String(value??'').trim());
+  return u.protocol==='https:'&&u.hostname===host&&!u.port&&!u.username&&!u.password&&/^\/product\/[^/]/i.test(u.pathname)?u.origin+u.pathname:'';
+ }catch{return '';}
+}
+function readPrice(v){return positive(String(v??'').trim().replace(/\s*(?:₽|руб\.?)\s*$/iu,''));}
+function productKey(name){
+ const source=String(name).toLowerCase().replaceAll('ё','е')
+  .replace(/(?:машин[аы]\s+шлифовальн[а-я]*\s+углов[а-я]*|углов[а-я]*\s+шлифовальн[а-я]*\s+машин[аы]|шлифмашин[аы]\s+углов[а-я]*|углов[а-я]*\s+шлифмашин[аы])/gu,'ушм');
+ const normalized=source.replace(/(\d)[\s]*[xх×*][\s]*(?=\d)/gu,'$1x').replace(/(?<=\d),(?=\d)/gu,'.');
+ const tokenSource=normalized
+  .replace(/(\d)\s*м\s*\.\s*п\.?/gu,'$1м')
+  .replace(/(\d)\s+(?=(?:мм2|мм²|мм|см|мп|кг|л|м|вт)(?![a-zа-я0-9]))/gu,'$1');
+ const chunks=tokenSource.match(/[a-zа-я0-9]+(?:\.[0-9]+)*/gu)||[];
+ const words=[],specs=[];
+ const stems=[[/^керамогранит/,'керамогранит'],[/^кабел/,'кабель'],[/^гибк/,'гибкий'],[/^перчат/,'перчатки'],[/^меш[окк]/,'мешок'],[/^мусор/,'мусор'],[/^вилк/,'вилка'],[/^разбор/,'разборная'],[/^розет/,'розетка'],[/^удлинител/,'удлинитель'],[/^лезви/,'лезвие'],[/^нож/,'нож'],[/^пистолет/,'пистолет'],[/^пен(?:ы|а|у|ой|е)?$/,'пена'],[/^очистител/,'очиститель'],[/^угол/,'уголок'],[/^штукатур/,'штукатурный'],[/^саморез/,'саморез'],[/^рулет/,'рулетка'],[/^каск/,'каска'],[/^жилет/,'жилет'],[/^(?:свето)?отража/,'отражающий'],[/^маляр/,'малярный'],[/^скотч/,'лента'],[/^лент/,'лента'],[/^сварочн/,'сварочный'],[/^электрод/,'электрод'],[/^болгар/,'ушм'],[/^профил/,'профиль'],[/^термометр|^градусник/,'градусник']];
+ for(const t of chunks){
+  if(/^\d/u.test(t)){specs.push(t);continue;}
+  if(t.length<2||/^(для|под|на|по|или|со|из|мм|см|кг|шт|арт|серия|цвет|тип|в|до|от|мп)$/u.test(t)) continue;
+  words.push(stems.find(([rx])=>rx.test(t))?.[1]||t);
+ }
+ const groups=['клей','перчатки','мешок','кабель','вилка','розетка','лезвие','пистолет','очиститель','уголок','саморез','жилет','каска','молдинг','рулетка','лента','профиль','градусник','ушм','свп','электрод','клещи','наконечники','перфоратор','миксер','шуруповерт','пеногерметик'];
+ return {words:[...new Set(words)],specs:[...new Set(specs)],group:groups.find(g=>words.includes(g))||'',value:normal(name)};
+}
+function matchOptions(row){
+ if(!state.catalog.length||row.unclear) return [];
+ const a=productKey(row.name);
+ if(!a.words.length) return [];
+ return state.catalog.flatMap(p=>{
+  const b=p.key;
+  if(a.value===b.value) return [{p,s:100+(p.u===row.u?1:0)}];
+  if(!a.group||a.group!==b.group) return [];
+  if(a.specs.some(t=>!b.specs.includes(t))) return [];
+  const shared=a.words.filter(t=>b.words.includes(t)).length;
+  if(shared/a.words.length<.75||shared<1) return [];
+  return [{p,s:shared*3+shared/Math.max(1,b.words.length)+(p.u===row.u?.5:0)}];
+ }).sort((a,b)=>b.s-a.s).slice(0,3).map(v=>v.p);
+}
+function options(row){return [...row.manual,...matchOptions(row).filter(p=>!row.manual.some(m=>m.link===p.link))].slice(0,3);}
+function quote(row,value){
+ if(!row.n||!row.u||row.issue||!value) return null;
+ if(value.u===row.u) return {count:row.n,total:Math.round(row.n*value.price*100)/100};
+ if(value.pack>0&&value.packUnit===row.u){
+  const ratio=row.n/value.pack;
+  const count=Math.ceil(ratio-Number.EPSILON*Math.max(1,ratio)*2);
+  return {count,total:Math.round(count*value.price*100)/100,pack:true};
+ }
+ return null;
+}
+function linkFor(href,label){
+ const a=node('a','',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function addField(wrap,label,opts={}){
+ const lab=node('label'),input=node('input','field');input.type='text';input.value=opts.value??'';input.placeholder=opts.placeholder??'';input.maxLength=opts.max??160;input.required=!!opts.required;if(opts.inputMode)input.inputMode=opts.inputMode;
+ lab.append(node('span','',label),input);wrap.append(lab);return input;
+}
+function unitLabel(u){return u||'ед. не указана';}
+function needsReview(row){return !!(row.issue||(row.unclear&&!row.fixed));}
+function updateLedger(){
+ let total=0,priced=0,review=0;
+ for(const row of state.rows){
+  const selected=options(row).find(v=>v.id===row.selected);
+  const q=quote(row,selected);
+  if(q){priced++;total+=q.total;}
+  if(needsReview(row)||(selected&&!q)) review++;
+ }
+ $('count-lines').textContent=state.rows.length;$('count-priced').textContent=priced;$('count-review').textContent=review;
+ $('total').textContent=priced?rub.format(total):'—';
+ $('total-note').textContent=priced===state.rows.length&&priced?'Все показанные позиции посчитаны.':
+  priced?'Частичная сумма. Строк без расчёта: '+(state.rows.length-priced)+'.':'Выберите вариант с ценой, чтобы посчитать сумму.';
+}
+function render(){
+ const list=$('rows');
+ const total=state.count;
+ $('results-detail').textContent=total?'Показано '+state.rows.length+' из '+nf.format(total)+' · аналог не выбирается автоматически':'Первые 20 позиций заявки';
+ $('next').hidden=!total;
+ $('jump').hidden=!total;
+ $('next-text').textContent=total>=MAX?'это первые 20, полная версия — после оплаты, напишите в Telegram':'Демо показывает до 20 позиций, полная версия — после оплаты, напишите в Telegram';
+ list.replaceChildren(...state.rows.map((row,i)=>renderRow(row,i)));
+ if(!total) list.append(node('p','empty','Вставьте заявку, чтобы увидеть разбор строк.'));
+ updateLedger();
+}
+function refreshRow(row,i){
+ const old=$('row-'+i);
+ if(!old) return;
+ const active=document.activeElement,wasInside=old.contains(active),role=active?.dataset?.refocus;
+ const replacement=renderRow(row,i);old.replaceWith(replacement);updateLedger();
+ if(wasInside&&role) [...replacement.querySelectorAll('[data-refocus]')].find(e=>e.dataset.refocus===role)?.focus();
+ else if(wasInside) replacement.querySelector('summary')?.focus();
+}
+function renderRow(row,i){
+ const el=node('article','item');el.id='row-'+i;
+ const sku=options(row);
+ const found=sku.find(p=>p.id===row.selected),q=quote(row,found);
+ const name=node('div'),supplier=node('div','supplier');
+ name.append(node('p','item-name',row.name));
+ if(row.issue||row.unclear&&!row.fixed){
+  const msg=[row.issue,row.unclear&&!row.fixed?'Неясное сокращение или несколько обозначений. Уточните, что искать.':''].filter(Boolean).join(' ');
+  name.append(node('p','hint',msg));
+ }
+ if(/^ушм(?:\s|$)/iu.test(row.name)) name.append(node('p','hint','УШМ · угловая шлифмашина'));
+ const quantity=node('div','qty',row.n?nf.format(row.n)+' '+unitLabel(row.u):'—');
+ const lineSum=node('div','line-total');
+ if(q) lineSum.append(node('span','amount-label','Сумма: '),document.createTextNode(rub.format(q.total)));
+ else lineSum.append(node('span','no-total','—'));
+ if(sku.length){
+  supplier.append(node('span',q?'badge':'badge warn',q?'Посчитано':found?'Проверьте единицы':'Выберите аналог'));
+  const list=node('div','alternatives');
+  if(found){
+   const reset=button('Снять выбор',()=>{row.selected='';refreshRow(row,i);});
+   list.append(reset);
+  }
+  for(const p of sku){
+   const opt=node('div','option'),lab=node('label'),r=node('input');
+   r.type='radio';r.name='line-'+i;r.checked=p.id===row.selected;r.dataset.refocus=p.id;
+   r.addEventListener('change',()=>{row.selected=p.id;refreshRow(row,i);});lab.append(r,node('span','',p.name));opt.append(lab);
+   const cost=rub.format(p.price)+' / '+p.u;
+   const calc=quote(row,p);
+  opt.append(node('small','',cost+(calc?.pack?' · к покупке '+nf.format(calc.count)+' '+p.u:!calc&&row.u&&row.u!==p.u?' · единица не совпадает':'')+(p.id.startsWith('m')?' · внесено вручную':' · из вашего прайса')),
+    linkFor(p.link,'Карточка Лемана ↗'));
+   if(p.id.startsWith('m')) opt.append(button('Убрать',()=>{row.manual=row.manual.filter(x=>x.id!==p.id);if(row.selected===p.id)row.selected='';refreshRow(row,i);},'text-btn remove'));
+   list.append(opt);
+  }
+  supplier.append(list);
+ }else{
+  supplier.append(node('span','badge warn',needsReview(row)?'Нужно уточнить':state.catalog.length?'Нет совпадения в прайсе':'Цена не проверена'));
+ }
+ if(found&&!q) supplier.append(node('p','hint row-hint',row.issue?'Уточните позицию, чтобы посчитать сумму.':'Сумма появится, когда известны количество и единица заявки. Если единицы разные, добавьте вариант с фасовкой.'));
+ else if(!sku.length&&!needsReview(row)) supplier.append(node('p','hint row-hint',state.catalog.length?'Добавьте карточку, если нашли подходящий товар.':'Добавьте свою цену или загрузите прайс.'));
+ const editor=node('aside');editor.append(rowEditor(row,i));
+ if(row.manual.length<3) editor.append(offerEditor(row,i));
+ el.append(node('div','line-no',String(i+1).padStart(2,'0')),name,quantity,supplier,lineSum,editor);
+ return el;
+}
+function rowEditor(row,i){
+ const details=node('details','edit'),sum=node('summary','','Уточнить позицию');
+ const form=node('form'),fields=node('div','fields');
+ const n=addField(fields,'Наименование',{value:row.name,required:true,max:280});
+ const c=addField(fields,'Количество',{value:row.n??'',inputMode:'decimal',required:true,max:20});
+ const u=addField(fields,'Единица заявки',{value:row.u,required:true,placeholder:'шт, пар, м, кг',max:24});
+ const save=node('button','btn secondary small','Сохранить позицию');save.type='submit';
+ const msg=node('p','notice error');msg.setAttribute('role','status');
+ form.append(fields,save,msg);details.append(sum,form);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=n.value.trim(),qty=positive(c.value),un=unit(u.value);
+  if(!name||!qty||!un){msg.textContent='Укажите название, точное количество больше нуля и единицу.';return;}
+  if(row.name!==name){row.selected='';row.manual=[];}
+  row.name=name;row.n=qty;row.u=un;row.issue='';row.unclear=ambiguous.test(name);row.fixed=!row.unclear;refreshRow(row,i);
+ });
+ return details;
+}
+let manualId=0;
+function offerEditor(row,i){
+ const details=node('details','edit'),sum=node('summary','','Добавить вариант с ценой');
+ const form=node('form'),fields=node('div','fields');
+ const name=addField(fields,'Название товара',{required:true,max:280});
+ const price=addField(fields,'Цена за единицу, ₽',{required:true,inputMode:'decimal',max:25});
+ const u=addField(fields,'Единица продажи',{required:true,max:24,placeholder:'шт, уп, рул'});
+ const link=addField(fields,'Ссылка на карточку',{required:true,max:650,placeholder:'vladivostok.lemanapro.ru'});
+ const pack=addField(fields,'Фасовка, если единицы разные',{inputMode:'decimal',max:20,placeholder:row.u?'В '+unitLabel(row.u)+' за единицу продажи':'Например, 50 шт в упаковке'});
+ const save=node('button','btn secondary small','Сохранить вариант');save.type='submit';
+ const msg=node('p','notice error');msg.setAttribute('role','status');
+ form.append(node('p','hint','Внесите проверенную цену по Владивостоку. Если в заявке штуки, а цена за упаковку, укажите, сколько штук в упаковке.'),fields,save,msg);details.append(sum,form);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=name.value.trim(),p=readPrice(price.value),un=unit(u.value),url=regionLink(link.value),pk=positive(pack.value);
+  if(!n||!p||!un){msg.textContent='Укажите название товара, цену больше нуля и единицу продажи.';return;}
+  if(!url){msg.textContent='Нужна HTTPS-ссылка на карточку товара Лемана ПРО Владивосток.';return;}
+  if(pack.value.trim()&&(!pk||!row.u||un===row.u)){msg.textContent='Фасовка нужна только при разных единицах. Укажите число в единицах заявки.';return;}
+  if(row.manual.some(v=>v.link===url)){msg.textContent='Этот товар уже добавлен.';return;}
+  row.manual.push({id:'m'+(++manualId),name:n,price:p,u:un,link:url,pack:pk,packUnit:row.u});
+  refreshRow(row,i);
+ });
+ return details;
+}
+function wires(kind){
+ const source=$(kind==='price'?'prices':'request'),f=$(kind+'-file');
+ $(kind==='price'?'run-prices':'run').addEventListener('click',()=>contextError(kind,()=>parseInput(source.value,kind)));
+ $(kind==='price'?'upload-price':'upload-request').addEventListener('click',()=>f.click());
+ f.addEventListener('change',()=>{const file=f.files[0];f.value='';loadFile(file,kind);});
+}
+wires('request');wires('price');
+function togglePrice(open){
+ $('price-panel').hidden=!open;$('toggle-price').setAttribute('aria-expanded',String(open));
+ if(open)$('prices').focus();else $('toggle-price').focus();
+}
+$('toggle-price').addEventListener('click',()=>togglePrice($('price-panel').hidden));
+$('close-price').addEventListener('click',()=>togglePrice(false));
+$('clear-price').addEventListener('click',()=>{
+ state.catalog=[];state.priceLabel='';for(const r of state.rows)if(r.selected.startsWith('c'))r.selected='';
+ $('clear-price').hidden=true;$('price-map').hidden=true;notice('price-note','Прайс убран. Варианты, добавленные вручную, остались.');render();
+});
+function example(){
+ $('request').value=EXAMPLE;
+ contextError('request',()=>parseInput(EXAMPLE,'request','Пример из вашей заявки'));
+}
+$('example').addEventListener('click',example);
+example();
+</script>
+</body>
+</html>
