@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка в Национальном каталоге: чужой GTIN, модерация, подпись</title>
+<meta name="description" content="Почему не заводится или не работает карточка товара в Национальном каталоге: российский GTIN 460–469 без ГС1 РУС, импортный GTIN уже описан другим, карточка на модерации или ждёт подписи. Ошибки 12, 41 и 60.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/nacionalnyj-katalog-kartochka/">
+<meta name="gad-kod" content="zn-baza-nacionalnyj">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/nacionalnyj-katalog-kartochka/">
+<meta property="og:title" content="Карточка в Национальном каталоге: чужой GTIN, модерация, подпись">
+<meta property="og:description" content="Почему не заводится или не работает карточка товара в Национальном каталоге: российский GTIN 460–469 без ГС1 РУС, импортный GTIN уже описан другим, карточка на модерации или ждёт подписи. Ошибки 12, 41 и 60.">
+<meta property="og:image" content="https://gad-production.ru/ostatki/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Карточка в Национальном каталоге: чужой GTIN, модерация и подпись", "description": "Почему не заводится или не работает карточка товара в Национальном каталоге: российский GTIN 460–469 без ГС1 РУС, импортный GTIN уже описан другим, карточка на модерации или ждёт подписи. Ошибки 12, 41 и 60.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ru", "image": "https://gad-production.ru/ostatki/og.jpg", "mainEntityOfPage": "https://gad-production.ru/znaniya/nacionalnyj-katalog-kartochka/", "author": {"@type": "Person", "name": "Артур Гончаров", "url": "https://gad-production.ru/"}, "publisher": {"@type": "Organization", "name": "g.a.d.", "url": "https://gad-production.ru/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}, {"@type": "ListItem", "position": 3, "name": "Карточка в Национальном каталоге", "item": "https://gad-production.ru/znaniya/nacionalnyj-katalog-kartochka/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли завести карточку на чужой GTIN?", "acceptedAnswer": {"@type": "Answer", "text": "Российский GTIN 460–469 описывает его владелец, участник ГС1 РУС. Заказывать коды на его товар он может разрешить вам через субаккаунт. На импортный GTIN, уже описанный другим импортёром, вы создаёте свой экземпляр карточки."}}, {"@type": "Question", "name": "Почему карточка долго «Ожидает подписания»?", "acceptedAnswer": {"@type": "Answer", "text": "Модерацию она прошла и ждёт вашей подписи. Выберите в меню действий «Подписать и опубликовать» и подпишите электронной подписью."}}, {"@type": "Question", "name": "Можно ли заказать коды, пока карточка не опубликована?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если в карточке заполнены все поля для заказа кодов: тогда у неё признак «Готов к заказу КМ». А отчёт о нанесении пройдёт только по подписанной карточке, иначе ошибка 12."}}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../">База знаний</a><a href="#sdelaem">Сделаем за вас</a><a href="../../ostatki/">Маркировка остатков под ключ</a></nav>
+    <a class="btn" data-goal="zn_nacionalnyj_katalog_kartochka_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B5%2C%20%D1%87%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../../">g.a.d.</a> › <a href="../">База знаний</a> › Карточка в Национальном каталоге</p></div>
+<div class="w zh">
+  <div class="intro">
+    <p class="what">База знаний · Честный знак</p>
+    <h1>Карточка в Национальном каталоге: чужой GTIN, модерация и подпись</h1>
+    <p class="lead">Российский GTIN с префиксом 460–469 принадлежит компании, которая получила его в ГС1 РУС: карточку заводит она, а заказывать коды на её товар может разрешить вам через субаккаунт. Импортный GTIN, на который карточку уже завёл другой импортёр, вы оформляете своим экземпляром карточки. Отчёт о нанесении пройдёт только по подписанной карточке: после модерации её подписывают электронной подписью.</p>
+    <p class="jump">Карточек десятки: <a href="#sdelaem">заведём их за вас</a> вместе с кодами, до 50 моделей 10&nbsp;000&nbsp;₽.</p>
+  </div>
+  <figure class="desk"><div class="paper"><header><b>Статусы карточки</b><span>Национальный каталог</span></header>
+<table class="ztbl"><thead><tr><th scope="col">Статус</th><th scope="col">Что делать</th></tr></thead><tbody>
+<tr><th scope="row">Черновик</th><td data-l="Что делать">Заполнить обязательные поля и отправить на модерацию</td></tr>
+<tr><th scope="row">На модерации</th><td data-l="Что делать">Ждать проверки</td></tr>
+<tr><th scope="row">Требует изменений</th><td data-l="Что делать">Исправить поля с комментарием модератора</td></tr>
+<tr><th scope="row">Ожидает подписания</th><td data-l="Что делать">«Подписать и опубликовать» электронной подписью</td></tr>
+<tr><th scope="row">Опубликована</th><td data-l="Что делать">Можно наносить коды и вводить в оборот</td></tr>
+</tbody></table></div></figure>
+</div>
+<section class="w zs" aria-labelledby="h1s"><h2 id="h1s"><span class="n">1.</span>Что вы видите</h2>
+<div class="txt"><p>Карточку не дают создать или поля в ней подставились сами. Карточка долго стоит «На модерации» или «Ожидает подписания». Отчёт о нанесении вернулся с ошибкой 12 <span class="t">Отсутствует карточка товара (GTIN) в НК</span>, ввод в оборот с ошибкой 41 <span class="t">Недостаточное описание товара</span> или 60 <span class="t">Продукция с GTIN … не зарегистрирована в Национальном каталоге маркированных товаров</span>.</p></div></section>
+
+<section class="w zs" aria-labelledby="h2s"><h2 id="h2s"><span class="n">2.</span>Почему так бывает</h2>
+<ul class="pr">
+<li>GTIN из российского диапазона 460–469, а вы не участник ГС1 РУС. Без членства в ГС1 РУС карточки с такими кодами создавать нельзя.</li>
+<li>GTIN импортный, и карточку на него уже завёл другой импортёр. Поэтому поля в окне создания заполнились сами: это не ошибка, а ваш будущий экземпляр карточки.</li>
+<li>Карточка прошла модерацию, но не подписана. Для отчёта о нанесении товар должен быть в состоянии «Готов к вводу в оборот», а это только подписанная карточка.</li>
+<li>Карточку правили после публикации и не подписали заново. Тогда Честный знак работает по старой версии.</li>
+<li>Остатки радиоэлектроники пытаются описать технической карточкой с префиксом 029. Для этой группы она не подходит, нужен российский или импортный GTIN.</li>
+</ul></section>
+
+<section class="w zs" aria-labelledby="h3s"><h2 id="h3s"><span class="n">3.</span>Как исправить самому</h2>
+<ol class="plan">
+<li><div><b>Проверьте GTIN</b><span>В Национальном каталоге кнопка «Проверка наличия кода»: до 100 кодов за раз. Ответ «Есть в каталоге» или «Нет в каталоге», статус карточки и состояние товара.</span></div></li>
+<li><div><b>Российский GTIN не ваш</b><span>Попросите владельца, обычно производителя, открыть вам доступ через субаккаунт в профиле Национального каталога. Свои коды товаров дают после вступления в ГС1 РУС: профиль, вкладка «Членство в ГС1 РУС», заявка с подписью.</span></div></li>
+<li><div><b>GTIN импортный: два пути</b><span>Свой экземпляр карточки: если карточка на код уже есть, впишите своё наименование и товарный знак. Или, для остатков радиоэлектроники, заказ кодов на этот GTIN с ИНН владельца карточки: его спрашивают у поставщика, Честный знак владельцев не называет. Субаккаунт для импортных GTIN не работает.</span></div></li>
+<li><div><b>Доведите карточку до публикации</b><span>«Требует изменений»: исправьте поля со значком комментария и снова отправьте на модерацию. «Ожидает подписания»: в меню действий «Подписать и опубликовать».</span></div></li>
+<li><div><b>Правите опубликованную карточку</b><span>Необязательные поля: «Открыть черновик», правка, модерация, подпись. Серые обязательные поля: у игрушек, консервов, косметики и бытовой химии, товаров лёгкой промышленности, растительных масел и сладостей есть «заявка на изменение обязательных полей», у остальных групп только через поддержку, support@crpt.ru или 8-800-222-15-23. Потом карточку подписывают ещё раз.</span></div></li>
+</ol></section>
+
+<section class="w zs" aria-labelledby="h4s"><h2 id="h4s"><span class="n">4.</span>Как понять, что заработало</h2>
+<div class="txt"><p>Статус карточки <span class="t">Опубликована</span> без второго статуса рядом, в столбце «Состояние товара» <span class="t">Готов к вводу в оборот</span>, а проверка наличия кода отвечает «Есть в каталоге».</p></div></section>
+<section class="w zs" id="sdelaem" aria-labelledby="h5s"><h2 id="h5s"><span class="n">5.</span>Карточек десятки? Заведём их за вас</h2>
+<div class="sd"><div><p>Пришлите выгрузку товаров из 1С, МойСклада или таблицу. Бесплатно покажем, у каких товаров штрихкод годится для карточки, а какие придётся описывать заново. Карточки, заказ кодов, отчёт о нанесении и ввод в оборот делаем при вас, подпись остаётся у вас.</p>
+<dl class="ceny"><dt>До 50 моделей под ключ</dt><dd class="big">10&nbsp;000&nbsp;₽</dd>
+<dt>От 51 до 200 моделей</dt><dd class="big">20&nbsp;000&nbsp;₽</dd></dl>
+<div class="cta"><a class="btn btn-act" data-goal="zn_nacionalnyj_katalog_kartochka_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B5%2C%20%D1%87%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_nacionalnyj_katalog_kartochka_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B5">или на почту</a></div>
+<p class="note">Коды оплачиваете Честному знаку сами, в нашу цену они не входят.</p></div>
+<aside><b>Из нашего журнала</b><p>Игрушки: отчёты о нанесении отклонили с ошибкой 12, карточки подписали накануне. Повторили на следующий день, 397 кодов в обороте.</p><p><a href="../../ostatki/">Как проходит маркировка остатков</a></p></aside></div></section>
+
+<section class="w zs" id="voprosy" aria-labelledby="h6s"><h2 id="h6s"><span class="n">6.</span>Вопросы</h2>
+<div class="faq"><details><summary>Можно ли завести карточку на чужой GTIN?</summary><p>Российский GTIN 460–469 описывает его владелец, участник ГС1 РУС. Заказывать коды на его товар он может разрешить вам через субаккаунт. На импортный GTIN, уже описанный другим импортёром, вы создаёте свой экземпляр карточки.</p></details>
+<details><summary>Почему карточка долго «Ожидает подписания»?</summary><p>Модерацию она прошла и ждёт вашей подписи. Выберите в меню действий «Подписать и опубликовать» и подпишите электронной подписью.</p></details>
+<details><summary>Можно ли заказать коды, пока карточка не опубликована?</summary><p>Да, если в карточке заполнены все поля для заказа кодов: тогда у неё признак «Готов к заказу КМ». А отчёт о нанесении пройдёт только по подписанной карточке, иначе ошибка 12.</p></details></div>
+<p class="see" style="margin-top:20px">Ещё по теме: <a href="../ostatki-rep-do-28-fevralya/">Остатки радиоэлектроники до 28.02.2027</a> · <a href="../peremennaya-harakteristika/">Количество AI30 и длина AI311Y</a> · <a href="../../ostatki/">Маркировка остатков под ключ</a> · <a href="../">вся база знаний</a></p></section>
+
+<aside class="w ist" aria-label="Источники"><p><b>Проверено: 06.12.2026.</b> Даты и правила сверены по источникам:</p>
+<ol><li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5_%D0%B2_%D0%9D%D0%9A/" target="_blank" rel="noopener">docs.crpt.ru: «Инструкция по настройке профиля участника оборота товаров и работе с товарами в НКМТ», разделы 5.2, 6, 7.1, 7.5 и 8.3</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BA%D0%B0_%D0%BF%D0%BE_%D0%B2%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D1%8E_%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B9_%D0%B2_%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D1%83_%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0/" target="_blank" rel="noopener">docs.crpt.ru: «Памятка по внесению изменений в карточку товара в НКМТ»</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%9E%D1%82%D1%87%D1%91%D1%82_%D0%BE_%D0%BD%D0%B0%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/" target="_blank" rel="noopener">docs.crpt.ru: «Подача сведений о нанесении кодов маркировки», ошибка 12</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D0%B2%D0%BE%D0%B7%D0%BD%D0%B8%D0%BA%D0%B0%D1%8E%D1%89%D0%B8%D0%BC_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%D0%BC/" target="_blank" rel="noopener">docs.crpt.ru: «Описание ошибок обработки документов», раздел 4.1 «Ввод в оборот. Производство РФ», ошибки 41 и 60</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/markirovka-ostatkov-radioelektronnoy-produktsii" target="_blank" rel="noopener">markirovka.ru: «Маркировка остатков радиоэлектронной продукции»: коды товаров, технические карточки, ИНН владельца карточки</a></li></ol></aside>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_nacionalnyj_katalog_kartochka_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B2%20%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B5" data-goal="zn_nacionalnyj_katalog_kartochka_mail">artur@gad-production.ru</a></span><span><a href="../">База знаний</a></span><span><a href="../../ostatki/">Маркировка остатков под ключ</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../../cz.js"></script>
+<script src="../../metka.js"></script>
+</body>
+</html>
