@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>База знаний по Честному знаку: ошибки, коды, сроки — g.a.d.</title>
+<meta name="description" content="Что значит ошибка Честного знака и как исправить самому: остатки радиоэлектроники, криптохвост, коды в УПД, отчёт о нанесении, вывод из оборота при FBS.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/">
+<meta property="og:title" content="База знаний по Честному знаку: ошибки, коды, сроки — g.a.d.">
+<meta property="og:description" content="Что значит ошибка Честного знака и как исправить самому: остатки радиоэлектроники, криптохвост, коды в УПД, отчёт о нанесении, вывод из оборота при FBS.">
+<meta property="og:image" content="https://gad-production.ru/kody/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "CollectionPage", "name": "База знаний по Честному знаку", "description": "Что значит ошибка Честного знака и как исправить самому: остатки радиоэлектроники, криптохвост, коды в УПД, отчёт о нанесении, вывод из оборота при FBS.", "url": "https://gad-production.ru/znaniya/", "inLanguage": "ru", "dateModified": "2026-12-06", "hasPart": [{"@type": "Article", "headline": "Маркировку остатков радиоэлектроники продлили до 28 февраля 2027: что успеть", "url": "https://gad-production.ru/znaniya/ostatki-rep-do-28-fevralya/"}, {"@type": "Article", "headline": "В коде маркировки отсутствует криптохвост: где взять полный код", "url": "https://gad-production.ru/znaniya/kod-bez-kriptohvosta/"}, {"@type": "Article", "headline": "Как передать коды маркировки в УПД: 1С, Диадок, ЭДО Лайт", "url": "https://gad-production.ru/znaniya/kody-markirovki-v-upd/"}, {"@type": "Article", "headline": "Отчёт о нанесении обработан с ошибкой: что значит каждая", "url": "https://gad-production.ru/znaniya/otchet-o-nanesenii-oshibki/"}, {"@type": "Article", "headline": "Вывод из оборота при FBS на WB и Ozon: кто выводит и что делать с отказами", "url": "https://gad-production.ru/znaniya/vyvod-iz-oborota-fbs/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../ostatki/">Остатки</a><a href="../kody/">Коды в УПД</a><a href="../sborka/">Сборка FBS</a></nav>
+    <a class="btn" data-goal="zn_index_tg" href="https://t.me/gonartur?text=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B7%D0%BD%D0%B0%D0%BA%D1%83%2C%20%D1%87%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../">g.a.d.</a> › База знаний</p></div>
+<section class="w zs" aria-labelledby="h0" style="padding-top:12px">
+  <p class="what">База знаний · Честный знак</p>
+  <h1 id="h0" style="font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12">Честный знак: что значит ошибка и как исправить самому</h1>
+  <p class="lead" style="font-size:20px;margin-top:18px;max-width:800px">Ответы на вопросы, которые чаще всего задают в чатах по маркировке. На каждой странице: что вы видите, почему так бывает, шаги по порядку и ссылки на правила Честного знака.</p>
+  <ul class="spisok"><li><a href="ostatki-rep-do-28-fevralya/">Маркировку остатков радиоэлектроники продлили до 28 февраля 2027: что успеть</a><p>Промаркировать и продать покупателю без кода можно по 28.02.2027, другой компании для перепродажи без кода нельзя с 1 декабря. Шаги в Честном знаке.</p></li>
+<li><a href="kod-bez-kriptohvosta/">В коде маркировки отсутствует криптохвост: где взять полный код</a><p>Почему отчёт о нанесении не берёт код и где взять полный: сканер, приложение, PDF этикеток.</p></li>
+<li><a href="kody-markirovki-v-upd/">Как передать коды маркировки в УПД: 1С, Диадок, ЭДО Лайт</a><p>Какие коды ставить в УПД и как передать их из 1С, Диадока и ЭДО Лайт.</p></li>
+<li><a href="otchet-o-nanesenii-oshibki/">Отчёт о нанесении обработан с ошибкой: что значит каждая</a><p>Таблица кодов ошибок отчёта о нанесении и как подать отчёт заново.</p></li>
+<li><a href="vyvod-iz-oborota-fbs/">Вывод из оборота при FBS на WB и Ozon: кто выводит и что делать с отказами</a><p>Кто выводит коды на FBS, что делать с отказами и чем FBS отличается от FBO.</p></li></ul>
+</section>
+<section class="w zs" aria-labelledby="h1n"><h2 id="h1n">Не нашли свою ошибку</h2>
+<div class="txt"><p>Пришлите текст ошибки или снимок экрана. Посмотрим бесплатно и скажем, что делать, а если нужно сделать за вас, назовём цену до работы.</p></div>
+<div style="margin-top:20px"><div class="cta"><a class="btn btn-act" data-goal="zn_index_tg" href="https://t.me/gonartur?text=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B7%D0%BD%D0%B0%D0%BA%D1%83%2C%20%D1%87%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_index_mail" href="mailto:artur@gad-production.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B7%D0%BD%D0%B0%D0%BA%D1%83">или на почту</a></div></div></section>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_index_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%D1%83%20%D0%B7%D0%BD%D0%B0%D0%BA%D1%83" data-goal="zn_index_mail">artur@gad-production.ru</a></span><span><a href="../ostatki/">Маркировка остатков</a></span><span><a href="../kody/">Коды в УПД</a></span><span><a href="../sborka/">Сборка FBS</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../cz.js"></script>
+<script src="../metka.js"></script>
+</body>
+</html>

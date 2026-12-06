@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вывод из оборота при FBS на WB и Ozon: кто выводит коды</title>
+<meta name="description" content="На FBS коды из оборота выводит продавец: документ «Вывод из оборота» с причиной «Дистанционная продажа». Отказ: «Возврат в оборот». Чем FBS отличается от FBO, сроки и шаги.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/vyvod-iz-oborota-fbs/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/vyvod-iz-oborota-fbs/">
+<meta property="og:title" content="Вывод из оборота при FBS на WB и Ozon: кто выводит коды">
+<meta property="og:description" content="На FBS коды из оборота выводит продавец: документ «Вывод из оборота» с причиной «Дистанционная продажа». Отказ: «Возврат в оборот». Чем FBS отличается от FBO, сроки и шаги.">
+<meta property="og:image" content="https://gad-production.ru/sborka/og.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Вывод из оборота при FBS на WB и Ozon: кто выводит и что делать с отказами", "description": "На FBS коды из оборота выводит продавец: документ «Вывод из оборота» с причиной «Дистанционная продажа». Отказ: «Возврат в оборот». Чем FBS отличается от FBO, сроки и шаги.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ru", "image": "https://gad-production.ru/sborka/og.png", "mainEntityOfPage": "https://gad-production.ru/znaniya/vyvod-iz-oborota-fbs/", "author": {"@type": "Person", "name": "Артур Гончаров", "url": "https://gad-production.ru/"}, "publisher": {"@type": "Organization", "name": "g.a.d.", "url": "https://gad-production.ru/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}, {"@type": "ListItem", "position": 3, "name": "Вывод из оборота при FBS", "item": "https://gad-production.ru/znaniya/vyvod-iz-oborota-fbs/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Выводит ли маркетплейс коды из оборота при FBS?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. По правилам Честного знака на FBS маркетплейс не участник оборота, вывод из оборота подаёт продавец."}}, {"@type": "Question", "name": "Можно ли вывести всю отгрузку одним документом?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Коды загружают в документ «Вывод из оборота» файлом, по всей отгрузке сразу."}}, {"@type": "Question", "name": "Что делать, если код вывели, а покупатель отказался?", "acceptedAnswer": {"@type": "Answer", "text": "Вернуть код документом «Возврат в оборот» с причиной «Возврат при дистанционном способе продажи»."}}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../">База знаний</a><a href="#sdelaem">Сделаем за вас</a><a href="../../sborka/">Программа сборки FBS</a></nav>
+    <a class="btn" data-goal="zn_vyvod_iz_oborota_fbs_tg" href="https://t.me/gonartur?text=FBS%20%D0%B8%20%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%20%D0%B8%D0%B7%20%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0%2C%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../../">g.a.d.</a> › <a href="../">База знаний</a> › Вывод из оборота при FBS</p></div>
+<div class="w zh">
+  <div class="intro">
+    <p class="what">База знаний · Честный знак</p>
+    <h1>Вывод из оборота при FBS на WB и Ozon: кто выводит и что делать с отказами</h1>
+    <p class="lead">На FBS коды из оборота выводит сам продавец: по правилам Честного знака маркетплейс тут не участник оборота. Нужен документ «Вывод из оборота» в личном кабинете Честного знака с причиной «Дистанционная продажа» при отгрузке. Если покупатель отказался, код возвращают документом «Возврат в оборот» с причиной «Возврат при дистанционном способе продажи».</p>
+    <p class="jump">Чтобы в задании WB всегда стоял верный КИЗ: <a href="#sdelaem">программа сборки</a>, 10&nbsp;000&nbsp;₽ за WB.</p>
+  </div>
+  <figure class="desk"><div class="paper"><header><b>FBO и FBS: кто что делает</b><span>Честный знак, Контур</span></header>
+<table class="ztbl"><thead><tr><th scope="col"></th><th scope="col">FBO</th><th scope="col">FBS</th></tr></thead><tbody>
+<tr><th scope="row">Кто выводит код</th><td data-l="FBO">маркетплейс</td><td data-l="FBS">вы, документом в Честном знаке</td></tr>
+<tr><th scope="row">Как площадка узнаёт коды</th><td data-l="FBO">из вашего УПД при поставке</td><td data-l="FBS">из сборочного задания или отправления</td></tr>
+<tr><th scope="row">Отказ покупателя</th><td data-l="FBO">площадка возвращает товар своим УПД</td><td data-l="FBS">вы возвращаете код в оборот</td></tr>
+</tbody></table></div></figure>
+</div>
+<section class="w zs" aria-labelledby="h1s"><h2 id="h1s"><span class="n">1.</span>Что вы видите</h2>
+<div class="txt"><p>Заказы FBS продаются, а коды в Честном знаке так и висят на вас в статусе <span class="t">В обороте</span>. Или пришёл отказ, и непонятно, что делать с кодом, который уже вывели.</p></div></section>
+
+<section class="w zs" aria-labelledby="h2s"><h2 id="h2s"><span class="n">2.</span>Почему так бывает</h2>
+<div class="txt"><p>На FBS маркетплейс только возит товар и принимает деньги. Участником оборота маркированного товара он при этом не становится, и по правилам Честного знака вывод на FBS подаёт продавец. На FBO всё иначе: товар передан площадке по УПД, и коды она выводит сама.</p>
+<p>На WB КИЗ указывают в сборочном задании. Если кода в задании нет и покупатель откажется, возврат будет платным, а вернуть товар в продажу через склад WB нельзя. На Ozon коды указывают при сборке отправления, исправить их можно, пока оно в статусе «Ожидает сборки» или «Готов к отгрузке». Выводит из оборота и там продавец.</p></div></section>
+
+<section class="w zs" aria-labelledby="h3s"><h2 id="h3s"><span class="n">3.</span>Как вывести самому</h2>
+<ol class="plan">
+<li><div><b>Соберите коды отгрузки</b><span>Список КИЗ из своих сборочных заданий и отправлений.</span></div></li>
+<li><div><b>Создайте «Вывод из оборота»</b><span>В личном кабинете Честного знака, причина «Дистанционная продажа». Коды можно загрузить файлом, одним документом на всю отгрузку.</span></div></li>
+<li><div><b>Радиоэлектроника: место деятельности в документе</b><span>Для этой причины нужно место деятельности: код ФИАС и КПП (КПП только у организаций). Его заводят в профиле, на вкладке «МОД».</span></div></li>
+<li><div><b>Успейте в срок своей группы</b><span>Для одежды при отгрузке, до дня доставки покупателю. Для радиоэлектроники сведения о выводе обязательны с 1 марта 2027 года, до этого их можно подавать добровольно.</span></div></li>
+<li><div><b>Подпишите и проверьте</b><span>Проданные коды должны получить статус «Выбыл».</span></div></li>
+</ol></section>
+
+<section class="w zs" aria-labelledby="h4s"><h2 id="h4s"><span class="n">4.</span>Отказ, отмена, возврат</h2>
+<ul class="pr">
+<li>Покупатель отказался или вернул вещь с целым кодом: документ «Возврат в оборот» с причиной «Возврат при дистанционном способе продажи». Причина возврата должна подходить к причине вывода.</li>
+<li>Вывели не те коды или ошиблись причиной: откройте документ вывода в разделе «Документы» и нажмите «Аннулировать». В оборот вернутся все коды документа, и он должен быть последним документом по этим кодам.</li>
+<li>Код на вернувшейся вещи повреждён или потерян: повторная маркировка по причине «Возврат в случае дистанционной продажи».</li>
+</ul>
+<div class="txt"><p>Как понять, что всё сходится: проданные коды стоят <span class="t">Выбыл</span> с причиной «Дистанционная продажа», вернувшиеся снова <span class="t">В обороте</span> на вас.</p></div></section>
+<section class="w zs" id="sdelaem" aria-labelledby="h5s"><h2 id="h5s"><span class="n">5.</span>КИЗ путаются на сборке? Поставим программу</h2>
+<div class="sd"><div><p>На FBS путаница начинается раньше вывода: КИЗ копируют в задания руками, ставят не тот или дважды. Наша программа сборки для Windows делает это сама. Пикнули КИЗ, и код ушёл в задание WB, стикер вышел на термопринтер. Чужой код или код второй раз программа не пропустит. Ozon в том же окне: этикетка выйдет сама.</p>
+<dl class="ceny"><dt>Сборка WB FBS без 1С, один раз</dt><dd class="big">10&nbsp;000&nbsp;₽</dd>
+<dt>Ozon FBS в ту же программу</dt><dd>12&nbsp;000&nbsp;₽</dd>
+<dt>Обновления под WB и Ozon</dt><dd>3 месяца в цене</dd></dl>
+<div class="cta"><a class="btn btn-act" data-goal="zn_vyvod_iz_oborota_fbs_tg" href="https://t.me/gonartur?text=FBS%20%D0%B8%20%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%20%D0%B8%D0%B7%20%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0%2C%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_vyvod_iz_oborota_fbs_mail" href="mailto:artur@gad-production.ru?subject=%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%20%D0%B8%D0%B7%20%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0%20%D0%BF%D1%80%D0%B8%20FBS">или на почту</a></div>
+<p class="note">Без 1С оплата после первой сборки на ваших заданиях. Застряли с отказами по своим кодам: пришлите, на чём встало, разберём бесплатно.</p></div>
+<aside><b>У кого стоит</b><p>Магазин чая на WB и Ozon: около 150 сборок в день.</p><p><a href="../../sborka/">Как работает программа сборки</a></p></aside></div></section>
+
+<section class="w zs" id="voprosy" aria-labelledby="h6s"><h2 id="h6s"><span class="n">6.</span>Вопросы</h2>
+<div class="faq"><details><summary>Выводит ли маркетплейс коды из оборота при FBS?</summary><p>Нет. По правилам Честного знака на FBS маркетплейс не участник оборота, вывод из оборота подаёт продавец.</p></details>
+<details><summary>Можно ли вывести всю отгрузку одним документом?</summary><p>Да. Коды загружают в документ «Вывод из оборота» файлом, по всей отгрузке сразу.</p></details>
+<details><summary>Что делать, если код вывели, а покупатель отказался?</summary><p>Вернуть код документом «Возврат в оборот» с причиной «Возврат при дистанционном способе продажи».</p></details></div>
+<p class="see" style="margin-top:20px">Ещё по теме: <a href="../kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../kod-bez-kriptohvosta/">Код без криптохвоста</a> · <a href="../../sborka/">Программа сборки FBS</a> · <a href="../">вся база знаний</a></p></section>
+
+<aside class="w ist" aria-label="Источники"><p><b>Проверено: 06.12.2026.</b> Даты и правила сверены по источникам:</p>
+<ol><li><a href="https://markirovka.ru/knowledge/tovarnie-gruppy/legkaya-promishlennost/distantsionnaya-torgovlya-na-marketpleysakh-skhemy-fbo-fbs-dbs-legprom" target="_blank" rel="noopener">markirovka.ru: «Дистанционная торговля товарами легкой промышленности на маркетплейсах (схемы FBO, FBS)», 30.09.2026</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnie-gruppy/legkaya-promishlennost/kak-osushchestvit-vozvrat-tovara-kotoryy-byl-otgruzhen-marketpleysu" target="_blank" rel="noopener">markirovka.ru: «Как осуществить возврат товара, который был отгружен маркетплейсу?», 23.07.2026</a></li>
+<li><a href="https://www.alta.ru/tamdoc/25ps1954/" target="_blank" rel="noopener">ППРФ №&nbsp;1954 от 28.11.2025, п. 3 «в» и «г» (alta.ru)</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/vyvod-tovarov-pri-distantsionnoy-torgovle-radioelektronika-noutbuki-i-smartfony" target="_blank" rel="noopener">markirovka.ru: «Вывод товаров при дистанционной торговле (Радиоэлектроника, Ноутбуки и смартфоны)», 25.11.2026</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/dobavlenie-mest-osushchestvleniya-deyatelnosti-radioelektronika" target="_blank" rel="noopener">markirovka.ru: «Добавление мест осуществления деятельности (Радиоэлектроника)»</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%92%D1%8B%D0%B2%D0%BE%D0%B4_%D0%B8%D0%B7_%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0/" target="_blank" rel="noopener">docs.crpt.ru: «Вывод товара из оборота», раздел «Отмена вывода из оборота»</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%92%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82_%D0%B2_%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82/" target="_blank" rel="noopener">docs.crpt.ru: «Возврат в оборот»</a></li>
+<li><a href="https://kontur.ru/markirovka/spravka/88452-prodavat_markirovannye_tovary_na_marketplejsah" target="_blank" rel="noopener">Контур: «Как продавать маркированные товары на маркетплейсах — Ozon, Wildberries и Яндекс Маркете», 28.09.2026</a></li></ol></aside>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_vyvod_iz_oborota_fbs_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%20%D0%B8%D0%B7%20%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0%20%D0%BF%D1%80%D0%B8%20FBS" data-goal="zn_vyvod_iz_oborota_fbs_mail">artur@gad-production.ru</a></span><span><a href="../">База знаний</a></span><span><a href="../../sborka/">Программа сборки FBS</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../../cz.js"></script>
+<script src="../../metka.js"></script>
+</body>
+</html>
