@@ -1,3 +1,18 @@
+// 06.12: код источника в текст Telegram без cookie. ?go / ?src или метки Директа (utm_campaign+utm_content → d-ostatki-rep).
+// Код кладётся в ?src адреса — блоки ниже несут его по сайту и в письма; svodka.py ищет его в тексте входящих.
+(() => {
+  const q = new URLSearchParams(location.search), ok = s => !!s && /^[A-Za-z0-9_-]{1,59}$/.test(s);
+  let kod = q.get('go') || q.get('src');
+  if (!ok(kod) && q.get('utm_source') === 'yandex' && ok(q.get('utm_campaign')))
+    kod = ['d', q.get('utm_campaign'), q.get('utm_content')].filter(ok).join('-');
+  if (!ok(kod)) return;
+  if (q.get('src') !== kod) { q.set('src', kod); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
+  document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(a => {
+    const u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (!/^Код /.test(t)) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Код ' + kod + '. ' + t);  // %20, не «+»
+  });
+})();
+
 // Метка письма ?src= → старт демо-бота site_<src> (start ≤ 64 знаков) и та же метка на переходах внутри ii-sotrudnik.
 // Метрика видит только согласившихся с cookie, старты бота видны всегда.
 (() => {
