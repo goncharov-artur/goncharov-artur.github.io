@@ -5,6 +5,7 @@
   let kod = q.get('go') || q.get('src');
   if (!ok(kod) && q.get('utm_source') === 'yandex' && ok(q.get('utm_campaign')))
     kod = ['d', q.get('utm_campaign'), q.get('utm_content')].filter(ok).join('-');
+  if (!ok(kod)) kod = (document.querySelector('meta[name="gad-kod"]') || {}).content;   // постоянный код страницы (база знаний zn-baza-…)
   if (!ok(kod)) return;
   if (q.get('src') !== kod) { q.set('src', kod); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
   document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(a => {
