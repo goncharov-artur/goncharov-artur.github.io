@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Одежда на WB: КИЗ при сборке, возвраты, сверка выплат — g.a.d.</title>
-<meta name="description" content="Для швейных производств и магазинов одежды на Wildberries: сборка FBS одним сканом с кодом Честного знака в задании и резервом в 1С, возвраты сканом, бот сверки остатков и выплат WB, Ламода и Озон. Обувь и бельё — так же. Начало — бесплатный разбор штрафов.">
+<meta name="description" content="Для швейных производств и магазинов одежды на Wildberries: какие вещи не вернулись (5 000 ₽), возврат одним сканом в 1С, сверка выплат WB с актом и выпиской (30 000 ₽), этикетка 58×40 с составом. Обувь и бельё — так же. Начало — бесплатный разбор штрафов.">
 <link rel="canonical" href="https://gad-production.ru/odezhda-wb/">
-<meta property="og:title" content="Одежда на WB: от вещи до выплаты без штрафов">
-<meta property="og:description" content="Сборка FBS одним сканом с кодом Честного знака, возвраты сканом в 1С, бот сверки остатков и выплат WB. Цены по модулям, начало — бесплатный разбор штрафов по вашему отчёту WB.">
+<meta property="og:title" content="Одежда на WB: какие вещи не вернулись и сходятся ли выплаты">
+<meta property="og:description" content="Какие вещи не вернулись с WB, возврат одним сканом в 1С, сверка выплат WB с актом и выпиской. Цены по модулям, начало — бесплатный разбор штрафов по вашему отчёту WB.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gad-production.ru/odezhda-wb/">
 <meta property="og:image" content="https://gad-production.ru/odezhda-wb/og.jpg">
@@ -15,6 +15,7 @@
 <link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kalk.css">
 <style>
 /* «Папка сделки»: страница — деловой документ. Жёлтый — только главное действие на экране. Шкала: 14 / 16 / 18 / 20 / 32 / 46. */
 :root{
@@ -63,12 +64,13 @@ img{display:block;max-width:100%;height:auto}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+.cta .alt.bez-tg{font-size:16px;font-weight:400;padding:2px 0}
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
 /* первый экран */
 .hero{display:grid;row-gap:28px;padding-top:28px;padding-bottom:64px}
 .intro .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:12px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
 .lead{font-size:20px;margin-top:20px}
 .note{font-size:16px;color:var(--meta);margin-top:14px;max-width:560px}
 .terms{display:grid;grid-template-columns:minmax(118px,32%) 1fr;font-size:16px}
@@ -78,58 +80,32 @@ h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;lette
 .terms dd b{color:var(--ink);font-weight:650;font-size:18px}
 .terms dt:last-of-type,.terms dd:last-of-type{border-bottom:1px solid var(--rule)}
 
-/* стол: правила WB о штрафах, слова продавца из чата, окно программы на выдуманных товарах */
-.desk{background:var(--desk);padding:20px 16px 18px;margin:0 -20px}
-.paper{background:#fff;border-radius:var(--r);box-shadow:var(--e2);padding:14px 16px 16px;font-size:16px;line-height:1.45}
-.paper header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--meta);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.paper header b{color:var(--ink);font-weight:650;font-size:16px}
-.fines{width:100%;border-collapse:collapse}
-.fines td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.fines td.n{text-align:right;white-space:nowrap;padding-left:12px;color:var(--ink2)}
-.fines td.s{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600}
-.fines tr.bad td{color:var(--bad)}
-.fines tr.bad td.s{color:var(--bad)}
-.fines small{display:block;font-size:14px;color:var(--meta)}
-.fines tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:650;padding-top:10px}
-.fines thead td{font-size:14px;color:var(--meta);padding-top:0}
-.chat{margin-top:14px}
-.chat .from{font-size:14px;color:var(--meta);margin-bottom:6px}
-.chat q{display:block;quotes:none;font-size:18px;line-height:1.4;padding:8px 0 8px 14px;border-left:3px solid var(--bad)}
-.chat q+q{margin-top:8px}
-.fines td.s small{white-space:normal;font-weight:400;max-width:150px;margin-left:auto}
-.wbq{font-size:14px;color:var(--ink2);margin-top:10px}
-.fix{margin-top:16px}
-.win{display:block;max-width:499px;border-radius:var(--r);box-shadow:var(--e2);overflow:hidden;background:#fff}
-.label{position:relative;background:#fff;box-shadow:var(--e2);border-radius:2px;padding:8px;width:fit-content;margin:-18px 0 0 auto}
-.label img{width:200px}
-.desk figcaption{font-size:14px;color:var(--meta);margin-top:14px}
-@media (min-width:760px){.desk{margin:0;border-radius:6px;padding:24px}.label img{width:232px}}
+/* стол: кадр «где вещь» из отчёта WB */
+.desk img{width:100%;max-width:480px;border-radius:var(--r);border:1px solid var(--rule)}
+.desk figcaption{font-size:14px;color:var(--meta);margin-top:10px;max-width:480px}
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,44fr) minmax(0,56fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;align-items:start;padding-top:44px}
   .intro{grid-area:1/1}.cta-box{grid-area:2/1}.terms{grid-area:3/1}
   .desk{grid-area:1/2/5/3}
-  .chat{width:78%;margin:-10px 0 0 auto;position:relative}
 }
 
 /* разделы */
 .sec{padding-top:24px;padding-bottom:72px}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.3;font-weight:650;margin-bottom:8px}
 .sub{color:var(--ink2);max-width:760px;margin-top:16px}
 .small{font-size:16px;color:var(--meta)}
 
-/* сцены боли: строка «кадр + текст», без сетки карточек */
+/* сцены боли: текст с цифрой, без кадров и сетки карточек */
 .scenes{list-style:none;margin-top:8px}
-.scenes li{display:grid;gap:16px;padding:28px 0;border-bottom:1px solid var(--rule)}
-.scenes img{width:100%;max-width:260px;border-radius:var(--r);border:1px solid var(--rule)}
-@media (max-width:759px){.scenes figure{display:none}.scenes li{padding:20px 0}}
+.scenes li{padding:28px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:759px){.scenes li{padding:20px 0}}
 .scenes .num{font-size:32px;font-weight:650;letter-spacing:-.01em;line-height:1.1;margin:10px 0 2px}
 .scenes .num+.small{margin-bottom:10px}
 .scenes p{max-width:680px}
 .scenes p+p{margin-top:10px}
-.scenes figcaption{font-size:14px;color:var(--meta);margin-top:6px;max-width:260px}
-@media (min-width:760px){.scenes li{grid-template-columns:220px 1fr;gap:32px;align-items:start}}
+.scenes+.small{margin-top:20px}
 
 /* путь вещи */
 .route{list-style:none;counter-reset:st;margin-top:28px;max-width:1100px}
@@ -144,29 +120,6 @@ h3{font-size:20px;line-height:1.3;font-weight:650;margin-bottom:8px}
 @media (max-width:759px){.route img.wide,.route .cap{display:none}}
 .route .cap{font-size:14px;color:var(--meta);margin-top:4px}
 
-/* таблицы-документы */
-.tbl{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--rule)}
-.tbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
-.tbl tbody th{font-weight:650}
-.tbl tbody th small{display:block;font-weight:500;font-size:14px;color:var(--meta);margin-top:2px}
-.tbl .ev{color:var(--ink2);font-size:16px}
-.tbl .pr{font-weight:650;white-space:nowrap}
-.tbl .pr small{display:block;font-weight:400;font-size:14px;color:var(--meta);white-space:normal}
-.tbl tr.we th,.tbl tr.we td{background:var(--slot)}
-.tbl tr.we th{padding-left:12px}
-.mods th{width:26%}.mods .pr{width:24%}
-@media (max-width:759px){
-  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .tbl tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-  .mods .ev{grid-column:1/-1;grid-row:2}.mods .pr{grid-column:2;grid-row:1;text-align:right;max-width:150px}
-  .mods td.pr[data-l]::before{content:none}
-  .tbl tbody th,.tbl td{display:block;border:0;padding:0;width:auto!important}
-  .tbl tbody th{font-size:18px}
-  .tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--meta);font-weight:400}
-  .tbl tr.we{padding:16px 12px;background:var(--slot)}
-  .tbl tr.we th,.tbl tr.we td{background:none;padding-left:0}
-}
 .after{display:grid;gap:16px;margin-top:28px;max-width:900px}
 .after p{font-size:16px;color:var(--ink2)}
 .after b{color:var(--ink)}
@@ -179,13 +132,11 @@ h3{font-size:20px;line-height:1.3;font-weight:650;margin-bottom:8px}
 .sosedi p{color:var(--ink2);font-size:16px}
 
 
-/* ролик */
-.video{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-top:28px;align-items:start}
-@media (min-width:760px){.video{grid-template-columns:280px 1fr;gap:40px}}
-@media (max-width:759px){.poster::after{width:44px;height:44px;margin:-22px 0 0 -22px;background-size:24px}}
-.poster{position:relative;display:block;max-width:280px;border-radius:var(--r);overflow:hidden;border:1px solid var(--rule2);color:var(--ink)}
-.poster::after{content:"";position:absolute;left:50%;top:56%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(21,23,26,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/38px no-repeat}
-.poster:hover::after{background-color:var(--ink)}
+/* ролик: mp4 на странице, YouTube — ссылкой */
+.video{display:grid;gap:24px;margin-top:28px;align-items:start}
+@media (min-width:760px){.video{grid-template-columns:240px 1fr;gap:40px}}
+.rolik{width:240px;max-width:100%}
+.rolik video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);box-shadow:var(--e2);background:#111}
 .video ol{margin:12px 0 0 22px;color:var(--ink2)}
 .video li+li{margin-top:6px}
 
@@ -208,37 +159,52 @@ ol.plan span{display:block;color:var(--ink2);font-size:16px;margin-top:2px}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:14px;color:var(--meta)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v2 06.12: на телефоне под заголовком — что делает и сколько стоит (лид), кнопка, потом кадр; остальное после */
+@media (max-width:999px){
+  .hero{row-gap:0}
+  .hero>.intro,.hero>.cta-box{display:contents}
+  .hero>*,.hero>.intro>*,.hero>.cta-box>*{order:6;margin-top:24px}
+  .hero>.intro>.what{order:0;margin-top:0}
+  .hero>.intro>h1{order:1;margin-top:0}
+  .hero>.intro>.lead{order:2;margin-top:16px;font-size:18px}
+  .hero>.cta-box>.cta{order:3;margin-top:20px}
+  .hero>.desk{order:4;margin-top:24px}
+  .hero>.intro>.aud,.hero>.cta-box>.note{order:5;margin-top:12px}
+}
+
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Одежда на WB: сборка FBS с кодами Честного знака, возвраты сканом, сверка остатков и выплат","serviceType":"Автоматизация продаж одежды на Wildberries с 1С и Честным знаком","areaServed":"RU","url":"https://gad-production.ru/odezhda-wb/","provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d.","url":"https://gad-production.ru/"},
+{"@context":"https://schema.org","@type":"Service","name":"Одежда на WB: какие вещи не вернулись, возвраты сканом, сверка выплат, сборка с кодами Честного знака","serviceType":"Автоматизация продаж одежды на Wildberries с 1С и Честным знаком","areaServed":"RU","url":"https://gad-production.ru/odezhda-wb/","provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d.","url":"https://gad-production.ru/"},
 "offers":[
 {"@type":"Offer","name":"Разбор штрафов WB по отчёту о реализации","price":"0","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Какие вещи не вернулись: сверка заказов FBS","price":"5000","priceCurrency":"RUB"},
-{"@type":"Offer","name":"Сверка остатков и заказов FBS","price":"15000","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Остатки: кабинет WB против сайта","price":"10000","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Программа сборки FBS с КИЗ без 1С","price":"10000","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Коды Честного знака в 1С и сборка с резервом в 1С","price":"40000","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Возвраты сканом и остатки FBS из 1С","price":"10000","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Сверка выплат и актов WB в боте","price":"30000","priceCurrency":"RUB"},
 {"@type":"Offer","name":"Ламода: поставки FBO, карточки, цены","price":"35000","priceCurrency":"RUB"},
-{"@type":"Offer","name":"Озон: карточки, цены, остатки, сборка FBS","price":"35000","priceCurrency":"RUB"}
+{"@type":"Offer","name":"Ozon: поставки FBO, карточки, цены","price":"35000","priceCurrency":"RUB"}
 ]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"У нас нет 1С. Подойдёт?","acceptedAnswer":{"@type":"Answer","text":"Да. Программа сборки с КИЗ работает и без 1С: 10 000 ₽, ставится за день. Сборщица пикает код с этикетки вещи, программа сама находит задание этого размера и печатает стикер WB. Если у вас другая учётная программа, напишите какая: ответим до договора, сможем ли связать."}},
-{"@type":"Question","name":"С какого объёма это окупается?","acceptedAnswer":{"@type":"Answer","text":"Со сборкой есть смысл от 20 заданий FBS в день. Сервисы сборки по подписке стоят 3 500–5 000 ₽ в месяц, а здесь установку оплачиваете один раз. По правилам WB одна вещь не того цвета или размера — штраф 100% цены заказа."}},
-{"@type":"Question","name":"Мы продаём обувь или бельё, не одежду. Подойдёт?","acceptedAnswer":{"@type":"Answer","text":"Да. Цепочка та же: код Честного знака на каждую вещь, сборка FBS, возвраты, 1С и выплаты. У обуви больше размеров, у каждого свой штрихкод, программе это не мешает. Начните с бесплатного разбора штрафов по вашему отчёту WB."}},
-{"@type":"Question","name":"Нужен пароль от кабинета WB?","acceptedAnswer":{"@type":"Answer","text":"Нет. Для сверки хватит выгрузок из кабинета. Для сборки нужен токен WB с разделом «Маркетплейс», для сверки выплат — токен «Статистика» и «Финансы». Токен вы создаёте сами в настройках кабинета и можете отозвать."}},
-{"@type":"Question","name":"Вернёте деньги от WB?","acceptedAnswer":{"@type":"Answer","text":"Не обещаем. Даём список расхождений с суммами и номерами заданий и протокол к акту. Подаёте вы, решает WB. Если расхождений нет или они копеечные, так и скажем."}},
-{"@type":"Question","name":"WB поменял правила. Программа сломается?","acceptedAnswer":{"@type":"Answer","text":"Правим под изменения WB, Ламоды и Озона. У программы сборки три месяца обновлений входят в цену, дальше по желанию 2 000 ₽ в месяц, без этого она просто работает дальше. Другую правку под новое правило площадки делаем с ценой до работы. Замечания в пределах сданного задания исправляем без доплаты."}}
-]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "У нас нет 1С. Подойдёт?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Сверки «не вернулось», остатков и выплат делаем по выгрузкам и отчётам WB, 1С для них не нужна. Сборка без 1С — 10 000 ₽, платите после первой сборки. Возврат одним сканом — только с 1С, под вашу конфигурацию. Другая учётная программа — напишите какая, ответим до договора, сможем ли связать."}},
+{"@type": "Question", "name": "Сверка — это разово или бот с оплатой каждый месяц?", "acceptedAnswer": {"@type": "Answer", "text": "«Какие вещи не вернулись» за 5 000 ₽ — разово: Excel по вашим выгрузкам на дату сверки. Сверка выплат за 30 000 ₽ — первый прогон за период по вашему акту WB, дальше бот раз в месяц присылает итог, это входит в 30 000 ₽. Бот работает у нас, перенос на ваш сервер — отдельная работа, цену назовём до неё."}},
+{"@type": "Question", "name": "Мы продаём обувь или бельё, не одежду. Подойдёт?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Цепочка та же: код Честного знака на каждую вещь, сборка FBS, возвраты, 1С и выплаты. У обуви больше размеров, у каждого свой штрихкод, программе это не мешает. Начните с бесплатного разбора штрафов по вашему отчёту WB."}},
+{"@type": "Question", "name": "Вернёте деньги от WB?", "acceptedAnswer": {"@type": "Answer", "text": "Не обещаем. Даём список расхождений с суммами и номерами заданий и протокол к акту. Подаёте вы, решает WB. Если расхождений нет или они копеечные, так и скажем."}},
+{"@type": "Question", "name": "Что, если вы пропадёте?", "acceptedAnswer": {"@type": "Answer", "text": "Excel сверок и программа сборки остаются у вас и работают без нас: подписки нет, токены хранятся только у вас. Без нас не будет новых версий программы, если WB поменяет правила, и итогов бота по выплатам."}}]}
 </script>
 </head>
 <body>
 <header class="top">
   <div class="w">
     <a class="brand" href="../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
-    <nav aria-label="Разделы"><a href="#sled">Путь вещи</a><a href="#ceny">Цены</a><a href="#kejs">Где работает</a><a href="#rolik">Ролик</a><a href="#voprosy">Вопросы</a></nav>
+    <nav aria-label="Разделы"><a href="#sled">Что делаем</a><a href="#ceny">Цены</a><a href="#kejs">Где работает</a><a href="#rolik">Ролик</a><a href="#voprosy">Вопросы</a></nav>
     <a class="rol" href="#ceny">Цены</a>
     <a class="btn" href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" target="_blank" rel="noopener" data-goal="odezhda_tg">Написать</a>
   </div>
@@ -247,39 +213,21 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="w hero">
   <div class="intro">
     <p class="what">Для швейных производств и магазинов одежды на Wildberries</p>
-    <h1>Одежда на WB: от вещи до выплаты без штрафов</h1>
-    <p class="lead">Сборщица пикает вещь. Выходит этикетка с кодом Честного знака, код сам встаёт в задание WB, в 1С резерв. Вернулась вещь — один скан, и она снова в 1С и в продаже.</p>
+    <h1>Одежда на WB: <span class="t">какие вещи не вернулись и&nbsp;сходятся ли выплаты</span></h1>
+    <p class="lead">Покажем по каждому заказу FBS, вернулась ли вещь. Сверим выплаты WB с актом и выпиской. С 1С вернувшаяся вещь одним сканом снова на остатке и в продаже.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" target="_blank" rel="noopener" data-goal="odezhda_tg">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%BD%D0%B0%20WB&amp;body=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" data-goal="odezhda_mail">или на почту</a></div>
-    <p class="note">Пришлите отчёт WB о реализации за месяц — бесплатно разберём, за что удержали штрафы и какие ловит скан.</p>
+    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" target="_blank" rel="noopener" data-goal="odezhda_tg">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%BD%D0%B0%20WB&amp;body=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" data-goal="odezhda_mail">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
   </div>
   <dl class="terms">
-    <dt>С чего начать</dt><dd>Разбор штрафов по вашему отчёту WB — <b>бесплатно</b>. Какие вещи не вернулись — <b class="nb">5&nbsp;000&nbsp;₽</b>, вместе с остатками — <b class="nb">15&nbsp;000&nbsp;₽</b>, 2 дня.</dd>
-    <dt>Сборка с КИЗ</dt><dd>Без 1С — <b class="nb">10&nbsp;000&nbsp;₽</b>, с 1С и заказом кодов — <b class="nb">40&nbsp;000&nbsp;₽</b>. <a href="#ceny">Все цены</a></dd>
+    <dt>С чего начать</dt><dd>Пришлите отчёт WB о реализации за месяц — разбор штрафов <b>бесплатно</b>.</dd>
+    <dt>Не вернулись</dt><dd><b class="nb">5&nbsp;000&nbsp;₽</b> разово, вместе с остатками — <b class="nb">15&nbsp;000&nbsp;₽</b>, 2 дня.</dd>
+    <dt>Выплаты</dt><dd><b class="nb">30&nbsp;000&nbsp;₽</b>, первый прогон за 5 рабочих дней.</dd>
+    <dt>Возврат сканом</dt><dd><b class="nb">10&nbsp;000&nbsp;₽</b>, только к версии с 1С. <a href="#ceny">Все цены</a></dd>
   </dl>
-  <figure class="desk" aria-label="Штрафы WB за пересорт по правилам WB и окно программы сборки">
-    <div class="paper">
-      <header><b>Правила WB для продавцов: штрафы</b><span>редакция 15.10.2026</span></header>
-      <table class="fines">
-        <thead><tr><td>За что</td><td class="s">Штраф</td></tr></thead>
-        <tbody>
-          <tr class="bad"><td>Подмена или неверное вложение<small>собрали не тот цвет или размер</small></td><td class="s">100%<small>цены заказа, не меньше 100&nbsp;₽ за&nbsp;вещь</small></td></tr>
-          <tr><td>Отмена продавцом<small>вещи не оказалось на складе</small></td><td class="s">2 комиссии<small>до 10&nbsp;000&nbsp;₽ за&nbsp;вещь</small></td></tr>
-          <tr><td>Возврат не забрали из пункта выдачи<small>с 4-го дня, потом утилизация</small></td><td class="s">10&nbsp;₽<small>в день за&nbsp;вещь</small></td></tr>
-        </tbody>
-      </table>
-      <p class="wbq">Пример из тех же правил: «прислал футболку чёрного цвета размера S вместо заказанной покупателем белой футболки размера M». Это неверное вложение.</p>
-    </div>
-    <div class="paper chat">
-      <p class="from">Продавец костюмов, чат селлеров</p>
-      <q>Нам приходится убирать их из поставки и потом кизы уже прикреплять вручную в ЛК озона. И так же в вб</q>
-    </div>
-    <div class="fix">
-      <a class="win" href="okno.webp" aria-label="Открыть окно программы целиком"><img src="okno-pik.webp" width="499" height="332" alt="Окно программы сборки: ДЕМО-1, юбка миди, синяя, размер 44, «Осталось 3. Пикайте КИЗ с каждой пачки — стикер выйдет сам», ниже зелёная строка «Казань — задание 5210096813»"></a>
-      <div class="label"><img src="etiketka.webp" width="464" height="320" alt="Этикетка из программы: код Честного знака DataMatrix, товар «ДЕМО-1, юбка, размер 44, синий» и штрихкод"></div>
-    </div>
-    <figcaption>Штрафы — из <a href="https://seller.wildberries.ru/instructions/ru/ru/material/fines-retentions-and-other-penalties-for-sellers" target="_blank" rel="noopener">инструкции WB</a>, за подмену — подп.&nbsp;3 п.&nbsp;9.2.6 оферты. Ниже — окно нашей программы и этикетка для одной вещи, товар выдуманный. <a href="okno.webp">Окно целиком</a></figcaption>
+  <figure class="desk">
+    <img src="gde-veshch-otchet.webp" width="480" height="310" fetchpriority="high" alt="Задание в отчёте WB: отмечены заказ, отмена и возврат, в строке «Где сейчас?» написано «не указано»">
+    <figcaption>Так выглядит возврат в отчёте WB: заказ, отмена и возврат отмечены, а где вещь сейчас, не написано. Сверка отвечает по каждому заданию.</figcaption>
   </figure>
 </div>
 
@@ -287,125 +235,233 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   <h2 id="h-bol"><span class="n">1.</span>Где одежда теряет деньги на WB</h2>
   <ol class="scenes">
     <li>
-      <figure><img src="shtraf.webp" width="480" height="600" loading="lazy" alt="Кадр из ролика: пакет с розовым платьем и сборочное задание со штампом «Штраф»"><figcaption>Кадр из нашего ролика</figcaption></figure>
-      <div>
-        <h3>Перепутали цвет или размер — штраф</h3>
-        <p>Собрали платье не того цвета или юбку не того размера. Для WB это неверное вложение, штраф как за подмену товара.</p>
-        <p class="num">100%</p><p class="small">цены заказа, но не меньше 100&nbsp;₽ за вещь — так в правилах WB для продавцов</p>
-        <p>Глазами такие ошибки не поймать, когда в день десятки похожих пакетов. Скан ловит: по коду на бирке программа сама находит задание именно этого артикула и размера.</p>
-      </div>
+      <h3>Вещь вернулась — а где она?</h3>
+      <p>Покупатель отказался, а до вашего склада вещь так и не доехала.</p>
+      <p class="num">10&nbsp;₽ в день</p><p class="small">за вещь, которую не забрали из пункта выдачи, с 4-го дня, потом утилизация — так в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/fines-retentions-and-other-penalties-for-sellers" target="_blank" rel="noopener">правилах WB</a></p>
     </li>
     <li>
-      <figure><img src="kiz-rukami.webp" width="480" height="600" loading="lazy" alt="Кадр из ролика: окно сборочного задания WB, поле «Код маркировки» пустое, подпись «вводится вручную»"><figcaption>Кадр из нашего ролика</figcaption></figure>
-      <div>
-        <h3>Код маркировки — руками на каждый заказ</h3>
-        <p class="num">5 действий</p><p class="small">на каждый заказ FBS, если коды ставят руками</p>
-        <p>Найти штрихкод товара в своей таблице, заказать в Честном знаке один код, вставить его в задание WB, ввести код в оборот, отдельно завести заказ в 1С.</p>
-      </div>
-    </li>
-    <li>
-      <figure><img src="gde-veshch.webp" width="480" height="600" loading="lazy" alt="Кадр из ролика: отчёт WB по заданию — заказ, отмена, возврат отмечены, строка «Где сейчас?» пустая"><figcaption>Кадр из нашего ролика</figcaption></figure>
-      <div>
-        <h3>Вещь вернулась — а где она?</h3>
-        <p>В отчёте WB у заказа три отметки: заказ, отмена, возврат. Где вещь сейчас, не написано. Покупатель отказался, а до вашего склада вещь так и не доехала.</p>
-        <p class="num">10&nbsp;₽ в день</p><p class="small">за вещь, которую не забрали из пункта выдачи за три дня, потом утилизация — так в правилах WB</p>
-        <p>Сверка показывает по каждому заданию: вернулась, лежит в пункте выдачи, едет назад или пропала. По пропавшим — список с номерами заданий для претензии.</p>
-      </div>
+      <h3>Не тот цвет или размер — штраф</h3>
+      <p>Пример из правил WB: «прислал футболку чёрного цвета размера S вместо заказанной покупателем белой футболки размера M».</p>
+      <p class="num">100%</p><p class="small">цены заказа, не меньше 100&nbsp;₽ за вещь. Все штрафы за сборку — <a href="../sborka/#h-bol">таблицей на странице сборки</a></p>
     </li>
   </ol>
 </section>
 
 <section class="w sec" id="sled" aria-labelledby="h-sled">
-  <h2 id="h-sled"><span class="n">2.</span>У каждой вещи след: от пошива до выплаты</h2>
-  <p class="sub">Каждый скан записан: какая вещь, какой код, какое задание. Это и порядок на складе, и доказательство в споре с WB.</p>
+  <h2 id="h-sled"><span class="n">2.</span>Что делаем для одежды</h2>
   <ol class="route">
-    <li><div><h3>Коды</h3><p>Программа сама заказывает коды Честного знака и вводит их в оборот по вашей подписи. В 1С код привязан к товару и размеру.</p></div></li>
-    <li><div><h3>Сборка и отгрузка</h3><p>Сборщица пикает вещь. Выходит этикетка с кодом и стикер WB, код сам встаёт в задание, в 1С резерв. Приехал водитель — одна кнопка, и в 1С реализация ровно на то, что уехало.</p>
-      <img class="wide" src="okno-povtor.webp" width="499" height="332" loading="lazy" alt="Окно программы сборки: ДЕМО-1, юбка миди, красная надпись «Этот КИЗ уже привязан к другому заданию. Возьмите другую пачку»"><p class="cap">Окно программы, товар выдуманный: тот же код второй раз не пустит, даже с другого компьютера</p></div></li>
-    <li><div><h3>Возврат и остаток</h3><p>Вернулась вещь — один скан. Она приходом в 1С и снова в продаже. Остаток FBS программа ставит на WB из 1С после каждой отгрузки и возврата.</p></div></li>
-    <li><div><h3>Не вернулась</h3><p>Каждое утро бот в Telegram пишет: что не вернулось, где лежит, что забрать из пунктов выдачи. По пропавшим вещам — список с номерами заданий для претензии.</p></div></li>
-    <li><div><h3>Выплата</h3><p>Раз в месяц бот сверяет акт WB с отчётами и выпиской. На выходе список расхождений и протокол к акту.</p></div></li>
+    <li><div><h3>Какие вещи не вернулись — 5&nbsp;000&nbsp;₽ разово</h3><p>Excel по каждому заказу FBS: выкуплен, отказ, вернулась ли вещь. По невернувшимся — список с номерами заданий для претензии. Вместе с остатками (кабинет против сайта по каждому размеру) — 15&nbsp;000&nbsp;₽, 2 дня.</p></div></li>
+    <li><div><h3>Возврат одним сканом — 10&nbsp;000&nbsp;₽, только с 1С</h3><p>Вернулась вещь — один скан, и она снова на остатке в 1С и в продаже на WB.</p></div></li>
+    <li><div><h3>Сверка выплат WB — 30&nbsp;000&nbsp;₽</h3><p>Акт сверки WB — против недельных отчётов, выплаты — против банковской выписки, комиссия — по каждой продаже против условий WB на дату заказа. На выходе список расхождений с суммами и протокол к акту. Первый прогон — 5 рабочих дней, дальше бот раз в месяц присылает итог.</p></div></li>
+    <li><div><h3>Этикетка 58×40 с составом</h3><p>Шаблон для печати кодов Честного знака: состав, размер и код на одной этикетке. Делали производству одежды, цену назовём до работы. <a href="../kody/">Подробно</a></p></div></li>
+    <li><div><h3>Сборка с кодом Честного знака</h3><p>Пикнули вещь — принтер печатает этикетку с кодом и стикер WB, программа ставит код в задание. Без 1С — 10&nbsp;000&nbsp;₽, отчёт о нанесении и ввод в оборот вы делаете в кабинете Честного знака, как сейчас. С 1С — 40&nbsp;000&nbsp;₽, коды заказываются и вводятся из 1С. <a href="../sborka/">Программа сборки подробно</a></p>
+      <img class="wide" src="okno-plate-povtor.webp" width="499" height="324" loading="lazy" alt="Окно программы сборки: ПЛ-220, платье трикотажное миди, красная надпись «Этот КИЗ уже привязан к другому заданию. Возьмите другую вещь»"><p class="cap">Окно программы, товар выдуманный: тот же код второй раз не пустит, даже с другого компьютера</p></div></li>
   </ol>
 </section>
 
 <section class="w sec" id="ceny" aria-labelledby="h-ceny">
-  <h2 id="h-ceny"><span class="n">3.</span>С чего начать и сколько стоит</h2>
-  <p class="sub">Модули берёте по одному, следующий — когда предыдущий работает. Цену и срок пишем в задании до начала работы.</p>
-  <table class="tbl mods">
-    <thead><tr><th scope="col">Модуль</th><th scope="col">Что получаете</th><th scope="col">Цена и срок</th></tr></thead>
-    <tbody>
-      <tr class="we"><th scope="row">Разбор штрафов<small>с чего начать</small></th><td class="ev">По вашему отчёту WB за месяц: за что удержали и какие штрафы ловит скан.</td><td class="pr" data-l="Цена">бесплатно</td></tr>
-      <tr><th scope="row">Сверка остатков и заказов FBS</th><td class="ev">Остаток по каждому размеру и каждый заказ FBS: выкуплен, отказ, вернулся ли. По выгрузкам.</td><td class="pr" data-l="Цена">15&nbsp;000&nbsp;₽<small>только заказы — 5&nbsp;000, только остатки — 10&nbsp;000; 2 дня</small></td></tr>
-      <tr><th scope="row">Сборка FBS с КИЗ, без 1С</th><td class="ev">Пикнули код — он в задании WB, стикер вышел, город поставки крупно. <a href="../sborka/">Подробно о программе сборки</a></td><td class="pr" data-l="Цена">10&nbsp;000&nbsp;₽<small>за день</small></td></tr>
-      <tr><th scope="row">Коды ЧЗ в 1С и сборка с резервом</th><td class="ev">Коды по вашей подписи, привязка к размеру в 1С, сборка одним сканом с резервом.</td><td class="pr" data-l="Цена">40&nbsp;000&nbsp;₽<small>коды 25&nbsp;000 + сборка 15&nbsp;000; 7 рабочих дней</small></td></tr>
-      <tr><th scope="row">Возвраты сканом и остатки FBS из 1С</th><td class="ev">Возврат одним сканом — приход в 1С. Остаток FBS на WB из 1С.</td><td class="pr" data-l="Цена">10&nbsp;000&nbsp;₽<small>вместе со сборкой</small></td></tr>
-      <tr><th scope="row">Сверка выплат и актов WB</th><td class="ev">Акт WB против отчётов, выплаты против выписки. Дальше раз в месяц сам.</td><td class="pr" data-l="Цена">30&nbsp;000&nbsp;₽<small>первый итог за 5 рабочих дней</small></td></tr>
-      <tr><th scope="row">Ламода или Озон</th><td class="ev">В той же программе и 1С: поставки с кодами, карточки, цены. Ламоду ставим с декабря.</td><td class="pr" data-l="Цена">35&nbsp;000&nbsp;₽<small>за площадку; только сборка FBS: Ламода — 10&nbsp;000, Озон — 12&nbsp;000</small></td></tr>
-    </tbody>
-  </table>
+  <h2 id="h-ceny"><span class="n">3.</span>Сколько стоит</h2>
+  <p class="sub">Отметьте нужное — калькулятор посчитает цену и срок.</p>
+  <div class="kalk">
+    <div class="kalk-l">
+      <fieldset class="kalk-g"><legend>Сверки с WB</legend><ul>
+        <li class="kalk-m" data-id="nevernulis" data-price="5000" data-days="2" data-grp="sverka"><label><input type="checkbox"><span class="kalk-t">Какие вещи не вернулись</span><span class="kalk-p">5&nbsp;000&nbsp;₽</span><span class="kalk-d">Excel по каждому заказу FBS, список для претензии <span class="kalk-s">разово, 2&nbsp;дня</span></span></label></li>
+        <li class="kalk-m" data-id="ostatki" data-price="10000" data-days="2" data-grp="sverka"><label><input type="checkbox"><span class="kalk-t">Остатки: кабинет против сайта</span><span class="kalk-p">10&nbsp;000&nbsp;₽</span><span class="kalk-d">Excel по каждому размеру <span class="kalk-s">разово, 2&nbsp;дня</span></span></label></li>
+        <li class="kalk-m" data-id="vyplaty" data-price="30000" data-days="5"><label><input type="checkbox"><span class="kalk-t">Сверка выплат WB</span><span class="kalk-p">30&nbsp;000&nbsp;₽</span><span class="kalk-d">Акт против отчётов и выписки, комиссия по каждой продаже, протокол к акту <span class="kalk-s">первый прогон 5&nbsp;рабочих дней</span></span></label></li>
+      </ul></fieldset>
+      <fieldset class="kalk-g"><legend>Сборка и 1С</legend><ul>
+        <li class="kalk-m" data-id="wb" data-price="10000" data-days="1" data-grp="prog" data-req="printer" data-in="c1" data-vhod="сборки" data-why="стикер WB печатается на термопринтер."><label><input type="checkbox" checked><span class="kalk-t">Сборка WB FBS</span><span class="kalk-p">10&nbsp;000&nbsp;₽</span><span class="kalk-d">Код Честного знака в задании WB, стикер на принтер</span></label></li>
+        <li class="kalk-m" data-id="chz" data-days="1" data-grp="prog" data-in="c1 wb" data-vhod="ЧЗ"><label><input type="checkbox" checked><span class="kalk-t">Честный знак</span><span class="kalk-p r">после разбора</span><span class="kalk-d">Своя этикетка с кодом размера</span></label></li>
+        <li class="kalk-m" data-id="printer" data-days="1" data-grp="prog" data-in="wb"><label><input type="checkbox"><span class="kalk-t">Принтер и этикетки</span><span class="kalk-p r">после разбора</span><span class="kalk-d">Стикер и этикетка без окон и PDF</span></label></li>
+        <li class="kalk-m" data-id="c1" data-price="40000" data-days="7" data-grp="prog" data-req="wb chz" data-vhod="1С" data-why="в цене 1С уже есть сборка с резервом и коды."><label><input type="checkbox"><span class="kalk-t">1С: коды и резерв</span><span class="kalk-p">40&nbsp;000&nbsp;₽</span><span class="kalk-d">Коды из 1С по вашей подписи, вещь в резерве под заказ <span class="kalk-s">под вашу 1С, 7&nbsp;рабочих дней</span></span></label></li>
+        <li class="kalk-m" data-id="vozvraty" data-price="10000" data-grp="prog" data-req="c1" data-why="возврат сканом ставит вещь обратно на остаток в 1С, нужна ваша 1С. Без 1С вернулась ли вещь, видно в сверке «Какие вещи не вернулись»."><label><input type="checkbox"><span class="kalk-t">Возвраты сканом</span><span class="kalk-p">10&nbsp;000&nbsp;₽</span><span class="kalk-d">Вещь снова на остатке в 1С и в продаже <span class="kalk-s">только с 1С</span></span></label></li>
+      </ul></fieldset>
+      <p class="kalk-more">Ozon, Ламода, передача поставок в доставку и раскладка по складам — в <a href="../sborka/#cena">калькуляторе программы сборки</a>. Ламода или Ozon целиком: поставки на их склад (FBO) с кодами, карточки, цены — 35&nbsp;000&nbsp;₽ за площадку.</p>
+    </div>
+    <div class="kalk-sum" hidden>
+      <p class="kalk-tot" aria-live="polite"><span class="kalk-rub"></span><span class="kalk-srok"></span></p>
+      <p class="kalk-note" hidden></p>
+      <a class="btn btn-act kalk-go" href="https://t.me/gonartur" target="_blank" rel="noopener">Написать<span class="kalk-dl">&nbsp;с этим списком</span></a>
+      <a class="kalk-mail" href="mailto:artur@gad-production.ru"><span class="kalk-km">Почта</span><span class="kalk-kd">или на почту</span></a>
+    </div>
+  </div>
   <div class="after">
-    <p><b>Оплата.</b> Договор с самозанятым, половина вперёд, остаток после акта. Замечания в пределах задания исправляем без доплаты. Новые версии программы сборки — 3 месяца в цене, дальше по желанию 2&nbsp;000&nbsp;₽ в месяц.</p>
-    <p><b>Свой магазин или шоурум:</b> касса бьёт марку — 5&nbsp;000&nbsp;₽ за кассу, <a href="../kassa/">подробно</a>. Отдельно: <a href="../kody/">коды Честного знака в УПД</a> · <a href="../ostatki/">маркировка остатков</a>.</p>
+    <p><b>Оплата.</b> Договор с самозанятым, чек «Мой налог». Сверки остатков и «не вернулось» — после результата. Сборка без 1С — после первой сборки на ваших заданиях. С 1С, возвраты и сверка выплат — половина до начала, остаток после результата и акта; с 1С это первая сборка на ваших заданиях.</p>
+    <p><b>Свой магазин или шоурум:</b> касса бьёт марку — 5&nbsp;000&nbsp;₽ первая касса, 3&nbsp;500&nbsp;₽ каждая следующая, <a href="../kassa/">подробно</a>. Отдельно: <a href="../kody/">коды ЧЗ в УПД (продажи юрлицам)</a> · <a href="../ostatki/">маркировка остатков</a>.</p>
   </div>
 </section>
 
 <section class="w sec" id="kejs" aria-labelledby="h-kejs">
   <h2 id="h-kejs"><span class="n">4.</span>Где это уже работает</h2>
-  <p class="sub"><b>Швейное производство на WB:</b> коды Честного знака при сборке, возвраты сканом, сверка с WB — работает с ноября. <b>Магазин чая на WB и Озоне:</b> <a href="../sborka/">программа сборки</a>.</p>
-  <p class="sub">Имя, товары и цифры клиентов не показываем: у нас договор о конфиденциальности. С вашими данными так же. Как это выглядит — на выдуманных товарах: окно программы вверху и ролик ниже.</p>
+  <p class="sub"><b>Швейное производство на WB:</b> сверка невернувшихся вещей, коды Честного знака при сборке, возвраты сканом — с октября и ноября. <b>Магазин чая на WB и Ozon:</b> <a href="../sborka/">программа сборки</a>.</p>
+  <p class="sub">Имена и цифры клиентов не показываем: договор о конфиденциальности, с вашими данными так же.</p>
 </section>
 
 <section class="w sec" id="rolik" aria-labelledby="h-rolik">
   <h2 id="h-rolik"><span class="n">5.</span>Ролик: путь вещи за полторы минуты</h2>
   <div class="video">
-    <a class="poster" href="https://youtube.com/shorts/lbdTlN0CPGw" target="_blank" rel="noopener" data-goal="odezhda_video" aria-label="Смотреть ролик «У каждой вещи след» на YouTube"><img src="poster.webp" width="540" height="960" loading="lazy" alt="Кадр ролика: стеллаж «Склад WB», стол сборки с монитором и сервер 1С, подпись «Сборка · 1С · WB»"></a>
+    <figure class="rolik">
+      <video data-goal="odezhda_video" controls playsinline preload="none" width="360" height="640" poster="poster.webp" aria-label="Ролик «У каждой вещи след»: стеллаж «Склад WB», стол сборки с монитором и сервер 1С"><source src="../sborka/rolik-sled.mp4" type="video/mp4"></video>
+    </figure>
     <div>
       <h3>«У каждой вещи след»</h3>
-      <p>Склад, сборка, 1С и WB на выдуманных товарах. В ролике:</p>
+      <p>Склад, сборка, 1С и WB у швейного производства. В ролике:</p>
       <ol>
         <li>скан — этикетка — код в задании WB;</li>
         <li>возврат одним сканом;</li>
-        <li>утренний список бота: что не вернулось и где лежит.</li>
+        <li>что не вернулось и где лежит.</li>
       </ol>
-      <p style="margin-top:16px"><a href="https://youtube.com/shorts/lbdTlN0CPGw" target="_blank" rel="noopener">Смотреть на YouTube</a></p>
+      <p style="margin-top:16px"><a href="https://youtube.com/shorts/lbdTlN0CPGw" target="_blank" rel="noopener" data-goal="odezhda_video">Тот же ролик на YouTube</a></p>
     </div>
   </div>
 </section>
 
 <section class="w sec" aria-labelledby="h-kak">
-  <h2 id="h-kak"><span class="n">6.</span>Как ставим</h2>
+  <h2 id="h-kak"><span class="n">6.</span>Как начинаем</h2>
   <ol class="plan">
-    <li><div><b>Пишете в Telegram</b><span>Сколько заказов FBS в день, какая 1С, какой принтер этикеток, есть ли Ламода или Озон. Можно сразу приложить отчёт WB о реализации за месяц.</span></div></li>
-    <li><div><b>Ставим по удалённому доступу</b><span>Сначала пробный режим без отправки в WB, потом первый заказ вместе с вашей сборщицей. Нужны доступ к компьютерам, подпись ИП с КриптоПро и токен WB.</span></div></li>
+    <li><div><b>Пишете в Telegram</b><span>Что болит, есть ли 1С, сколько заказов FBS в день. Можно сразу приложить отчёт WB о реализации за месяц.</span></div></li>
+    <li><div><b>Сверки — по вашим выгрузкам</b><span>Для «не вернулось» и остатков хватит выгрузок из кабинета WB, доступ к кабинету не нужен. Для сверки выплат — токен WB с разделами «Статистика» и «Финансы», банковская выписка и акт WB.</span></div></li>
+    <li><div><b>Сборку и возвраты ставим удалённо</b><span>Сначала пробный режим без отправки в WB, потом первый заказ вместе с вашей сборщицей. Пароль от кабинета не нужен: токен WB создаёте вы и можете его отозвать.</span></div></li>
   </ol>
 </section>
 
 <section class="w sec" id="voprosy" aria-labelledby="h-faq">
   <h2 id="h-faq"><span class="n">7.</span>Вопросы</h2>
   <div class="faq">
-    <details><summary>У нас нет 1С. Подойдёт?</summary><p>Да. Программа сборки с КИЗ работает и без 1С: 10&nbsp;000&nbsp;₽, ставится за день. Сборщица пикает код с этикетки вещи, программа сама находит задание этого размера и печатает стикер WB. Если у вас другая учётная программа, напишите какая: ответим до договора, сможем ли связать.</p></details>
-    <details><summary>С какого объёма это окупается?</summary><p>Со сборкой есть смысл от 20 заданий FBS в день. Сервисы сборки по подписке стоят 3&nbsp;500–5&nbsp;000&nbsp;₽ в месяц, а здесь установку оплачиваете один раз. По правилам WB одна вещь не того цвета или размера — штраф 100% цены заказа.</p></details>
+    <details><summary>У нас нет 1С. Подойдёт?</summary><p>Да. Сверки «не вернулось», остатков и выплат делаем по выгрузкам и отчётам WB, 1С для них не нужна. Сборка без 1С — 10&nbsp;000&nbsp;₽, платите после первой сборки. Возврат одним сканом — только с 1С, под вашу конфигурацию. Другая учётная программа — напишите какая, ответим до договора, сможем ли связать.</p></details>
+    <details><summary>Сверка — это разово или бот с оплатой каждый месяц?</summary><p>«Какие вещи не вернулись» за 5&nbsp;000&nbsp;₽ — разово: Excel по вашим выгрузкам на дату сверки. Сверка выплат за 30&nbsp;000&nbsp;₽ — первый прогон за период по вашему акту WB, дальше бот раз в месяц присылает итог, это входит в 30&nbsp;000&nbsp;₽. Бот работает у нас, перенос на ваш сервер — отдельная работа, цену назовём до неё.</p></details>
     <details><summary>Мы продаём обувь или бельё, не одежду. Подойдёт?</summary><p>Да. Цепочка та же: код Честного знака на каждую вещь, сборка FBS, возвраты, 1С и выплаты. У обуви больше размеров, у каждого свой штрихкод, программе это не мешает. Начните с бесплатного разбора штрафов по вашему отчёту WB.</p></details>
-    <details><summary>Нужен пароль от кабинета WB?</summary><p>Нет. Для сверки хватит выгрузок из кабинета. Для сборки нужен токен WB с разделом «Маркетплейс», для сверки выплат — токен «Статистика» и «Финансы». Токен вы создаёте сами в настройках кабинета и можете отозвать.</p></details>
     <details><summary>Вернёте деньги от WB?</summary><p>Не обещаем. Даём список расхождений с суммами и номерами заданий и протокол к акту. Подаёте вы, решает WB. Если расхождений нет или они копеечные, так и скажем.</p></details>
-    <details><summary>WB поменял правила. Программа сломается?</summary><p>Правим под изменения WB, Ламоды и Озона. У программы сборки три месяца обновлений входят в цену, дальше по желанию 2&nbsp;000&nbsp;₽ в месяц, без этого она просто работает дальше. Другую правку под новое правило площадки делаем с ценой до работы. Замечания в пределах сданного задания исправляем без доплаты.</p></details>
+    <details><summary>Что, если вы пропадёте?</summary><p>Excel сверок и программа сборки остаются у вас и работают без нас: подписки нет, токены хранятся только у вас. Без нас не будет новых версий программы, если WB поменяет правила, и итогов бота по выплатам.</p></details>
   </div>
 </section>
 
 <section class="w sec" aria-labelledby="h-end">
   <div class="end">
     <h2 id="h-end"><span class="n">8.</span>Напишите, что болит сейчас</h2>
-    <p>Штрафы за пересорт, коды руками, возвраты или выплаты. Ответим, с какого модуля начать и сколько это стоит.</p>
+    <p>Штрафы, невернувшиеся вещи, возвраты или выплаты. Ответим, с чего начать и сколько это стоит.</p>
     <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" target="_blank" rel="noopener" data-goal="odezhda_tg">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%BD%D0%B0%20WB&amp;body=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" data-goal="odezhda_mail">artur@gad-production.ru</a></div>
     <p class="contacts">Отвечаю сам — Артур Гончаров, g.a.d. Договор с самозанятым, чек «Мой налог» на каждую оплату.</p>
   </div>
 </section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: платья на WB, 150 заказов в день, КИЗ печатаем руками"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
-  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" data-goal="odezhda_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%BD%D0%B0%20WB" data-goal="odezhda_mail">artur@gad-production.ru</a></span><span>Рядом: <a href="../sborka/">Сборка FBS с КИЗ</a> · <a href="../kody/">Коды Честного знака</a> · <a href="../ostatki/">Маркировка остатков</a> · <a href="../kassa/">Касса и марка</a></span><span><a href="https://gad-production.ru/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика — только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur?text=%D0%A8%D1%8C%D1%91%D0%BC%2F%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%91%D0%BC%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%83%20%D0%BD%D0%B0%20WB%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%3A%20" data-goal="odezhda_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%BD%D0%B0%20WB" data-goal="odezhda_mail">artur@gad-production.ru</a></span><span>Рядом: <a href="../sborka/">Сборка FBS с КИЗ</a> · <a href="../kody/">Коды ЧЗ в УПД (продажи юрлицам)</a> · <a href="../ostatki/">Маркировка остатков</a> · <a href="../kassa/">Касса и марка</a></span><span><a href="https://gad-production.ru/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика — только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:10px;padding:8px 10px;font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#f2c230;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 (function(){
   var K='gad_ck', v=null;
@@ -440,5 +496,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 </script>
 <!-- /Yandex.Metrika -->
 <script src="../metka.js"></script>
+<script src="../kalk.js"></script>
 </body>
 </html>

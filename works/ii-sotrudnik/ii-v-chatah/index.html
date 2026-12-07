@@ -17,8 +17,6 @@
 <link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
-<script>/* показ переписки идёт по шагам; без JS и при «меньше движения» видна вся переписка сразу */
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('anim');</script>
 <style>
 /* «Папка сделки»: светлая, Golos Text, шкала 14 / 16 / 18 / 20 / 32 / 46, жёлтое только на главной кнопке экрана. Семья /kassa/. */
 :root{
@@ -68,6 +66,8 @@ html,body{overflow-x:clip}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+.cta .bez-tg{font-size:16px;padding:12px 0}
+@media (max-width:520px){.cta{row-gap:0}.cta .btn-act{margin-bottom:8px}.cta .alt,.cta .bez-tg{padding:8px 0}}
 .cta-h{font-size:20px;font-weight:650;margin-bottom:12px}
 .note{font-size:16px;color:var(--meta);margin-top:12px;max-width:560px}
 .hero-note{margin-top:0}  /* на телефоне: кнопка, сразу переписка, потом условия; на компьютере место задаёт сетка */
@@ -76,7 +76,7 @@ html,body{overflow-x:clip}
 /* первый экран */
 .hero{display:grid;row-gap:28px;padding-top:24px;padding-bottom:64px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:10px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:650;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:600;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
 h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--ink2);margin-top:12px}
 .lead{font-size:20px;line-height:1.5;margin-top:18px}
 @media (max-width:759px){.lead{display:none}}  /* на телефоне это же показывает переписка ниже */
@@ -176,12 +176,12 @@ h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spa
 .anim .sn{display:none}
 .anim .bot-l li{display:none;border:0;margin:0}
 .anim .bot-l li.on{display:block}
-.anim .show-ctl{display:flex}
+.anim .show-ctl,.js .show-ctl{display:flex}
 
 /* разделы */
 .sec{padding-top:24px;padding-bottom:56px}
 @media (min-width:1000px){.sec{padding-bottom:80px}}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.35;font-weight:650}
 .sub{color:var(--ink2);max-width:780px;margin-top:16px}
@@ -285,6 +285,13 @@ ol.plan span{display:block;color:var(--ink2);margin-top:4px}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 96px;font-size:14px;color:var(--meta)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v2 06.12: переписка в своём окне, без стола */
+.hero>.show{background:none;padding:0;margin:0;border-radius:0}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service",
@@ -331,7 +338,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   </div>
   <div class="cta-box">
     <p class="cta-h">Покажем на ваших переписках</p>
-    <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">или на почту</a></div>
+    <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">artur@gad-production.ru</a><a class="bez-tg" data-goal="ii-chat_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
   </div>
 
   <figure class="show" id="show" aria-labelledby="show-t">
@@ -490,7 +497,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
       </dl>
       <p class="small">Работа — сервер, на котором он отвечает, и исправление его ошибок. Расход ИИ — оплата его ответов: сколько разговоров, столько и платите. В настройку входят ваш прайс, расписание, правила, манера из ваших переписок и один канал, например Telegram. Второй канал посчитаем отдельно.</p>
       <p class="later">Потом, когда захотите, подключим его к вашей 1С или CRM: сам будет видеть оплаты и расписание и записывать клиентов туда. <a data-goal="ii-chat_1c" href="../1c-avtomatizaciya/">Что делаем в 1С</a></p>
-      <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">или на почту</a></div>
+      <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">artur@gad-production.ru</a><a class="bez-tg" data-goal="ii-chat_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     </div>
     <aside class="case" aria-labelledby="h-case">
       <h3 id="h-case">Пример проекта сложнее</h3>
@@ -532,7 +539,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <details><summary>Где он будет отвечать?</summary><p>Там, где вам пишут клиенты: Telegram, ВКонтакте, Авито, почта. У вас другой канал? Напишите, скажем честно, подключим ли.</p></details>
     <details><summary>Сколько стоит и за что платить каждый месяц?</summary><p>Показ на ваших переписках бесплатный. Первым трём бизнесам — подключение 0&nbsp;₽ и 2 недели бесплатно. Дальше: настройка под ваш процесс от 25&nbsp;000&nbsp;₽ один раз, работа 9&nbsp;900&nbsp;₽ в месяц, расход ИИ по факту — 0,5–7&nbsp;₽ за разговор. Сложнее, со связкой с 1С и CRM, — по ТЗ, цену называем до работы.</p></details>
     <details><summary>Можно сначала проверить?</summary><p>Да. Пришлите 5 переписок с клиентами, имена и телефоны можно закрыть. На следующий рабочий день покажем, как ответил бы ваш администратор. Доступ к вашим программам для этого не нужен.</p></details>
-    <details><summary>У меня 1С или CRM. Он сможет записывать туда?</summary><p>Да, это второй шаг. Начинаем с чатов, а 1С или CRM подключаем, когда захотите: он будет сам видеть оплаты и расписание и записывать клиентов туда. <a data-goal="ii-chat_1c" href="../1c-avtomatizaciya/">Что делаем в 1С</a></p></details>
+    <details><summary>У меня 1С или CRM. Он сможет записывать туда?</summary><p>Да, это второй шаг. Начинаем с чатов, а 1С или CRM подключаем, когда захотите: он будет сам видеть оплаты и расписание и записывать клиентов туда.</p></details>
     <details><summary>А если он мне не подойдёт?</summary><p>За настройку платите после того, как проверите ответы у себя. Работа помесячно: не продлили, он перестаёт отвечать.</p></details>
   </div>
 </section>
@@ -543,12 +550,124 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <div>
       <p>Артур Гончаров, g.a.d. Делаем ИИ-администраторов под конкретный бизнес: под ваш прайс, ваше расписание и вашу манеру. Готовой коробки у нас нет, каждого настраиваем под вас.</p>
       <p>Пришлите 5 переписок с клиентами. На следующий рабочий день покажем, как ответил бы ваш администратор.</p>
-      <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">artur@gad-production.ru</a></div>
+      <div class="cta"><a class="btn btn-act" data-goal="ii-chat_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ii-chat_mail" href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B">artur@gad-production.ru</a><a class="bez-tg" data-goal="ii-chat_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     </div>
     <p class="cross"><b>Хотите сначала сами?</b>Откройте <a data-goal="ii-chat_demo" href="https://gad-production.ru/demo/" target="_blank" rel="noopener">демо администратора</a> и напишите ему как клиент клининга, школы плавания, автосервиса или кондитерской.</p>
   </div>
 </section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: клининг, заявки из Авито и WhatsApp, ночью теряем"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="ii-chat_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D1%8B" data-goal="ii-chat_mail">artur@gad-production.ru</a></span><span><a href="https://gad-production.ru/demo/" data-goal="ii-chat_demo" target="_blank" rel="noopener">Демо администратора</a></span><span><a href="https://gad-production.ru/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
@@ -558,7 +677,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
    Шаг не сменится, пока медленный читатель (11 знаков в секунду) не дочитал всё, что уже появилось. */
 (function(){
   var show = document.getElementById('show');
-  if (!show || !document.documentElement.classList.contains('anim')) return;
+  if (!show || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   var $ = function(id){ return document.getElementById(id); };
   var chat = $('chat'), ty = $('ty'), phSt = $('ph-st'), nowT = $('now-t'), stN = $('st-n'), stT = $('st-t');
   var bots = [].slice.call($('bot-l').children), botBox = $('bot-l').parentNode, now = $('now');
@@ -670,24 +789,24 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     SHAGI.forEach(function(s){ stT.textContent = s; hs = Math.max(hs, st.offsetHeight); });
     stT.textContent = s0; st.style.minHeight = hs + 'px';
   }
-  zapas();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(zapas);
-  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(zapas, 200); });
+  // покупатели 06.12: пустая рамка «1 из 5» выглядела сломанной — сначала вся переписка, по шагам только по кнопке
+  show.classList.add('js'); bPause.hidden = true; bNext.hidden = true; bAgain.textContent = 'Смотреть в настоящем темпе';
+  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started) zapas(); }, 200); });
   bPause.addEventListener('click', function(){ paused = !paused; bPause.textContent = paused ? 'Продолжить' : 'Пауза'; });
   bNext.addEventListener('click', function(){ if (cur < 5) { skipTo = cur + 1; paused = false; bPause.textContent = 'Пауза'; } else { skipTo = 9; } });
-  bAgain.addEventListener('click', function(){ go(); });
+  bAgain.addEventListener('click', function(){
+    if (!started) { started = true; show.classList.add('anim'); zapas(); show.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    go();
+  });
   // идёт, только пока показ на экране
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(es){
-      var e = es[0]; unseen = !(e.isIntersecting && e.intersectionRatio >= .3);
-      if (!unseen && !started) { started = true; go(); }
-    }, {threshold: [0, .3, .6]}).observe(show);
-  } else { unseen = false; started = true; go(); }
+    new IntersectionObserver(function(es){ var e = es[0]; unseen = !(e.isIntersecting && e.intersectionRatio >= .3); }, {threshold: [0, .3, .6]}).observe(show);
+  } else unseen = false;
   window.__pokaz = { vt: function(){ return vt; }, reader: function(){ return reader; }, shag: function(){ return cur; } };
 })();
 </script>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:10px;padding:8px 10px;font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#f2c230;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 (function(){
   var K='gad_ck', v=null;

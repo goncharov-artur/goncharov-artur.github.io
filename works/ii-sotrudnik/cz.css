@@ -43,12 +43,13 @@ a:hover{text-decoration-thickness:2px}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+.cta .alt.bez-tg{font-size:16px;font-weight:400;padding:2px 0}   /* 06.12: заявка без Telegram — тише почты, не съедает первый экран */
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
 /* первый экран */
 .hero{display:grid;row-gap:28px;padding-top:32px;padding-bottom:64px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:12px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
 .lead{font-size:20px;margin-top:20px}
 .aud{font-size:16px;color:var(--ink2);margin-top:12px}
 .note{font-size:16px;color:var(--meta);margin-top:14px;max-width:560px}
@@ -119,7 +120,7 @@ h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;lette
 
 /* разделы */
 .sec{padding-top:24px;padding-bottom:72px}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.3;font-weight:650}
 .sub{color:var(--ink2);max-width:780px;margin-top:16px}
@@ -202,3 +203,23 @@ ol.plan span{display:block;color:var(--ink2);font-size:16px;margin-top:2px}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:14px;color:var(--meta)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v2 06.12: на телефоне под заголовком и кнопкой сразу кадр или журнал, текст и цены после */
+@media (max-width:999px){
+  .hero{row-gap:0}
+  .hero>.intro,.hero>.cta-box{display:contents}
+  .hero>*,.hero>.intro>*,.hero>.cta-box>*{order:6;margin-top:24px}
+  .hero>.intro>.what{order:0;margin-top:0}
+  .hero>.intro>h1{order:1;margin-top:0}
+  .hero>.cta-box>.cta{order:2;margin-top:20px}
+  .hero>.desk{order:3;margin-top:24px}
+  .hero>.intro>.lead{order:4;margin-top:28px}
+  .hero>.intro>.aud,.hero>.cta-box>.note{order:5;margin-top:12px}
+}
+
+/* v2 06.12: лист на белом без стола (1c-chestnyj-znak, osu-1c); стол оставлен там, где бумаг несколько (dmdk-1c) */
+.desk.bez-stola{background:none;padding:0;margin-left:0;margin-right:0;border-radius:0}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Маркировка остатков радиоэлектроники до 28.02.2027 | g.a.d.</title>
-<meta name="description" content="Лампы, светильники, розетки без кодов Честного знака: остатки можно промаркировать до 28 февраля 2027 года. Карточки, коды, этикетки, отчёт о нанесении и ввод «Остатки» делаем мы. До 50 моделей 10 000 ₽, 51–200 моделей 20 000 ₽.">
+<meta name="description" content="Лампы, светильники, розетки и игрушки без кодов Честного знака: остатки можно промаркировать по 28 февраля 2027 года. Карточки, коды, этикетки, отчёт о нанесении и ввод «Остатки» делаем мы. До 50 моделей 10 000 ₽, 51–200 моделей 20 000 ₽.">
 <link rel="canonical" href="https://gad-production.ru/ostatki/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gad-production.ru/ostatki/">
@@ -68,13 +68,14 @@ q{quotes:"«" "»"}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+.cta .alt.bez-tg{font-size:16px;font-weight:400;padding:2px 0}
 .note{font-size:16px;color:var(--meta);margin-top:12px;max-width:560px}
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
 /* первый экран */
 .hero{display:grid;row-gap:24px;padding-top:24px;padding-bottom:64px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:10px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:650;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:600;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
 h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--ink2);margin-top:10px}
 .lead{font-size:20px;line-height:1.5;margin-top:18px}
 .price2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -107,7 +108,7 @@ html,body{overflow-x:clip}
 /* разделы */
 .sec{padding-top:24px;padding-bottom:56px}
 @media (min-width:1000px){.sec{padding-bottom:80px}}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.35;font-weight:650}
 .sub{color:var(--ink2);max-width:780px;margin-top:16px}
@@ -234,6 +235,27 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 .srok h3{margin-bottom:6px}
 .srok p{color:var(--ink2)}
 .srok p+p{margin-top:8px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v2 06.12: на телефоне под заголовком и кнопкой сразу кадр или журнал, текст и цены после */
+@media (max-width:999px){
+  .hero{row-gap:0}
+  .hero>.intro,.hero>.cta-box{display:contents}
+  .hero>*,.hero>.intro>*,.hero>.cta-box>*{order:6;margin-top:24px}
+  .hero>.intro>.what{order:0;margin-top:0}
+  .hero>.intro>h1{order:1;margin-top:0}
+  .hero>.cta-box>.cta{order:2;margin-top:20px}
+  .hero>.desk{order:3;margin-top:24px}
+  .hero>.intro>.lead{order:4;margin-top:28px}
+  .hero>.intro>.aud,.hero>.cta-box>.note{order:5;margin-top:12px}
+  /* v4 06.12: цена, оплата и срок сразу под заголовком; строка про игрушки под кнопкой */
+  .hero>.price2{order:1;margin-top:16px}
+  .hero>.cta-box>.igr{order:2;margin-top:12px}
+}
+.igr{font-size:16px;color:var(--ink2);margin-top:12px;max-width:560px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service",
@@ -250,14 +272,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"До какого числа можно промаркировать остатки радиоэлектроники?","acceptedAnswer":{"@type":"Answer","text":"По 28 февраля 2027 года включительно, если товар выпущен или ввезён по 30 апреля 2026 года. Так сказано в постановлении правительства № 1653 от 30.11.2026, Честный знак опубликовал это 2 декабря 2026 года."}},
- {"@type":"Question","name":"Какие товары относятся к радиоэлектронике?","acceptedAnswer":{"@type":"Answer","text":"Лампы, светильники, розетки, фонари и другие товары по списку кодов ТН ВЭД. Пришлите свой список товаров, скажем, что из него маркируется."}},
- {"@type":"Question","name":"Что будет, если не успеть до 28 февраля?","acceptedAnswer":{"@type":"Answer","text":"После 28 февраля 2027 года немаркированный остаток не продать, а промаркировать его позже уже нельзя."}},
- {"@type":"Question","name":"Кто клеит этикетки?","acceptedAnswer":{"@type":"Answer","text":"Вы. Мы готовим файлы под ваш принтер и размер этикетки. Отчёт о нанесении подаём только по тем этикеткам, что уже наклеены."}},
- {"@type":"Question","name":"Нужна моя электронная подпись?","acceptedAnswer":{"@type":"Answer","text":"Да. Документы в Честном знаке подписываются подписью владельца. Подключаемся удалённо к компьютеру, где стоит подпись, и работаем при вас."}},
- {"@type":"Question","name":"Можно продавать старый товар без кодов до 28 февраля?","acceptedAnswer":{"@type":"Answer","text":"В рознице, покупателю, можно до 28 февраля 2027 года включительно. Передать его оптом другой компании без кодов нельзя уже с 1 декабря 2026 года. Оптовикам и дистрибьюторам коды нужны сейчас."}},
- {"@type":"Question","name":"Коды уже заказаны, но лежат в PDF, а 1С их не принимает. Поможете?","acceptedAnswer":{"@type":"Answer","text":"Да. Переводим коды из PDF в файлы для 1С или для ввода в Честном знаке. От 5 000 ₽. Самый большой такой заказ был на 109 834 кода."}},
- {"@type":"Question","name":"Что значит «Отчёт о нанесении обработан с ошибкой»?","acceptedAnswer":{"@type":"Answer","text":"Честный знак не принял отчёт. У нас причиной были дата производства (ошибка 34), нет места деятельности в профиле (ошибка 6010) и карточка, которой ещё нет в каталоге (ошибка 12). Пришлите текст ошибки, посмотрим бесплатно."}}
+ {"@type": "Question", "name": "До какого числа можно промаркировать остатки радиоэлектроники?", "acceptedAnswer": {"@type": "Answer", "text": "По 28 февраля 2027 года включительно, если товар выпущен или ввезён по 30 апреля 2026 года. Так сказано в постановлении правительства № 1653 от 30.11.2026, Честный знак опубликовал это 2 декабря 2026 года."}},
+ {"@type": "Question", "name": "Какие товары относятся к радиоэлектронике? Розетки, удлинители?", "acceptedAnswer": {"@type": "Answer", "text": "Лампы, светильники, фонари, штепсели и розетки (ТН ВЭД 8536 69 900 8) и другие товары из перечня к постановлению № 1954 от 28.11.2025. Кода 8544, провода и шнуры с вилкой, в перечне нет, под него обычно идут удлинители. Но у удлинителя бывает и другой код. Пришлите список товаров с кодами ТН ВЭД, проверим бесплатно, что из него маркируется."}},
+ {"@type": "Question", "name": "Что будет, если не успеть до 28 февраля?", "acceptedAnswer": {"@type": "Answer", "text": "После 28 февраля 2027 года немаркированный остаток не продать, а промаркировать его позже уже нельзя."}},
+ {"@type": "Question", "name": "Коды уже заказаны, но лежат в PDF, а 1С их не принимает. Поможете?", "acceptedAnswer": {"@type": "Answer", "text": "Да, от 5 000 ₽. Пришлите один PDF и скажите, куда грузить коды: в 1С или во ввод Остатки. Сначала покажем, сколько в нём годных кодов и повторов."}},
+ {"@type": "Question", "name": "Как оформляется оплата?", "acceptedAnswer": {"@type": "Answer", "text": "Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек «Мой налог». Большой список можно разбить на этапы: лампы оплатили двумя частями по 10 000 ₽."}}
 ]}
 </script>
 </head>
@@ -273,16 +292,18 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="w hero">
   <div class="intro">
     <p class="what">Честный знак · удалённо, по всей России</p>
-    <h1>Остатки до&nbsp;28&nbsp;февраля <span>Маркировка остатков радиоэлектроники: лампы, светильники, розетки</span></h1>
+    <h1>Остатки до&nbsp;28&nbsp;февраля <span>Маркировка остатков: лампы, светильники, розетки и игрушки</span></h1>
     <p class="lead">Промаркировать остаток можно по 28 февраля 2027 года. Всё в Честном знаке делаем мы, вы клеите только этикетки.</p>
   </div>
   <div class="price2">
     <p><b>10&nbsp;000&nbsp;₽</b>до 50 моделей</p>
     <p><b>20&nbsp;000&nbsp;₽</b>от 51 до 200 моделей</p>
-    <p class="pay">Коды уже заказаны: от 5&nbsp;000&nbsp;₽.</p>
+    <p class="pay">Коды уже заказаны, осталось ввести: <span class="nb">от 5&nbsp;000&nbsp;₽</span>.</p>
+    <p class="pay">Платите после результата: коды в обороте. Наклеенное вводим за один сеанс.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" data-goal="ostatki_tg" href="https://t.me/gonartur?text=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%2C%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ostatki_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F">или на почту</a></div>
+    <div class="cta"><a class="btn btn-act" data-goal="ostatki_tg" href="https://t.me/gonartur?text=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%2C%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ostatki_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
+    <p class="igr"><b>Игрушки</b> — тот же срок и та же цена: остаток на 1 декабря 2025 года можно промаркировать по 28 февраля 2027. <a href="#igrushki">Что именно</a></p>
     <p class="note">Пришлите список товаров: выгрузку из 1С, МойСклада или таблицу. Скажем, что из него маркируется и сколько это стоит.</p>
   </div>
   <figure class="desk" aria-labelledby="desk-h">
@@ -291,30 +312,28 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
       <li><header><b>Светильники, 8 моделей</b><span>29 ноября 2026 · 15 минут</span></header>
         <p><span class="lbl">Было</span>6 600 кодов заказано, ни один не в обороте</p>
         <p><span class="lbl">Стало</span>15 отчётов о нанесении, ввод остатков: <span class="t ok">Документ обработан успешно</span></p></li>
-      <li><header><b>Лампы для проекторов, 146 моделей</b><span>13 и 30 ноября 2026</span></header>
-        <p><span class="lbl">Было</span>2 689 ламп без кодов, штрихкодов в выгрузке нет</p>
+      <li><header><b>Лампы для проекторов, два этапа</b><span>13 и 30 ноября 2026</span></header>
+        <p><span class="lbl">Было</span>коды не заказаны, в выгрузке ни штрихкодов, ни артикулов</p>
         <p><span class="lbl">Стало</span>926 кодов в обороте, потом ещё 1 698 по наклеенным этикеткам</p></li>
       <li><header><b>Игрушки</b><span>4 декабря 2026</span></header>
         <p><span class="lbl">Было</span>отчёт о нанесении отклонён, ошибка 12</p>
         <p><span class="lbl">Стало</span>всё наклеенное в обороте, 397 кодов</p></li>
     </ol>
-    <figcaption>Названия не публикуем. Все работы в <a href="#kejsy">пункте 5</a>.</figcaption>
+    <figcaption>Все работы — в <a href="#kejsy">пункте 5</a>.</figcaption>
   </figure>
 </div>
 
 <section class="w sec" id="sroki" aria-labelledby="h-1">
   <h2 id="h-1"><span class="n">1.</span>Срок продлили: что изменилось 30 ноября</h2>
-  <p class="sub">Правительство продлило срок для остатков радиоэлектроники. Честный знак написал об этом 2 декабря.</p>
-  <table class="tbl">
+    <table class="tbl">
     <thead><tr><th scope="col">Когда</th><th scope="col">Что</th><th scope="col">Источник</th></tr></thead>
     <tbody>
-      <tr><th scope="row">С 1 декабря 2026</th><td>Старый товар без кодов нельзя передать оптом другой компании. Оптовикам и дистрибьюторам коды нужны уже сейчас.</td><td class="src" data-l="Источник"><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/markirovka-ostatkov-radioelektronnoy-produktsii" target="_blank" rel="noopener">markirovka.ru, 02.12.2026</a></td></tr>
+      <tr><th scope="row">С 1 декабря 2026</th><td>Старый товар без кодов нельзя передать другой компании для перепродажи.</td><td class="src" data-l="Источник"><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/markirovka-ostatkov-radioelektronnoy-produktsii" target="_blank" rel="noopener">markirovka.ru, 02.12.2026</a></td></tr>
       <tr><th scope="row">По 28 февраля 2027</th><td>Остаток, выпущенный или ввезённый по 30 апреля 2026 года, можно промаркировать. В рознице старый товар можно продать без кодов до этой же даты включительно.</td><td class="src" data-l="Источник"><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/radioelektronika/markirovka-ostatkov-radioelektronnoy-produktsii" target="_blank" rel="noopener">ППРФ № 1653 от 30.11.2026, markirovka.ru</a></td></tr>
-      <tr><th scope="row">По 28 февраля 2027</th><td>Тот же срок для остатков игрушек, шуб и технических средств реабилитации.</td><td class="src" data-l="Источник"><a href="https://www.moysklad.ru/poleznoe/markirovka-tovarov/markirovka-ostatkov-tovarov/" target="_blank" rel="noopener">moysklad.ru, 16.10.2026</a></td></tr>
+      <tr id="igrushki"><th scope="row">По 28 февраля 2027</th><td><b>Игрушки.</b> Остаток, который на 1 декабря 2025 года лежал непроданным и был произведён или ввезён по 30 ноября 2025 года, можно промаркировать. Без кодов его можно продавать до этой же даты. Делаем то же, что для радиоэлектроники, цена та же: до 50 моделей 10&nbsp;000&nbsp;₽, 51–200 — 20&nbsp;000&nbsp;₽.</td><td class="src" data-l="Источник"><a href="https://www.alta.ru/tamdoc/25ps0819/" target="_blank" rel="noopener">ППРФ № 819 от 31.05.2025 в ред. № 1116 от 31.08.2026, п. 3 «г»</a></td></tr>
     </tbody>
   </table>
-  <p class="warn">В рознице старый товар можно продать без кодов до 28 февраля. Передать его оптом другой компании без кодов нельзя уже с 1 декабря.</p>
-  <p class="sub"><b>Вы оптовик или дистрибьютор?</b> Вам коды нужны сейчас: без них товар не передать магазину. После 28 февраля немаркированный остаток не продать никому, а промаркировать его позже уже нельзя.</p>
+  <p class="sub"><b>Вы оптовик или дистрибьютор?</b> Вам коды нужны сейчас: без них товар не передать магазину. После 28 февраля немаркированный остаток не продать никому, а промаркировать его позже уже нельзя. С первой отгрузкой после маркировки тоже поможем: <a href="#otgruzka">коды в реализации и УПД</a>.</p>
 </section>
 
 <section class="w sec" id="kak" aria-labelledby="h-2">
@@ -326,7 +345,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
       <li><div><b>Файлы для печати этикеток</b><span>Под ваш принтер и размер этикетки. Для ламп печатали этикетки 58×60 на принтере магазина.</span></div></li>
       <li><div><b>Отчёт о нанесении</b><span>Так Честный знак узнаёт, что этикетки наклеены.</span></div></li>
       <li><div><b>Ввод в оборот с типом Остатки</b><span>После него товар с кодом можно продавать.</span></div></li>
-      <li><div><b>Коды в 1С, если нужно</b><span>Делали для 1С:Бухгалтерии: 109 834 кода из PDF.</span></div></li>
+      <li><div><b>Коды в 1С, если нужно</b><span>Делали для 1С:Бухгалтерии из PDF этикеток.</span></div></li>
+      <li id="otgruzka"><div><b>Первая отгрузка после маркировки</b><span>Коды в реализации 1С (УТ&nbsp;11, Бухгалтерия) и УПД с кодами по ЭДО. Поможем: <a href="../kody/">файл кодов для УПД — 5&nbsp;000&nbsp;₽</a>. Если делаете без нас — <a href="../znaniya/kody-markirovki-v-upd/">разбор по шагам</a>.</span></div></li>
     </ol>
     <aside class="you" aria-labelledby="h-you">
       <h3 id="h-you">Что остаётся вам</h3>
@@ -342,7 +362,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <section class="w sec" id="oshibki" aria-labelledby="h-3">
   <h2 id="h-3"><span class="n">3.</span>Отчёт о нанесении и ввод: ошибки, на которых застревают</h2>
-  <p class="sub">Каждая из них стоила кому-то дней. Ниже то, что мы уже проходили сами.</p>
+  <p class="sub">Ниже ошибки, которые мы уже проходили у клиентов.</p>
   <div class="errs">
     <article class="err">
       <h3><span class="t">Отчёт о нанесении обработан с ошибкой</span>, ошибка 34</h3>
@@ -352,10 +372,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
       </div>
     </article>
     <article class="err">
-      <h3>Ошибка 6010 fiasId в отчёте о нанесении</h3>
+      <h3>Ошибка 216: нет места деятельности <span class="small">(в кабинете может прийти как 6010 fiasId)</span></h3>
       <div>
-        <p>В профиле Честного знака нет места, где лежит товар: адреса склада или магазина с кодом ФИАС.</p>
-        <p class="case"><b>Как было у нас.</b> Лампы: добавили место деятельности в профиль, отчёт прошёл.</p>
+        <p>В справочнике Честного знака это 216 <q>Не указан обязательный идентификатор места осуществления деятельности</q>. В профиле нет места, где лежит товар: адреса склада или магазина с кодом ФИАС.</p>
+        <p class="case"><b>Как было у нас.</b> Лампы: отчёт вернулся с 6010 fiasId. Добавили место деятельности в профиль, отчёт прошёл.</p>
       </div>
     </article>
     <article class="err">
@@ -368,7 +388,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <article class="err">
       <h3>Ввод <span class="t">Остатки</span> не принимает файл</h3>
       <div>
-        <p>Для ввода остатков Честный знак берёт файл .xls или .xlsx, коды в нём короткие, без проверочного хвоста.</p>
+        <p>В кабинете коды для ввода загружают файлом .xls или .xlsx по шаблону из окна <q>Загрузка списка кодов</q>: в столбце коды без проверочного хвоста, по одному в строке, до 30&nbsp;000 в файле. Ещё ввод можно подать через API. <a href="https://markirovka.ru/knowledge/tovarnye-gruppy/obschie-voprosy-gis/zagruzka-fayla-so-spiskom-kodov-identifikatsii-v-formate-xls-i-xlsx-v-dokumenty-dlya-vsekh-tovarnykh" target="_blank" rel="noopener">markirovka.ru</a></p>
         <p class="case"><b>Как было у нас.</b> Лампы: файл .xlsx с короткими кодами, ответ <span class="t ok">Документ обработан успешно</span>.</p>
       </div>
     </article>
@@ -385,20 +405,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
         <dt>Больше 200 моделей</dt><dd>считаем по списку</dd>
         <dt>Коды уже заказаны, осталось ввести</dt><dd class="nb">от 5&nbsp;000&nbsp;₽</dd>
       </dl>
-      <p class="example">Например, лампы для проекторов, 146 моделей: <span class="nb">20&nbsp;000&nbsp;₽</span> за всё, от карточек до кодов в обороте.</p>
-      <p class="small">Коды оплачиваете Честному знаку сами, со своего счёта. Этикетки и принтер ваши.</p>
+      <p class="example">Например, лампы для проекторов: 2&nbsp;624 кода в обороте за два этапа, от карточек до ввода, — <span class="nb">20&nbsp;000&nbsp;₽</span> за всё.</p>
+      <p class="small">Коды оплачиваете Честному знаку со своего счёта. Этикетки и принтер ваши.</p>
       <div class="srok">
         <h3>Сколько по времени</h3>
         <p>Коды заказаны и наклеены: обычно один сеанс. 6 600 кодов светильников ввели за 15 минут.</p>
         <p>С нуля: у ламп от первого списка до 926 кодов в обороте прошла неделя, с 6 по 13 ноября. Время уходит на карточки, печать и наклейку.</p>
       </div>
-      <div class="cta"><a class="btn btn-act" data-goal="ostatki_tg" href="https://t.me/gonartur?text=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%2C%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ostatki_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F">или на почту</a></div>
+      <div class="cta"><a class="btn btn-act" data-goal="ostatki_tg" href="https://t.me/gonartur?text=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%2C%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="ostatki_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     </div>
     <aside class="tech" aria-labelledby="h-pdf">
       <h3 id="h-pdf">Коды уже в PDF, а 1С их не видит?</h3>
       <p>Так бывает у 1С-ников и бухгалтеров: коды заказаны, лежат в PDF, а в 1С или в ввод Остатки не попадают.</p>
       <p class="num">от 5&nbsp;000&nbsp;₽</p>
-      <p>Переводим коды из PDF в файлы для 1С или для Честного знака. Самый большой такой заказ был на 109 834 кода из 22 PDF.</p>
+      <p>Переводим коды из PDF в файлы для 1С или для Честного знака.</p>
       <a class="btn" data-goal="ostatki_pdf_tg" href="https://t.me/gonartur?text=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%3A%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D1%8B%2C%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%B2%D0%B2%D0%B5%D1%81%D1%82%D0%B8%2C%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%3A%20" target="_blank" rel="noopener">Написать про коды в PDF</a>
     </aside>
   </div>
@@ -407,7 +427,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 <section class="band" id="kejsy" aria-labelledby="h-5">
   <div class="w">
     <h2 id="h-5"><span class="n">5.</span>Что уже сделали</h2>
-    <p class="sub">С 13 ноября по 4 декабря 2026 года ввели в оборот 9 621 код у трёх магазинов и подготовили 109 834 кода для 1С. Названия не публикуем, цифры из наших записей и ответов Честного знака.</p>
+    <p class="sub">С 13 ноября по 4 декабря 2026 года ввели в оборот 9 621 код у трёх магазинов и у двух клиентов перевели коды из PDF в файлы для 1С. Названия не публикуем, цифры из наших записей и ответов Честного знака.</p>
     <div class="paper">
       <table class="tbl cases">
         <thead><tr><th scope="col">Дата</th><th scope="col">Товар</th><th scope="col">Что сделали</th><th scope="col">Итог</th></tr></thead>
@@ -415,8 +435,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
           <tr><th scope="row">4 декабря</th><td>Игрушки и пазлы</td><td data-l="Что сделали">Повторили отклонённые отчёты о нанесении, ввод Остатки по наклеенным.</td><td data-l="Итог">397 кодов в обороте, 5 документов <span class="t ok">Обработан успешно</span>.</td></tr>
           <tr><th scope="row">30 ноября</th><td>Лампы для проекторов, вторая партия</td><td data-l="Что сделали">Отчёт и ввод только по наклеенным этикеткам, ненаклеенные исключили сканом.</td><td data-l="Итог">Ещё 1 698 кодов в обороте.</td></tr>
           <tr><th scope="row">30 ноября</th><td>Радиоэлектроника, коды в PDF<span class="m">1С</span></td><td data-l="Что сделали">Перевели коды из PDF в файлы для 1С, мимо окна уточнения.</td><td data-l="Итог">Сверили списки: 56 пропавших кодов из 11 558 нашли по строчкам, остальные клиентка ввела в тот же день.</td></tr>
-          <tr><th scope="row">29 ноября</th><td>Светильники, 8 моделей</td><td data-l="Что сделали">Коды магазин заказал сам. Мы сдали 15 отчётов о нанесении и ввод Остатки.</td><td data-l="Итог">6 600 кодов в обороте, сеанс 15 минут.</td></tr>
-          <tr><th scope="row">29 ноября</th><td>Зажимы для 1С-ника интегратора<span class="m">1С:Бухгалтерия</span></td><td data-l="Что сделали">109 834 кода из 22 PDF перевели в файлы для 1С.</td><td data-l="Итог">Пробный ввод 500 кодов в 1С прошёл, файлы на все коды сданы.</td></tr>
+          <tr><th scope="row">29 ноября</th><td>Светильники, 8 моделей</td><td data-l="Что сделали">Коды заказал магазин. Мы сдали 15 отчётов о нанесении и ввод Остатки.</td><td data-l="Итог">6 600 кодов в обороте, сеанс 15 минут.</td></tr>
+          <tr><th scope="row">29 ноября</th><td>Зажимы, остатки радиоэлектроники<span class="m">1С-ник интегратора, 1С:Бухгалтерия</span></td><td data-l="Что сделали">109 834 кода из 22 PDF перевели в файлы для 1С.</td><td data-l="Итог">Пробный ввод 500 кодов в 1С прошёл, файлы на все коды сданы.</td></tr>
           <tr><th scope="row">13 ноября</th><td>Лампы для проекторов, 146 моделей</td><td data-l="Что сделали">15 заказов кодов, этикетки 58×60 на принтере магазина, отчёт о нанесении, ввод Остатки.</td><td data-l="Итог">926 кодов в обороте, <span class="t ok">Документ обработан успешно</span>.</td></tr>
         </tbody>
       </table>
@@ -436,15 +456,6 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
           <span>Ролик 35 секунд, YouTube</span>
         </a>
       </div>
-      <div class="more">
-        <h3>Ещё по Честному знаку</h3>
-        <ul>
-          <li><b>Коды для УПД.</b> Файл CSV с 72 кодами маркировки для передачи покупателю.</li>
-          <li><b>Этикетки.</b> Шаблон 58×40 с составом товара для печати из Честного знака.</li>
-          <li><b>1С и сроки годности.</b> Обработка для шоколадного производства: срок годности сам встаёт в нанесение и ввод в оборот.</li>
-          <li><b>1С:ERP и поставки из ЕАЭС.</b> Выгрузка кодов из Честного знака по накладной.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -453,13 +464,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   <h2 id="h-6"><span class="n">6.</span>Вопросы</h2>
   <div class="faq">
     <details><summary>До какого числа можно промаркировать остатки радиоэлектроники?</summary><p>По 28 февраля 2027 года включительно, если товар выпущен или ввезён по 30 апреля 2026 года. Так сказано в постановлении правительства № 1653 от 30.11.2026, Честный знак опубликовал это 2 декабря 2026 года.</p></details>
-    <details><summary>Какие товары относятся к радиоэлектронике?</summary><p>Лампы, светильники, розетки, фонари и другие товары по списку кодов ТН ВЭД. Пришлите свой список товаров, скажем, что из него маркируется.</p></details>
+    <details><summary>Какие товары относятся к радиоэлектронике? Розетки, удлинители?</summary><p>Лампы, светильники, фонари, штепсели и розетки (ТН ВЭД 8536 69 900 8) и другие товары из перечня к постановлению № 1954 от 28.11.2025. Кода 8544, провода и шнуры с вилкой, в перечне нет, под него обычно идут удлинители. Но у удлинителя бывает и другой код. Пришлите список товаров с кодами ТН ВЭД, проверим бесплатно, что из него маркируется.</p></details>
     <details><summary>Что будет, если не успеть до 28 февраля?</summary><p>После 28 февраля 2027 года немаркированный остаток не продать, а промаркировать его позже уже нельзя.</p></details>
-    <details><summary>Кто клеит этикетки?</summary><p>Вы. Мы готовим файлы под ваш принтер и размер этикетки. Отчёт о нанесении подаём только по тем этикеткам, что уже наклеены.</p></details>
-    <details><summary>Нужна моя электронная подпись?</summary><p>Да. Документы в Честном знаке подписываются подписью владельца. Подключаемся удалённо к компьютеру, где стоит подпись, и работаем при вас.</p></details>
-    <details><summary>Можно продавать старый товар без кодов до 28 февраля?</summary><p>В рознице, покупателю, можно до 28 февраля 2027 года включительно. Передать его оптом другой компании без кодов нельзя уже с 1 декабря 2026 года. Оптовикам и дистрибьюторам коды нужны сейчас.</p></details>
-    <details><summary>Коды уже заказаны, но лежат в PDF, а 1С их не принимает. Поможете?</summary><p>Да. Переводим коды из PDF в файлы для 1С или для ввода в Честном знаке. От 5&nbsp;000&nbsp;₽. Самый большой такой заказ был на 109 834 кода.</p></details>
-    <details><summary>Что значит <q>Отчёт о нанесении обработан с ошибкой</q>?</summary><p>Честный знак не принял отчёт. У нас причиной были дата производства (ошибка 34), нет места деятельности в профиле (ошибка 6010) и карточка, которой ещё нет в каталоге (ошибка 12). Пришлите текст ошибки, посмотрим бесплатно.</p></details>
+    
+    <details><summary>Коды уже заказаны, но лежат в PDF, а 1С их не принимает. Поможете?</summary><p>Да, от 5&nbsp;000&nbsp;₽. Пришлите один PDF и скажите, куда грузить коды: в 1С или во ввод Остатки. Сначала покажем, сколько в нём годных кодов и повторов.</p></details>
+    <details><summary>Как оформляется оплата?</summary><p>Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек «Мой налог». Большой список можно разбить на этапы: лампы оплатили двумя частями по 10&nbsp;000&nbsp;₽.</p></details>
   </div>
 </section>
 
@@ -474,12 +483,125 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <p class="cross"><b>Касса не пробивает марку?</b>Чиним удалённо, причину называем бесплатно, первая касса 5&nbsp;000&nbsp;₽. <a href="../kassa/">Как это проходит</a></p>
   </div>
 </section>
+<!-- znaniya-ssylki --><section class="w" aria-label="Разборы по шагам"><p style="margin:0 0 48px;padding-top:14px;border-top:1px solid #D6D9DD;font-size:16px;line-height:1.5;color:#454A52">Разобрали по шагам: <a href="../znaniya/ostatki-rep-do-28-fevralya/">Остатки радиоэлектроники до 28.02.2027: что успеть</a> · <a href="../znaniya/otchet-o-nanesenii-oshibki/">Ошибки отчёта о нанесении</a> · <a href="../znaniya/nacionalnyj-katalog-kartochka/">Карточка в Национальном каталоге</a> · <a href="../znaniya/peremennaya-harakteristika/">Количество и длина AI30, AI311Y</a> · <a href="../znaniya/">вся база знаний</a></p></section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: светильники, 40 моделей, коды ещё не заказывали"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="ostatki_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8%20%D0%B4%D0%BE%2028%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F" data-goal="ostatki_mail">artur@gad-production.ru</a></span><span><a href="../kassa/">Касса не пробивает марку</a></span><span><a href="https://gad-production.ru/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 (function(){
   var K='gad_ck', v=null;

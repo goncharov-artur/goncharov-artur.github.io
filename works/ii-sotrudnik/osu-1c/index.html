@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Маркировка и партионный учёт молочной продукции в 1С — g.a.d.</title>
-<meta name="description" content="Партионный учёт молочной продукции в Честном знаке с 01.03.2027: что меняется в УПД и что подготовить в 1С. Уже делали маркировку молочки в 1С: Клеверенс и 1С:Фреш, 1С:ERP с партиями машины из ЕАЭС. От 15 000 ₽.">
+<meta name="description" content="Партии молочки в Честном знаке: больше 40 суток — с 01.11.2026, до 40 суток — с 01.03.2027. Что меняется в УПД и что подготовить в 1С, в том числе в УТ 11. Уже делали маркировку молочки в 1С:ERP и 1С:Фреш. От 15 000 ₽.">
 <link rel="canonical" href="https://gad-production.ru/osu-1c/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Партионный учёт молочной продукции в 1С — от 15 000 ₽">
-<meta property="og:description" content="С 01.03.2027 молочку до 40 суток учитывают по партиям. Уже делали маркировку молочки в 1С. Оплата после проверки на настоящей поставке.">
+<meta property="og:description" content="Партии в УПД: молочка больше 40 суток — с 01.11.2026, до 40 суток — с 01.03.2027. Уже делали маркировку молочки в 1С. Платите после результата на настоящей поставке.">
 <meta property="og:url" content="https://gad-production.ru/osu-1c/">
 <meta property="og:image" content="https://gad-production.ru/osu-1c/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -16,20 +16,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cz.css">
+<style>/* v4 06.12: сроки и условия — правая колонка на компьютере; на телефоне условия сразу под заголовком, потом кнопка и сроки */@media (max-width:999px){.col2{display:contents}.col2>.terms{order:1;margin-top:16px;grid-template-columns:76px 1fr}.col2>.terms dt,.col2>.terms dd{padding:8px 0}.col2>.desk{order:3;margin-top:24px}}@media (min-width:1000px){.hero>.col2{grid-area:1/2/6/3}.col2>.terms{margin-top:24px}.hero>.trust{grid-area:3/1}}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Маркировка и партионный учёт молочной продукции в 1С","serviceType":"Доработка 1С под маркировку молочной продукции","areaServed":"RU","url":"https://gad-production.ru/osu-1c/",
 "provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d.","email":"artur@gad-production.ru","url":"https://gad-production.ru/"},
-"description":"Коды, партии и количество молочной продукции из Честного знака — в документы вашей 1С, ВСД и сроки в строках. Оплата после проверки на настоящей поставке.",
+"description":"Коды, партии и количество молочной продукции из Честного знака — в документы вашей 1С, ВСД и сроки в строках. Оплата после результата на настоящей поставке.",
 "offers":{"@type":"Offer","priceCurrency":"RUB","price":"15000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":15000}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Когда начинать готовить 1С?","acceptedAnswer":{"@type":"Answer","text":"Сейчас. Партионный учёт молочки до 40 суток — с 01.03.2027. Саму обработку мы делали и за один день, но проверить её можно только на настоящей поставке, а она приходит не каждый день."}},
-{"@type":"Question","name":"Что такое номер партии?","acceptedAnswer":{"@type":"Answer","text":"Номер, в котором может быть дата выпуска, смена и место производства. У молочки из Беларуси партии пришли в документе отгрузки от завода: в одной машине — 5 партий."}},
-{"@type":"Question","name":"Вы работаете с Клеверенсом?","acceptedAnswer":{"@type":"Answer","text":"Да. У одного клиента молочка идёт через терминалы Клеверенс в 1С:Фреш: склад перевели на версию для маркировки, ВСД и сроки годности теперь встают в документ сами."}},
-{"@type":"Question","name":"1С обновится сама. Зачем вы?","acceptedAnswer":{"@type":"Answer","text":"Типовая 1С получит обновления под новые правила, их ставит ваш 1С-ник. Мы нужны, когда того, что нужно для документа, в 1С нет: оно в Честном знаке, у поставщика или в карточках, которые никто не заполнил."}},
-{"@type":"Question","name":"Какая 1С нужна?","acceptedAnswer":{"@type":"Answer","text":"Маркировку молочки делали в 1С:ERP и в Бухгалтерии 3.0 в облаке 1С:Фреш. УТ, УНФ и Розницу смотрим по снимку окна «Справка → О программе»."}},
-{"@type":"Question","name":"Как платить?","acceptedAnswer":{"@type":"Answer","text":"После проверки на настоящей поставке. Я самозанятый: ООО и ИП платят по счёту, по запросу договор и акт, на каждую оплату чек «Мой налог»."}}
+ {"@type": "Question", "name": "Когда начинать готовить 1С?", "acceptedAnswer": {"@type": "Answer", "text": "Сейчас. Саму обработку мы делали и за один день, но проверить её можно только на настоящей поставке, а она приходит не каждый день."}},
+ {"@type": "Question", "name": "Что такое номер партии?", "acceptedAnswer": {"@type": "Answer", "text": "В номере до 12 знаков: латиница, цифры и знаки / . , -. У молочки из Беларуси партии пришли в документе отгрузки от завода: в одной машине — 5 партий."}},
+ {"@type": "Question", "name": "Вы работаете с Клеверенсом?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у молочного производства из случая выше склад работает на Клеверенсе. Для разбора пришлите версию программы склада, версию 1С и снимок документа, где не встаёт ВСД."}},
+ {"@type": "Question", "name": "1С же обновят под новые правила. Зачем вы?", "acceptedAnswer": {"@type": "Answer", "text": "Типовая 1С получит обновления под новые правила, их ставит ваш 1С-ник. Мы нужны, когда того, что нужно для документа, в 1С нет: оно в Честном знаке, у поставщика или в карточках, которые никто не заполнил."}},
+ {"@type": "Question", "name": "Какая 1С нужна?", "acceptedAnswer": {"@type": "Answer", "text": "Маркировку молочки делали в 1С:ERP и в Бухгалтерии 3.0 в облаке 1С:Фреш. УНФ, Розницу и другие смотрим по снимку окна «Справка → О программе»."}}
 ]}
 </script>
 </head>
@@ -46,93 +46,86 @@
   <div class="intro">
     <p class="what">Маркировка молочной продукции в 1С</p>
     <h1>Партионный учёт молочной продукции в 1С</h1>
-    <p class="lead">С 1 марта 2027 года молочку до 40 суток учитывают в Честном знаке по партиям: в УПД — GTIN, количество и номер партии. 1С должна ставить партию в документ сама.</p>
-    <p class="aud">Уже делали маркировку молочки в 1С, два случая: склад с терминалами Клеверенс и 1С:Фреш у молочного производства, 1С:ERP с кодами и партиями машины из Беларуси у трейдера.</p>
+    <p class="lead">В УПД на молочку теперь пишут GTIN, количество и номер партии. Нужно, чтобы 1С брала партию из приёмки и ставила её в отгрузку без ручного ввода.</p>
+    <p class="aud">Что уже делали: у трейдера коды, партии и вес машин из Честного знака видны в 1С:ERP списком и в Excel, у молочного производства ВСД и сроки с терминала встают в строки 1С. Партию из приёмки в отгрузку 1С ещё никому не ставили. У вас это будет впервые, поэтому проверяем на настоящей поставке.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" data-goal="osu_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%9A%D0%B0%D0%BA%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%BF%D1%80%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D1%82%D0%B5%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="osu_mail" href="mailto:artur@gad-production.ru?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1">или на почту</a></div>
+    <div class="cta"><a class="btn btn-act" data-goal="osu_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%9A%D0%B0%D0%BA%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%BF%D1%80%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D1%82%D0%B5%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="osu_mail" href="mailto:artur@gad-production.ru?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     <p class="note">Напишите, какая у вас 1С и как сейчас принимаете молочку. Посмотрим бесплатно и назовём цену до работы.</p>
   </div>
-  <figure class="desk" id="sroki" aria-labelledby="srok-h">
+  <div class="col2">
+  <figure class="desk bez-stola" id="sroki" aria-labelledby="srok-h">
     <div class="paper">
-      <header><b id="srok-h">2027: какой учёт и для каких товаров</b><span>на 10.11.2026</span></header>
+      <header><b id="srok-h">Номер партии молочки: с какого дня</b><span>на 06.12.2026</span></header>
       <table class="srok">
-        <thead><tr><th scope="col">С какого дня</th><th scope="col">Товары</th><th scope="col">Учёт</th></tr></thead>
+        <thead><tr><th scope="col">С какого дня</th><th scope="col">Молочная продукция</th><th scope="col">Статус</th></tr></thead>
         <tbody>
-          <tr><td>01.02.2027</td><td>Бритвы и лезвия</td><td>объёмно-сортовой</td></tr>
-          <tr class="my"><td>01.03.2027</td><td>Молочная продукция со сроком годности до 40 суток, десерты на молочной основе</td><td>партионный</td></tr>
-          <tr><td>01.06.2027</td><td>Растворимые напитки</td><td>объёмно-сортовой</td></tr>
-          <tr><td>01.06.2027</td><td>Мясные изделия</td><td>партионный</td></tr>
-          <tr class="my"><td>01.07.2027</td><td>Сладости и кондитерские изделия</td><td>партионный</td></tr>
-          <tr><td>01.10.2027</td><td>Хозяйственные и санитарно-гигиенические изделия, туалетные принадлежности</td><td>объёмно-сортовой</td></tr>
-          <tr><td>01.11.2027</td><td>Бакалея: мука, крупы, рис, бобовые, смеси</td><td>объёмно-сортовой</td></tr>
+          <tr class="my"><td>01.11.2026</td><td>Срок годности больше 40 суток</td><td>уже действует</td></tr>
+          <tr class="my"><td>01.03.2027</td><td>Срок годности до 40 суток включительно</td><td>готовиться сейчас</td></tr>
         </tbody>
       </table>
-      <p class="foot">Источник: <a href="https://sber.pro/publication/novie-pravila-markirovki-tovarov-v-2027-godu" target="_blank" rel="noopener">СберПро, «Новые правила маркировки товаров в 2027 году»</a>, 10.11.2026. Серым отмечены группы, по которым у нас уже есть сделанные работы.</p>
+      <p class="foot">Партия нужна в отчёте о нанесении, в УПД при каждой отгрузке и при выводе из оборота не через розницу. На кассе в рознице ничего не меняется. Источник: <a href="https://www.alta.ru/tamdoc/20ps2099/" target="_blank" rel="noopener">ППРФ №&nbsp;2099</a> в ред. №&nbsp;745 от 15.06.2026, п.&nbsp;58 «е»; <a href="https://docs.crpt.ru/gismt/%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%83%D1%87%D1%91%D1%82/" target="_blank" rel="noopener">«Партионный учёт» на docs.crpt.ru</a>.</p>
     </div>
   </figure>
   <dl class="terms">
-    <dt>Цена</dt><dd><b class="nb">от 15&nbsp;000&nbsp;₽</b> — маркировка и партии молочки в вашей 1С. Точную называем до работы, потом не меняем.</dd>
-    <dt>Оплата</dt><dd>После проверки на настоящей поставке. Не заработало — не платите.</dd>
-    <dt>Когда</dt><dd>До 1 марта 2027 года, пока есть время проверить на настоящей поставке.</dd>
+    <dt>Что</dt><dd>Коды, партии и вес из Честного знака — в 1С, ВСД и сроки — в строки.</dd>
+    <dt>Цена</dt><dd><b class="nb">от 15&nbsp;000&nbsp;₽</b>, точную — до работы.</dd>
+    <dt>Оплата</dt><dd>После результата на настоящей поставке. Не получилось — не платите.</dd>
+    <dt>Когда</dt><dd>Партии в УПД: больше 40 суток — уже с 01.11.2026, до 40 — с&nbsp;01.03.2027.</dd>
   </dl>
-  <p class="trust"><b>Артур Гончаров, g.a.d.</b><span>Самозанятый: договор и акт по запросу, на каждую оплату чек «Мой налог».</span></p>
+  </div>
+  <p class="trust"><b>Артур Гончаров, g.a.d.</b><span>Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек «Мой налог».</span></p>
 </div>
 
 <section class="w sec" id="chto" aria-labelledby="h-1">
-  <h2 id="h-1"><span class="n">1.</span>Что такое партионный учёт и чем он отличается</h2>
-  <div class="two">
-    <dl class="vid">
-      <dt>Поэкземплярный</dt><dd>В документах указывают код каждой единицы товара. Движение каждой упаковки видно по её коду.</dd>
-      <dt>Объёмно-сортовой (ОСУ)</dt><dd>В УПД при приёмке и отгрузке указывают GTIN товара и количество. Коды каждой единицы не перечисляют.</dd>
-      <dt>Партионный</dt><dd>К GTIN и количеству добавляют номер партии. В номере может быть дата выпуска, смена и место производства. Так с 01.03.2027 учитывают молочку до 40 суток.</dd>
-    </dl>
-    <div class="txt">
-      <p style="margin-top:14px">Для молочки с 01.03.2027 есть ещё одно правило: её нельзя продавать, если ветеринарный сопроводительный документ (ВСД) аннулирован.</p>
-      <p>Партионный учёт в 2027 году ждёт и мясо (с 01.06), и сладости (с 01.07). Объёмно-сортовой — бритвы (с 01.02), растворимые напитки (с 01.06), хозяйственные товары (с 01.10) и часть бакалеи (с 01.11).</p>
-      <p class="small">Определения и даты — по статье СберПро от 10.11.2026.</p>
-    </div>
+  <h2 id="h-1"><span class="n">1.</span>Что такое партионный учёт</h2>
+  <div class="txt">
+      <p>Партия — молочка одного кода товара с одной датой производства. Номер партии ставит тот, кто наносит коды, в отчёте о нанесении, дальше его пишет в УПД каждый, кто отгружает. При объёмно-сортовом учёте (ОСУ) в УПД было только GTIN и количество.</p>
+      <p class="small">По <a href="https://www.alta.ru/tamdoc/20ps2099/" target="_blank" rel="noopener">ППРФ №&nbsp;2099</a> в ред. №&nbsp;745 от 15.06.2026 и инструкции <a href="https://docs.crpt.ru/gismt/%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%83%D1%87%D1%91%D1%82/" target="_blank" rel="noopener">«Партионный учёт» на docs.crpt.ru</a>.</p>
   </div>
 </section>
 
 <section class="w sec" id="1s" aria-labelledby="h-2">
   <h2 id="h-2"><span class="n">2.</span>Что это значит для вашей 1С</h2>
   <div class="txt">
-    <p>В УПД при приёмке и отгрузке должны стоять GTIN, количество и номер партии. Значит, 1С должна знать партию каждого прихода и передавать её дальше. У наших клиентов с молочкой это ломалось в двух местах:</p>
+    <p>1С должна знать партию каждого прихода и ставить её в УПД при отгрузке. У наших клиентов с молочкой это ломалось в двух местах:</p>
     <ul>
-      <li><b>Партии и вес лежат в Честном знаке, а не в 1С.</b> Трейдер молочки из Беларуси: <q>Мы трейдеры и указываем партии вес и упаковки от входящего документа</q>. А сами партии были видны только в кабинете Честного знака.</li>
+      <li><b>Партии и вес лежат в Честном знаке, а не в 1С.</b> Трейдер молочки из Беларуси написал: <q>Мы трейдеры и указываем партии вес и упаковки от входящего документа</q>. А партии и вес были видны только в кабинете Честного знака.</li>
       <li><b>Программа склада не узнаёт молочку.</b> Молочка «до 40 суток включительно» на складе с терминалами: ВСД и сроки годности не вставали в документ 1С, их вставляли руками.</li>
     </ul>
-    <p>Типовая 1С получит обновления под новые правила, их ставит ваш 1С-ник. Мы нужны, когда того, что нужно для документа, в 1С нет: оно в Честном знаке, у поставщика или в карточках, которые никто не заполнил.</p>
+  </div>
+  <div class="txt" id="ut11">
+    <h3 style="margin-top:32px">У вас УТ&nbsp;11?</h3>
+    <p>В УТ&nbsp;11.5 партии молочки есть штатно. В рабочем месте «Маркировка (Честный знак)» есть список «Номера партий», его можно загрузить из Честного знака. При отгрузке партию ставят в «Подборе и проверке продукции», при приёмке — в «Проверке поступившей продукции». В ERP&nbsp;2.5 и КА&nbsp;2.5 так же. Источник: <a href="https://buh.ru/articles/partionnyy-uchet-markiruemoy-molochnoy-produktsii-v-1s.html" target="_blank" rel="noopener">buh.ru, 05.11.2026</a>.</p>
+    <p>Мы нужны, когда штатного не хватает: в УПД поставщика партии нет или она не та, что в Честном знаке; ВСД не гасится или не встаёт в строку. Делаем внешней обработкой: типовая УТ не меняется, обновления и обмен с Бухгалтерией идут как раньше.</p>
   </div>
 </section>
 
 <section class="w sec" id="delali" aria-labelledby="h-3">
   <h2 id="h-3"><span class="n">3.</span>Уже делали маркировку молочки в 1С</h2>
-  <p class="sub">Два случая, две разные 1С. Обе работы разовые, оплата после проверки. Клиентов не называем.</p>
+  <p class="sub">Два случая, две разные 1С. Клиентов не называем.</p>
   <article class="case" aria-labelledby="c1-h">
     <div class="pasp"><span class="no">03.12.2026</span>
-      <dl><dt>Где</dt><dd>Трейдер, молочка из Беларуси</dd><dt>1С</dt><dd>1С:ERP, платформа 8.3.27</dd><dt>Оплата</dt><dd><b>15&nbsp;000&nbsp;₽</b> за выгрузку и приёмку, первые 10&nbsp;000 — после первой машины</dd></dl>
+      <dl><dt>Где</dt><dd>Трейдер, молочка из Беларуси</dd><dt>1С</dt><dd>1С:ERP, платформа 8.3.27</dd><dt>Оплата</dt><dd><b>10&nbsp;000&nbsp;₽</b> за выгрузку, после первой машины. Приёмка с ВСД — ещё 5&nbsp;000&nbsp;₽, в работе</dd></dl>
     </div>
     <div>
-      <h3 id="c1-h">«В Честном знаке очень нуторно принимать»</h3>
-      <div class="row"><span>Было</span><div><p>До 11 машин в неделю. Белорусский завод сам маркирует молочку и отправляет в Честный знак документ отгрузки. Коды, партии и вес каждой машины видны только в кабинете Честного знака, а учёт — в 1С.</p></div></div>
+      <h3 id="c1-h">Партии и вес машин видны только в Честном знаке</h3>
+      <div class="row"><span>Было</span><div><p>До 11 машин в неделю. Белорусский завод сам маркирует молочку и отправляет в Честный знак документ отгрузки. Коды, партии и вес каждой машины видны только в кабинете Честного знака, а учёт — в 1С. Клиент написал: <q>В Честном знаке очень нуторно принимать</q>.</p></div></div>
       <div class="row"><span>Сделали</span><div><p>Обработку для 1С:ERP. Она входит в Честный знак по подписи сотрудника с доверенностью и по каждой поставке показывает два списка:</p>
         <ul style="margin:8px 0 0 22px"><li>развёрнуто: код, GTIN, партия, вес;</li><li>свёрнуто: партия, вес, количество упаковок.</li></ul>
-        <p>Поставку можно выбрать по номеру накладной: все документы Честного знака по ней встают одним списком. Вес фасовки берётся из карточки товара в Честном знаке. Всё сохраняется в Excel.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>Первая настоящая машина — на первом же сеансе: 800 кодов, 5 партий. По одной накладной — 42 документа и 1&nbsp;000 кодов одним списком. Вторую часть, приёмку в Честном знаке с ВСД из Меркурия, клиент уже согласовал.</p></div></div>
+        <p>Поставку можно выбрать по номеру накладной: все документы Честного знака по ней встают одним списком. Вес фасовки берётся из карточки товара в Честном знаке. Списки видны на экране 1С и сохраняются в Excel, документов в 1С обработка не создаёт.</p></div></div>
+      <div class="row itog"><span>Итог</span><div><p>Задача пришла в 11:40, в 15:45 того же дня на экране была первая настоящая машина: 800 кодов, 5 партий. По одной накладной — 42 документа и 1&nbsp;000 кодов одним списком.</p><p>Вторая часть в работе: обработка заполнит типовой документ ERP «Приёмка товаров ИС МП» кодами и ВСД из Меркурия, подпись и отправка — штатно из ERP.</p></div></div>
     </div>
   </article>
   <article class="case" aria-labelledby="c2-h">
     <div class="pasp"><span class="no">24.11.2026</span>
-      <dl><dt>Где</dt><dd>Молочное производство, молочка до 40 суток, склад с терминалами Клеверенс</dd><dt>1С</dt><dd>Бухгалтерия&nbsp;3.0 в облаке 1С:Фреш</dd><dt>Оплата</dt><dd>по акту, после проверки</dd></dl>
+      <dl><dt>Где</dt><dd>Молочное производство, молочка до 40 суток, склад с терминалами Клеверенс</dd><dt>1С</dt><dd>Бухгалтерия&nbsp;3.0 в облаке 1С:Фреш</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> по акту, после проверки</dd></dl>
     </div>
     <div>
-      <h3 id="c2-h">«Склад перестал узнавать молоко»</h3>
+      <h3 id="c2-h">ВСД и сроки с терминала перестали вставать в 1С</h3>
       <div class="row"><span>Было</span><div><p>Терминал сканирует коды, документ ложится в 1С, а ВСД и сроков годности в строках нет — их вставляли руками. 1С новее той, на которой проверяли программу склада, и вид «Молочная продукция (до 40 суток включительно)» программа не узнаёт.</p></div></div>
-      <div class="row"><span>Сделали</span><div><p>Перевели склад на версию Клеверенса для маркировки: терминал → база → 1С, пробный ввод в оборот лёг в 1С. Потом сделали свою подборку ВСД и срока годности: молочку она узнаёт по сопоставлению товаров с Меркурием, ВСД и срок ставит сама. Конфигурацию 1С не трогали.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>Пробный документ с терминала на 37 строк: ВСД и сроки встали сами. Проба на новой базе — клиентка: <q>Подтянулись</q>. Акт подписан, счёт оплачен. Партию она пока не ведёт: для молочки до 40 суток она обязательна с 01.03.2027.</p></div></div>
-      <p class="more"><a href="../1c-chestnyj-znak/#s3">Этот случай среди других обработок 1С</a></p>
+      <div class="row"><span>Сделали</span><div><p>Перевели склад на версию Клеверенса для маркировки: терминал → база → 1С, пробный ввод в оборот лёг в 1С. Потом сделали свою подборку ВСД и срока годности: молочку она узнаёт по сопоставлению товаров с Меркурием и ставит ВСД и срок в строку. Конфигурацию 1С не трогали.</p></div></div>
+      <div class="row itog"><span>Итог</span><div><p>Пробный документ с терминала на 37 строк: ВСД и сроки встали без ручного ввода. На новой базе клиентка написала: <q>Подтянулись</q>. Акт подписан, счёт оплачен.</p></div></div>
     </div>
   </article>
 </section>
@@ -142,48 +135,159 @@
   <table class="tbl">
     <thead><tr><th scope="col">Задача</th><th scope="col">Цена</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Маркировка и партии молочки в вашей 1С<span class="m">разбираем, как у вас идёт молочка: приёмка, ВСД, коды; коды, партии и количество из Честного знака — в документы 1С; проверка вместе на настоящей поставке</span></th><td class="p">от 15&nbsp;000&nbsp;₽</td></tr>
+      <tr><th scope="row">Партии молочки в вашей 1С<span class="m">разбираем, как у вас идёт молочка: приёмка, ВСД, коды; коды, партии и вес из Честного знака — в документы 1С; проверка вместе на настоящей поставке</span></th><td class="p">от 15&nbsp;000&nbsp;₽</td></tr>
     </tbody>
   </table>
-  <p class="sub">Посмотреть задачу и назвать цену — бесплатно. Названная цена потом не меняется. Если по ходу всплывёт что-то сверх, скажем до того, как делать. Для другого товара из таблицы сроков цену назовём после разбора, тоже до работы.</p>
+  <p class="sub">Почему не 5&nbsp;000–12&nbsp;000&nbsp;₽, как <a href="../1c-chestnyj-znak/#cena">обычная обработка</a>: здесь две части — коды и партии из Честного знака и приёмка с ВСД из Меркурия. У трейдера первая часть за 10&nbsp;000&nbsp;₽ оплачена, вторая, приёмка с ВСД за 5&nbsp;000&nbsp;₽, в работе. Производству за 12&nbsp;000&nbsp;₽ ставили только ВСД и сроки в строки, без партий. Посмотреть задачу и назвать цену — бесплатно, названная цена потом не меняется.</p>
 </section>
 
 <section class="w sec" id="kak" aria-labelledby="h-5">
   <h2 id="h-5"><span class="n">5.</span>Как проходит</h2>
   <ol class="plan">
     <li><div><b>Присылаете, как у вас сейчас</b><span>Какая 1С («Справка → О программе»), как принимаете молочку: кабинет Честного знака, Меркурий, терминалы. Если есть ошибка — её текст.</span></div></li>
-    <li><div><b>Называем цену и срок</b><span>До работы. Посмотреть — бесплатно.</span></div></li>
+    <li><div><b>Называем цену и срок</b><span>До работы.</span></div></li>
     <li><div><b>Делаем и пробуем</b><span>На копии базы или на одном пробном документе, без отправки в Честный знак.</span></div></li>
-    <li><div><b>Проверяем вместе на настоящей поставке</b><span>На сеансе AnyDesk или RuDesktop: вы видите каждый шаг и подписываете своей ЭЦП.</span></div></li>
-    <li><div><b>Платите после проверки</b><span>Не заработало — не платите.</span></div></li>
+    <li><div><b>Проверяем вместе на настоящей поставке</b><span>На сеансе AnyDesk или RuDesktop: вы видите каждый шаг и подписываете своей ЭЦП. Платите после результата.</span></div></li>
   </ol>
 </section>
 
 <section class="w sec" id="voprosy" aria-labelledby="h-6">
   <h2 id="h-6"><span class="n">6.</span>Вопросы</h2>
   <div class="faq">
-    <details><summary>Когда начинать готовить 1С?</summary><p>Сейчас. Партионный учёт молочки до 40 суток — с 01.03.2027. Саму обработку мы делали и за один день, но проверить её можно только на настоящей поставке, а она приходит не каждый день.</p></details>
-    <details><summary>Что такое номер партии?</summary><p>Номер, в котором может быть дата выпуска, смена и место производства. У молочки из Беларуси партии пришли в документе отгрузки от завода: в одной машине — 5 партий.</p></details>
-    <details><summary>Вы работаете с Клеверенсом?</summary><p>Да. У одного клиента молочка идёт через терминалы Клеверенс в 1С:Фреш: склад перевели на версию для маркировки, ВСД и сроки годности теперь встают в документ сами.</p></details>
-    <details><summary>1С обновится сама. Зачем вы?</summary><p>Типовая 1С получит обновления под новые правила, их ставит ваш 1С-ник. Мы нужны, когда того, что нужно для документа, в 1С нет: оно в Честном знаке, у поставщика или в карточках, которые никто не заполнил.</p></details>
-    <details><summary>Какая 1С нужна?</summary><p>Маркировку молочки делали в 1С:ERP и в Бухгалтерии 3.0 в облаке 1С:Фреш. УТ, УНФ и Розницу смотрим по снимку окна «Справка → О программе».</p></details>
-    <details><summary>Как платить?</summary><p>После проверки на настоящей поставке. Я самозанятый: ООО и ИП платят по счёту, по запросу договор и акт, на каждую оплату чек «Мой налог».</p></details>
+    <details><summary>Когда начинать готовить 1С?</summary><p>Сейчас. Саму обработку мы делали и за один день, но проверить её можно только на настоящей поставке, а она приходит не каждый день.</p></details>
+    <details><summary>Что такое номер партии?</summary><p>В номере до 12 знаков: латиница, цифры и знаки / . , -. У молочки из Беларуси партии пришли в документе отгрузки от завода: в одной машине — 5 партий.</p></details>
+    <details><summary>Вы работаете с Клеверенсом?</summary><p>Да, у молочного производства из случая выше склад работает на Клеверенсе. Для разбора пришлите версию программы склада, версию 1С и снимок документа, где не встаёт ВСД.</p></details>
+    <details><summary>1С же обновят под новые правила. Зачем вы?</summary><p>Типовая 1С получит обновления под новые правила, их ставит ваш 1С-ник. Мы нужны, когда того, что нужно для документа, в 1С нет: оно в Честном знаке, у поставщика или в карточках, которые никто не заполнил.</p></details>
+    <details><summary>Какая 1С нужна?</summary><p>Маркировку молочки делали в 1С:ERP и в Бухгалтерии 3.0 в облаке 1С:Фреш. УНФ, Розницу и другие смотрим по снимку окна «Справка → О программе».</p></details>
   </div>
 </section>
 
 <section class="w sec" id="napisat" aria-labelledby="h-7">
   <h2 id="h-7"><span class="n">7.</span>Написать</h2>
   <div class="final">
-    <p>Напишите, какая у вас 1С и как сейчас принимаете молочку. Отвечаю сам — Артур Гончаров.</p>
+    <p>Напишите, какая у вас 1С и как сейчас принимаете молочку. Отвечает Артур Гончаров.</p>
     <div class="cta"><a class="btn btn-act" data-goal="osu_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%9A%D0%B0%D0%BA%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%BF%D1%80%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D1%82%D0%B5%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="osu_mail" href="mailto:artur@gad-production.ru?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%83%D1%87%D1%91%D1%82%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20%D0%B2%201%D0%A1">artur@gad-production.ru</a></div>
     <p class="see">Другие обработки 1С под Честный знак — <a href="../1c-chestnyj-znak/">пять случаев</a>. Ювелирам — <a href="../dmdk-1c/">ГИИС ДМДК и 1С</a>.</p>
   </div>
 </section>
+<!-- znaniya-ssylki --><section class="w" aria-label="Разборы по шагам"><p style="margin:0 0 48px;padding-top:14px;border-top:1px solid #D6D9DD;font-size:16px;line-height:1.5;color:#454A52">Разобрали по шагам: <a href="../znaniya/kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../znaniya/otchet-o-nanesenii-oshibki/">Ошибки отчёта о нанесении</a> · <a href="../znaniya/moloko-partii-vsd/">Партии молочки и ошибка 211</a> · <a href="../znaniya/">вся база знаний</a></p></section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: молочка, 1С:УТ 11, в УПД поставщика нет партии"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>1С и Честный знак: <a href="../1c-chestnyj-znak/">все обработки</a> · <a href="../dmdk-1c/">ГИИС ДМДК</a></span><span><a href="../">ИИ-менеджер для оптовиков на 1С</a></span><span>Яндекс Метрика — только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script src="../cz.js"></script>
 <script src="../metka.js"></script>
 </body>

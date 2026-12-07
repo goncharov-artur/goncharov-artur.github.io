@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Автоматизация 1С: работу ваших людей делает программа | g.a.d.</title>
-<meta name="description" content="Заказы и счета из почты, сверки с WB, коды Честного знака и партии, обмен сайта с 1С. Что делал человек, теперь делает программа в вашей 1С. Проекты от 5 000 ₽. Разбор вашей 1С на копии базы бесплатно.">
+<title>Доработка 1С под вашу задачу: обработки, обмен с сайтом | g.a.d.</title>
+<meta name="description" content="Доработка 1С и обработки на заказ для Бухгалтерии, УТ, УНФ, ERP и Розницы: сверки с WB, коды Честного знака, обмен 1С с сайтом на InSales и Shop-Script. От 5 000 ₽, цену называем до работы.">
 <link rel="canonical" href="https://gad-production.ru/1c-avtomatizaciya/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gad-production.ru/1c-avtomatizaciya/">
-<meta property="og:title" content="Работа ваших людей в 1С — без людей">
-<meta property="og:description" content="Заказы из почты, сверки, коды и партии, обмен с сайтом делает программа в вашей 1С. Разбор на копии базы бесплатно, проекты от 5 000 ₽.">
+<meta property="og:title" content="Доработка 1С под вашу задачу — от 5 000 ₽">
+<meta property="og:description" content="Обработки 1С на заказ для БП, УТ, УНФ, ERP: сверки, коды и партии, обмен с сайтом. От 5 000 ₽, платите после результата.">
 <meta property="og:image" content="https://gad-production.ru/1c-avtomatizaciya/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
@@ -54,9 +54,9 @@ html,body{overflow-x:clip}
 .top nav{display:flex;gap:26px;margin-left:auto;font-size:16px}
 .top nav a{color:var(--ink2);text-decoration:none;padding:10px 0}
 .top nav a:hover{color:var(--ink);text-decoration:underline}
-.top .rol{margin-left:auto;color:var(--ink2);font-size:16px;padding:10px 0}
-@media (min-width:1000px){.top .rol{display:none}}
-@media (max-width:999px){.top nav{display:none}}
+.top .btn{min-height:44px;font-size:16px;padding:0 16px;white-space:nowrap}
+@media (max-width:1179px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:389px){.top .w{gap:12px}.brand{gap:8px}.brand span{padding-left:8px;font-size:14px}.top .btn{padding:0 12px}}
 
 /* кнопки: одна жёлтая на экран */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r-btn);font:600 18px/1.2 var(--f);text-decoration:none;color:var(--ink);border:1px solid var(--rule2);background:#fff;text-align:center}
@@ -65,13 +65,14 @@ html,body{overflow-x:clip}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
+.cta .alt.bez-tg{font-size:16px;font-weight:400;padding:2px 0}
 .note{font-size:16px;color:var(--meta);margin-top:12px;max-width:560px}
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
 /* первый экран */
 .hero{display:grid;row-gap:24px;padding-top:24px;padding-bottom:64px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:10px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:650;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:600;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--ink2);margin-top:10px;text-wrap:pretty}
 .lead{font-size:20px;line-height:1.5;margin-top:18px}
 .price2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -104,7 +105,7 @@ h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spa
 /* разделы */
 .sec{padding-top:24px;padding-bottom:56px}
 @media (min-width:1000px){.sec{padding-bottom:80px}}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.35;font-weight:650}
 .sub{color:var(--ink2);max-width:780px;margin-top:16px}
@@ -267,80 +268,103 @@ ol.plan span{display:block;color:var(--ink2);margin-top:4px}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 96px;font-size:14px;color:var(--meta)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v2 06.12: на телефоне под заголовком и кнопкой сразу кадр или журнал, текст и цены после */
+@media (max-width:999px){
+  .hero{row-gap:0}
+  .hero>.intro,.hero>.cta-box{display:contents}
+  .hero>*,.hero>.intro>*,.hero>.cta-box>*{order:6;margin-top:24px}
+  .hero>.intro>.what{order:0;margin-top:0}
+  .hero>.intro>h1{order:1;margin-top:0}
+  .hero>.cta-box>.cta{order:2;margin-top:20px}
+  .hero>.desk{order:3;margin-top:24px}
+  .hero>.intro>.lead{order:4;margin-top:28px}
+  .hero>.intro>.aud,.hero>.cta-box>.note{order:5;margin-top:12px}
+  .hero>.price2{order:1;margin-top:16px}  /* v4 06.12: цена и оплата сразу под заголовком */
+}
+
+/* v2 06.12: журнал одним листом на белом, без стола */
+.hero>.desk{background:#fff;box-shadow:var(--e2);border-radius:var(--r);padding:18px 24px 14px;margin-left:0;margin-right:0}
+.hero>.desk>header{padding-bottom:10px;margin-bottom:0;border-bottom:2px solid var(--ink)}
+.hero .slips{gap:0}
+.hero .slips li{box-shadow:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--rule)}
+.hero .slips li:last-child{border-bottom:0}
+.hero>.desk figcaption{margin-top:0;padding-top:10px;border-top:1px solid var(--rule)}
+@media (max-width:759px){.hero>.desk{padding:14px 16px 12px}}
+@media (min-width:1000px){.hero>.desk{align-self:start}}  /* лист по высоте записей, без пустого низа */
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service",
- "name":"Автоматизация работы в 1С",
- "serviceType":"Обработки, обмены и программы для 1С: заказы и счета из почты, сверки с маркетплейсами, коды Честного знака и партии в документах, обмен сайта с 1С, маркировка остатков",
+ "name":"Доработка 1С под вашу задачу",
+ "serviceType":"Доработка 1С и обработки на заказ для Бухгалтерии, УТ, УНФ, ERP и Розницы: сверки с маркетплейсами, коды Честного знака и партии в документах, обмен сайта с 1С, маркировка остатков",
  "url":"https://gad-production.ru/1c-avtomatizaciya/",
  "areaServed":{"@type":"Country","name":"Россия"},
  "provider":{"@type":"Organization","name":"g.a.d.","url":"https://gad-production.ru/","email":"artur@gad-production.ru","founder":{"@type":"Person","name":"Артур Гончаров"}},
  "offers":[
-  {"@type":"Offer","name":"Разбор 1С на копии базы","price":"0","priceCurrency":"RUB","url":"https://gad-production.ru/1c-avtomatizaciya/#razbor"},
-  {"@type":"Offer","name":"Обработка 1С: коды, партии, сроки годности, ГИИС ДМДК","priceCurrency":"RUB","price":"5000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":5000,"maxPrice":12000},"url":"https://gad-production.ru/1c-avtomatizaciya/#dokumenty"},
+  {"@type":"Offer","name":"Разбор задачи 1С","price":"0","priceCurrency":"RUB","url":"https://gad-production.ru/1c-avtomatizaciya/#razbor"},
+  {"@type":"Offer","name":"Доработка или обработка 1С: коды, партии, сроки годности, ГИИС ДМДК","priceCurrency":"RUB","price":"5000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":5000,"maxPrice":12000},"url":"https://gad-production.ru/1c-avtomatizaciya/#dokumenty"},
   {"@type":"Offer","name":"Сверка площадки с 1С","priceCurrency":"RUB","price":"8000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":8000,"maxPrice":15000},"url":"https://gad-production.ru/1c-avtomatizaciya/#sverki"},
-  {"@type":"Offer","name":"Обмен сайта с 1С","priceCurrency":"RUB","price":"15000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":15000,"maxPrice":28000},"url":"https://gad-production.ru/1c-avtomatizaciya/#obmen"},
+  {"@type":"Offer","name":"Обмен 1С с сайтом: InSales, Shop-Script","priceCurrency":"RUB","price":"15000","priceSpecification":{"@type":"PriceSpecification","priceCurrency":"RUB","minPrice":15000,"maxPrice":28000},"url":"https://gad-production.ru/1c-avtomatizaciya/#obmen"},
   {"@type":"Offer","name":"Маркировка остатков до 50 моделей","price":"10000","priceCurrency":"RUB","url":"https://gad-production.ru/1c-avtomatizaciya/#markirovka"}
  ]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"С какими 1С вы работали?","acceptedAnswer":{"@type":"Answer","text":"УНФ, в том числе во Фреше, Бухгалтерия 3.0, УТ 11, ERP, Розница и ювелирная ЮТД. Другие тоже смотрим. Пришлите снимок окна «Справка → О программе»."}},
- {"@type":"Question","name":"Это готовая программа или под нас?","acceptedAnswer":{"@type":"Answer","text":"Под ваш процесс, готовую коробку не ставим. Если задачу решает типовая 1С или готовый модуль, так и скажем: выйдет дешевле."}},
- {"@type":"Question","name":"Программа не сломает базу?","acceptedAnswer":{"@type":"Answer","text":"Сначала всё работает на копии. Обработки внешние, типовую конфигурацию не меняем. В рабочую базу переносим после вашей проверки, при вас."}},
- {"@type":"Question","name":"Нужен постоянный доступ к нашей 1С?","acceptedAnswer":{"@type":"Answer","text":"Нет. Делаем на копии, ставим на сеансе при вас. Если программа работает каждый день, например обмен с сайтом, ей заводим отдельного пользователя 1С с правами только на её работу."}},
- {"@type":"Question","name":"Программа заменит сотрудника целиком?","acceptedAnswer":{"@type":"Answer","text":"Она забирает перенос из окна в окно: заявки в заказы, коды в документы, сверки. Решения и разговоры с людьми остаются за вашими сотрудниками. Сколько часов освобождается, считаем на разборе по вашим документам."}},
-  {"@type":"Question","name":"Как платить?","acceptedAnswer":{"@type":"Answer","text":"Договор с самозанятым. Компании платят по счёту на расчётный счёт, на каждую оплату чек «Мой налог». Обработку оплачиваете после показа на копии, большие работы этапами."}}
- ]}
+ {"@type": "Question", "name": "С какими 1С вы работали?", "acceptedAnswer": {"@type": "Answer", "text": "УНФ, в том числе во Фреше, Бухгалтерия 3.0, УТ 11, ERP, Розница и ювелирная ЮТД. Другие тоже смотрим. Пришлите снимок окна «Справка → О программе»."}},
+ {"@type": "Question", "name": "Это готовая программа или под нас?", "acceptedAnswer": {"@type": "Answer", "text": "Есть готовые обработки и программы: коды в 1С из любого файла, сроки годности, поставки из ЕАЭС, ДМДК, сверки WB, обмен с сайтом. Настраиваем их под вашу 1С: склады, поля и правила — в настройках. Нет готового — делаем, и это тоже становится готовым для следующих. Если задачу решает типовая 1С, так и скажем."}},
+ {"@type": "Question", "name": "Делаете обмен 1С с сайтом на InSales или Shop-Script?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Для InSales вывели товары из 1С:УНФ во Фреше на сайт с ценами и фото, 28 000 ₽. Для Shop-Script (Webasyst) настроили обмен сайта с 1С:УТ 11, почту и уведомления о заказах, 15 000 ₽. Обмен стоит 15 000–28 000 ₽, цену называем до работы."}},
+ {"@type": "Question", "name": "Программа заменит сотрудника целиком?", "acceptedAnswer": {"@type": "Answer", "text": "Она забирает перенос из окна в окно: коды в документы, сверки, обмен с сайтом. Решения и разговоры с людьми остаются за вашими сотрудниками. Сколько часов освобождается, считаем на разборе по вашим документам."}},
+ {"@type": "Question", "name": "Как платить?", "acceptedAnswer": {"@type": "Answer", "text": "Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек «Мой налог». Платите после результата на вашей базе."}}
+]}
 </script>
 </head>
 <body>
 <header class="top">
   <div class="w">
     <a class="brand" href="../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
-    <nav aria-label="Разделы"><a href="#raboty">Работы</a><a href="#sdelali">Что сделали</a><a href="#raboty">Цены</a><a href="#razbor">Разбор</a><a href="#zashchita">Защита</a><a href="#voprosy">Вопросы</a></nav>
-    <a class="rol" href="#razbor">Разбор</a>
+    <nav aria-label="Разделы"><a href="#raboty">Цены</a><a href="#sdelali">Что сделали</a><a href="#razbor">Как проходит</a><a href="#zashchita">Защита</a><a href="#voprosy">Вопросы</a></nav>
+    <a class="btn" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%201%D0%A1.%20%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener">Написать</a>
   </div>
 </header>
 <main>
 <div class="w hero">
   <div class="intro">
-    <p class="what">Автоматизация 1С · под ваш процесс</p>
-    <h1>Работа ваших людей в&nbsp;1С — без людей <span>Заказы из почты, сверки, коды и партии, обмен с сайтом делает программа в вашей 1С</span></h1>
-    <p class="lead">Покажем на копии вашей базы, какую работу ваших людей можно отдать программе и сколько это сэкономит.</p>
+    <p class="what">Для БП, УТ, УНФ, ERP и Розницы</p>
+    <h1>Доработка 1С под вашу задачу <span>Обработки на заказ: сверки, коды, обмен с сайтом</span></h1>
+    <p class="lead">Есть готовые обработки: коды и партии, сроки годности, сверки с WB, обмен с InSales и Shop-Script. Ставим их под вашу 1С, новое делаем под задачу.</p>
   </div>
   <div class="price2">
-    <p><b>бесплатно</b>разбор вашей 1С на копии базы</p>
-    <p><b><small>от</small> 5&nbsp;000&nbsp;₽</b>проект, оплата разово</p>
-    <p class="pay">Цену называем до старта, платите после показа на копии.</p>
+    <p><b><small>от</small> 5&nbsp;000&nbsp;₽</b>доработка или обработка</p>
+    <p><b>15–28 <small>тыс.&nbsp;₽</small></b>обмен 1С с сайтом</p>
+    <p class="pay">Разбор бесплатно, цена до работы, оплата после результата.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Хочу разбор моей 1С</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1">или на почту</a></div>
-    <p class="note">Пришлите 10 своих заявок или документов и скажите, какая у вас 1С. Покажем на них.</p>
+    <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%201%D0%A1.%20%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%94%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%201%D0%A1">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
+    <p class="note">Для разбора хватит снимка ошибки или описания задачи и окна «Справка → О программе». Копия базы — только после NDA, можно обезличенную.</p>
   </div>
   <figure class="desk" aria-labelledby="desk-h">
-    <header id="desk-h">Что программа уже делает вместо людей</header>
+    <header id="desk-h">Последние доработки из нашего журнала</header>
     <ol class="slips">
       <li><header><b>Импорт молочки, 1С:ERP</b><span>3 декабря 2026</span></header>
         <p><span class="lbl">Было</span>коды Честного знака по поставкам из Беларуси не попадали в 1С</p>
-        <p><span class="lbl">Стало</span>выбрали накладную, и в 1С <span class="ok">800 кодов и 5 партий</span> за один запуск</p></li>
-      <li><header><b>Ювелирная мастерская, 1С и ГИИС ДМДК</b><span>3 ноября 2026</span></header>
-        <p><span class="lbl">Было</span>1&nbsp;554 партии для заявления на вывоз, каждую руками</p>
-        <p><span class="lbl">Стало</span>одна обработка взяла цены из 1С и <span class="ok">прикрепила все 1&nbsp;554</span></p></li>
-      <li><header><b>Швейное производство, WB и 1С</b><span>с ноября 2026</span></header>
-        <p><span class="lbl">Было</span>коды Честного знака при сборке вводили руками</p>
-        <p><span class="lbl">Стало</span>пикнули вещь, вышла этикетка, <span class="ok">код сам ушёл в задание WB</span></p></li>
+        <p><span class="lbl">Стало</span>выбрали машину — обработка показала в 1С <span class="ok">800 кодов и 5 партий</span>, список ушёл в Excel</p></li>
+      <li><header><b>Интернет-магазин запчастей, InSales и 1С:УНФ</b><span>26 октября 2026</span></header>
+        <p><span class="lbl">Было</span>товары из 1С лежали в InSales без цен и не выходили на сайт</p>
+        <p><span class="lbl">Стало</span>обмен настроили, на сайте <span class="ok">2&nbsp;986 карточек</span> с ценами из 1С</p></li>
     </ol>
-    <figcaption>Названия компаний не публикуем. Все работы с ценами в <a href="#sdelali">пункте 3</a>.</figcaption>
+    <figcaption>Все работы с ценами — в <a href="#sdelali">пункте 3</a>.</figcaption>
   </figure>
 </div>
 
 <section class="w sec" aria-labelledby="h-1">
-  <h2 id="h-1"><span class="n">1.</span>Где у ваших людей уходит день</h2>
+  <h2 id="h-1"><span class="n">1.</span>Где в 1С уходит день</h2>
   <div class="scene">
     <div class="scene-txt">
-      <p>Утром менеджер открывает почту. По каждой заявке ищет товар в 1С, ставит цену, создаёт заказ, выставляет счёт.</p>
-      <p>Бухгалтер сверяет отчёт WB с 1С строчка за строчкой. На складе переписывают коды из PDF. Это перенос из окна в окно, и его делает программа.</p>
+      <p>Бухгалтер сверяет отчёт WB с 1С строчка за строчкой. Товаровед считает сроки годности для каждой партии. На складе переписывают коды из PDF. Это перенос из окна в окно, его делает обработка.</p>
     </div>
     <figure class="quotes">
       <figcaption>Так нам пишут</figcaption>
@@ -353,72 +377,53 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 </section>
 
 <section class="w sec" id="raboty" aria-labelledby="h-2">
-  <h2 id="h-2"><span class="n">2.</span>Что делал человек и что теперь делает программа</h2>
-  <p class="sub">Пять работ, которые мы уже забрали у людей в 1С. Зарплата — по вакансиям на hh.ru, наша цена — разово.</p>
+  <h2 id="h-2"><span class="n">2.</span>Что доработать в 1С и сколько стоит</h2>
+  <p class="sub">Четыре вида работ, которые мы уже делали. Цена разовая, называем до работы.</p>
   <table class="tbl jobs">
-    <thead><tr><th scope="col">Работа</th><th scope="col">Было и стало</th><th scope="col" class="r">Человек на этой работе</th><th scope="col" class="r">Наша цена</th></tr></thead>
+    <thead><tr><th scope="col">Работа</th><th scope="col">Было и стало</th><th scope="col" class="r">Наша цена</th></tr></thead>
     <tbody>
-      <tr id="zakazy"><th scope="row">Заказы и счета из почты</th><td data-l="Было и стало"><span class="was">Было: менеджер ищет каждый товар и цену в 1С, создаёт заказ и счёт.</span> Стало: программа сама проводит заказ и собирает счёт PDF, покупателю он уходит после кнопки менеджера.</td><td class="r" data-l="Человек на этой работе">67&nbsp;115&nbsp;₽ в месяц<small>менеджер, <a href="https://career.hh.ru/profession/123?area=113&amp;grade=MIDDLE" target="_blank" rel="noopener">hh.ru</a></small></td><td class="r" data-l="Наша цена">после разбора<small>заявки идут в чаты — <a data-goal="1c-avto_chaty" href="../ii-v-chatah/#cena">ИИ в чатах</a></small></td></tr>
-      <tr id="sverki"><th scope="row">Сверки с маркетплейсами</th><td data-l="Было и стало"><span class="was">Было: бухгалтер сверяет отчёт WB, остатки 1С и выписку в Excel строчка за строчкой.</span> Стало: программа сама забирает отчёты и показывает, где не сходится и что требовать с площадки.</td><td class="r" data-l="Человек на этой работе">61&nbsp;352&nbsp;₽ в месяц<small>бухгалтер, <a href="https://career.hh.ru/profession/309?area=113&amp;grade=MIDDLE" target="_blank" rel="noopener">hh.ru</a></small></td><td class="r" data-l="Наша цена">8&nbsp;000–15&nbsp;000&nbsp;₽<small>за площадку</small></td></tr>
-      <tr id="dokumenty"><th scope="row">Коды, партии и сроки в документах</th><td data-l="Было и стало"><span class="was">Было: товаровед переносит коды и партии из накладной, считает сроки годности.</span> Стало: обработка в вашей 1С — выбрали документ, нажали кнопку, всё на месте. <a href="../1c-chestnyj-znak/">Обработки под Честный знак</a></td><td class="r" data-l="Человек на этой работе">46–86&nbsp;тыс.&nbsp;₽ в месяц<small>товаровед, <a href="https://career.hh.ru/profession/297?area=113" target="_blank" rel="noopener">hh.ru</a></small></td><td class="r" data-l="Наша цена">от 5&nbsp;000&nbsp;₽<small>обработка</small></td></tr>
-      <tr id="obmen"><th scope="row">Обмен сайта и кассы с 1С</th><td data-l="Было и стало"><span class="was">Было: контент-менеджер переносит товары и цены на сайт, а заказы с сайта вбивает в 1С.</span> Стало: обмен по расписанию в обе стороны.</td><td class="r" data-l="Человек на этой работе">58&nbsp;313&nbsp;₽ в месяц<small>контент-менеджер, <a href="https://career.hh.ru/profession/33?area=113&amp;grade=MIDDLE" target="_blank" rel="noopener">hh.ru</a></small></td><td class="r" data-l="Наша цена">15&nbsp;000–28&nbsp;000&nbsp;₽<small>сайт; касса — 10&nbsp;000</small></td></tr>
-      <tr id="markirovka"><th scope="row">Маркировка: остатки и отчёты</th><td data-l="Было и стало"><span class="was">Было: кладовщик переписывает коды из PDF и готовит отчёты о нанесении.</span> Стало: коды сами раскладываются в файлы для Честного знака и 1С, ввод в оборот пачкой. <a href="../odezhda-wb/">Одежда на WB: сборка с кодами</a></td><td class="r" data-l="Человек на этой работе">56–107&nbsp;тыс.&nbsp;₽ в месяц<small>кладовщик, <a href="https://career.hh.ru/profession/94?area=113" target="_blank" rel="noopener">hh.ru</a></small></td><td class="r" data-l="Наша цена">10&nbsp;000&nbsp;₽<small>до 50 моделей; 51–200 — 20&nbsp;000</small></td></tr>
+      <tr id="sverki"><th scope="row">Сверки с маркетплейсами</th><td data-l="Было и стало"><span class="was">Было: бухгалтер сверяет отчёт WB, остатки 1С и выписку в Excel строчка за строчкой.</span> Стало: программа забирает отчёты площадки и показывает, где не сходится и что требовать. Это разовая сверка отчёта с 1С; полная сверка выплат WB с актом, выпиской и комиссией по каждой продаже — <a href="../sborka/#cena">отдельная программа за 30&nbsp;000&nbsp;₽</a>.</td><td class="r" data-l="Наша цена">8&nbsp;000–15&nbsp;000&nbsp;₽<small>за площадку</small></td></tr>
+      <tr id="dokumenty"><th scope="row">Коды, партии и сроки в документах</th><td data-l="Было и стало"><span class="was">Было: товаровед переносит коды и партии из накладной, считает сроки годности.</span> Стало: обработка в вашей 1С — выбрали документ, нажали кнопку, всё на месте. <a href="../1c-chestnyj-znak/">Обработки под Честный знак</a></td><td class="r" data-l="Наша цена">от 5&nbsp;000&nbsp;₽<small>обработка</small></td></tr>
+      <tr id="obmen"><th scope="row">Обмен 1С с сайтом и кассой</th><td data-l="Было и стало"><span class="was">Было: товары и цены переносят на сайт руками, заказы с сайта вбивают в 1С.</span> Стало: обмен по расписанию — товары и цены на сайт, заказы в 1С. Делали для InSales и Shop-Script (Webasyst).</td><td class="r" data-l="Наша цена">15&nbsp;000–28&nbsp;000&nbsp;₽<small>сайт; обмен кассы с 1С — 10&nbsp;000</small></td></tr>
+      <tr id="markirovka"><th scope="row">Маркировка: остатки и отчёты</th><td data-l="Было и стало"><span class="was">Было: кладовщик переписывает коды из PDF и готовит отчёты о нанесении.</span> Стало: коды раскладываются по файлам для Честного знака и 1С, ввод в оборот пачкой. <a href="../ostatki/">Маркировка остатков до 28 февраля</a></td><td class="r" data-l="Наша цена">10&nbsp;000&nbsp;₽<small>до 50 моделей; 51–200 — 20&nbsp;000</small></td></tr>
     </tbody>
   </table>
-  <div class="proof demo-box">
-      <h4>Заказы и счета из почты: демо на учебной 1С:УНФ</h4>
-      <div class="demo">
-        <a class="inv" href="../schet-asfr-000437.pdf" target="_blank" rel="noopener" data-goal="1c-avto_schet"><img src="schet-asfr-000437.webp" width="900" height="642" loading="lazy" alt="Счёт на оплату № АСФР-000437 от 02.11.2026 из учебной 1С:УНФ. Поставщик ООО «Ромашка-Запчасти», покупатель ООО Стройтех. Фильтр масляный 320/04133, 10 штук по 1 850,00; фильтр топливный 333/D7404, 4 штуки по 1 165,00. Итого 23 160,00, в том числе НДС 22 % 4 176,40."></a>
-        <div>
-          <ol class="tl" aria-label="Время прогона 2 ноября 2026">
-            <li><b>18:44:41</b><span>пришла заявка на 2 фильтра</span></li>
-            <li><b>+55 с</b><span>заказ АСФР-000437 проведён, счёт PDF на <span class="nb">23&nbsp;160&nbsp;₽</span> готов</span></li>
-            <li><b>+65 с</b><span>ответ покупателю готов</span></li>
-          </ol>
-          <p class="flag">Это демо на учебной базе, а не заказчик. Заявку подали текстом, почтовый ящик в прогоне не участвовал. <a href="../schet-asfr-000437.pdf" target="_blank" rel="noopener" data-goal="1c-avto_schet">Открыть счёт PDF</a></p>
-        </div>
-      </div>
-    </div>
 
-  <p class="fine">Зарплаты — по вакансиям hh.ru на 5 декабря 2026, вся Россия, без взносов работодателя. Обычно такая работа занимает часть дня человека. Сколько часов у вас, считаем на разборе.</p>
 </section>
 
 <section class="band" id="sdelali" aria-labelledby="h-3">
   <div class="w">
     <h2 id="h-3"><span class="n">3.</span>Что уже сделали в 1С</h2>
-    <p class="sub">С октября по декабрь 2026 года: 14 работ у 12 заказчиков, суммы из наших оплат. Названия не публикуем. Швейное производство — одной строкой без сумм, у нас с ним договор о конфиденциальности.</p>
+    <p class="sub">С октября по декабрь 2026 года, 10 заказчиков, суммы из наших оплат. Названий не публикуем, у швейного производства договор о конфиденциальности.</p>
     <div class="paper">
       <table class="tbl cases">
-        <thead><tr><th scope="col">Когда</th><th scope="col">Где</th><th scope="col">Что теперь без человека</th><th scope="col" class="r">Оплачено</th></tr></thead>
+        <thead><tr><th scope="col">Когда</th><th scope="col">Где</th><th scope="col">Что сделали</th><th scope="col" class="r">Оплачено</th></tr></thead>
         <tbody>
-          <tr><th scope="row">с ноября</th><td>Швейное производство<span class="m">WB и 1С</span></td><td data-l="Что теперь без человека">Коды Честного знака при сборке, возвраты сканом, сверка с WB</td><td class="r" data-l="Оплачено">по договору</td></tr>
-          <tr><th scope="row">4 декабря</th><td>1С-ник интегратора<span class="m">1С:Бухгалтерия</span></td><td data-l="Что теперь без человека">109&nbsp;834 кода из 22 PDF разобраны для ввода остатков</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">3 декабря</th><td>Импорт молочки<span class="m">1С:ERP</span></td><td data-l="Что теперь без человека">Коды и партии из Честного знака встают в 1С по номеру накладной</td><td class="r" data-l="Оплачено">10&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">29 ноября</th><td>Светильники<span class="m">Честный знак</span></td><td data-l="Что теперь без человека">15 отчётов о нанесении и ввод 6&nbsp;600 кодов за 15 минут</td><td class="r" data-l="Оплачено">5&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">29 ноября</th><td>Интернет-магазин ИП<span class="m">сайт и 1С:УТ&nbsp;11</span></td><td data-l="Что теперь без человека">Обмен сайта с 1С, письма покупателям о заказах</td><td class="r" data-l="Оплачено">15&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">26 ноября</th><td>Производство с терминалами сбора<span class="m">1С:Бухгалтерия во Фреше</span></td><td data-l="Что теперь без человека">Склад с терминалов идёт в 1С, ветеринарные документы и сроки встают сами</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">18–23 ноября</th><td>1С-ник для своего клиента<span class="m">1С:УТ&nbsp;11</span></td><td data-l="Что теперь без человека">Отчёт по оптовым продажам за каждый месяц собирается сам</td><td class="r" data-l="Оплачено">8&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">16–24 ноября</th><td>Шоколадное производство<span class="m">1С:Бухгалтерия</span></td><td data-l="Что теперь без человека">Сроки годности заполняются сами, коды заказываются из накладной</td><td class="r" data-l="Оплачено">13&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">13 ноября</th><td>Лампы<span class="m">Честный знак</span></td><td data-l="Что теперь без человека">926 кодов по 146 моделям введены в оборот, второй этап</td><td class="r" data-l="Оплачено">10&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">3 ноября</th><td>Ювелирная мастерская<span class="m">1С и ГИИС ДМДК</span></td><td data-l="Что теперь без человека">1&nbsp;554 партии попали в заявление на вывоз одной обработкой</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">26 октября</th><td>Интернет-магазин запчастей<span class="m">InSales и 1С:УНФ во Фреше</span></td><td data-l="Что теперь без человека">Товары из 1С выходят на сайт с ценами и фото</td><td class="r" data-l="Оплачено">28&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">12–13 октября</th><td>Магазин<span class="m">1С:Бухгалтерия и касса aQsi</span></td><td data-l="Что теперь без человека">Обмен кассы с 1С</td><td class="r" data-l="Оплачено">10&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">с ноября</th><td>Швейное производство<span class="m">WB и 1С</span></td><td data-l="Что сделали">Коды Честного знака при сборке, возвраты сканом, сверка с WB</td><td class="r" data-l="Оплачено">по договору</td></tr>
+          <tr><th scope="row">3 декабря</th><td>Импорт молочки<span class="m">1С:ERP</span></td><td data-l="Что сделали">Коды, партии и вес машины из Честного знака по номеру накладной — на экран 1С и в Excel; приёмка с ВСД (+5&nbsp;000) в работе</td><td class="r" data-l="Оплачено">10&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">29 ноября</th><td>Зажимы, остатки радиоэлектроники<span class="m">1С-ник интегратора, 1С:Бухгалтерия</span></td><td data-l="Что сделали">109&nbsp;834 кода из 22 PDF разобраны для ввода остатков, пробные 500 в обороте</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">29 ноября</th><td>Интернет-магазин ИП<span class="m">Shop-Script и 1С:УТ&nbsp;11</span></td><td data-l="Что сделали">Обмен сайта с 1С, письма покупателям о заказах</td><td class="r" data-l="Оплачено">15&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">24 ноября</th><td>Молочное производство<span class="m">Клеверенс и 1С:Бухгалтерия во Фреше</span></td><td data-l="Что сделали">Склад с терминалов идёт в 1С, ветеринарные документы и сроки встают в строки без ручного ввода</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">18–23 ноября</th><td>1С-ник для своего клиента<span class="m">1С:УТ&nbsp;11</span></td><td data-l="Что сделали">Отчёт «Продажи опт по месяцам»: четыре сводные таблицы, месяцы в колонках</td><td class="r" data-l="Оплачено">8&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">16 ноября</th><td>Производство сладостей<span class="m">1С:Бухгалтерия базовая</span></td><td data-l="Что сделали">Кнопка считает сроки годности от даты производства</td><td class="r" data-l="Оплачено">5&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">3 ноября</th><td>Ювелирная торговля<span class="m">1С ЮТД и ГИИС ДМДК</span></td><td data-l="Что сделали">Цены и 1&nbsp;554 изделия попали в заявление на вывоз одной обработкой</td><td class="r" data-l="Оплачено">12&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">26 октября</th><td>Интернет-магазин запчастей<span class="m">InSales и 1С:УНФ во Фреше</span></td><td data-l="Что сделали">Товары из 1С выходят на сайт с ценами и фото</td><td class="r" data-l="Оплачено">28&nbsp;000&nbsp;₽</td></tr>
+          <tr><th scope="row">12–13 октября</th><td>Магазин<span class="m">1С:Бухгалтерия и касса aQsi</span></td><td data-l="Что сделали">Обмен кассы с 1С</td><td class="r" data-l="Оплачено">10&nbsp;000&nbsp;₽</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="3">Итого по работам с открытой суммой</td><td class="r">135&nbsp;000&nbsp;₽</td></tr></tfoot>
       </table>
     </div>
   </div>
 </section>
 
 <section class="w sec razbor" id="razbor" aria-labelledby="h-5">
-  <h2 id="h-5"><span class="n">4.</span>Разбор вашей 1С: бесплатно</h2>
+  <h2 id="h-5"><span class="n">4.</span>Как проходит: разбор бесплатно</h2>
   <ol class="plan">
-    <li><div><b>Присылаете 10 заявок или документов</b><span>Письма с заказами, накладные, отчёты площадки. И какая у вас 1С.</span></div></li>
-    <li><div><b>Снимаем копию базы</b><span>При вас через AnyDesk или из вашей выгрузки. NDA — до передачи, если нужно.</span></div></li>
-    <li><div><b>Показываем на копии</b><span>Ваши документы проходят через программу. Считаем, сколько часов это снимает с людей.</span></div></li>
-    <li><div><b>Называем цену проекта</b><span>Проекты от 5&nbsp;000&nbsp;₽, платите после показа на копии. Не подошло — ничего не платите.</span></div></li>
+    <li><div><b>Присылаете задачу</b><span>Описание словами или снимок ошибки и окно «Справка → О программе». Этого хватит, чтобы назвать цену.</span></div></li>
+    <li><div><b>Называем цену и срок</b><span>До работы, потом не меняем. От 5&nbsp;000&nbsp;₽.</span></div></li>
+    <li><div><b>Делаем на копии</b><span>Копию базы берём только после NDA, можно обезличенную. Результат показываем на ней.</span></div></li>
+    <li><div><b>Ставим при вас, платите после результата</b><span>На сеансе AnyDesk, в рабочей базе. Не получилось — не платите. Большие работы — этапами, каждый после результата.</span></div></li>
   </ol>
-  <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Хочу разбор моей 1С</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1">или на почту</a></div>
+  <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%201%D0%A1.%20%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener">Хочу разбор моей 1С</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
   <p class="small" style="margin-top:20px">Клиенты пишут вам в чаты? Отвечать им может ИИ-администратор, первым трём бизнесам — 0&nbsp;₽ и 2 недели бесплатно. <a data-goal="1c-avto_chaty" href="../ii-v-chatah/">Как это работает</a></p>
 </section>
 
@@ -426,9 +431,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   <h2 id="h-6"><span class="n">5.</span>Как защищаем вашу базу</h2>
   <div class="gloss">
     <div><h3>Работаем на копии</h3><p>В рабочую 1С переносим только после вашей проверки, при вас.</p></div>
-    <div><h3>Доступ только на сеанс</h3><p>Подключаемся, пока вы у экрана и видите каждый шаг. Постоянный доступ не просим.</p></div>
+    <div><h3>Доступ только на сеанс</h3><p>Подключаемся, пока вы у экрана и видите каждый шаг. Постоянный доступ не просим. Программе, которая работает каждый день, например обмену с сайтом, заводим отдельного пользователя 1С с правами только на её работу.</p></div>
     <div><h3>Типовая 1С не меняется</h3><p>Обработки внешние, обновления 1С ставятся как обычно.</p></div>
-    <div><h3>Договор и NDA</h3><p>Договор с самозанятым, чек «Мой налог». NDA до передачи базы. Покупателей из вашей базы третьим лицам не передаём.</p></div>
+    <div><h3>NDA</h3><p>NDA подписываем до передачи базы. Покупателей из вашей базы третьим лицам не передаём.</p></div>
   </div>
 </section>
 
@@ -436,11 +441,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   <h2 id="h-7"><span class="n">6.</span>Вопросы</h2>
   <div class="faq">
     <details><summary>С какими 1С вы работали?</summary><p>УНФ, в том числе во Фреше, Бухгалтерия 3.0, УТ&nbsp;11, ERP, Розница и ювелирная ЮТД. Другие тоже смотрим. Пришлите снимок окна <q>Справка → О программе</q>.</p></details>
-    <details><summary>Это готовая программа или под нас?</summary><p>Под ваш процесс, готовую коробку не ставим. Если задачу решает типовая 1С или готовый модуль, так и скажем: выйдет дешевле.</p></details>
-    <details><summary>Программа не сломает базу?</summary><p>Сначала всё работает на копии. Обработки внешние, типовую конфигурацию не меняем. В рабочую базу переносим после вашей проверки, при вас.</p></details>
-    <details><summary>Нужен постоянный доступ к нашей 1С?</summary><p>Нет. Делаем на копии, ставим на сеансе при вас. Если программа работает каждый день, например обмен с сайтом, ей заводим отдельного пользователя 1С с правами только на её работу.</p></details>
-    <details><summary>Программа заменит сотрудника целиком?</summary><p>Она забирает перенос из окна в окно: заявки в заказы, коды в документы, сверки. Решения и разговоры с людьми остаются за вашими сотрудниками. Сколько часов освобождается, считаем на разборе по вашим документам.</p></details>
-    <details><summary>Как платить?</summary><p>Договор с самозанятым. Компании платят по счёту на расчётный счёт, на каждую оплату чек <q>Мой налог</q>. Обработку оплачиваете после показа на копии, большие работы этапами.</p></details>
+    <details><summary>Это готовая программа или под нас?</summary><p>Есть готовые обработки и программы: коды в 1С из любого файла, сроки годности, поставки из ЕАЭС, ДМДК, сверки WB, обмен с сайтом. Настраиваем их под вашу 1С: склады, поля и правила — в настройках. Нет готового — делаем, и это тоже становится готовым для следующих. Если задачу решает типовая 1С, так и скажем.</p></details>
+    <details><summary>Делаете обмен 1С с сайтом на InSales или Shop-Script?</summary><p>Да. Для InSales вывели товары из 1С:УНФ во Фреше на сайт с ценами и фото, 28&nbsp;000&nbsp;₽. Для Shop-Script (Webasyst) настроили обмен сайта с 1С:УТ&nbsp;11, почту и уведомления о заказах, 15&nbsp;000&nbsp;₽. Обмен стоит 15&nbsp;000–28&nbsp;000&nbsp;₽, цену называем до работы.</p></details>
+    <details><summary>Программа заменит сотрудника целиком?</summary><p>Она забирает перенос из окна в окно: коды в документы, сверки, обмен с сайтом. Решения и разговоры с людьми остаются за вашими сотрудниками. Сколько часов освобождается, считаем на разборе по вашим документам.</p></details>
+    <details><summary>Как платить?</summary><p>Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек <q>Мой налог</q>. Платите после результата на вашей базе.</p></details>
   </div>
 </section>
 
@@ -448,17 +452,130 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
   <h2 id="h-8"><span class="n">7.</span>Кто делает</h2>
   <div class="who">
     <div>
-      <p>Артур Гончаров, g.a.d. Делаем обработки, обмены и программы для 1С удалённо, по всей России. Самозанятый, работаем по договору.</p>
-      <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1%2C%20%D1%83%20%D0%BD%D0%B0%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1">artur@gad-production.ru</a></div>
+      <p>Артур Гончаров, g.a.d. Дорабатываем 1С: обработки, обмены с сайтом, отчёты — удалённо, по всей России.</p>
+      <div class="cta"><a class="btn btn-act" data-goal="1c-avto_tg" href="https://t.me/gonartur?text=%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%201%D0%A1.%20%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-avto_mail" href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1">artur@gad-production.ru</a></div>
     </div>
   </div>
 </section>
+<!-- znaniya-ssylki --><section class="w" aria-label="Разборы по шагам"><p style="margin:0 0 48px;padding-top:14px;border-top:1px solid #D6D9DD;font-size:16px;line-height:1.5;color:#454A52">Разобрали по шагам: <a href="../znaniya/kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../znaniya/otchet-o-nanesenii-oshibki/">Ошибки отчёта о нанесении</a> · <a href="../znaniya/">вся база знаний</a></p></section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: заказы из почты переносим в 1С:УТ руками"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>Рядом: <a href="../1c-chestnyj-znak/">1С и Честный знак</a> · <a href="../odezhda-wb/">Одежда на WB</a> · <a href="../ii-v-chatah/">ИИ в чатах</a></span><span>Telegram <a href="https://t.me/gonartur" data-goal="1c-avto_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%D0%A1" data-goal="1c-avto_mail">artur@gad-production.ru</a></span><span><a href="https://goncharov-artur.github.io/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:10px;padding:8px 10px;font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#f2c230;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 (function(){
   var K='gad_ck', v=null;

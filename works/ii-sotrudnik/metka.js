@@ -10,7 +10,7 @@
   if (q.get('src') !== kod) { q.set('src', kod); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
   document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(a => {
     const u = new URL(a.href), t = u.searchParams.get('text') || '';
-    if (!/^Код /.test(t)) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Код ' + kod + '. ' + t);  // %20, не «+»
+    if (!/\(код [^)]*\)|^Код /.test(t)) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + kod + '). ' + t);  // %20, не «+»; 06.12: «Код X.» в начале люди принимали за мусор и стирали
   });
 })();
 
@@ -22,9 +22,11 @@
   document.querySelectorAll('a[href^="https://t.me/romashka_zapchasti_bot"]').forEach(a => {
     a.href = 'https://t.me/romashka_zapchasti_bot?start=site_' + s;
   });
-  document.querySelectorAll('a[href^="../"]').forEach(a => {
-    const u = new URL(a.getAttribute('href'), location.href);
-    if (/\.(pdf|png|html)$/.test(u.pathname)) return;
+  document.querySelectorAll('a[href]').forEach(a => {   // 06.12: все свои ссылки (и «/ostatki/», и «kod-…/»), не только «../»
+    const h = a.getAttribute('href');
+    if (/^(#|mailto:|tel:|javascript:)/.test(h)) return;
+    const u = new URL(h, location.href);
+    if (u.origin !== location.origin || /\.(pdf|png|jpe?g|webp|mp4|html)$/.test(u.pathname)) return;
     u.searchParams.set('src', s);
     a.href = u.href;
   });

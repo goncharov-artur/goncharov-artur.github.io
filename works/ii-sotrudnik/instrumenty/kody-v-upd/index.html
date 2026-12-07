@@ -64,7 +64,7 @@ img{display:block;max-width:100%;height:auto}
 /* вступление */
 .intro{padding-top:32px;padding-bottom:24px;max-width:900px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:12px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px;border-bottom:2px solid var(--ink)}
 .lead{font-size:20px;margin-top:20px;max-width:780px}
 @media (max-width:520px){.intro{padding-top:24px;padding-bottom:20px}h1{padding-bottom:16px}.lead{font-size:18px;margin-top:16px}}
 .private{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--ok);margin-top:14px;font-weight:500}
@@ -191,6 +191,10 @@ td.notes span{display:block}
 
 footer.foot{border-top:1px solid var(--rule);padding:20px 0 40px;margin-top:64px;font-size:14px;color:var(--meta)}
 footer.foot .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
 </style>
 </head>
 <body>
@@ -319,7 +323,7 @@ footer.foot .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <h2 id="h-d"><span class="n">1.</span>Нашли ошибки или не знаете, что с ними делать</h2>
     <p class="sub">Сделаем файл за вас: коды для УПД, для загрузки в 1С или для печати этикеток. Достанем коды из PDF, уберём повторы и битые строки. Грузите сами, своей подписью.</p>
     <dl class="terms">
-      <dt>Цена</dt><dd><b>3&nbsp;000&nbsp;₽</b> за файл под вашу задачу. Цена не меняется после начала работы.</dd>
+      <dt>Цена</dt><dd><b>5&nbsp;000&nbsp;₽</b> за файл под вашу задачу. Цена не меняется после начала работы.</dd>
       <dt>Срок</dt><dd>Обычно за один рабочий день.</dd>
       <dt>Как платить</dt><dd>Сначала пробный файл на несколько кодов. Встал, тогда платите и получаете весь файл. Чек самозанятого.</dd>
     </dl>
@@ -1083,7 +1087,7 @@ const Marking = (() => {
 })();
 </script>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:0;background:#f2c230;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 function cel(n){ try { if (window.ym) ym(114021303, 'reachGoal', n); } catch (e) {} }
 document.addEventListener('click', function(ev){

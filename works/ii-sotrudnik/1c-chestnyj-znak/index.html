@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://gad-production.ru/1c-chestnyj-znak/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1С и Честный знак не сходятся? Обработка под вашу базу от 5 000 ₽">
-<meta property="og:description" content="Пять разных обработок 1С под маркировку с ноября, все оплачены после проверки на базе клиента.">
+<meta property="og:description" content="Пять обработок 1С под маркировку с ноября, все оплачены после проверки на базе клиента.">
 <meta property="og:url" content="https://gad-production.ru/1c-chestnyj-znak/">
 <meta property="og:image" content="https://gad-production.ru/1c-chestnyj-znak/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cz.css">
+<style>/* v4 06.12: на телефоне цена и оплата сразу под заголовком */@media (max-width:999px){.hero>.terms{order:1;margin-top:16px;grid-template-columns:76px 1fr}.hero>.terms dt,.hero>.terms dd{padding:8px 0}}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Обработка 1С под Честный знак и учёт","serviceType":"Доработка 1С под маркировку","areaServed":"RU","url":"https://gad-production.ru/1c-chestnyj-znak/",
 "provider":{"@type":"Person","name":"Артур Гончаров","brand":"g.a.d.","email":"artur@gad-production.ru","url":"https://gad-production.ru/"},
@@ -24,14 +25,13 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"С какими 1С вы работали?","acceptedAnswer":{"@type":"Answer","text":"В этих пяти случаях: Бухгалтерия базовая 3.0, Бухгалтерия 3.0 своя и в облаке 1С:Фреш, 1С:ERP, ювелирная ЮТД. Розницу, УТ и УНФ тоже смотрим. Пришлите снимок окна «Справка → О программе»."}},
-{"@type":"Question","name":"Обработка не сломает базу и обновления?","acceptedAnswer":{"@type":"Answer","text":"Обработка внешняя: открывается через «Файл → Открыть» или из дополнительных обработок. Типовую конфигурацию не меняем и с поддержки не снимаем. Сначала пробуем на копии базы или на одном пробном документе без отправки. После крупного обновления 1С обработку иногда нужно поправить: обработку сроков после обновления Бухгалтерии до 3.0.212 поправили за один сеанс."}},
-{"@type":"Question","name":"Почему не купить готовую обработку?","acceptedAnswer":{"@type":"Answer","text":"Если готовая подходит, берите её, выйдет дешевле. Мы нужны, когда готовой нет: срок годности по группам товаров, цены и партии для ГИИС ДМДК, коды из Беларуси по номеру накладной, ВСД в документах с терминала."}},
-{"@type":"Question","name":"Нужен ли постоянный доступ к базе?","acceptedAnswer":{"@type":"Answer","text":"Нет. Для разработки обычно хватает текста ошибки и снимков экрана, иногда просим копию базы. Ставим и проверяем на сеансе AnyDesk или RuDesktop при вас."}},
-{"@type":"Question","name":"Чья подпись нужна?","acceptedAnswer":{"@type":"Answer","text":"Ваша. Документы в Честный знак и госсистемы вы подписываете своей ЭЦП, мы её не забираем. Если подписывает сотрудник, нужна его машиночитаемая доверенность (МЧД)."}},
-{"@type":"Question","name":"Сколько ждать?","acceptedAnswer":{"@type":"Answer","text":"Срок называем вместе с ценой. Выгрузку кодов из Беларуси сделали в день обращения: задача пришла в 11:40, первая машина была на экране в 15:45."}},
-{"@type":"Question","name":"Что если Честный знак всё равно откажет?","acceptedAnswer":{"@type":"Answer","text":"Платите после проверки на вашей базе, когда документ прошёл. Если отказ из-за ошибки в документах поставщика, а не из-за 1С, покажем, в каком поле расхождение и с кем его решать."}},
-{"@type":"Question","name":"Как оформляется оплата?","acceptedAnswer":{"@type":"Answer","text":"Я самозанятый. ООО и ИП платят по счёту, по запросу договор и акт. На каждую оплату чек «Мой налог»."}}
+ {"@type": "Question", "name": "С какими 1С вы работали?", "acceptedAnswer": {"@type": "Answer", "text": "В этих пяти случаях: Бухгалтерия базовая 3.0, Бухгалтерия 3.0 своя и в облаке 1С:Фреш, 1С:ERP, ювелирная ЮТД. Розницу, УТ и УНФ тоже смотрим. Пришлите снимок окна «Справка → О программе»."}},
+ {"@type": "Question", "name": "Обработка не сломает базу и обновления?", "acceptedAnswer": {"@type": "Answer", "text": "Обработка внешняя: открывается через «Файл → Открыть» или из дополнительных обработок. Типовую конфигурацию не меняем и с поддержки не снимаем. Сначала пробуем на копии базы или на одном пробном документе без отправки. После крупного обновления 1С обработку иногда нужно поправить: обработку сроков после обновления Бухгалтерии до 3.0.212 поправили за один сеанс."}},
+ {"@type": "Question", "name": "Почему не купить готовую обработку?", "acceptedAnswer": {"@type": "Answer", "text": "Если готовая подходит, берите её, выйдет дешевле. Мы нужны, когда готовой нет: срок годности по группам товаров, цены и партии для ГИИС ДМДК, коды из Беларуси по номеру накладной, ВСД в документах с терминала."}},
+ {"@type": "Question", "name": "Нужен ли постоянный доступ к базе?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Для разработки обычно хватает текста ошибки и снимков экрана, иногда просим копию базы. Ставим и проверяем на сеансе AnyDesk или RuDesktop при вас."}},
+ {"@type": "Question", "name": "Чья подпись нужна?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша. Документы в Честный знак и госсистемы вы подписываете своей ЭЦП, мы её не забираем. Если подписывает сотрудник, нужна его машиночитаемая доверенность (МЧД)."}},
+ {"@type": "Question", "name": "Сколько ждать?", "acceptedAnswer": {"@type": "Answer", "text": "Срок называем вместе с ценой. Выгрузку кодов из Беларуси сделали в день обращения: задача пришла в 11:40, первая машина была на экране в 15:45."}},
+ {"@type": "Question", "name": "Что если Честный знак всё равно откажет?", "acceptedAnswer": {"@type": "Answer", "text": "Платите после результата, когда документ прошёл на вашей базе. Если отказ из-за ошибки в документах поставщика, а не из-за 1С, покажем, в каком поле расхождение и с кем его решать."}}
 ]}
 </script>
 </head>
@@ -47,131 +47,87 @@
 <div class="w hero">
   <div class="intro">
     <p class="what">Обработки 1С под маркировку и учёт</p>
-    <h1>1С и Честный&nbsp;знак не сходятся? Сделаем обработку под вашу базу</h1>
+    <h1>1С и Честный&nbsp;знак не сходятся? <span class="t">Сделаем обработку под вашу базу</span></h1>
     <p class="lead">Коды есть, а 1С их не берёт. Честный знак отклонил документ: дата производства — 2027 год. Госсистема вернула заявление целиком. Склад перестал подставлять ВСД.</p>
     <p class="aud">С ноября мы сделали пять таких обработок. Все пять разные, и все оплачены после проверки на базе клиента.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" data-goal="1c-cz_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%201%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%D0%BD%D0%B5%20%D1%81%D1%85%D0%BE%D0%B4%D1%8F%D1%82%D1%81%D1%8F.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%28%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%29%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-cz_mail" href="mailto:artur@gad-production.ru?subject=1%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%E2%80%94%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0">или на почту</a></div>
+    <div class="cta"><a class="btn btn-act" data-goal="1c-cz_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%201%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%D0%BD%D0%B5%20%D1%81%D1%85%D0%BE%D0%B4%D1%8F%D1%82%D1%81%D1%8F.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%28%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%29%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-cz_mail" href="mailto:artur@gad-production.ru?subject=1%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%E2%80%94%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0">или на почту artur@gad-production.ru</a><a class="alt bez-tg" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     <p class="note">Пришлите текст ошибки или снимок экрана и какая у вас 1С. Посмотрим бесплатно и назовём цену до работы.</p>
   </div>
-  <figure class="desk" aria-labelledby="reg-h">
+  <figure class="desk bez-stola" aria-labelledby="reg-h">
     <div class="paper">
       <header><b id="reg-h">Реестр работ: обработки 1С под Честный знак</b><span>ноябрь — декабрь 2026</span></header>
       <table class="reg">
         <thead><tr><th scope="col">Дата</th><th scope="col">Что не сходилось</th><th scope="col">Итог</th><th scope="col">Оплата</th></tr></thead>
         <tbody>
-          <tr><td class="d">03.11</td><td class="t"><a href="#s1">Госсистема вернула все 1&nbsp;554 изделия</a><small>Ювелирная торговля, 1С ЮТД</small></td><td class="i">0 ошибок в тот же вечер</td><td>12&nbsp;000&nbsp;₽</td></tr>
+          <tr><td class="d">03.11</td><td class="t"><a href="../dmdk-1c/#sluchaj">Госсистема вернула все 1&nbsp;554 изделия</a><small>Ювелирная торговля, 1С ЮТД</small></td><td class="i">0 ошибок в тот же вечер</td><td>12&nbsp;000&nbsp;₽</td></tr>
           <tr><td class="d">16.11</td><td class="t"><a href="#s2">Честный знак отклонил: произведено в 2027 году</a><small>Сладости, Бухгалтерия базовая&nbsp;3.0</small></td><td class="i">Партия на 78 кодов в обороте</td><td>5&nbsp;000&nbsp;₽</td></tr>
-          <tr><td class="d">24.11</td><td class="t"><a href="#s3">Склад перестал узнавать молоко</a><small>Молочное производство, Бухгалтерия&nbsp;3.0 в 1С:Фреш</small></td><td class="i">37 строк: ВСД и сроки встали сами</td><td>12&nbsp;000&nbsp;₽</td></tr>
-          <tr><td class="d">29.11</td><td class="t"><a href="#s4">Коды есть, а 1С их не берёт</a><small>Остатки радиоэлектроники, Бухгалтерия&nbsp;3.0</small></td><td class="i">109&nbsp;834 кода из 22 PDF, пробные 500 в обороте</td><td>12&nbsp;000&nbsp;₽</td></tr>
-          <tr><td class="d">03.12</td><td class="t"><a href="#s5">Коды из Беларуси видно только в кабинете</a><small>Импорт молочки, 1С:ERP</small></td><td class="i">800 кодов, 5 партий на первом сеансе</td><td>10&nbsp;000&nbsp;₽</td></tr>
+          <tr><td class="d">24.11</td><td class="t"><a href="../osu-1c/#c2-h">Склад перестал подставлять ВСД и сроки</a><small>Молочное производство, Бухгалтерия&nbsp;3.0 в 1С:Фреш</small></td><td class="i">37 строк: ВСД и сроки на месте</td><td>12&nbsp;000&nbsp;₽</td></tr>
+          <tr><td class="d">29.11</td><td class="t"><a href="#s4">Коды есть, а 1С их не берёт</a><small>Зажимы, остатки радиоэлектроники, Бухгалтерия&nbsp;3.0</small></td><td class="i">109&nbsp;834 кода из 22 PDF, пробные 500 в обороте</td><td>12&nbsp;000&nbsp;₽</td></tr>
+          <tr><td class="d">03.12</td><td class="t"><a href="../osu-1c/#c1-h">Коды из Беларуси видно только в кабинете</a><small>Импорт молочки, 1С:ERP</small></td><td class="i">800 кодов, 5 партий на первом сеансе</td><td>10&nbsp;000&nbsp;₽</td></tr>
         </tbody>
       </table>
-      <p class="foot">Каждую обработку оплатили после проверки на базе клиента. Клиентов не называем, подробности по каждой — ниже.</p>
+      <p class="foot">Клиентов не называем. Подробности — ниже и на страницах по теме.</p>
     </div>
   </figure>
   <dl class="terms">
-    <dt>Цена</dt><dd><b class="nb">от 5&nbsp;000&nbsp;₽</b>, обычно 5&nbsp;000–12&nbsp;000&nbsp;₽. Называем до работы, потом не меняем. Что-то сверх — только после вашего «да».</dd>
-    <dt>Оплата</dt><dd>После проверки на вашей базе. Не заработало — не платите.</dd>
+    <dt>Цена</dt><dd><b class="nb">от 5&nbsp;000&nbsp;₽</b>, обычно 5&nbsp;000–12&nbsp;000&nbsp;₽ за одну операцию. Называем до работы.</dd>
+    <dt>Оплата</dt><dd>После результата: документ прошёл на вашей базе. Не прошло — не платите.</dd>
     <dt>Подпись</dt><dd>Ваша ЭЦП, на сеансе при вас. Постоянный доступ к базе не нужен.</dd>
   </dl>
-  <p class="trust"><b>Артур Гончаров, g.a.d.</b><span>Самозанятый: договор и акт по запросу, на каждую оплату чек «Мой налог».</span></p>
+  <p class="trust"><b>Артур Гончаров, g.a.d.</b><span>Самозанятый: ООО и ИП платят по счёту, договор и акт по запросу, на каждую оплату чек «Мой налог».</span></p>
 </div>
 
 <section class="w sec" id="sluchai" aria-labelledby="h-s">
-  <h2 id="h-s"><span class="n">1.</span>Пять случаев: что было, что сделали, чем кончилось</h2>
-  <p class="sub">Заголовок каждого случая — так беду описал сам клиент или его бухгалтер. Ни одна обработка не повторяется: каждая сделана под одну базу и одну задачу.</p>
-
-  <article class="case" id="s1" aria-labelledby="s1-h">
-    <div class="pasp"><span class="no">Случай 1 · 03.11.2026</span>
-      <dl><dt>Где</dt><dd>Ювелирная торговля, вывоз изделий</dd><dt>1С</dt><dd>ЮТД&nbsp;10.7, платформа 8.3.25</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> после результата</dd></dl>
-    </div>
-    <div>
-      <h3 id="s1-h">«Госсистема вернула заявление: все 1&nbsp;554 изделия»</h3>
-      <div class="row"><span>Было</span><div><p>К заявлению на госконтроль при вывозе нужно прикрепить 1&nbsp;554 изделия. ГИИС ДМДК вернула всё: принято 0, с ошибкой 1&nbsp;554. У всех одна ошибка: <q>В партии на импорт/экспорт должна быть указана стоимость в валюте контракта</q>. Валюта контракта при этом рубль. Руками через личный кабинет — та же ошибка.</p></div></div>
-      <div class="row"><span>Сделали</span><div><p>Обработку, которая берёт цену каждого изделия из документа продажи в 1С. Сначала она передаёт цены в госсистему, потом прикрепляет изделия к заявлению. Перед отправкой — проверка без отправки: 1&nbsp;554 строки, 1&nbsp;554 разных номера, повторов 0. Открывается под пользователем клиента через «Файл → Открыть», подписывает он своей ЭЦП.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>В тот же вечер — 0 ошибок. Клиент: <q>это прекрасно</q>.</p></div></div>
-      <p class="more"><a href="../dmdk-1c/">Подробнее: ГИИС ДМДК и 1С</a></p>
-    </div>
-  </article>
+  <h2 id="h-s"><span class="n">1.</span>Что было, что сделали, чем кончилось</h2>
+  <p class="sub">Четыре обработки из пяти мы потом сделали общими: настройки вынесены отдельно, и следующему с той же бедой ставим готовое под его 1С. Это быстрее и дешевле, чем писать с нуля.</p>
 
   <article class="case" id="s2" aria-labelledby="s2-h">
-    <div class="pasp"><span class="no">Случай 2 · 16.11.2026</span>
-      <dl><dt>Где</dt><dd>Производство сладостей</dd><dt>1С</dt><dd>Бухгалтерия базовая&nbsp;3.0</dd><dt>Оплата</dt><dd><b>5&nbsp;000&nbsp;₽</b> после сдачи</dd></dl>
+    <div class="pasp"><span class="no">16.11.2026</span>
+      <dl><dt>Где</dt><dd>Производство сладостей</dd><dt>1С</dt><dd>Бухгалтерия базовая&nbsp;3.0</dd><dt>Оплата</dt><dd><b>5&nbsp;000&nbsp;₽</b> после проверки</dd></dl>
     </div>
     <div>
-      <h3 id="s2-h">«Честный знак отклонил: дата производства — 2027 год»</h3>
+      <h3 id="s2-h">Честный знак отклонил ввод: дата производства — 2027 год</h3>
       <div class="row"><span>Было</span><div><p>При вводе в оборот 1С на каждый товар открывает окно «Годен до», и дату вбивают руками. Ошибиться легко: в одном документе Честный знак отказал — дата производства стояла в будущем, 2027 год, а срок годности оказался раньше даты производства.</p></div></div>
-      <div class="row"><span>Сделали</span><div><p>Срок годности один раз записали в карточки товаров по группам: 6, 9 и 15 месяцев. Кнопка «Заполнить сроки годности» сама считает «годен до» от даты производства. Коды из заказа на эмиссию встают без окна на каждый товар. Потом добавили кнопку «Разделить по товарам»: заказ с разными товарами она раскладывает по документам, у каждого свой срок и своя декларация.</p></div></div>
+      <div class="row"><span>Сделали</span><div><p>Срок годности один раз записали в карточки товаров по группам: 6, 9 и 15 месяцев. Кнопка «Заполнить сроки годности» считает «годен до» от даты производства. Коды из заказа на эмиссию встают без окна на каждый товар. Потом по её просьбе отдельными доработками добавили кнопку «Разделить по товарам»: заказ с разными товарами она раскладывает по документам, у каждого свой срок и своя декларация.</p></div></div>
       <div class="row itog"><span>Итог</span><div><p>Партия на 78 кодов — «Коды маркировки введены в оборот». Заказ на 19 товаров кнопка разложила на 19 документов, ошибок нет. Потом клиентка заказывала доработки ещё.</p></div></div>
     </div>
   </article>
 
-  <article class="case" id="s3" aria-labelledby="s3-h">
-    <div class="pasp"><span class="no">Случай 3 · 24.11.2026</span>
-      <dl><dt>Где</dt><dd>Молочное производство, склад с терминалами-сканерами</dd><dt>1С</dt><dd>Бухгалтерия&nbsp;3.0 в облаке 1С:Фреш</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> по акту</dd></dl>
-    </div>
-    <div>
-      <h3 id="s3-h">«Склад перестал узнавать молоко»</h3>
-      <div class="row"><span>Было</span><div><p>Терминал сканирует коды, документ ложится в 1С, а ветеринарных документов (ВСД) и сроков годности в строках нет. Их вставляли руками. Причина: 1С новее той, на которой проверяли программу склада, и вид «Молочная продукция (до 40 суток включительно)» программа не узнаёт и пропускает строку.</p></div></div>
-      <div class="row"><span>Сделали</span><div><p>Свою подборку ВСД и срока годности. Молочку она узнаёт по сопоставлению товаров с Меркурием, ВСД и срок ставит сама. Правка — в настройках программы склада, конфигурацию 1С не трогали.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>Пробный документ с терминала на 37 строк: ВСД и сроки встали сами. Пустым остался один товар, у которого на день два ВСД, — так задумано и в типовой настройке. Акт подписан, счёт оплачен.</p></div></div>
-    </div>
-  </article>
-
   <article class="case" id="s4" aria-labelledby="s4-h">
-    <div class="pasp"><span class="no">Случай 4 · 29.11.2026</span>
-      <dl><dt>Где</dt><dd>1С-ник интегратора, остатки радиоэлектроники у его клиента</dd><dt>1С</dt><dd>Бухгалтерия&nbsp;3.0</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> после пробной партии</dd></dl>
+    <div class="pasp"><span class="no">29.11.2026</span>
+      <dl><dt>Где</dt><dd>1С-ник интегратора, остатки радиоэлектроники (зажимы) у его клиента</dd><dt>1С</dt><dd>Бухгалтерия&nbsp;3.0</dd><dt>Оплата</dt><dd><b>12&nbsp;000&nbsp;₽</b> после пробной партии</dd></dl>
     </div>
     <div>
-      <h3 id="s4-h">«Коды есть, а 1С их не берёт»</h3>
+      <h3 id="s4-h">Коды есть, а 1С их не берёт</h3>
       <div class="row"><span>Было</span><div><p>Коды на остатки заказаны и напечатаны. Но в выгрузке из Честного знака они без «хвоста» — криптоподписи, а без неё 1С код не принимает. Полные коды остались только в PDF этикеток: 22 файла. Вдобавок у товаров в 1С не стояла товарная категория Честного знака.</p></div></div>
       <div class="row"><span>Сделали</span><div><p>Из 22 PDF собрали 109&nbsp;834 полных кода и разложили по 25 файлам под штатную загрузку 1С. К файлам — обработка проверки и инструкция, как вставить коды.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>Пробная партия на 500 кодов на рабочей базе — «Коды маркировки введены в оборот». Подписывал клиент своим ключом. Остальные файлы вводит сам по инструкции.</p></div></div>
+      <div class="row itog"><span>Итог</span><div><p>Пробная партия на 500 кодов на рабочей базе — «Коды маркировки введены в оборот». Подписывал клиент своим ключом, остальные файлы вводит по инструкции.</p></div></div>
     </div>
   </article>
 
-  <article class="case" id="s5" aria-labelledby="s5-h">
-    <div class="pasp"><span class="no">Случай 5 · 03.12.2026</span>
-      <dl><dt>Где</dt><dd>Трейдер, молочка из Беларуси</dd><dt>1С</dt><dd>1С:ERP, платформа 8.3.27</dd><dt>Оплата</dt><dd><b>10&nbsp;000&nbsp;₽</b> после первой машины</dd></dl>
-    </div>
-    <div>
-      <h3 id="s5-h">«Коды машины видно только в кабинете Честного знака»</h3>
-      <div class="row"><span>Было</span><div><p>До 11 машин в неделю. Коды, партии и вес каждой машины лежат в Честном знаке, а учёт в 1С. Смотрели всё в веб-кабинете. Их слова: <q>в Честном знаке очень нуторно принимать</q>.</p></div></div>
-      <div class="row"><span>Сделали</span><div><p>Обработку для 1С:ERP. Она входит в Честный знак по подписи сотрудника с доверенностью и показывает поставки за период. По каждой — коды с номером товара (GTIN), партией и весом списком и свод по партиям. По просьбе клиента добавили выбор по номеру накладной: все документы Честного знака по ней одним списком. Вес фасовки — из карточки товара в Честном знаке. Всё сохраняется в Excel.</p></div></div>
-      <div class="row itog"><span>Итог</span><div><p>Задача пришла в 11:40, в 15:45 того же дня первая настоящая машина была на экране: 800 кодов, 5 партий. По одной накладной — 42 документа и 1&nbsp;000 кодов одним списком.</p></div></div>
-      <p class="more"><a href="../osu-1c/">Подробнее: партионный учёт молочной продукции в 1С</a></p>
-    </div>
-  </article>
+  <p class="sub">Ещё три случая подробно — на страницах по теме: <a href="../dmdk-1c/">ювелир и ГИИС ДМДК</a>, <a href="../osu-1c/#delali">молочное производство и трейдер молочки</a>.</p>
   <div class="cta"><a class="btn" data-goal="1c-cz_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%201%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%D0%BD%D0%B5%20%D1%81%D1%85%D0%BE%D0%B4%D1%8F%D1%82%D1%81%D1%8F.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%28%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%29%3A%20" target="_blank" rel="noopener">У меня похоже — написать</a></div>
 </section>
 
 <section class="w sec" id="cena" aria-labelledby="h-c">
   <h2 id="h-c"><span class="n">2.</span>Сколько стоит</h2>
-  <p class="sub">Цену называем до работы, когда увидим задачу. Посмотреть и назвать цену — бесплатно. Названная цена потом не меняется. Если по ходу всплывёт что-то сверх, скажем до того, как делать.</p>
+  <p class="sub">Цены по каждому случаю — <a href="#sluchai">в реестре выше</a>. Посмотреть задачу и назвать цену — бесплатно, названная цена потом не меняется. Если по ходу всплывёт что-то сверх, скажем до того, как делать.</p>
   <table class="tbl">
-    <caption class="small" style="text-align:left;caption-side:top;padding-bottom:4px">Сколько стоили обработки из случаев выше</caption>
-    <thead><tr><th scope="col">Задача</th><th scope="col">Цена</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Сроки годности от даты производства<span class="m">Бухгалтерия базовая&nbsp;3.0</span></th><td class="p">5&nbsp;000&nbsp;₽</td></tr>
-      <tr><th scope="row">Коды из Беларуси с партиями и весом<span class="m">1С:ERP</span></th><td class="p">10&nbsp;000&nbsp;₽</td></tr>
-      <tr><th scope="row">Цены и 1&nbsp;554 изделия в заявление ГИИС ДМДК<span class="m">ЮТД</span></th><td class="p">12&nbsp;000&nbsp;₽</td></tr>
-      <tr><th scope="row">ВСД и сроки в документах с терминала<span class="m">Бухгалтерия&nbsp;3.0 в 1С:Фреш</span></th><td class="p">12&nbsp;000&nbsp;₽</td></tr>
-      <tr><th scope="row">109&nbsp;834 кода из PDF под загрузку в 1С<span class="m">Бухгалтерия&nbsp;3.0</span></th><td class="p">12&nbsp;000&nbsp;₽</td></tr>
-    </tbody>
     <tfoot><tr><th scope="row">Обработка под вашу 1С<span class="m">обычно 5&nbsp;000–12&nbsp;000&nbsp;₽</span></th><td class="p">от 5&nbsp;000&nbsp;₽</td></tr></tfoot>
   </table>
+  <p class="sub">5&nbsp;000–12&nbsp;000&nbsp;₽ — обработка под одну операцию. <a href="../osu-1c/">Партии молочки</a> — от 15&nbsp;000&nbsp;₽: там две части, коды и партии из Честного знака и приёмка с ВСД из Меркурия, как у трейдера: первая часть за 10&nbsp;000&nbsp;₽ оплачена, приёмка с ВСД за 5&nbsp;000&nbsp;₽ в работе.</p>
 </section>
 
 <section class="w sec" id="kak" aria-labelledby="h-k">
   <h2 id="h-k"><span class="n">3.</span>Как проходит</h2>
   <ol class="plan">
     <li><div><b>Присылаете, что не так</b><span>Текст ошибки дословно или снимок экрана и какая у вас 1С: «Справка → О программе».</span></div></li>
-    <li><div><b>Называем цену и срок</b><span>До работы. Посмотреть задачу — бесплатно.</span></div></li>
+    <li><div><b>Называем цену и срок</b><span>До работы, потом не меняем.</span></div></li>
     <li><div><b>Делаем и пробуем</b><span>На копии базы или на одном пробном документе, без отправки в Честный знак.</span></div></li>
     <li><div><b>Ставим и проверяем вместе</b><span>На сеансе AnyDesk или RuDesktop: вы видите каждый шаг и подписываете своей ЭЦП.</span></div></li>
-    <li><div><b>Платите после проверки</b><span>Когда документ прошёл в Честном знаке или госсистеме. Так было во всех пяти случаях.</span></div></li>
+    <li><div><b>Платите после результата</b><span>Когда документ прошёл в Честном знаке или госсистеме. Так было во всех пяти случаях.</span></div></li>
   </ol>
 </section>
 
@@ -184,24 +140,136 @@
     <details><summary>Нужен ли постоянный доступ к базе?</summary><p>Нет. Для разработки обычно хватает текста ошибки и снимков экрана, иногда просим копию базы. Ставим и проверяем на сеансе AnyDesk или RuDesktop при вас.</p></details>
     <details><summary>Чья подпись нужна?</summary><p>Ваша. Документы в Честный знак и госсистемы вы подписываете своей ЭЦП, мы её не забираем. Если подписывает сотрудник, нужна его машиночитаемая доверенность (МЧД).</p></details>
     <details><summary>Сколько ждать?</summary><p>Срок называем вместе с ценой. Выгрузку кодов из Беларуси сделали в день обращения: задача пришла в 11:40, первая машина была на экране в 15:45.</p></details>
-    <details><summary>Что если Честный знак всё равно откажет?</summary><p>Платите после проверки на вашей базе, когда документ прошёл. Если отказ из-за ошибки в документах поставщика, а не из-за 1С, покажем, в каком поле расхождение и с кем его решать.</p></details>
-    <details><summary>Как оформляется оплата?</summary><p>Я самозанятый. ООО и ИП платят по счёту, по запросу договор и акт. На каждую оплату чек «Мой налог».</p></details>
+    <details><summary>Что если Честный знак всё равно откажет?</summary><p>Платите после результата, когда документ прошёл на вашей базе. Если отказ из-за ошибки в документах поставщика, а не из-за 1С, покажем, в каком поле расхождение и с кем его решать.</p></details>
   </div>
 </section>
 
 <section class="w sec" id="napisat" aria-labelledby="h-n">
   <h2 id="h-n"><span class="n">5.</span>Написать</h2>
   <div class="final">
-    <p>Пришлите текст ошибки или снимок экрана и какая у вас 1С. Отвечаю сам — Артур Гончаров. Посмотрим бесплатно и назовём цену до работы.</p>
+    <p>Пришлите текст ошибки или снимок экрана и какая у вас 1С. Отвечает Артур Гончаров.</p>
     <div class="cta"><a class="btn btn-act" data-goal="1c-cz_tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%201%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%D0%BD%D0%B5%20%D1%81%D1%85%D0%BE%D0%B4%D1%8F%D1%82%D1%81%D1%8F.%0A%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%201%D0%A1%3A%20%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%B8%D1%88%D0%B5%D1%82%20%28%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%29%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="1c-cz_mail" href="mailto:artur@gad-production.ru?subject=1%D0%A1%20%D0%B8%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%BD%D0%B0%D0%BA%20%E2%80%94%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0">artur@gad-production.ru</a></div>
     <p class="see">Ещё по теме: <a href="../dmdk-1c/">ГИИС ДМДК и 1С</a> · <a href="../osu-1c/">партионный учёт молочной продукции в 1С</a></p>
   </div>
 </section>
+<!-- znaniya-ssylki --><section class="w" aria-label="Разборы по шагам"><p style="margin:0 0 48px;padding-top:14px;border-top:1px solid #D6D9DD;font-size:16px;line-height:1.5;color:#454A52">Разобрали по шагам: <a href="../znaniya/otchet-o-nanesenii-oshibki/">Ошибки отчёта о нанесении</a> · <a href="../znaniya/kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../znaniya/status-koda-ne-sootvetstvuet/">Статус кода не соответствует операции</a> · <a href="../znaniya/">вся база знаний</a></p></section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: 1С не видит коды из Честного знака, БП 3.0"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>1С и Честный знак: <a href="../dmdk-1c/">ГИИС ДМДК</a> · <a href="../osu-1c/">Партии молочки</a></span><span><a href="../">ИИ-менеджер для оптовиков на 1С</a></span><span>Яндекс Метрика — только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script src="../cz.js"></script>
 <script src="../metka.js"></script>
 </body>

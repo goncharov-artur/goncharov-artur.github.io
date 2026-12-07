@@ -62,7 +62,7 @@ img{display:block;max-width:100%;height:auto}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
-/* первый экран: текст, потом две двери-направления */
+/* первый экран: заголовок, три входа, связь */
 .hero{padding-top:32px;padding-bottom:28px}
 .hero .intro,.hero .cta-box{max-width:980px}
 .hero .cta-box{margin-top:24px}
@@ -79,22 +79,22 @@ h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.1;font-weight:650;lette
 .paper>header span{font-size:14px;color:var(--meta)}
 .paper>footer{font-size:16px;color:var(--ink2);padding:12px 0 0}
 @media (min-width:760px){.desk{margin:0;border-radius:6px;padding:24px}}
-.doors{display:grid;gap:20px;margin-bottom:64px}
-@media (min-width:1000px){.doors{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}}
-.door{display:flex;flex-direction:column;gap:14px;padding:20px 20px 22px}
-.door .num{font-size:14px;color:var(--meta);font-weight:600}
-.door .dh{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
-.door .dh a{color:var(--ink);text-decoration:none}
-.door .dh a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.door .ds{font-size:18px;color:var(--ink2)}
-.door .offer{font-size:16px;color:var(--ink2);background:var(--slot);padding:12px 14px;border-left:2px solid var(--ink)}
-.door .offer b{color:var(--ink);font-weight:650}
-.door .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:auto;font-size:16px}
-.door .go .btn{font-size:16px;min-height:48px}
-.door .facts{list-style:none;font-size:16px;color:var(--ink2)}
-.door .facts li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.door .facts li:first-child{border-top:1px solid var(--rule)}
-.door .facts b{color:var(--ink);font-weight:650}
+/* три входа первого экрана: ИИ в 1С, ИИ в чатах, программы */
+.vhody{list-style:none;display:grid;gap:10px;margin-top:18px}
+@media (min-width:900px){.vhody{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}}
+.vhody li{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;border-radius:var(--r);box-shadow:var(--e1);background:#fff}
+@media (min-width:900px){.vhody li{padding:16px 18px 18px;gap:6px}}
+.vhody .vk{font-size:14px;font-weight:600;color:var(--meta)}
+.vhody .vt{font-size:20px;line-height:1.25;font-weight:650;color:var(--ink);text-decoration:none;text-wrap:balance}
+@media (min-width:900px){.vhody .vt{font-size:24px}}
+.vhody .vt:hover{text-decoration:underline;text-decoration-thickness:2px}
+.vhody .vt-n:hover{text-decoration:none}
+.vhody .vt-n a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px}
+.vhody .vt-n a:hover{text-decoration-thickness:2px}
+.vhody .vs-pk{display:none}
+@media (min-width:900px){.vhody .vs-pk{display:block}}
+.vhody .vs{font-size:16px;color:var(--ink2);line-height:1.45}
+.cta .bez-tg{font-size:16px;padding:12px 0}
 
 /* реестр «уже делаем вместо людей» */
 .reg{width:100%;border-collapse:collapse;font-size:16px}
@@ -122,6 +122,12 @@ h3{font-size:20px;line-height:1.3;font-weight:650}
 .say{font-size:16px;color:var(--meta);margin-top:12px;max-width:820px}
 .say q{color:var(--ink2);quotes:"«" "»"}
 .small{font-size:16px;color:var(--meta)}
+/* раздел 1: ИИ в 1С отдельно от обработок */
+.part{font-size:24px;line-height:1.2;margin-top:40px;padding-bottom:10px;border-bottom:1px solid var(--rule2)}
+.part+.sub{margin-top:12px}
+.sec .reg{margin-top:20px}
+.sec .where{margin-top:20px}
+.sec .where a{font-weight:600}
 
 /* что забираем у людей */
 .jobs{display:grid;margin-top:28px;border-top:1px solid var(--rule)}
@@ -266,7 +272,7 @@ body>footer a{color:var(--meta)}
 <header class="top">
   <div class="w">
     <a class="brand" href="/"><b>g.a.d.</b><span>Артур Гончаров</span></a>
-    <nav aria-label="Разделы"><a href="#1c">1С без людей</a><a href="#ii">ИИ в чатах</a><a href="#razrabotka">Разработка</a><a href="#zashchita">Защита</a><a href="#gotovoe">Честный знак и кассы</a><a href="#voprosy">Вопросы</a></nav>
+    <nav aria-label="Разделы"><a href="#umeet">ИИ в 1С</a><a href="#ii">ИИ в чатах</a><a href="#obrabotki">Обработки 1С</a><a href="#razrabotka">Разработка</a><a href="#zashchita">Защита</a><a href="#gotovoe">Честный знак и кассы</a><a href="#voprosy">Вопросы</a></nav>
     <a class="btn" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener" data-cel="shapka">Написать</a>
   </div>
 </header>
@@ -275,49 +281,56 @@ body>footer a{color:var(--meta)}
   <div class="intro">
     <p class="what">Для магазинов, селлеров, производств и услуг</p>
     <h1>Работа в&nbsp;1С без людей и ИИ в чатах, который отвечает клиентам как человек</h1>
-    <p class="lead">Два отдельных направления. Оба собираем под ваш процесс, коробок не продаём. Ещё чиним кассы и Честный знак, делаем программы для маркетплейсов и сайты.</p>
   </div>
+  <ol class="vhody" aria-label="С чего начать">
+    <li><p class="vk">ИИ в 1С · Артурик</p><a class="vt" href="/rabota-v-1c.html" data-cel="vhod_ii1c">Заказ и счёт в&nbsp;1С оформляет сам</a><p class="vs">Находит товар и присылает счёт в чат. <a href="/rabota-v-1c.html" data-cel="vhod_ii1c_zapis">Запись</a> · <a href="#umeet" data-cel="vhod_ii1c_status">УНФ и УТ</a></p></li>
+    <li><p class="vk">ИИ в чатах · Артурик</p><a class="vt" href="/demo/" data-cel="vhod_demo">Отвечает клиентам как человек</a><p class="vs">Считает по прайсу и записывает. <a href="/demo/" data-cel="vhod_demo2">Живое демо</a> · <a href="/ii-v-chatah/" data-cel="vhod_ii">Как устроен</a></p></li>
+    <li><p class="vk">Программы под задачу, оплата разово</p><p class="vt vt-n"><a href="/1c-avtomatizaciya/" data-cel="vhod_1c">Обработки 1С</a>, <a href="/1c-chestnyj-znak/" data-cel="vhod_chz">Честный знак</a>, <a href="/kassa/" data-cel="vhod_kassa">кассы</a>, <a href="/sborka/" data-cel="vhod_wb">WB</a></p><p class="vs vs-pk">Цену называем до работы, платите после результата.</p></li>
+  </ol>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener" data-cel="hero">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20g.a.d." data-cel="hero_pochta">или на почту</a></div>
-    <p class="prices"><span><b>1С:</b> разбор бесплатно, проекты от 5&nbsp;000&nbsp;₽</span><span><b>ИИ в чатах:</b> первым трём бизнесам бесплатно</span></p>
+    <div class="cta"><a class="btn" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener" data-cel="hero">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20g.a.d." data-cel="hero_pochta">или на почту artur@gad-production.ru</a><a class="bez-tg" href="#zayavka" data-cel="hero_zayavka">Нет Telegram? Оставьте заявку</a></div>
+    <p class="prices"><span><b>ИИ в 1С и в чатах:</b> первым трём — подключение и 2 недели бесплатно</span><span><b>Обработки 1С:</b> разбор бесплатно, проекты от 5&nbsp;000&nbsp;₽</span></p>
     <p class="note">Смотрим бесплатно, цену называем до работы. Договор и чек самозанятого, NDA, работа на копии базы. <a href="#zashchita">Как защищаем вас</a></p>
-  </div>
-</div>
-
-<div class="w">
-  <div class="desk doors">
-    <article class="paper door" aria-label="Направление 1: работа в 1С без людей">
-      <p class="num">Направление 1</p>
-      <p class="dh"><a href="#1c">Работа ваших людей в&nbsp;1С — без людей</a></p>
-      <p class="ds">Заказы, счета, сверки, документы, маркировка. Уже делаем вместо людей:</p>
-      <table class="reg">
-        <thead><tr><th scope="col">Где</th><th scope="col">Что теперь без человека</th><th scope="col" class="sum">Оплачено</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">1С-ник для своего клиента<small>1С:УТ&nbsp;11</small></th><td class="what-c">Отчёт по оптовым продажам за каждый месяц собирается сам</td><td class="sum">8&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">Ювелирная мастерская<small>1С и ГИИС ДМДК</small></th><td class="what-c">1&nbsp;554 партии попали в заявление одной обработкой</td><td class="sum">12&nbsp;000&nbsp;₽</td></tr>
-          <tr><th scope="row">Интернет-магазин<small>InSales и 1С</small></th><td class="what-c">Заказы и остатки ходят между сайтом и 1С сами</td><td class="sum">28&nbsp;000&nbsp;₽</td></tr>
-        </tbody>
-      </table>
-      <p class="offer"><b>Пришлите 10 заявок или документов,</b> и мы покажем на копии вашей 1С, как это делается без человека. Бесплатно.</p>
-      <p class="go"><a class="btn" href="/1c-avtomatizaciya/" data-cel="dver_1c">Как это работает</a><a href="#1c">Примеры и цены ниже</a></p>
-    </article>
-    <article class="paper door" aria-label="Направление 2: ИИ в чатах">
-      <p class="num">Направление 2</p>
-      <p class="dh"><a href="#ii">ИИ в чатах, который отвечает клиентам как человек</a></p>
-      <p class="ds">Telegram, сайт, Авито, почта. Ваш прайс, расписание и условия.</p>
-      <ul class="facts">
-        <li><b>Пишет как ваш лучший администратор,</b> вашими словами.</li>
-        <li><b>Чего не знает, не выдумывает,</b> а спрашивает вас один раз. Дальше отвечает на такое сам.</li>
-      </ul>
-      <p class="offer"><b>Пришлите 5 переписок с клиентами</b> без имён и телефонов. Бесплатно покажем, что ИИ закрыл бы сам. Первым трём бизнесам подключение 0&nbsp;₽ и 2 недели работы.</p>
-      <p class="go"><a class="btn" href="/ii-v-chatah/" data-cel="dver_ii">Как это работает</a><a href="/demo/" data-cel="demo">Попробовать демо как клиент</a></p>
-    </article>
   </div>
 </div>
 
 <section class="w sec" id="1c" aria-labelledby="h-1c">
   <h2 id="h-1c"><span class="n">1.</span>Работа ваших людей в 1С — без людей</h2>
-  <p class="sub">Менеджер переносит заявки из почты в заказы. Бухгалтер сверяет выплаты WB с выпиской. Кладовщик вбивает коды маркировки. Всё это можно отдать программе в вашей 1С.</p>
+  <p class="sub" id="vmesto">Менеджер переносит заявки из чатов и почты в заказы и выставляет счета. Бухгалтер сверяет выплаты WB с выпиской. Кладовщик вбивает коды маркировки. Это можно отдать ИИ-сотруднику или программе в вашей 1С.</p>
+
+  <h3 class="part" id="umeet">ИИ-сотрудник Артурик: заказ и счёт в 1С оформляет сам</h3>
+  <div class="two">
+    <div>
+      <p class="sub">Покупатель пишет в Telegram, как своему поставщику. Артурик находит в 1С товар, остаток и цену, записывает заказ и присылает счёт PDF в чат. Сначала работает под замком: покупателю ответ и счёт уходят после «Отправить» вашего менеджера.</p>
+      <ul class="where" id="provereno" aria-label="Что проверено">
+        <li id="primer-sdelki"><b>Запись настоящего заказа, 10 ноября</b><span>Показательный склад «Светосклад»: от сообщения покупателя до счёта в чате 2&nbsp;мин 57&nbsp;с. Живая показательная 1С сейчас выключена, на странице запись. <a href="/rabota-v-1c.html" data-cel="ii1c_zapis">Смотреть, как он оформил заказ</a></span></li>
+        <li id="dokazatelstvo"><b>Учебная 1С:УНФ, прогон 2 ноября</b><span>Заказ проведён, счёт PDF готов через 41&nbsp;с. У клиентов ещё не внедряли, вашу версию проверим на копии базы. <a href="/1c-unf/" data-cel="ii1c_unf">ИИ для 1С:УНФ</a></span></li>
+        <li><b>Демо 1С:УТ&nbsp;11.5: цены, остатки и ответы</b><span>Заказ и счёт в УТ ещё не проверены, включаем их после проверки на копии вашей базы. <a href="/1c-ut/" data-cel="ii1c_ut">ИИ для 1С:УТ&nbsp;11</a></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 id="ceny">Сколько стоит ИИ в 1С</h3>
+      <dl class="price-model ii-price">
+        <div><dt>Первым трём</dt><dd>Подключение и 2 недели работы <b>бесплатно</b>.</dd></div>
+        <div id="raschet"><dt>Дальше</dt><dd><b>от 9&nbsp;900&nbsp;₽</b> в месяц плюс расход ИИ по факту. Точную цену называем после разбора вашей базы.</dd></div>
+      </dl>
+      <div class="links"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20%D0%98%D0%98%20%D0%B2%201%D0%A1%2C%20%D0%BF%D1%80%D0%B8%D1%88%D0%BB%D1%8E%205%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%E2%80%94%20" target="_blank" rel="noopener" data-cel="ii1c">Проверить на 5 своих заявках</a><a class="btn" href="/rabota-v-1c.html" data-cel="ii1c_zapis2">Смотреть запись</a></div>
+      <p class="links"><a href="/ceny.html" data-cel="ii1c_ceny">Все цены и калькулятор</a></p>
+      <p class="proof" id="programmistu"><b>Программисту 1С.</b> Работает расширением, основную конфигурацию не меняет и с поддержки не снимает. Базу в интернет не открываем, нужен только исходящий HTTPS. <a href="/1c-unf/#programmistu" data-cel="ii1c_programmistu">Подробно</a></p>
+    </div>
+  </div>
+
+  <h3 class="part" id="obrabotki">Программы и обработки 1С под ваш процесс</h3>
+  <p class="sub">Пишем под вашу задачу, платите один раз. Уже сделали и получили оплату:</p>
+  <table class="reg">
+    <thead><tr><th scope="col">Где</th><th scope="col">Что теперь без человека</th><th scope="col" class="sum">Оплачено</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1С-ник для своего клиента<small>1С:УТ&nbsp;11</small></th><td class="what-c">Отчёт по оптовым продажам за каждый месяц собирается сам</td><td class="sum">8&nbsp;000&nbsp;₽</td></tr>
+      <tr><th scope="row">Ювелирная торговля<small>1С ЮТД и ГИИС ДМДК</small></th><td class="what-c">Цены и 1&nbsp;554 изделия попали в заявление на вывоз</td><td class="sum">12&nbsp;000&nbsp;₽</td></tr>
+      <tr><th scope="row">Интернет-магазин запчастей<small>InSales и 1С:УНФ во Фреше</small></th><td class="what-c">Товары из 1С на сайте с ценами и фото</td><td class="sum">28&nbsp;000&nbsp;₽</td></tr>
+    </tbody>
+  </table>
+  <p class="proof"><b>Хватит снимка ошибки и окна «О программе».</b> Копия базы — после NDA, можно обезличенную.</p>
 
   <div class="case">
     <article class="folder" aria-labelledby="h-case">
@@ -333,12 +346,12 @@ body>footer a{color:var(--meta)}
     <a class="rolik" href="https://youtube.com/shorts/lbdTlN0CPGw" target="_blank" rel="noopener"><img src="/novaya-glavnaya/rolik-sborka-kiz.webp" width="360" height="640" loading="lazy" alt="Кадр ролика: стеллаж «Склад WB», стол сборки с монитором и сервер 1С, подпись «Сборка · 1С · WB»"><span><b>Ролик: путь вещи от сборки до WB</b>Как код маркировки идёт за вещью: скан, этикетка, задание, 1С.</span></a>
   </div>
 
-  <div class="cta" style="margin-top:28px"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BF%D0%B8%D0%B8%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%201%D0%A1%20%E2%80%94%20" target="_blank" rel="noopener" data-cel="1c">Прислать 10 документов</a><a class="alt" href="/1c-avtomatizaciya/" data-cel="1c_stranica">Подробнее об автоматизации 1С</a></div>
+  <div class="cta" style="margin-top:28px"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BF%D0%B8%D0%B8%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%201%D0%A1%20%E2%80%94%20" target="_blank" rel="noopener" data-cel="1c">Описать задачу в Telegram</a><a class="alt" href="/1c-avtomatizaciya/" data-cel="1c_stranica">Подробнее об автоматизации 1С</a></div>
 </section>
 
 <section class="w sec" id="ii" aria-labelledby="h-ii">
   <h2 id="h-ii"><span class="n">2.</span>ИИ в чатах, который отвечает клиентам как человек</h2>
-  <p class="sub">Не готовый бот из коробки. Собираем под ваш бизнес: прайс, расписание, условия и то, как вы обычно отвечаете клиентам.</p>
+  <p class="sub">Не готовый бот из коробки. Собираем под ваш бизнес: прайс, расписание, условия и то, как вы обычно отвечаете клиентам. Пишет как ваш лучший администратор, вашими словами. Чего не знает, не выдумывает, а спрашивает вас один раз, дальше отвечает на такое сам.</p>
   <div class="two">
     <figure class="chatik">
       <ol>
@@ -358,6 +371,7 @@ body>footer a{color:var(--meta)}
         <div><dt>Расход ИИ</dt><dd>По факту: <b>0,5–7&nbsp;₽</b> за разговор.</dd></div>
         <div><dt>Сложнее</dt><dd>Со связкой с 1С и CRM — по ТЗ, цену называем до работы.</dd></div>
       </dl>
+      <p class="proof"><b>Пришлите 5 переписок с клиентами</b> без имён и телефонов. Бесплатно покажем, что ИИ закрыл бы сам.</p>
       <div class="links"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20%D0%98%D0%98%20%D0%B2%20%D1%87%D0%B0%D1%82%D0%B0%D1%85%2C%20%D0%BF%D1%80%D0%B8%D1%88%D0%BB%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%B8%20%E2%80%94%20" target="_blank" rel="noopener" data-cel="ii">Прислать переписки в Telegram</a><a class="btn" href="/demo/" data-cel="demo">Попробовать демо</a></div>
       <p class="links"><a href="/ii-v-chatah/" data-cel="ii_stranica">Подробнее про ИИ в чатах</a><a href="/ii-v-chatah/#cena" data-cel="ii_cena">Цена и что в неё входит</a></p>
     </div>
@@ -396,9 +410,9 @@ body>footer a{color:var(--meta)}
   <p class="say">Так пишут: <q>ЛМ ЧЗ не инициализирован</q>, <q>касса не пробивает марку</q>, <q>КИЗы вбиваем руками</q>.</p>
   <div class="ready">
     <ul class="plist">
-      <li><a href="/kassa/" data-cel="kassa"><span class="row"><span class="nm">Касса снова пробивает марку</span><i></i><span class="pr">от 5&nbsp;000&nbsp;₽</span></span><small>Следующая касса того же владельца — 3&nbsp;500&nbsp;₽. Платите после чека с маркой.</small></a></li>
+      <li><a href="/kassa/" data-cel="kassa"><span class="row"><span class="nm">Касса не бьёт марку</span><i></i><span class="pr">от 5&nbsp;000&nbsp;₽</span></span><small>Следующая касса того же владельца — 3&nbsp;500&nbsp;₽. Платите после чека с маркой.</small></a></li>
       <li><a href="/ostatki/" data-cel="ostatki"><span class="row"><span class="nm">Остатки в Честный знак до 28.02.2027</span><i></i><span class="pr">от 10&nbsp;000&nbsp;₽</span></span><small>До 50 моделей — 10&nbsp;000&nbsp;₽, 51–200 — 20&nbsp;000&nbsp;₽. Коды уже заказаны — от 5&nbsp;000&nbsp;₽.</small></a></li>
-      <li><a href="/kody/" data-cel="kody"><span class="row"><span class="nm">Коды маркировки в УПД файлом</span><i></i><span class="pr">3&nbsp;000&nbsp;₽</span></span><small>Присылаете PDF или выгрузку, получаете файл. Без подключения.</small></a></li>
+      <li><a href="/kody/" data-cel="kody"><span class="row"><span class="nm">Коды маркировки в УПД файлом</span><i></i><span class="pr">5&nbsp;000&nbsp;₽</span></span><small>Присылаете PDF или выгрузку, получаете файл. Без подключения.</small></a></li>
       <li><a href="/1c-chestnyj-znak/" data-cel="1c_chz"><span class="row"><span class="nm">Обработка 1С под Честный знак</span><i></i><span class="pr">от 5&nbsp;000&nbsp;₽</span></span><small>Под вашу 1С, на копии базы.</small></a></li>
       <li><a href="/sborka/" data-cel="sborka"><span class="row"><span class="nm">Программа сборки FBS с кодами</span><i></i><span class="pr">от 10&nbsp;000&nbsp;₽</span></span><small>WB и Ozon, платите один раз. С 1С и заказом кодов — 40&nbsp;000&nbsp;₽.</small></a></li>
     </ul>
@@ -407,17 +421,18 @@ body>footer a{color:var(--meta)}
 
 <section class="w sec" id="cifry" aria-labelledby="h-c">
   <h2 id="h-c"><span class="n">6.</span>Сколько уже сделали</h2>
+  <p class="sub">Все работы g.a.d. с сентября 2026: обработки и программы 1С, кассы, Честный знак, маркетплейсы, сайты.</p>
   <dl class="stats">
     <div><dt>оплат с сентября 2026</dt><dd>107</dd></div>
     <div><dt>заказчиков</dt><dd>73</dd></div>
     <div><dt>вернулись с новой задачей</dt><dd>15</dd></div>
   </dl>
   <table class="tbl" style="margin-top:32px">
-    <caption>Свежие работы</caption>
-    <thead><tr><th scope="col">Дата</th><th scope="col">Где</th><th scope="col">Что сделали</th><th scope="col" class="sum">Оплачено</th></tr></thead>
+    <caption>Свежие работы, по дате оплаты</caption>
+    <thead><tr><th scope="col">Дата оплаты</th><th scope="col">Где</th><th scope="col">Что сделали</th><th scope="col" class="sum">Оплачено</th></tr></thead>
     <tbody>
       <tr><td class="d">05.12</td><th scope="row">Магазин перед открытием</th><td class="x">МойСклад, касса и марки за один сеанс</td><td class="sum">10&nbsp;000&nbsp;₽</td></tr>
-      <tr><td class="d">04.12</td><th scope="row">1С-ник интегратора</th><td class="x">Остатки радиоэлектроники в 1С:Бухгалтерию</td><td class="sum">12&nbsp;000&nbsp;₽</td></tr>
+      <tr><td class="d">04.12</td><th scope="row">Зажимы, остатки радиоэлектроники</th><td class="x">109&nbsp;834 кода из PDF, пробные 500 в обороте</td><td class="sum">12&nbsp;000&nbsp;₽</td></tr>
       <tr><td class="d">04.12</td><th scope="row">Научный журнал</th><td class="x">Новый сайт на OJS 3.5, первый этап</td><td class="sum">15&nbsp;000&nbsp;₽</td></tr>
     </tbody>
   </table>
@@ -430,7 +445,7 @@ body>footer a{color:var(--meta)}
 <section class="w sec" id="nachat" aria-labelledby="h-n">
   <h2 id="h-n"><span class="n">7.</span>Покажем бесплатно на ваших документах и переписках</h2>
   <div class="final">
-    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener" data-cel="niz">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20g.a.d." data-cel="niz_pochta">artur@gad-production.ru</a></div>
+    <div class="cta"><a class="btn btn-act" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener" data-cel="niz">Написать в Telegram</a><a class="alt" href="mailto:artur@gad-production.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20g.a.d." data-cel="niz_pochta">artur@gad-production.ru</a><a class="bez-tg" href="#zayavka" data-cel="niz_zayavka">Нет Telegram? Оставьте заявку</a></div>
     <p class="small">Telegram <a href="https://t.me/gonartur" target="_blank" rel="noopener" data-cel="niz_nik">@gonartur</a>. Пишите одной строкой, что делают руками. Этого хватит, чтобы начать.</p>
   </div>
 </section>
@@ -447,6 +462,118 @@ body>footer a{color:var(--meta)}
   </div>
 </section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: заявки из Telegram переносим в 1С руками"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026 · Артур Гончаров, самозанятый</span><span><a href="mailto:artur@gad-production.ru">artur@gad-production.ru</a> · <a href="https://t.me/gonartur" target="_blank" rel="noopener">Telegram @gonartur</a></span><span>Яндекс Метрика включается только с вашего согласия · <a href="/politika.html">Политика обработки данных</a></span></div>
 </footer>
@@ -457,7 +584,7 @@ body>footer a{color:var(--meta)}
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Обработка 1С под задачу"},"priceSpecification":{"@type":"PriceSpecification","minPrice":5000,"priceCurrency":"RUB"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Касса снова пробивает марку"},"priceSpecification":{"@type":"PriceSpecification","minPrice":5000,"priceCurrency":"RUB"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ввод остатков в Честный знак"},"priceSpecification":{"@type":"PriceSpecification","minPrice":10000,"priceCurrency":"RUB"}},
-{"@type":"Offer","itemOffered":{"@type":"Service","name":"Коды маркировки в УПД файлом"},"price":3000,"priceCurrency":"RUB"},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Коды маркировки в УПД файлом"},"price":5000,"priceCurrency":"RUB"},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Программа сборки FBS с кодами"},"priceSpecification":{"@type":"PriceSpecification","minPrice":10000,"maxPrice":40000,"priceCurrency":"RUB"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Обмен сайта с 1С"},"priceSpecification":{"@type":"PriceSpecification","minPrice":15000,"maxPrice":28000,"priceCurrency":"RUB"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"ИИ в чатах: настройка под ваш процесс"},"priceSpecification":{"@type":"PriceSpecification","minPrice":25000,"priceCurrency":"RUB"}},

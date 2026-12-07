@@ -1,0 +1,56 @@
+/* Калькулятор «соберите свою коробку» (kalk.js). Токены, .btn и .btn-act — со страницы «Папки сделки».
+   Весь текст от 16 px. Без JS — тот же список с ценами, без галочек и итога. */
+.kalk{margin-top:24px}
+.kalk-g{border:0;min-width:0}
+.kalk-g+.kalk-g{margin-top:12px}
+.kalk-g legend{font-size:16px;font-weight:600;color:var(--meta);padding:0 0 4px}
+.kalk-g ul{list-style:none;border-top:1px solid var(--ink)}
+.kalk-m{border-bottom:1px solid var(--rule)}
+.kalk-m label{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t p" "d d";gap:0 16px;padding:8px 0}
+.kalk-m input{display:none}
+.kalk-t{grid-area:t;font-weight:650;font-size:18px;line-height:1.3}
+.kalk-p{grid-area:p;font-weight:650;font-size:18px;line-height:1.3;text-align:right;white-space:nowrap}
+.kalk-p.r{white-space:normal;font-size:16px;font-weight:400;color:var(--ink2);max-width:8.5em;letter-spacing:-.01em}
+.kalk-d{grid-area:d;font-size:16px;line-height:1.4;color:var(--ink2);max-width:640px;margin-top:2px}
+.kalk-s{color:var(--meta)}
+.kalk-s::before{content:"· "}
+.kalk-more{font-size:16px;color:var(--ink2);margin-top:12px;max-width:760px}
+
+/* с JS: галочки, выбранная строка на подложке */
+.kalk.on .kalk-m label{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"c t p" "c d d";column-gap:10px;padding:8px 8px;cursor:pointer}
+.kalk.on .kalk-m input{display:block;grid-area:c;width:26px;height:26px;margin:1px 0 0;accent-color:var(--ink);cursor:pointer}
+.kalk.on .kalk-m:has(input:checked){background:var(--slot)}
+.kalk.on .kalk-m label:hover .kalk-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.kalk-why{font-size:16px;line-height:1.4;color:var(--ink);padding:0 8px 10px 44px;margin-top:-3px}
+.kalk-why b{font-weight:600;color:var(--ok)}
+
+/* итог: на телефоне — одна строка у низа блока (сумма и срок | кнопка | почта), на широком экране — колонка справа */
+.kalk-sum{position:sticky;bottom:var(--kalk-b,8px);z-index:2;margin-top:12px;padding:8px 8px 8px 12px;background:#fff;border:1px solid var(--rule2);border-radius:6px;box-shadow:0 -10px 24px -14px rgba(21,23,26,.35);
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"tot go mail" "note note note";align-items:center;column-gap:8px}
+.kalk-tot{grid-area:tot;line-height:1.2}
+.kalk-rub{display:block;font-size:18px;font-weight:650;color:var(--ink)}
+.kalk-srok{display:block;font-size:16px;color:var(--ink2)}
+.kalk-note{grid-area:note;font-size:16px;line-height:1.3;color:var(--ink2);margin-top:6px}
+.kalk-sum .btn{grid-area:go;min-height:44px;padding:0 12px;font-size:16px}
+.kalk-mail{grid-area:mail;font-size:16px;font-weight:600;padding:10px 0}
+.kalk-sum[hidden]{display:none}
+.kalk-dl,.kalk-kd{display:none}
+@media (min-width:1000px){
+  .kalk-sum{display:block}
+  .kalk-dl,.kalk-kd{display:inline}.kalk-km{display:none}
+  .kalk-sum .btn{width:100%;min-height:52px;font-size:18px}
+  .kalk-mail{display:inline-block;padding:8px 0}
+  /* одна строка на модуль: название, что делает, цена */
+  .kalk-m label,.kalk.on .kalk-m label{grid-template-columns:300px minmax(0,1fr) auto;grid-template-areas:"t d p";align-items:baseline;padding:9px 0}
+  .kalk.on .kalk-m label{grid-template-columns:26px 290px minmax(0,1fr) auto;grid-template-areas:"c t d p";padding:9px 12px}
+  .kalk.on .kalk-m input{align-self:start;margin:-1px 0 0}
+  .kalk-d{margin-top:0}
+  .kalk-why{padding:0 12px 12px 52px}
+  .kalk.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px;align-items:start}
+  .kalk-sum{position:sticky;top:16px;bottom:auto;margin-top:30px;padding:20px 22px 12px;border:0;background:var(--desk);box-shadow:none}
+  .kalk-tot{display:block;margin-bottom:14px}
+  .kalk-rub{display:block;font-size:32px;line-height:1.15;letter-spacing:-.01em}
+  .kalk-srok{display:block;font-size:18px;margin-top:4px}
+  .kalk-note{margin:-6px 0 14px}
+}
+@media (prefers-reduced-motion:no-preference){.kalk.on .kalk-m{transition:background-color .15s}}

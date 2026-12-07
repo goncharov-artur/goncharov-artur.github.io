@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://gad-production.ru/kassa/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gad-production.ru/kassa/">
-<meta property="og:title" content="Касса снова бьёт марку: ремонт кассы для Честного знака удалённо">
+<meta property="og:title" content="Касса не пробивает товар с маркой: ремонт удалённо">
 <meta property="og:description" content="ЛМ ЧЗ, ТС ПИоТ, разрешительный режим. Причину называем бесплатно. Первая касса 5 000 ₽, следующая 3 500 ₽, оплата после чека с маркой.">
 <meta property="og:image" content="https://gad-production.ru/kassa/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -68,15 +68,17 @@ q{quotes:"«" "»"}
 .btn-act:hover{background:var(--act-h);border-color:var(--act-line)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta .alt{font-weight:600;font-size:18px;padding:12px 0}
-.note{font-size:16px;color:var(--meta);margin-top:12px;max-width:560px}
+.cta .bez-tg{font-size:16px;padding:12px 0}
+@media (max-width:520px){.cta{row-gap:0}.cta .btn-act{margin-bottom:8px}.cta .alt{padding:8px 0}.cta .bez-tg{padding:8px 0}.hero .lead{font-size:18px}}
 @media (max-width:520px){.cta .btn-act{width:100%}}
 
 /* первый экран */
-.hero{display:grid;row-gap:24px;padding-top:24px;padding-bottom:64px}
+.hero{display:grid;row-gap:24px;padding-top:24px;padding-bottom:48px}
 .what{font-size:16px;font-weight:500;color:var(--ink2);margin-bottom:10px}
-h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:650;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(32px,1.6vw + 25px,46px);line-height:1.08;font-weight:600;letter-spacing:-.02em;padding-bottom:18px;border-bottom:2px solid var(--ink)}
 h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--ink2);margin-top:10px}
 .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.aud{font-size:16px;line-height:1.5;margin-top:14px;color:var(--ink2)}
 .price2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .price2 p{padding:12px 0;font-size:16px;color:var(--ink2);line-height:1.35}
 .price2 p+p{padding-left:16px;border-left:1px solid var(--rule)}
@@ -98,40 +100,40 @@ h1 span{display:block;font-size:20px;line-height:1.35;font-weight:500;letter-spa
 .desk figcaption{font-size:14px;color:var(--meta);margin-top:12px}
 @media (min-width:760px){.desk{margin:0;border-radius:6px;padding:24px}}
 @media (min-width:1000px){
-  .hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;align-items:start;padding-top:40px}
-  .intro{grid-area:1/1}.price2{grid-area:2/1}.cta-box{grid-area:3/1}
-  .desk{grid-area:1/2/5/3}
+  .hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:48px;grid-template-rows:auto auto auto auto 1fr;align-items:start;padding-top:40px}
+  .intro{grid-area:1/1}.price2{grid-area:2/1}.cta-box{grid-area:3/1}.hero>.aud{grid-area:4/1;margin-top:0}
+  .desk{grid-area:1/2/6/3}
 }
+.cta-box .lead{margin:0 0 16px}
 html,body{overflow-x:clip}
 
 /* разделы */
 .sec{padding-top:24px;padding-bottom:56px}
 @media (min-width:1000px){.sec{padding-bottom:80px}}
-h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:650;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
+@media (max-width:759px){.sec{padding-bottom:40px}}
+h2{font-size:clamp(26px,.8vw + 21px,32px);line-height:1.15;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--ink);text-wrap:balance}
 h2 .n{color:var(--meta);font-weight:500;margin-right:.35em}
 h3{font-size:20px;line-height:1.35;font-weight:650}
 .sub{color:var(--ink2);max-width:780px;margin-top:16px}
 .small{font-size:16px;color:var(--meta)}
 
-/* 1. сцена */
-.scene{display:grid;gap:32px;margin-top:28px}
-@media (min-width:1000px){.scene{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px}}
-.scene-txt p{font-size:20px;line-height:1.5;max-width:620px}
-.scene-txt p+p{margin-top:14px}
-.quotes figcaption{font-size:16px;font-weight:600;color:var(--meta);padding-bottom:8px}
-.quotes ul{list-style:none}
+/* 1. что пишут */
+.quotes{list-style:none;margin-top:16px;max-width:780px}
 .quotes li{font-size:20px;line-height:1.4;font-weight:500;padding:12px 0;border-top:1px solid var(--rule)}
 .quotes li:last-child{border-bottom:1px solid var(--rule)}
 
 /* 2. ошибки */
 .errs{margin-top:8px}
-.err{display:grid;gap:10px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.err{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
 @media (min-width:1000px){.err{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}}
 .err h3{line-height:1.6}
 .err p{color:var(--ink2)}
 .err p+p{margin-top:8px}
 .err .case{font-size:16px;color:var(--ink2);padding:10px 14px;background:var(--slot);border-radius:var(--r)}
 .err .case b{color:var(--ink);font-weight:600}
+.sub+.sub{margin-top:10px}
+.err .rolik{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:end;margin-top:4px}
+.err .rolik b{margin-top:0}
 
 /* таблицы-документы */
 .tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:18px}
@@ -146,13 +148,8 @@ h3{font-size:20px;line-height:1.35;font-weight:650}
   .tbl tbody th,.tbl td{display:block;border:0;padding:0}
   .tbl tbody th{font-size:18px;margin-bottom:4px}
   .tbl td+td{margin-top:6px}
-  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+  .tbl td[data-l]::before{content:attr(data-l) ": ";font-size:14px;font-weight:600;color:var(--meta)}
 }
-.gloss{display:grid;gap:0;margin-top:36px;max-width:980px}
-.gloss h3{margin-bottom:4px}
-.gloss div{padding:16px 0;border-top:1px solid var(--rule)}
-.gloss p{color:var(--ink2)}
-@media (min-width:1000px){.gloss div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}}
 
 /* 4. шаги */
 ol.plan{list-style:none;counter-reset:p;margin-top:20px;max-width:880px}
@@ -173,51 +170,46 @@ ol.plan span{display:block;color:var(--ink2);margin-top:4px}
 .example{margin-top:18px}
 .price .small{margin-top:10px;max-width:620px}
 .price .cta{margin-top:24px}
-.tech{background:var(--desk);border-radius:6px;padding:24px}
-.tech h3{margin-bottom:10px}
-.tech p{font-size:16px;color:var(--ink2)}
-.tech p+p{margin-top:10px}
-.tech .num{font-size:32px;font-weight:650;color:var(--ink);line-height:1.15;margin:4px 0 8px}
-.tech .btn{margin-top:18px}
 
-/* 6. журнал работ во всю ширину */
-.band{background:var(--desk);padding:24px 0 56px}
-@media (min-width:1000px){.band{padding-bottom:80px}}
-.band .paper{background:#fff;border-radius:6px;box-shadow:var(--e1);padding:4px 24px 8px;margin-top:24px}
-.band .tbl{margin-top:16px}
-@media (min-width:760px){.cases th:nth-child(1){width:12%}.cases th:nth-child(2){width:21%}.cases th:nth-child(3){width:31%}}
-.band .tbl tr:last-child th,.band .tbl tr:last-child td{border-bottom:0}
-@media (max-width:759px){.band .paper{padding:0 16px;margin-left:-4px;margin-right:-4px}.band .tbl tr:last-child{border-bottom:0}}
-.after{display:grid;gap:32px;margin-top:32px}
-@media (min-width:760px){.after{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}}
-.rolik{display:block;position:relative;width:240px;max-width:100%;text-decoration:none;color:var(--ink)}
-.rolik img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);box-shadow:var(--e2);background:#111}
-.rolik i{position:absolute;left:50%;top:40%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(21,23,26,.78)}
-.rolik i::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+/* ролик в разделе ошибок */
+.rolik{max-width:100%}
+.rolik video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);box-shadow:var(--e2);background:#111}
 .rolik b{display:block;font-size:16px;font-weight:650;margin-top:10px;line-height:1.35}
 .rolik span{display:block;font-size:14px;color:var(--meta)}
-.rolik:hover b{text-decoration:underline}
-.more h3{margin-bottom:8px}
-.more ul{list-style:none}
-.more li{font-size:16px;color:var(--ink2);padding:10px 0;border-top:1px solid var(--rule2)}
-.more li b{color:var(--ink);font-weight:600}
 
-/* 7. вопросы */
+/* 6. вопросы */
 .faq{margin-top:12px;max-width:940px}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq summary{cursor:pointer;font-weight:650;font-size:18px;line-height:1.6;padding:16px 0;list-style-position:outside;margin-left:20px}
 .faq p{color:var(--ink2);padding:0 0 18px 20px}
 
-/* 8. кто */
+/* 7. кто */
 .who{display:grid;gap:28px;margin-top:24px}
 @media (min-width:1000px){.who{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px}}
 .who p+p{margin-top:12px}
 .who .cta{margin-top:22px}
 .cross{background:var(--slot);border-radius:6px;padding:20px 24px;font-size:16px;color:var(--ink2)}
+.ewe{color:var(--ink2)}.ewe b{color:var(--ink);font-weight:600}
 .cross b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 96px;font-size:14px;color:var(--meta)}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* v2 06.12: плашка cookie в одну строку; двухтоновый заголовок */
+@media (max-width:479px){.ck-x{display:none}}
+h1 .t{color:var(--meta);font-weight:500}
+
+/* v6 06.12: порядок первого экрана и на телефоне, и на компьютере: что, цена, «пришлите фото», кнопка; журнал и 1 марта ниже */
+@media (max-width:999px){.hero{row-gap:20px}.hero>.aud{margin-top:0}}
+
+/* v2 06.12: журнал одним листом на белом, без стола */
+.hero>.desk{background:#fff;box-shadow:var(--e2);border-radius:var(--r);padding:18px 24px 14px;margin-left:0;margin-right:0}
+.hero>.desk>header{padding-bottom:10px;margin-bottom:0;border-bottom:2px solid var(--ink)}
+.hero .slips{gap:0}
+.hero .slips li{box-shadow:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--rule)}
+.hero .slips li:last-child{border-bottom:0}
+.hero>.desk figcaption{margin-top:0;padding-top:10px;border-top:1px solid var(--rule)}
+@media (max-width:759px){.hero>.desk{padding:14px 16px 12px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service",
@@ -228,20 +220,16 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
  "provider":{"@type":"Organization","name":"g.a.d.","url":"https://gad-production.ru/","email":"artur@gad-production.ru","founder":{"@type":"Person","name":"Артур Гончаров"}},
  "offers":[
   {"@type":"Offer","name":"Первая касса","price":"5000","priceCurrency":"RUB","url":"https://gad-production.ru/kassa/#cena"},
-  {"@type":"Offer","name":"Каждая следующая касса того же владельца","price":"3500","priceCurrency":"RUB","url":"https://gad-production.ru/kassa/#cena"},
-  {"@type":"Offer","name":"Касса для техников ЦТО и 1С-ников","price":"2500","priceCurrency":"RUB","url":"https://gad-production.ru/kassa/#cena"}
+  {"@type":"Offer","name":"Каждая следующая касса того же владельца","price":"3500","priceCurrency":"RUB","url":"https://gad-production.ru/kassa/#cena"}
  ]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Касса пишет «ЛМ ЧЗ не инициализирован» или «ЛМ ЧЗ не отконфигурирован». Что делать?","acceptedAnswer":{"@type":"Answer","text":"Локальный модуль стоит на компьютере, но не связан с ТС ПИоТ или не скачал базу кодов. Сначала проверьте интернет на компьютере кассы и перезагрузите его. Не помогло, пришлите фото окна ТС ПИоТ: причину скажем бесплатно."}},
- {"@type":"Question","name":"Что значит «ТС ПИоТ: нет связи с ЧЗ или ЛМ»?","acceptedAnswer":{"@type":"Answer","text":"Программа проверки не достучалась ни до Честного знака, ни до модуля на компьютере. Причина бывает в интернете, в модуле или в самой кассе. В одном магазине это была смена, открытая больше суток."}},
- {"@type":"Question","name":"«Ошибка проверки кода маркировки: отсутствует доступ к ресурсу». Касса сломалась?","acceptedAnswer":{"@type":"Answer","text":"Почти никогда. Касса не получила ответ от Честного знака или модуля. Частые причины: остановились службы модуля, кончилась лицензия ТС ПИоТ, касса до сих пор ходит по старому токену. По одному тексту не угадать, поэтому смотрим журнал."}},
- {"@type":"Question","name":"В 1С выскакивает окно «Актуализация токенов». Как убрать?","acceptedAnswer":{"@type":"Answer","text":"1С проверяет марку в Честном знаке напрямую и просит электронную подпись для нового токена. Настраиваем проверку через ТС ПИоТ, и окно перестаёт появляться."}},
  {"@type":"Question","name":"Разрешительный режим на кассе: как подключить?","acceptedAnswer":{"@type":"Answer","text":"Нужны ТС ПИоТ и локальный модуль, настроенные на вашу кассу, и учётная программа, которая с ними работает. Мы настраивали это на кассах АТОЛ и Штрих с 1С:Розницей и МойСкладом. Другую кассу посмотрим по фото ошибки и честно скажем, возьмёмся или нет."}},
+ {"@type":"Question","name":"Сколько стоит лицензия ТС ПИоТ?","acceptedAnswer":{"@type":"Answer","text":"Лицензию продаёт разработчик ТС ПИоТ, отдельно на каждую кассу. Честный знак называет ориентир около 5 000 ₽ в год за кассу, у разных разработчиков по-разному. В нашу цену она не входит."}},
+ {"@type":"Question","name":"Магазинов несколько. Это несколько подключений?","acceptedAnswer":{"@type":"Answer","text":"Подключаемся к компьютеру каждой кассы по очереди, можно за один сеанс. 14 ноября два магазина одного владельца сделали за час. Каждая следующая касса стоит 3 500 ₽."}},
  {"@type":"Question","name":"Нужно, чтобы кто-то приехал?","acceptedAnswer":{"@type":"Answer","text":"Нет. Подключаемся через AnyDesk или RuDesktop. Нужен компьютер кассы с интернетом и человек рядом, который отсканирует марку, когда попросим."}},
- {"@type":"Question","name":"Когда и сколько платить?","acceptedAnswer":{"@type":"Answer","text":"После пробного чека с маркой. Первая касса 5 000 ₽, каждая следующая у того же владельца 3 500 ₽. Если причина в железе кассы, скажем сразу, и платить нам не за что."}},
- {"@type":"Question","name":"Я техник ЦТО или 1С-ник, у меня кассы клиентов. Есть цена для меня?","acceptedAnswer":{"@type":"Answer","text":"Да, 2 500 ₽ за каждую кассу, без деления на первую и следующую. Платите так же, после пробного чека с маркой."}}
+ {"@type":"Question","name":"Когда и сколько платить?","acceptedAnswer":{"@type":"Answer","text":"После пробного чека с маркой. Первая касса 5 000 ₽, каждая следующая у того же владельца 3 500 ₽. Если причина в железе кассы, скажем сразу, и платить нам не за что."}}
 ]}
 </script>
 </head>
@@ -249,7 +237,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 <header class="top">
   <div class="w">
     <a class="brand" href="../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
-    <nav aria-label="Разделы"><a href="#oshibki">Ошибки</a><a href="#kak">Как проходит</a><a href="#cena">Цена</a><a href="#pochinili">Что починили</a><a href="#voprosy">Вопросы</a><a href="../ostatki/">Остатки до 28.02</a></nav>
+    <nav aria-label="Разделы"><a href="#oshibki">Ошибки</a><a href="#kak">Как проходит</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a><a href="../ostatki/">Остатки до 28.02</a></nav>
     <a class="btn" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать</a>
   </div>
 </header>
@@ -257,8 +245,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="w hero">
   <div class="intro">
     <p class="what">Касса и Честный знак · удалённо</p>
-    <h1>Касса снова бьёт марку <span>Настройка ТС ПИоТ и ЛМ ЧЗ на кассе, удалённо по всей России</span></h1>
-    <p class="lead">Касса пишет ошибку на марке, очередь ждёт. Пришлите фото: причину скажем бесплатно, починим удалённо и пробьём пробный чек с маркой.</p>
+    <h1>Касса не пробивает товар с маркой <span>Причину скажем бесплатно, починим удалённо, по всей России</span></h1>
   </div>
   <div class="price2">
     <p><b>5&nbsp;000&nbsp;₽</b>первая касса</p>
@@ -266,16 +253,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
     <p class="pay">Платите после чека с маркой.</p>
   </div>
   <div class="cta-box">
-    <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">или на почту</a></div>
-    <p class="note">Нужны компьютер кассы с интернетом и человек у кассы, чтобы отсканировать марку.</p>
+    <p class="lead">Пришлите фото ошибки, скажем, что сломалось. Ответим в течение часа в рабочее время.</p>
+    <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">artur@gad-production.ru</a><a class="bez-tg" data-goal="kassa_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
   </div>
   <figure class="desk" aria-labelledby="desk-h">
-    <header id="desk-h">Последние ремонты из нашего журнала</header>
+    <header id="desk-h">Из нашего журнала ремонтов</header>
     <ol class="slips">
-      <li><header><b>Магазин одежды, день открытия</b><span>5 декабря 2026</span></header>
-        <p><span class="lbl">Было</span><span class="t">ТС ПИоТ: нет связи с ЧЗ или ЛМ</span></p>
-        <p class="why">Смена на кассе висела больше суток.</p>
-        <p><span class="lbl">Стало</span><span class="t ok">проверка успешна</span>, продажи пошли</p></li>
       <li><header><b>Два магазина одного владельца</b><span>14 ноября 2026 · 1 час на оба</span></header>
         <p><span class="lbl">Было</span>после замены фискального накопителя касса не проверяет марку, 1С просит подпись при каждом скане</p>
         <p><span class="lbl">Стало</span>модуль <span class="t ok">Готов к работе</span>, марка проходит без подписи</p></li>
@@ -283,102 +266,93 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
         <p><span class="lbl">Было</span>после автообновления модуль Честного знака перестал отвечать</p>
         <p><span class="lbl">Стало</span>модуль <span class="t ok">Готов к работе</span>, марка прошла</p></li>
     </ol>
-    <figcaption>Названия магазинов не публикуем. Все случаи в <a href="#pochinili">пункте 6</a>.</figcaption>
+    <figcaption>Названия магазинов не публикуем. Все 7 случаев с датами в <a href="#oshibki">пункте 2</a>.</figcaption>
   </figure>
+  <p class="aud">Магазин продуктов? С 1 марта 2027 касса обязана проверять марку на бакалее перед продажей. Подготовим кассы заранее за те же 5&nbsp;000 и 3&nbsp;500&nbsp;₽. <a href="#srok">Что меняется</a></p>
 </div>
 
 <section class="w sec" aria-labelledby="h-1">
-  <h2 id="h-1"><span class="n">1.</span>Очередь стоит, касса пишет ошибку</h2>
-  <div class="scene">
-    <div class="scene-txt">
-      <p>Покупатель стоит с молоком. Продавец сканирует марку, касса пишет ошибку. Второй раз, третий. Сзади уже трое.</p>
-      <p>Перезагрузили компьютер, переустановили модуль. Вчера помогло, сегодня опять.</p>
-      <p>Техник обещает приехать завтра. А продавать надо сегодня.</p>
-    </div>
-    <figure class="quotes">
-      <figcaption>Так нам пишут владельцы магазинов и техники</figcaption>
-      <ul>
-        <li><q>каждый день одно и то же</q></li>
-        <li><q>ЛМ не стартует, переустановил все</q></li>
-        <li><q>чтобы у клиента пиот не слетал после выключения компа</q></li>
-        <li><q>товар висит, а пробить не можем</q></li>
-      </ul>
-    </figure>
-  </div>
+  <h2 id="h-1"><span class="n">1.</span>Так нам пишут о кассах</h2>
+  <ul class="quotes">
+    <li><q>товар висит, а пробить не можем</q></li>
+    <li><q>с утра вот такая ошибка у всех кассиров</q></li>
+    <li><q>ЛМ не стартует, переустановил все</q></li>
+  </ul>
 </section>
 
 <section class="w sec" id="oshibki" aria-labelledby="h-2">
   <h2 id="h-2"><span class="n">2.</span>Ошибки ЛМ ЧЗ и ТС ПИоТ: что пишет касса и что за этим стоит</h2>
-  <p class="sub">Тексты ошибок у касс разные, причины повторяются. Ниже то, что мы чинили сами. Вашей ошибки нет? Пришлите фото, скажем бесплатно.</p>
+  <p class="sub">Марку на кассе проверяют две программы. ТС ПИоТ спрашивает Честный знак, можно ли продать товар. ЛМ ЧЗ, локальный модуль, хранит базу кодов на компьютере кассы и выручает, когда пропал интернет.</p>
+  <p class="sub">Ниже то, что мы чинили с 21 октября по 5 декабря 2026 года, в 7 магазинах.</p>
   <div class="errs">
     <article class="err">
       <h3><span class="t">ЛМ ЧЗ не отконфигурирован</span> или <span class="t">ЛМ ЧЗ не инициализирован</span></h3>
       <div>
-        <p>ЛМ ЧЗ, локальный модуль Честного знака, стоит на компьютере, но не получил настройки от ТС ПИоТ или не скачал базу кодов.</p>
-        <p class="case"><b>Как было у нас.</b> Магазин масел и шин: ТС ПИоТ не была зарегистрирована, антивирус не пускал модуль к серверам Честного знака. Зарегистрировали, модуль докачал базу. Касса, модуль и ГИС МТ горят зелёным.</p>
+        <p>Модуль стоит на компьютере, но не получил настройки от ТС ПИоТ или не скачал базу кодов. Сначала проверьте интернет и перезагрузите компьютер кассы.</p>
+        <p class="case"><b>19 ноября, масла и шины, Штрих.</b> ТС ПИоТ не была зарегистрирована, антивирус не пускал модуль к серверам. Зарегистрировали, модуль докачал базу.</p>
       </div>
     </article>
     <article class="err">
       <h3><span class="t">ТС ПИоТ: нет связи с ЧЗ или ЛМ</span></h3>
       <div>
-        <p>Программа проверки не достучалась ни до Честного знака, ни до модуля на компьютере. Причина бывает в интернете, в модуле или в самой кассе.</p>
-        <p class="case"><b>Как было у нас.</b> Магазин одежды в день открытия. В журнале ТС ПИоТ нашли ошибку 2057: смена на кассе висела больше суток. Закрыли и открыли смену, проверка прошла.</p>
+        <p>Программа проверки не достучалась ни до Честного знака, ни до модуля. Причина в интернете, в модуле или в самой кассе.</p>
+        <p class="case"><b>5 декабря, магазин одежды, АТОЛ и МойСклад.</b> Ошибка 2057: смена висела больше суток. Закрыли и открыли смену, <span class="t ok">ТС ПИоТ (Онлайн) проверка успешна</span>.</p>
       </div>
     </article>
     <article class="err">
       <h3><span class="t">Ошибка проверки кода маркировки: отсутствует доступ к ресурсу</span></h3>
       <div>
-        <p>Касса не получила ответ от Честного знака или модуля. Частые причины: остановились службы модуля, кончилась лицензия ТС ПИоТ, касса до сих пор ходит по старому токену. С 1 октября 2026 года проверку по токену отключают по этапам.</p>
-        <p class="case"><b>Из похожего у нас.</b> После автообновления модуля его службы не запустились. Запустили вручную, модуль ответил, марка прошла. Сеанс 23 минуты.</p>
+        <p>Касса не получила ответ от Честного знака или модуля. Причины разные: остановились службы модуля, кончилась лицензия ТС ПИоТ, касса ходит по старому токену. Какая у вас, видно по журналу.</p>
+        <p class="case"><b>Похожее, 8 ноября, масла и шины.</b> После автообновления не запустились службы модуля. Запустили, марка прошла, 23 минуты.</p>
       </div>
     </article>
     <article class="err">
-      <h3>Окно <span class="t">Актуализация токенов</span> в 1С или запрос подписи при каждом скане</h3>
+      <h3>Окно <span class="t">Актуализация токенов</span> в 1С или подпись при каждом скане</h3>
       <div>
-        <p>1С идёт проверять марку в Честный знак напрямую, мимо ТС ПИоТ, и просит электронную подпись. Продавцу на кассе такое окно ни к чему.</p>
-        <p class="case"><b>Как было у нас.</b> Магазин на двух ИП: марка второго ИП шла мимо его ТС ПИоТ, и 1С открывала вход в ГИС МТ. Доработали 1С: марка каждого ИП уходит в свою ТС ПИоТ, окна больше нет.</p>
+        <p>1С идёт проверять марку в Честный знак напрямую, мимо ТС ПИоТ, и просит подпись или токен. Настраиваем проверку через ТС ПИоТ, окно пропадает.</p>
+        <p class="case"><b>21 октября, магазин на двух ИП, 1С:Розница 2.3.</b> Марка второго ИП шла мимо его ТС ПИоТ. Доработали 1С, у каждого ИП теперь своя.</p>
+        <p class="case"><b>1 декабря, 1С:Розница 3.0 во Фреше.</b> 1С писала <span class="t">Ошибка авторизации в ГИС МТ</span>: продавала через старую запись кассы. Нашли по трём снимкам экрана, 1С-ник переключил по нашей подсказке.</p>
       </div>
     </article>
     <article class="err">
       <h3>Касса перестала проверять марку после замены фискального накопителя</h3>
       <div>
         <p>ТС ПИоТ и учётная программа должны узнать новый накопитель. Пока не узнали, проверка стоит.</p>
-        <p class="case"><b>Как было у нас.</b> Новый накопитель внесли в ТС ПИоТ и 1С, модуль показал <span class="t ok">Готов к работе</span>, ТС ПИоТ <span class="t ok">настроено корректно</span>.</p>
+        <p class="case"><b>14 ноября, два магазина, АТОЛ и 1С.</b> Внесли новый накопитель в ТС ПИоТ и 1С, во втором магазине убрали запрос подписи. Оба за час.</p>
       </div>
     </article>
     <article class="err">
       <h3>Кафе: в чеке нет тега 1260 для напитков с маркой</h3>
       <div>
-        <p>Для напитков с маркой в общепите в чеке нужен тег 1260: код ведомства, документ-основание и режим общепита. Программа кассы его не передавала.</p>
-        <p class="case"><b>Как было у нас.</b> Касса АТОЛ с Frontpad. Поставили на кассу программу-прослойку: она дописывает тег в каждый чек с маркой. В ОФД видны все три строки. Ролик в <a href="#pochinili">пункте 6</a>.</p>
+        <p>Для напитков с маркой в общепите в чеке нужен тег 1260. Программа кассы его не передавала.</p>
+        <p class="case"><b>2 ноября, кафе, АТОЛ и Frontpad.</b> Программа на кассе дописывает тег в каждый чек с маркой: код ведомства, документ-основание и режим общепита.</p>
+        <figure class="rolik">
+          <video data-goal="kassa_video" controls playsinline preload="none" width="360" height="640" poster="rolik-teg-1260.webp" aria-label="Ролик: чек в ОФД, выделены строки идентификатор ФОИВ 030, документ-основание и режим общепита mode=horeca"><source src="rolik-teg-1260.mp4" type="video/mp4"></video>
+          <figcaption><b>Чек в ОФД после правки</b><span>Ролик 24 секунды</span></figcaption>
+        </figure>
       </div>
     </article>
   </div>
 </section>
 
 <section class="w sec" id="srok" aria-labelledby="h-3">
-  <h2 id="h-3"><span class="n">3.</span>Почему касса перестала проверять марку именно сейчас</h2>
+  <h2 id="h-3"><span class="n">3.</span>Почему касса перестала проверять марку</h2>
   <table class="tbl">
     <thead><tr><th scope="col">Когда</th><th scope="col">Что меняется</th><th scope="col">Источник</th></tr></thead>
     <tbody>
-      <tr><th scope="row">С 1 октября 2026</th><td>Честный знак по этапам отключает старую проверку кодов по токену. Касса без ТС ПИоТ перестаёт проверять марку.</td><td class="src" data-l="Источник"><a href="https://ppt.ru/amp/news/markirovka-tovarov/kassy-bez-ts-piot-perestanut-proveryat-kody-markirovki" target="_blank" rel="noopener">ppt.ru, 28.09.2026</a></td></tr>
-      <tr><th scope="row">С 1 марта 2027</th><td>Разрешительный режим на кассе для бакалеи.</td><td class="src" data-l="Источник"><a href="https://sber.pro/publication/novie-pravila-markirovki-tovarov-v-2027-godu/" target="_blank" rel="noopener">sber.pro, 10.11.2026</a></td></tr>
-      <tr><th scope="row">С 1 апреля 2027</th><td>Разрешительный режим для косметики, бытовой химии и консервов.</td><td class="src" data-l="Источник"><a href="https://sber.pro/publication/novie-pravila-markirovki-tovarov-v-2027-godu/" target="_blank" rel="noopener">sber.pro, 10.11.2026</a></td></tr>
+      <tr><th scope="row">С 1 октября 2026</th><td>Честный знак по этапам отключает старую проверку кодов по токену. Касса без ТС ПИоТ перестаёт проверять марку.</td><td class="src" data-l="Источник"><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/bakaleinaya-produkciya/rezhim-proverok-bakaleynoy-produktsii-na-kassakh" target="_blank" rel="noopener">markirovka.ru</a></td></tr>
+      <tr><th scope="row">С 1 марта 2027</th><td>Разрешительный режим для бакалеи: касса перед продажей проверяет марку. Просроченный или снятый с продажи товар не пробьётся.</td><td class="src" data-l="Источник"><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/bakaleinaya-produkciya/rezhim-proverok-bakaleynoy-produktsii-na-kassakh" target="_blank" rel="noopener">markirovka.ru, ППРФ № 1944 в ред. № 161</a></td></tr>
+      <tr><th scope="row">С 1 апреля 2027</th><td>То же для косметики, бытовой химии и консервов.</td><td class="src" data-l="Источник">markirovka.ru: <a href="https://markirovka.ru/knowledge/tovarnye-gruppy/kosmetika-bytovaya-himiya/rezhim-proverok-kosmetiki-bytovoy-khimii-i-tovarov-lichnoy-gigieny-na-kassakh" target="_blank" rel="noopener">косметика и бытовая химия</a>, <a href="https://markirovka.ru/knowledge/tovarnye-gruppy/otdelnye-vidy-konservirovannyx-produktov/rezhim-proverok-konservirovannoy-produktsii-na-kassakh" target="_blank" rel="noopener">консервы</a></td></tr>
     </tbody>
   </table>
-  <div class="gloss">
-    <div><h3>ТС ПИоТ</h3><p>Программа на компьютере кассы. Через неё касса спрашивает Честный знак, можно ли продать товар с этой маркой. У программы есть лицензия со сроком, её продлевают у того, кто программу поставил.</p></div>
-    <div><h3>ЛМ ЧЗ, локальный модуль</h3><p>База кодов прямо на компьютере кассы. Выручает, когда пропал интернет. Без интернета так можно работать не больше 72 часов, потом модуль блокируется (<a href="https://sber.pro/publication/novie-pravila-markirovki-tovarov-v-2027-godu/" target="_blank" rel="noopener">sber.pro</a>).</p></div>
-    <div><h3>Разрешительный режим</h3><p>Касса перед продажей проверяет марку. Просроченный или снятый с продажи товар не пробьётся.</p></div>
-  </div>
 </section>
 
 <section class="w sec" id="kak" aria-labelledby="h-4">
   <h2 id="h-4"><span class="n">4.</span>Как проходит ремонт</h2>
   <ol class="plan">
-    <li><div><b>Присылаете фото ошибки</b><span>В Telegram или на почту. Если знаете, добавьте марку кассы и программу: 1С, МойСклад, Frontpad или другую.</span></div></li>
-    <li><div><b>Бесплатно говорим причину</b><span>И что будем делать. Если сломано железо кассы, так и скажем: это к сервисному центру, с вас ничего.</span></div></li>
-    <li><div><b>Подключаемся удалённо</b><span>Через AnyDesk или RuDesktop, в удобное вам время. Обычно хватает одного сеанса от 15 минут до часа. Человек у кассы сканирует марку, когда попросим.</span></div></li>
+    <li><div><b>Присылаете фото ошибки</b><span>В Telegram или на почту. Добавьте марку кассы и программу, если знаете: 1С, МойСклад, Frontpad.</span></div></li>
+    <li><div><b>Говорим причину</b><span>И что будем делать. Сломано железо кассы? Так и скажем: это к сервисному центру, с вас ничего.</span></div></li>
+    <li><div><b>Подключаемся удалённо</b><span>Через AnyDesk или RuDesktop, обычно один сеанс от 15 минут до часа. Человек у кассы сканирует марку, когда попросим.</span></div></li>
     <li><div><b>Пробиваем пробный чек с маркой</b><span>Касса продаёт, тогда платите. Переводом на карту или по счёту для ИП и ООО.</span></div></li>
   </ol>
 </section>
@@ -391,91 +365,156 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 20px}
         <dt>Посмотреть и назвать причину</dt><dd>бесплатно</dd>
         <dt>Первая касса</dt><dd class="big nb">5&nbsp;000&nbsp;₽</dd>
         <dt>Каждая следующая касса того же владельца</dt><dd class="big nb">3&nbsp;500&nbsp;₽</dd>
-        <dt>Когда платить</dt><dd>после пробного чека с маркой</dd>
       </dl>
       <p class="example">Например, у владельца два магазина и три кассы: <span class="nb">5&nbsp;000 + 3&nbsp;500 + 3&nbsp;500 = 12&nbsp;000&nbsp;₽.</span></p>
-      <p class="small">В цену не входят лицензия ТС ПИоТ и коды маркировки, их оплачиваете тем, кто их продаёт. Железо кассы чинит сервисный центр.</p>
-      <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">или на почту</a></div>
-    </div>
-    <aside class="tech" aria-labelledby="h-tech">
-      <h3 id="h-tech">Вы техник ЦТО или 1С-ник?</h3>
-      <p>Приносите кассы своих клиентов.</p>
-      <p class="num">2&nbsp;500&nbsp;₽ за кассу</p>
-      <p>Без деления на первую и следующую. Платите так же, после пробного чека с маркой. Кассы клиентов 1С-ников уже чиним.</p>
-      <a class="btn" data-goal="kassa_tehnik_tg" href="https://t.me/gonartur?text=%D0%AF%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%2C%20%D0%BA%D0%B0%D1%81%D1%81%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать как техник</a>
-    </aside>
-  </div>
-</section>
-
-<section class="band" id="pochinili" aria-labelledby="h-6">
-  <div class="w">
-    <h2 id="h-6"><span class="n">6.</span>Что уже починили</h2>
-    <p class="sub">С 21 октября по 5 декабря 2026 года касса снова проверяет марку в 7 магазинах. Названия не публикуем. Ошибки, даты и время сеансов взяты из наших записей.</p>
-    <div class="paper">
-      <table class="tbl cases">
-        <thead><tr><th scope="col">Дата</th><th scope="col">Магазин и касса</th><th scope="col">Что было</th><th scope="col">Что сделали</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">5 декабря</th><td>Магазин одежды в день открытия<span class="m">АТОЛ, МойСклад</span></td><td data-l="Что было">Касса писала <span class="t">ТС ПИоТ: нет связи с ЧЗ или ЛМ</span>. Смена висела больше суток, ошибка 2057.</td><td data-l="Что сделали">Закрыли и открыли смену: <span class="t ok">ТС ПИоТ (Онлайн) проверка успешна</span>. Показали продавцу продажу с маркой и приёмку товара.</td></tr>
-          <tr><th scope="row">1 декабря</th><td>Касса клиента 1С-ника<span class="m">1С:Розница 3.0 во Фреше</span></td><td data-l="Что было">1С на кассе писала <span class="t">Ошибка авторизации в ГИС МТ</span> и просила токен, хотя ТС ПИоТ и модуль горели зелёным.</td><td data-l="Что сделали">По трём снимкам экрана нашли причину: 1С продавала через старую запись кассы, а ТС ПИоТ была привязана к новой. 1С-ник переключил кассу по нашей подсказке, без подключения. Магазин снова продаёт.</td></tr>
-          <tr><th scope="row">19 ноября</th><td>Магазин масел и шин<span class="m">Штрих</span></td><td data-l="Что было"><span class="t">ЛМ ЧЗ не отконфигурирован</span>, онлайн-проверка падала. Антивирус не пускал модуль к серверам.</td><td data-l="Что сделали">Зарегистрировали ТС ПИоТ, модуль докачал базу. Касса, модуль и ГИС МТ <span class="ok">зелёные</span>.</td></tr>
-          <tr><th scope="row">14 ноября</th><td>Два магазина одного владельца<span class="m">АТОЛ, 1С</span></td><td data-l="Что было">В первом заменили фискальный накопитель, и марка перестала проверяться. Во втором 1С просила электронную подпись при каждом скане.</td><td data-l="Что сделали">Новый накопитель внесли в ТС ПИоТ и 1С, модуль <span class="t ok">Готов к работе</span>. Запрос подписи убрали. Один сеанс на оба магазина, 1 час.</td></tr>
-          <tr><th scope="row">8 ноября</th><td>Магазин масел и шин<span class="m">Штрих</span></td><td data-l="Что было">После автообновления модуль Честного знака перестал отвечать: не запустились его службы.</td><td data-l="Что сделали">Запустили службы вручную, модуль <span class="t ok">Готов к работе</span>, марка прошла. 23 минуты.</td></tr>
-          <tr><th scope="row">2 ноября</th><td>Кафе<span class="m">АТОЛ, Frontpad</span></td><td data-l="Что было">Касса не передавала тег 1260 для напитков с маркой.</td><td data-l="Что сделали">Программа на кассе дописывает тег в каждый чек с маркой. В ОФД видны три нужные строки.</td></tr>
-          <tr><th scope="row">21 октября</th><td>Магазин на двух ИП, две кассы<span class="m">1С:Розница 2.3</span></td><td data-l="Что было">Марка второго ИП шла мимо его ТС ПИоТ, 1С открывала вход в ГИС МТ.</td><td data-l="Что сделали">Доработали 1С: марка каждого ИП уходит в свою ТС ПИоТ, окна входа больше нет.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="after">
-      <a class="rolik" data-goal="kassa_video" href="https://youtube.com/shorts/yc3gmXMbWcU" target="_blank" rel="noopener">
-        <img src="rolik-teg-1260.webp" width="360" height="640" loading="lazy" alt="Кадр ролика: чек в ОФД, выделены строки идентификатор ФОИВ 030, документ-основание и режим общепита mode=horeca">
-        <i aria-hidden="true"></i>
-        <b>Касса не передавала тег 1260 для напитков. Что сделали</b>
-        <span>Ролик 24 секунды, YouTube</span>
-      </a>
-      <div class="more">
-        <h3>Ещё по кассам</h3>
-        <ul>
-          <li><b>Frontpad и АТОЛ.</b> Вернули на компьютер веб-сервер кассы, закрыли смену, висевшую с 3 ноября. Чеки из Frontpad снова пробиваются.</li>
-          <li><b>Frontol.</b> Бонусные карты на кассах двух ИП.</li>
-          <li><b>Меркурий-185Ф.</b> Чеки коррекции по 436 оплатам за 10 месяцев.</li>
-          <li><b>Предписание налоговой.</b> Разбор чеков: тег 1009 с адресом расчётов и кассир в чеке.</li>
-        </ul>
-      </div>
+      <p class="small">В цену не входят коды маркировки и лицензия ТС ПИоТ. Лицензия нужна на каждую кассу, ориентир около 5&nbsp;000&nbsp;₽ в год, у разных разработчиков по-разному (<a href="https://markirovka.ru/community/rezhim-proverok-na-kassakh/top-10-voprosov-po-ts-piot" target="_blank" rel="noopener">Честный знак</a>).</p>
+      <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">artur@gad-production.ru</a><a class="bez-tg" data-goal="kassa_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
+      <p class="small">Вы техник ЦТО или 1С-ник? <a data-goal="kassa_tehnik_tg" href="https://t.me/gonartur?text=%D0%AF%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%2C%20%D0%BA%D0%B0%D1%81%D1%81%D0%B0%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Напишите</a>, условия для вас отдельные.</p>
     </div>
   </div>
 </section>
 
-<section class="w sec" id="voprosy" aria-labelledby="h-7">
-  <h2 id="h-7"><span class="n">7.</span>Вопросы</h2>
+<section class="w sec" id="voprosy" aria-labelledby="h-6">
+  <h2 id="h-6"><span class="n">6.</span>Вопросы</h2>
   <div class="faq">
-    <details><summary>Касса пишет <q>ЛМ ЧЗ не инициализирован</q> или <q>ЛМ ЧЗ не отконфигурирован</q>. Что делать?</summary><p>Локальный модуль стоит на компьютере, но не связан с ТС ПИоТ или не скачал базу кодов. Сначала проверьте интернет на компьютере кассы и перезагрузите его. Не помогло, пришлите фото окна ТС ПИоТ: причину скажем бесплатно.</p></details>
-    <details><summary>Что значит <q>ТС ПИоТ: нет связи с ЧЗ или ЛМ</q>?</summary><p>Программа проверки не достучалась ни до Честного знака, ни до модуля на компьютере. Причина бывает в интернете, в модуле или в самой кассе. В одном магазине это была смена, открытая больше суток.</p></details>
-    <details><summary><q>Ошибка проверки кода маркировки: отсутствует доступ к ресурсу</q>. Касса сломалась?</summary><p>Почти никогда. Касса не получила ответ от Честного знака или модуля. Частые причины: остановились службы модуля, кончилась лицензия ТС ПИоТ, касса до сих пор ходит по старому токену. По одному тексту не угадать, поэтому смотрим журнал.</p></details>
-    <details><summary>В 1С выскакивает окно <q>Актуализация токенов</q>. Как убрать?</summary><p>1С проверяет марку в Честном знаке напрямую и просит электронную подпись для нового токена. Настраиваем проверку через ТС ПИоТ, и окно перестаёт появляться.</p></details>
     <details><summary>Разрешительный режим на кассе: как подключить?</summary><p>Нужны ТС ПИоТ и локальный модуль, настроенные на вашу кассу, и учётная программа, которая с ними работает. Мы настраивали это на кассах АТОЛ и Штрих с 1С:Розницей и МойСкладом. Другую кассу посмотрим по фото ошибки и честно скажем, возьмёмся или нет.</p></details>
+    <details><summary>Сколько стоит лицензия ТС ПИоТ?</summary><p>Лицензию продаёт разработчик ТС ПИоТ, отдельно на каждую кассу. Честный знак называет ориентир около 5&nbsp;000&nbsp;₽ в год за кассу, у разных разработчиков по-разному. В нашу цену она не входит.</p></details>
+    <details><summary>Магазинов несколько. Это несколько подключений?</summary><p>Подключаемся к компьютеру каждой кассы по очереди, можно за один сеанс. 14 ноября два магазина одного владельца сделали за час. Каждая следующая касса стоит 3&nbsp;500&nbsp;₽.</p></details>
     <details><summary>Нужно, чтобы кто-то приехал?</summary><p>Нет. Подключаемся через AnyDesk или RuDesktop. Нужен компьютер кассы с интернетом и человек рядом, который отсканирует марку, когда попросим.</p></details>
     <details><summary>Когда и сколько платить?</summary><p>После пробного чека с маркой. Первая касса 5&nbsp;000&nbsp;₽, каждая следующая у того же владельца 3&nbsp;500&nbsp;₽. Если причина в железе кассы, скажем сразу, и платить нам не за что.</p></details>
-    <details><summary>Я техник ЦТО или 1С-ник, у меня кассы клиентов. Есть цена для меня?</summary><p>Да, 2&nbsp;500&nbsp;₽ за каждую кассу, без деления на первую и следующую. Платите так же, после пробного чека с маркой.</p></details>
   </div>
 </section>
 
-<section class="w sec" id="napisat" aria-labelledby="h-8">
-  <h2 id="h-8"><span class="n">8.</span>Кто чинит</h2>
+<section class="w sec" id="napisat" aria-labelledby="h-7">
+  <h2 id="h-7"><span class="n">7.</span>Кто чинит</h2>
   <div class="who">
     <div>
-      <p>Артур Гончаров, g.a.d. Чиним кассы и настраиваем Честный знак удалённо, по всей России. Самозанятый, платите после результата.</p>
-      <p>Пришлите фото ошибки и марку кассы. Если касса стоит прямо сейчас, так и напишите.</p>
-      <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">artur@gad-production.ru</a></div>
+      <p>Артур Гончаров, g.a.d., самозанятый. Чиним кассы и настраиваем Честный знак удалённо.</p>
+      <p class="ewe"><b>Ещё по кассам:</b> веб-сервер кассы для Frontpad, бонусные карты во Frontol, чеки коррекции на Меркурии по 436 оплатам, разбор чеков по предписанию налоговой.</p>
+      <p>Пришлите фото ошибки и марку кассы. Если касса стоит прямо сейчас, так и напишите: ответим в течение часа в рабочее время.</p>
+      <div class="cta"><a class="btn btn-act" data-goal="kassa_tg" href="https://t.me/gonartur?text=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="kassa_mail" href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83">artur@gad-production.ru</a><a class="bez-tg" data-goal="kassa_zayavka" href="#zayavka">Нет Telegram? Оставьте заявку</a></div>
     </div>
-    <p class="cross"><b>Остатки радиоэлектроники без кодов?</b>Лампы, светильники, розетки, выпущенные до мая 2026 года, можно промаркировать до 28 февраля 2027 года. <a href="../ostatki/">Как это сделать и сколько стоит</a></p>
+    <p class="cross"><b>Остатки радиоэлектроники без кодов?</b>Лампы и светильники, выпущенные или ввезённые до мая 2026 года, можно промаркировать до 28 февраля 2027 года. <a href="../ostatki/">Как это сделать и сколько стоит</a></p>
   </div>
 </section>
 </main>
+<!-- BEGIN zayavka-forma (06.12): заявка без Telegram → POST /api/zayavka (служба zayavki).
+     Куда ставить: отдельной секцией перед подвалом (id="zayavka", ссылка «Оставить заявку без Telegram» → #zayavka).
+     Жёлтая здесь только кнопка «Отправить заявку» — в этом же экране другой жёлтой кнопки быть не должно.
+     Скрипт ещё дописывает код теста (?go= или /go/<код>) в текст кнопок t.me/gonartur — так написавшего видно в сводке тестов.
+     Подсказку в поле «Что болит» можно поменять под страницу (placeholder). -->
+<style>
+.zv{padding-top:24px;padding-bottom:56px}
+.zv [hidden]{display:none!important}
+@media (min-width:1000px){.zv{padding-bottom:80px}}
+.zv-lead{max-width:640px;margin-top:16px;color:var(--ink2,#454A52)}
+.zv-f{display:grid;gap:20px;max-width:640px;margin-top:24px}
+.zv-p{display:grid;gap:6px}
+.zv-l{font-weight:600;font-size:18px;line-height:1.3}
+.zv-m,.zv-n{font-weight:400;font-size:16px;color:var(--meta,#5B616A)}
+.zv textarea,.zv input:not([type=checkbox]){width:100%;font:400 18px/1.4 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:#fff;border:1px solid var(--rule2,#AEB4BB);border-radius:var(--r,4px);padding:12px 14px}
+.zv textarea{resize:vertical;min-height:124px}
+.zv textarea:focus,.zv input:not([type=checkbox]):focus{outline:2px solid var(--ink,#15171A);outline-offset:1px;border-color:var(--ink,#15171A)}
+.zv [aria-invalid=true]{border-color:var(--bad,#9A2A1F)}
+.zv-o{color:var(--bad,#9A2A1F);font-size:16px;font-weight:600}
+.zv-s{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45;color:var(--ink2,#454A52);cursor:pointer}
+.zv-s input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink,#15171A);cursor:pointer}
+.zv-skr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.zv-b{justify-self:start;min-height:52px;padding:0 28px;border-radius:var(--r-btn,6px);font:600 18px/1.2 var(--f,system-ui,sans-serif);color:var(--ink,#15171A);background:var(--act,#FFD43B);border:1px solid var(--act-line,#D9AE00);cursor:pointer}
+.zv-b:hover{background:var(--act-h,#F2C200)}
+.zv-b[disabled]{opacity:.65;cursor:progress}
+@media (max-width:520px){.zv-b{justify-self:stretch}}
+.zv-ok{max-width:640px;margin-top:24px;padding:16px 20px;border-left:4px solid var(--ok,#1E7B3A);background:var(--slot,#F5F6F7);font-size:20px;font-weight:600;line-height:1.4}
+</style>
+<section class="w zv" id="zayavka" aria-labelledby="zv-h">
+  <h2 id="zv-h">Нет Telegram? Оставьте заявку</h2>
+  <p class="zv-lead">Ответим сами. Звонить не будем: напишем в мессенджер, SMS или на почту, как вам удобнее.</p>
+  <form class="zv-f" novalidate>
+    <label class="zv-p"><span class="zv-l">Что болит или что сделать</span>
+      <textarea name="chto" rows="4" maxlength="3000" required placeholder="Например: касса пишет ЛМ ЧЗ не отконфигурирован, Атол 30Ф"></textarea>
+      <span class="zv-o" data-o="chto" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Как с вами связаться</span>
+      <input name="svyaz" maxlength="100" required autocomplete="on" placeholder="+7 900 123-45-67, почта или @ник">
+      <span class="zv-n">Телефон, почта или ник в Telegram</span>
+      <span class="zv-o" data-o="svyaz" hidden></span></label>
+    <label class="zv-p"><span class="zv-l">Ваше имя <span class="zv-m">(необязательно)</span></span>
+      <input name="imya" maxlength="80" autocomplete="name"></label>
+    <div class="zv-skr" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="zv-p">
+      <label class="zv-s"><input type="checkbox" name="soglasie" value="1" required>
+        <span>Согласен на обработку персональных данных: имени, контакта и текста заявки, чтобы мне ответили. <a href="/politika.html" target="_blank" rel="noopener">Как мы храним заявки</a></span></label>
+      <span class="zv-o" data-o="soglasie" hidden></span>
+    </div>
+    <button class="zv-b" type="submit">Отправить заявку</button>
+    <p class="zv-o" data-o="obshchee" role="alert" hidden></p>
+  </form>
+  <p class="zv-ok" role="status" tabindex="-1" hidden></p>
+</section>
+<script>
+(function(){
+  var KL = ['go','utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'], q = new URLSearchParams(location.search), m = {};
+  // метки первого захода в этой вкладке: /go/<код> приводит на страницу с ?go=, дальше человек может уйти на другую страницу сайта
+  try { m = JSON.parse(sessionStorage.getItem('gad_metki') || '{}'); } catch (e) {}
+  if (!Object.keys(m).length && KL.some(function(k){ return q.get(k); })) {
+    KL.forEach(function(k){ var v = q.get(k); if (v) m[k] = v.slice(0, 100); });
+    try { sessionStorage.setItem('gad_metki', JSON.stringify(m)); } catch (e) {}
+  }
+  var go = /^[a-z0-9-]{1,32}$/i.test(m.go || '') ? m.go.toLowerCase() : '';
+  if (go) document.querySelectorAll('a[href^="https://t.me/gonartur"]').forEach(function(a){
+    var u = new URL(a.href), t = u.searchParams.get('text') || '';
+    if (t.indexOf(go) < 0) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent('Пишу с сайта (код ' + go + '). ' + t);
+  });
+
+  var box = document.getElementById('zayavka'); if (!box) return;
+  var f = box.querySelector('.zv-f'), ok = box.querySelector('.zv-ok'), btn = f.querySelector('.zv-b');
+  var POCHTA = 'artur@gad-production.ru';
+  function chistit(){
+    f.querySelectorAll('.zv-o').forEach(function(s){ s.hidden = true; s.textContent = ''; });
+    f.querySelectorAll('[aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); });
+  }
+  function oshibka(pole, txt){
+    var s = f.querySelector('[data-o="' + pole + '"]') || f.querySelector('[data-o="obshchee"]');
+    s.textContent = txt; s.hidden = false;
+    var x = f.elements[pole]; if (x && x.focus) { x.setAttribute('aria-invalid', 'true'); x.focus(); }
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); chistit();
+    var d = {chto: f.chto.value.trim(), svyaz: f.svyaz.value.trim(), imya: f.imya.value.trim(), soglasie: f.soglasie.checked,
+             website: f.website.value, stranica: location.pathname};
+    KL.forEach(function(k){ if (m[k]) d[k] = m[k]; });
+    // код из Директа metka.js кладёт в ?src уже после этого скрипта — берём в момент отправки
+    var src = new URLSearchParams(location.search).get('src');
+    if (!d.go && /^[a-z0-9-]{1,32}$/i.test(src || '')) d.go = src.toLowerCase();
+    // те же правила, что на сервере; сервер всё равно проверит сам
+    if (d.chto.length < 3) return oshibka('chto', 'Напишите, что болит или что нужно сделать');
+    if (!d.svyaz) return oshibka('svyaz', 'Оставьте телефон, почту или ник в Telegram');
+    if (!d.soglasie) return oshibka('soglasie', 'Без вашего согласия мы не сможем ответить');
+    btn.disabled = true; btn.textContent = 'Отправляем';
+    fetch('/api/zayavka', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.kod = r.status; return j; }); })
+      .then(function(j){
+        if (j.ok) {
+          f.hidden = true;
+          ok.textContent = 'Заявка №' + j.nomer + ' принята, напишем в течение часа в рабочее время.';
+          ok.hidden = false; ok.focus();
+          try { if (localStorage.getItem('gad_ck') === '1' && window.ym) ym(114021303, 'reachGoal', 'zayavka'); } catch (e) {}
+          return;
+        }
+        if (j.pole) return oshibka(j.pole, j.oshibka);
+        oshibka('obshchee', j.kod === 429 ? 'Сегодня с вашего адреса уже было несколько заявок. Напишите нам на почту ' + POCHTA
+                                         : 'Не отправилось. Нажмите снова или напишите на почту ' + POCHTA);
+      })
+      .catch(function(){ oshibka('obshchee', 'Нет связи с сайтом. Проверьте интернет и нажмите снова или напишите на почту ' + POCHTA); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+  });
+})();
+</script>
+<!-- END zayavka-forma -->
 <footer>
   <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="kassa_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9A%D0%B0%D1%81%D1%81%D0%B0%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D0%B5%D1%82%20%D0%BC%D0%B0%D1%80%D0%BA%D1%83" data-goal="kassa_mail">artur@gad-production.ru</a></span><span><a href="../ostatki/">Остатки до 28 февраля</a></span><span><a href="https://gad-production.ru/works" target="_blank" rel="noopener">Другие наши работы</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../politika.html">Политика обработки данных</a></span></div>
 </footer>
 <!-- Yandex.Metrika 114021303 — грузится только после согласия на cookie (152-ФЗ) -->
-<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#16181d;border:1px solid #d6d3cc;border-radius:6px;padding:8px 10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.16)"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span style="flex:1 1 200px">Cookie Яндекс Метрики — считаем посещения. <a href="../politika.html" style="color:inherit">Политика данных</a></span><span style="display:flex;gap:6px"><button type="button" data-ck="1" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:1px solid #16181d;background:#fff;color:#16181d;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#16181d;cursor:pointer">Только обязательные</button></span></div></div>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
 <script>
 (function(){
   var K='gad_ck', v=null;
