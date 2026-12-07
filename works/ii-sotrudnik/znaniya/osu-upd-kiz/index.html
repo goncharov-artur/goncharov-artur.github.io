@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Объёмно-сортовой учёт в УПД: почему коды не перешли к покупателю</title>
+<meta name="description" content="При объёмно-сортовом учёте в УПД идут GTIN и количество без кодов, и у покупателя в «Кодах маркировки» пусто. Для каких групп ОСУ и до каких дат, почему нельзя смешать ОСУ и коды в одной строке (ошибка 142), как исправить УПД и где видно приход.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/osu-upd-kiz/">
+<meta name="gad-kod" content="zn-baza-osu">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/osu-upd-kiz/">
+<meta property="og:title" content="Объёмно-сортовой учёт в УПД: почему коды не перешли к покупателю">
+<meta property="og:description" content="При объёмно-сортовом учёте в УПД идут GTIN и количество без кодов, и у покупателя в «Кодах маркировки» пусто. Для каких групп ОСУ и до каких дат, почему нельзя смешать ОСУ и коды в одной строке (ошибка 142), как исправить УПД и где видно приход.">
+<meta property="og:image" content="https://gad-production.ru/kody/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Объёмно-сортовой учёт: почему по УПД коды не перешли к покупателю", "description": "При объёмно-сортовом учёте в УПД идут GTIN и количество без кодов, и у покупателя в «Кодах маркировки» пусто. Для каких групп ОСУ и до каких дат, почему нельзя смешать ОСУ и коды в одной строке (ошибка 142), как исправить УПД и где видно приход.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ru", "image": "https://gad-production.ru/kody/og.jpg", "mainEntityOfPage": "https://gad-production.ru/znaniya/osu-upd-kiz/", "author": {"@type": "Person", "name": "Артур Гончаров", "url": "https://gad-production.ru/"}, "publisher": {"@type": "Organization", "name": "g.a.d.", "url": "https://gad-production.ru/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}, {"@type": "ListItem", "position": 3, "name": "ОСУ в УПД", "item": "https://gad-production.ru/znaniya/osu-upd-kiz/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Почему после приёмки по УПД в «Кодах маркировки» ничего нет?", "acceptedAnswer": {"@type": "Answer", "text": "УПД пришёл в объёмно-сортовом учёте: в нём код товара и количество без кодов штук. Такие коды у получателя на вкладке «Коды маркировки» не появляются, приход виден на вкладке «Склад»."}}, {"@type": "Question", "name": "Можно ли в одном УПД передать часть товара по ОСУ, а часть с кодами?", "acceptedAnswer": {"@type": "Answer", "text": "Да, но разными строками. В одной строке либо GTIN и количество, либо коды. Если смешать, Честный знак вернёт ошибку 142."}}, {"@type": "Question", "name": "Как исправить УПД, который ушёл по ОСУ по ошибке?", "acceptedAnswer": {"@type": "Answer", "text": "Исправительным УПД. Корректировочный оформляют в том же разрезе, что и исходный, но на переходный период Честный знак обещает принимать корректировки с кодами к УПД по ОСУ. Аннулировать можно, только если этот УПД последний в истории событий по кодам."}}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../">База знаний</a><a href="#sdelaem">Сделаем за вас</a><a href="../../kody/">Коды Честного знака в УПД файлом</a></nav>
+    <a class="btn" data-goal="zn_osu_upd_kiz_tg" href="https://t.me/gonartur?text=%D0%A3%D0%9F%D0%94%20%D0%BF%D0%BE%20%D0%9E%D0%A1%D0%A3%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%BD%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D1%88%D0%BB%D0%B8%2C%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../../">g.a.d.</a> › <a href="../">База знаний</a> › ОСУ в УПД</p></div>
+<div class="w zh">
+  <div class="intro">
+    <p class="what">База знаний · Честный знак</p>
+    <h1>Объёмно-сортовой учёт: почему по УПД коды не перешли к покупателю</h1>
+    <p class="lead">При объёмно-сортовом учёте, ОСУ, в УПД передают GTIN и количество, без кодов штук. Поэтому у покупателя в «Кодах маркировки» пусто, приход виден только в разделе «Склад». Нужны коды поштучно: поставщик отгружает эту строку с кодами. ОСУ и коды можно передать в одном УПД, но разными строками.</p>
+    <p class="jump">УПД возвращается: <a href="#sdelaem">соберём его за вас</a>, 5&nbsp;000&nbsp;₽.</p>
+  </div>
+  <figure class="desk"><div class="paper"><header><b>Строка УПД при ОСУ</b><span>docs.crpt.ru, код выдуманный</span></header>
+<dl class="leg"><dt>ГТИН</dt><dd>04601234567893</dd>
+<dt>КолВедМарк</dt><dd>10</dd></dl>
+<p class="foot">Или одной строкой в теге НомУпак, если так договорились с покупателем:</p>
+<pre class="csv">02046012345678933710</pre>
+<p class="foot">02, GTIN из 14 цифр, 37 и количество. Без скобок и разделителей. Программы иногда показывают её как (02)GTIN(37)10.</p></div></figure>
+</div>
+<section class="w zs" aria-labelledby="h1s"><h2 id="h1s"><span class="n">1.</span>Что вы видите</h2>
+<div class="txt"><p>Поставщик прислал УПД, вы его подписали, а в кабинете Честного знака в «Кодах маркировки» пусто. Или 1С при приёмке показывает строку вида (02)GTIN(37)1 вместо кода. Или УПД вернулся с ошибкой 142 <span class="t">В документе невозможно одновременно использовать поэкземплярный и сортовой разрез сведений</span>.</p></div></section>
+
+<section class="w zs" aria-labelledby="h2s"><h2 id="h2s"><span class="n">2.</span>Почему так бывает</h2>
+<div class="txt"><p>ОСУ это учёт по коду товара и количеству. Коды штук в таком УПД не перечисляют, поэтому после приёмки у получателя они не видны, оборот смотрят на вкладке «Склад». Где ОСУ разрешён:</p></div>
+<table class="ztbl"><thead><tr><th scope="col">Товарная группа</th><th scope="col">ОСУ в УПД</th></tr></thead><tbody>
+<tr><th scope="row">Молочная продукция</th><td data-l="ОСУ в УПД">С 1 сентября 2022 года. С 1 ноября 2026 года для срока годности больше 40 суток и с 1 марта 2027 года для остальной к коду и количеству добавляется <a href="../moloko-partii-vsd/">номер партии</a></td></tr>
+<tr><th scope="row">Бакалея</th><td data-l="ОСУ в УПД">С 1 сентября 2026 года. Выпущенное с 1 декабря 2027 года поштучно, выпущенное раньше можно и дальше по ОСУ. Крупы, макароны, мука, каши, мёд: ОСУ с 1 ноября 2027 года для выпущенного по 30 апреля 2029 года</td></tr>
+<tr><th scope="row">Консервы</th><td data-l="ОСУ в УПД">С 1 октября 2026 по 30 сентября 2027 года, дальше поштучно</td></tr>
+<tr><th scope="row">БАД</th><td data-l="ОСУ в УПД">С 1 сентября 2025 года только поштучно</td></tr>
+</tbody></table>
+<ul class="pr">
+<li>В одной строке и GTIN с количеством, и коды: ошибка 142.</li>
+<li>Строку ОСУ записали со скобками: ошибка 190 <span class="t">Неверное указание данных о количестве КИ</span>.</li>
+<li>Группа товара не работает в ОСУ: ошибка 141.</li>
+</ul></section>
+
+<section class="w zs" aria-labelledby="h3s"><h2 id="h3s"><span class="n">3.</span>Как исправить самому</h2>
+<ol class="plan">
+<li><div><b>Посмотрите приход на «Складе»</b><span>Раздел «Склад» личного кабинета: приход у получателя УПД, расход у отправителя.</span></div></li>
+<li><div><b>Нужны коды поштучно: договоритесь с поставщиком</b><span>Эту строку он отгружает с кодами, остальное может оставить по ОСУ. Честный знак предупреждает: если товар, выпущенный до старта поштучного учёта, хоть раз отгрузили покупателю с кодами, дальше ему отгружают только так. Согласуйте заранее.</span></div></li>
+<li><div><b>Ошибка 142: разделите строку</b><span>В одной строке GTIN и количество, в другой коды того же товара.</span></div></li>
+<li><div><b>УПД уже подписан: исправительный документ</b><span>Ошибку правят исправительным УПД. Корректировочный оформляют в том же разрезе, что исходный, иначе ошибка 143, но на переходный период Честный знак обещает принимать корректировки с кодами к УПД по ОСУ. Аннулировать можно, только если УПД последний в истории событий по кодам.</span></div></li>
+<li><div><b>ЭДО Лайт</b><span>«Создать УПД», «Товары», «Добавить вручную», вкладка «Маркировка», флажок «Указать ОСУ», поля «ГТИН (штрихкод)» и «Количество (для ОСУ)». Для молочки ещё «Номер партии».</span></div></li>
+<li><div><b>1С</b><span>В Бухгалтерии в реализации «Проверка и подбор», при сканировании GTIN «Добавить без кода маркировки»: товар попадёт в «Продукцию объемно-сортового учета». У товара должен быть один GTIN потребительской упаковки.</span></div></li>
+</ol></section>
+
+<section class="w zs" aria-labelledby="h4s"><h2 id="h4s"><span class="n">4.</span>Как понять, что заработало</h2>
+<div class="txt"><p>На «Складе» у вас приход по GTIN, у поставщика расход. Строку отгрузили с кодами: коды у вас в «Кодах маркировки». Файл кодов для УПД разобран на странице <a href="../kody-markirovki-v-upd/">про коды в УПД</a>.</p></div></section>
+<section class="w zs" id="sdelaem" aria-labelledby="h5s"><h2 id="h5s"><span class="n">5.</span>УПД так и не встал? Соберём за вас</h2>
+<div class="sd"><div><p>Пришлите УПД или текст ошибки, бесплатно скажем, что в нём не так. Соберём УПД с правильным разрезом строк, ОСУ отдельно, коды отдельно, и проверим каждую строку до отправки. Если УПД собирает 1С, настроим её.</p>
+<dl class="ceny"><dt>Файл кодов для УПД под вашу задачу</dt><dd class="big">5&nbsp;000&nbsp;₽</dd>
+<dt>Настройка или обработка в вашей 1С</dt><dd>от 5&nbsp;000&nbsp;₽</dd></dl>
+<div class="cta"><a class="btn btn-act" data-goal="zn_osu_upd_kiz_tg" href="https://t.me/gonartur?text=%D0%A3%D0%9F%D0%94%20%D0%BF%D0%BE%20%D0%9E%D0%A1%D0%A3%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%BD%D0%B5%20%D0%BF%D0%B5%D1%80%D0%B5%D1%88%D0%BB%D0%B8%2C%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_osu_upd_kiz_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%A1%D0%A3%20%D0%B2%20%D0%A3%D0%9F%D0%94">или на почту</a></div>
+<p class="note">Сначала пробный файл. Встал у вас в ЭДО или 1С, тогда платите и получаете весь.</p></div>
+<aside><b>Проверьте файл сами</b><p>Бесплатная проверка покажет строку и причину ошибки в файле кодов. Файл не уходит с вашего компьютера.</p><p><a href="../../instrumenty/kody-v-upd/">Бесплатная проверка кодов</a></p></aside></div></section>
+
+<section class="w zs" id="voprosy" aria-labelledby="h6s"><h2 id="h6s"><span class="n">6.</span>Вопросы</h2>
+<div class="faq"><details><summary>Почему после приёмки по УПД в «Кодах маркировки» ничего нет?</summary><p>УПД пришёл в объёмно-сортовом учёте: в нём код товара и количество без кодов штук. Такие коды у получателя на вкладке «Коды маркировки» не появляются, приход виден на вкладке «Склад».</p></details>
+<details><summary>Можно ли в одном УПД передать часть товара по ОСУ, а часть с кодами?</summary><p>Да, но разными строками. В одной строке либо GTIN и количество, либо коды. Если смешать, Честный знак вернёт ошибку 142.</p></details>
+<details><summary>Как исправить УПД, который ушёл по ОСУ по ошибке?</summary><p>Исправительным УПД. Корректировочный оформляют в том же разрезе, что и исходный, но на переходный период Честный знак обещает принимать корректировки с кодами к УПД по ОСУ. Аннулировать можно, только если этот УПД последний в истории событий по кодам.</p></details></div>
+<p class="see" style="margin-top:20px">Ещё по теме: <a href="../kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../agregaciya-sscc/">Агрегация и SSCC</a> · <a href="../moloko-partii-vsd/">Молочка: партия, ВСД, ошибка 211</a> · <a href="../../kody/">Коды Честного знака в УПД файлом</a> · <a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a> · <a href="../">вся база знаний</a></p></section>
+
+<aside class="w ist" aria-label="Источники"><p><b>Проверено: 06.12.2026.</b> Даты и правила сверены по источникам:</p>
+<ol><li><a href="https://docs.crpt.ru/gismt/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8_%D0%BF%D0%BE_%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2_%D0%AD%D0%94%D0%9E/" target="_blank" rel="noopener">docs.crpt.ru: «Методические рекомендации по оформлению документов ЭДО», версия 143.0 от 01.12.2026: раздел 4.5, ошибки 142, 143, аннулирование</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5_%D1%81%D0%BE_%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%BC/" target="_blank" rel="noopener">docs.crpt.ru: «Инструкция по работе со складом»: приход и расход, смешанная строка, УКД в переходный период</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D0%B2%D0%BE%D0%B7%D0%BD%D0%B8%D0%BA%D0%B0%D1%8E%D1%89%D0%B8%D0%BC_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%D0%BC/" target="_blank" rel="noopener">docs.crpt.ru: «Описание ошибок обработки документов», версия 181.0: ошибки 141, 142, 190</a></li>
+<li><a href="https://www.alta.ru/tamdoc/24ps1682/" target="_blank" rel="noopener">ППРФ №&nbsp;1682 от 30.11.2024, бакалея: этапы сведений о количестве по коду товара (alta.ru)</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/molochnaya-produkciya/posle-priemki-tovarov-obemno-sortovym-uchetom-cherez-upd-v-razdele-kody-markirovki-nichego-ne-poyavi-moloko" target="_blank" rel="noopener">markirovka.ru: «После приемки молочной продукции объемно-сортовым учетом через УПД в разделе «Коды маркировки» ничего не появилось»</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/molochnaya-produkciya/peredacha-molochnoy-produktsii-v-upd-s-primeneniem-osu-i-poekzemplyarnogo-ucheta-v-odnom-dokumente" target="_blank" rel="noopener">markirovka.ru: «Передача молочной продукции в УПД с применением ОСУ и поэкземплярного учета в одном документе»</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/bakaleinaya-produkciya/ukazanie-obemno-sortovogo-ucheta-pri-formirovanii-upd-v-edo-layt-bakaleya" target="_blank" rel="noopener">markirovka.ru: «Указание объемно-сортового учета при формировании УПД в ЭДО Лайт» (бакалея), 15.09.2026</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/otdelnye-vidy-konservirovannyx-produktov/formirovanie-upd-s-primeneniem-sortovogo-ucheta-konservy" target="_blank" rel="noopener">markirovka.ru: «Формирование УПД с применением сортового учета» (консервы)</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/badi/formirovanie-universalnogo-peredatochnogo-dokumenta-s-primeneniem-sortovogo-ucheta-bad" target="_blank" rel="noopener">markirovka.ru: «Формирование УПД с применением сортового учета» (БАД)</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/molochnaya-produkciya/ukazanie-obemno-sortovogo-ucheta-pri-formirovanii-universalnogo-peredatochnogo-dokumenta-v-edo-layt-moloko" target="_blank" rel="noopener">markirovka.ru: «Указание объемно-сортового учета при формировании УПД в ЭДО Лайт» (молоко): кнопки ЭДО Лайт</a></li>
+<li><a href="https://buh.ru/articles/kak-v-1s-bukhgalterii-8-otrazhat-optovye-prodazhi-markirovannykh-tovarov.html" target="_blank" rel="noopener">БУХ.1С: «Как в 1С:Бухгалтерии 8 отражать оптовые продажи маркированных товаров», 17.12.2025</a></li></ol></aside>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_osu_upd_kiz_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9E%D0%A1%D0%A3%20%D0%B2%20%D0%A3%D0%9F%D0%94" data-goal="zn_osu_upd_kiz_mail">artur@gad-production.ru</a></span><span><a href="../">База знаний</a></span><span><a href="../../kody/">Коды Честного знака в УПД файлом</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../../cz.js"></script>
+<script src="../../metka.js"></script>
+</body>
+</html>

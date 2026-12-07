@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ошибка авторизации в ГИС МТ, 403 «Отсутствует доступ к ресурсу»: что проверить в 1С</title>
+<meta name="description" content="Код 403 «Отсутствует доступ к ресурсу»: строку подписал сотрудник, которого не добавили пользователем организации, или у него нет нужной роли и товарной группы. Как 1С получает токен ИС МП, срок 10 часов, токен на каждую организацию, вход по МЧД.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/oshibka-avtorizacii-gis-mt/">
+<meta name="gad-kod" content="zn-baza-oshibka">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/oshibka-avtorizacii-gis-mt/">
+<meta property="og:title" content="Ошибка авторизации в ГИС МТ, 403 «Отсутствует доступ к ресурсу»: что проверить в 1С">
+<meta property="og:description" content="Код 403 «Отсутствует доступ к ресурсу»: строку подписал сотрудник, которого не добавили пользователем организации, или у него нет нужной роли и товарной группы. Как 1С получает токен ИС МП, срок 10 часов, токен на каждую организацию, вход по МЧД.">
+<meta property="og:image" content="https://gad-production.ru/1c-chestnyj-znak/og.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "«Отсутствует доступ к ресурсу» и ошибка авторизации в ГИС МТ: почему 1С не пускают в Честный знак", "description": "Код 403 «Отсутствует доступ к ресурсу»: строку подписал сотрудник, которого не добавили пользователем организации, или у него нет нужной роли и товарной группы. Как 1С получает токен ИС МП, срок 10 часов, токен на каждую организацию, вход по МЧД.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ru", "image": "https://gad-production.ru/1c-chestnyj-znak/og.png", "mainEntityOfPage": "https://gad-production.ru/znaniya/oshibka-avtorizacii-gis-mt/", "author": {"@type": "Person", "name": "Артур Гончаров", "url": "https://gad-production.ru/"}, "publisher": {"@type": "Organization", "name": "g.a.d.", "url": "https://gad-production.ru/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}, {"@type": "ListItem", "position": 3, "name": "Ошибка авторизации в ГИС МТ, 403", "item": "https://gad-production.ru/znaniya/oshibka-avtorizacii-gis-mt/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит 403 «Отсутствует доступ к ресурсу» в Честном знаке?", "acceptedAnswer": {"@type": "Answer", "text": "У пользователя или организации нет доступа к этому сервису. При получении токена так отвечают, если строку подписал сотрудник, которого не добавили пользователем организации. В работе с кодами и документами причина обычно в роли или товарной группе."}}, {"@type": "Question", "name": "Сколько действует токен ИС МП в 1С?", "acceptedAnswer": {"@type": "Answer", "text": "Не больше 10 часов с момента получения. Потом 1С получает новый, подписав запрос заново. Токен в формате UUID не может действовать дольше подписи или доверенности."}}, {"@type": "Question", "name": "Может ли сотрудник по доверенности получить токен для 1С?", "acceptedAnswer": {"@type": "Answer", "text": "Да, своей подписью, если его добавили пользователем организации. Входить можно сразу, статус «Активна» у доверенности появится после проверки ФНС, до 24 часов."}}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../">База знаний</a><a href="#sdelaem">Сделаем за вас</a><a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a></nav>
+    <a class="btn" data-goal="zn_oshibka_avtorizacii_gis_mt_tg" href="https://t.me/gonartur?text=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B5%2C%201%D0%A1%20%D0%B8%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../../">g.a.d.</a> › <a href="../">База знаний</a> › Ошибка авторизации в ГИС МТ, 403</p></div>
+<div class="w zh">
+  <div class="intro">
+    <p class="what">База знаний · Честный знак</p>
+    <h1>«Отсутствует доступ к ресурсу» и ошибка авторизации в ГИС МТ: почему 1С не пускают в Честный знак</h1>
+    <p class="lead">1С работает с Честным знаком по токену: подписывает строку от Честного знака электронной подписью и получает токен не больше чем на 10 часов. Ответ 403 <span class="t">Отсутствует доступ к ресурсу</span> при получении токена значит, что подписал сотрудник, которого не добавили пользователем этой организации. В работе с кодами тот же текст значит, что у пользователя нет нужной роли или товарной группы.</p>
+    <p class="jump">Две организации в одной 1С и токены слетают: <a href="#sdelaem">настроим обмен за вас</a>, от 5&nbsp;000&nbsp;₽.</p>
+  </div>
+  <figure class="desk"><div class="paper"><header><b>Что ответил Честный знак</b><span>docs.crpt.ru, True API</span></header>
+<table class="ztbl"><thead><tr><th scope="col">Ответ</th><th scope="col">Что это значит</th></tr></thead><tbody>
+<tr><th scope="row">401 «Токен не действителен»</th><td data-l="Что это значит">Токен истёк или его нет. Нужен новый</td></tr>
+<tr><th scope="row">403 при входе</th><td data-l="Что это значит">Подпись сотрудника, которого нет среди пользователей организации</td></tr>
+<tr><th scope="row">403 в работе</th><td data-l="Что это значит">Нет доступа к сервису: роль, товарная группа</td></tr>
+<tr><th scope="row">403 на запрос о коде</th><td data-l="Что это значит">«Отсутствует действующий договор по ТГ»: по этой товарной группе нет договора</td></tr>
+</tbody></table></div></figure>
+</div>
+<section class="w zs" aria-labelledby="h1s"><h2 id="h1s"><span class="n">1.</span>Что вы видите</h2>
+<div class="txt"><p>1С не загружает коды или не отправляет документ и пишет про ошибку авторизации в ИС МП, в подробностях код 403 и <span class="t">Отсутствует доступ к ресурсу</span>. Или снова и снова просит актуализировать токен. Пока токена нет, работа с кодами в 1С заблокирована.</p></div></section>
+
+<section class="w zs" aria-labelledby="h2s"><h2 id="h2s"><span class="n">2.</span>Почему так бывает</h2>
+<ul class="pr">
+<li>Подписал сотрудник, которого не добавили пользователем организации. Так Честный знак и описывает 403 при получении токена.</li>
+<li>Организаций в 1С несколько. Токен 1С получает по каждой отдельно, и подпись каждой должна быть ей доступна.</li>
+<li>Не та роль или нет товарной группы. Сотруднику без права подписи на документы отвечают «Доступ запрещен».</li>
+<li>Токен истёк: он живёт не больше 10 часов, потом ответ 401.</li>
+</ul></section>
+
+<section class="w zs" aria-labelledby="h3s"><h2 id="h3s"><span class="n">3.</span>Как исправить самому</h2>
+<ol class="plan">
+<li><div><b>Посмотрите, чьей подписью 1С получает токен</b><span>В Бухгалтерии: «Администрирование», «Обмен с ИС МП (обувь, одежда, табак…)», «Интеграция с ИС МП», «Ответственные за актуализацию токенов авторизации». Строка без организации действует для всех.</span></div></li>
+<li><div><b>Добавьте этого сотрудника в кабинет Честного знака</b><span>Имя пользователя справа вверху, «Профиль», «Пользователи», «Доступ по доверенности», «Добавить пользователя». Добавляет руководитель, администратор только по доверенности, оформленной вне системы маркировки. Входить можно сразу после добавления.</span></div></li>
+<li><div><b>Проверьте роль и товарную группу</b><span>Тому, кто подписывает документы из 1С, нужна роль «Сотрудник с правом подписи». В разделе «Товарные группы и роли» профиля должна стоять ваша группа.</span></div></li>
+<li><div><b>Вторая организация: своя подпись</b><span>Для каждой организации выберите сертификат и пользователя с правом подписи. Подписи нет на этом компьютере: ссылка «Настроить сертификаты для подписания сообщений и авторизации на сервере», флажок «Подписывать на сервере».</span></div></li>
+<li><div><b>Получите токен заново</b><span>Ссылка «Токены авторизации ИС МП» в форме обмена с ИС МП, потом повторите документ.</span></div></li>
+<li><div><b>Проверьте формат токена</b><span>Старый формат JWT Честный знак поддерживает до конца 2026 года и советует до 31 декабря перейти на UUID. Флажок «Токен формата UUID» в Бухгалтерии 3.0.188 появился как пробный, и в чатах по маркировке с ним у многих токен по доверенности не получался. Проверьте на своём релизе.</span></div></li>
+</ol></section>
+
+<section class="w zs" aria-labelledby="h4s"><h2 id="h4s"><span class="n">4.</span>Как понять, что заработало</h2>
+<div class="txt"><p>В «Токенах авторизации ИС МП» у организации действующий токен, документы уходят. В кабинете у сотрудника заполнилась колонка «Срок доверенности»: её заполняют после первого входа.</p></div></section>
+<section class="w zs" id="sdelaem" aria-labelledby="h5s"><h2 id="h5s"><span class="n">5.</span>1С так и не пускают? Настроим за вас</h2>
+<div class="sd"><div><p>Пришлите текст ошибки и какая у вас 1С, бесплатно скажем, где беда: в кабинете, в подписи или в настройках 1С. Настроим обмен 1С с Честным знаком по каждой организации, если нужно, с подписью на сервере, и проверим на настоящем документе. Работаем удалённо при вас, подпись остаётся у вас.</p>
+<dl class="ceny"><dt>1С и Честный знак: настройка или обработка под вашу базу</dt><dd class="big">от 5&nbsp;000&nbsp;₽</dd>
+<dt>Касса, где 1С просит подпись при каждом скане</dt><dd>5&nbsp;000&nbsp;₽ за кассу</dd></dl>
+<div class="cta"><a class="btn btn-act" data-goal="zn_oshibka_avtorizacii_gis_mt_tg" href="https://t.me/gonartur?text=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B5%2C%201%D0%A1%20%D0%B8%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_oshibka_avtorizacii_gis_mt_mail" href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%93%D0%98%D0%A1%20%D0%9C%D0%A2">или на почту</a></div>
+<p class="note">Точную цену называем до работы, потом она не меняется. Оплата после того, как документ прошёл.</p></div>
+<aside><b>Из нашего журнала</b><p>Магазин на двух ИП: марка второго ИП шла мимо его ТС ПИоТ, и 1С открывала вход в ГИС МТ. Доработали 1С, марка каждого ИП уходит в свою ТС ПИоТ, окна больше нет.</p><p><a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a></p></aside></div></section>
+
+<section class="w zs" id="voprosy" aria-labelledby="h6s"><h2 id="h6s"><span class="n">6.</span>Вопросы</h2>
+<div class="faq"><details><summary>Что значит 403 «Отсутствует доступ к ресурсу» в Честном знаке?</summary><p>У пользователя или организации нет доступа к этому сервису. При получении токена так отвечают, если строку подписал сотрудник, которого не добавили пользователем организации. В работе с кодами и документами причина обычно в роли или товарной группе.</p></details>
+<details><summary>Сколько действует токен ИС МП в 1С?</summary><p>Не больше 10 часов с момента получения. Потом 1С получает новый, подписав запрос заново. Токен в формате UUID не может действовать дольше подписи или доверенности.</p></details>
+<details><summary>Может ли сотрудник по доверенности получить токен для 1С?</summary><p>Да, своей подписью, если его добавили пользователем организации. Входить можно сразу, статус «Активна» у доверенности появится после проверки ФНС, до 24 часов.</p></details></div>
+<p class="see" style="margin-top:20px">Ещё по теме: <a href="../kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../osu-upd-kiz/">ОСУ в УПД</a> · <a href="../moloko-partii-vsd/">Молочка: партия, ВСД, ошибка 211</a> · <a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a> · <a href="../">вся база знаний</a></p></section>
+
+<aside class="w ist" aria-label="Источники"><p><b>Проверено: 06.12.2026.</b> Даты и правила сверены по источникам:</p>
+<ol><li><a href="https://docs.crpt.ru/gismt/True_API/" target="_blank" rel="noopener">docs.crpt.ru: «True API», версия 766.0 от 02.12.2026: /auth/key, /auth/simpleSignIn, срок токена, ответы 401 и 403, поддержка JWT до конца 2026 года</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8E_%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F/" target="_blank" rel="noopener">docs.crpt.ru: «Инструкция по редактированию профиля»: пользователи, доступ по доверенности, роли</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/obschie-voprosy-gis/dobavlenie-polzovatelya-po-doverennosti-vse-tg-krome-zavershennykh-eksperimentov" target="_blank" rel="noopener">markirovka.ru: «Добавление пользователя по доверенности», 25.02.2026</a></li>
+<li><a href="https://markirovka.ru/community/developers/token-571" target="_blank" rel="noopener">markirovka.ru, сообщество: «Токен», ответ Честного знака о переходе на UUID, 24.11.2026</a></li>
+<li><a href="https://its.1c.ru/db/content/marking/src/080000_%D1%82%20%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80_buh30.htm" target="_blank" rel="noopener">1С:ИТС: «Начальные настройки маркировки», Бухгалтерия 3.0</a></li>
+<li><a href="https://its.1c.ru/db/content/updinfo/src/accounting/3.0.188/index.html" target="_blank" rel="noopener">1С:ИТС: «1С:Бухгалтерия 8. Новое в версии 3.0.188», токен формата UUID</a></li>
+<li><a href="https://buh.ru/articles/rabota-s-markirovkoy-bez-ustanovki-sertifikata-ep-na-kazhdoe-rabochee-mesto.html" target="_blank" rel="noopener">БУХ.1С: «Работа с маркировкой без установки сертификата ЭП на каждое рабочее место», 19.10.2021</a></li></ol></aside>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_oshibka_avtorizacii_gis_mt_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%93%D0%98%D0%A1%20%D0%9C%D0%A2" data-goal="zn_oshibka_avtorizacii_gis_mt_mail">artur@gad-production.ru</a></span><span><a href="../">База знаний</a></span><span><a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../../cz.js"></script>
+<script src="../../metka.js"></script>
+</body>
+</html>

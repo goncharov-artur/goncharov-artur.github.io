@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Агрегация в Честном знаке: SSCC 18 или 20 знаков и почему короб не принят</title>
+<meta name="description" content="Код транспортной упаковки SSCC в Честном знаке: 20 цифр с идентификатором применения 00, перейти на этот формат нужно было до 1 декабря 2025 года. Откуда брать префикс GS1, почему не подходит GTIN 029, ошибки 11, 19, 32, 58 при формировании упаковки и как расформировать короб.">
+<link rel="canonical" href="https://gad-production.ru/znaniya/agregaciya-sscc/">
+<meta name="gad-kod" content="zn-baza-agregaciya">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gad-production.ru/znaniya/agregaciya-sscc/">
+<meta property="og:title" content="Агрегация в Честном знаке: SSCC 18 или 20 знаков и почему короб не принят">
+<meta property="og:description" content="Код транспортной упаковки SSCC в Честном знаке: 20 цифр с идентификатором применения 00, перейти на этот формат нужно было до 1 декабря 2025 года. Откуда брать префикс GS1, почему не подходит GTIN 029, ошибки 11, 19, 32, 58 при формировании упаковки и как расформировать короб.">
+<meta property="og:image" content="https://gad-production.ru/kody/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://gad-production.ru/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://gad-production.ru/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="https://gad-production.ru/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cz.css">
+<style>
+.crumbs{font-size:14px;color:var(--meta);padding-top:16px}
+.crumbs a{color:var(--meta)}
+.zh{display:grid;gap:24px;padding-top:12px;padding-bottom:40px}
+.zh h1{font-size:clamp(28px,1.4vw + 22px,40px);line-height:1.12}
+.zh .lead{font-size:20px;line-height:1.5;margin-top:18px}
+.jump{font-size:16px;color:var(--ink2);margin-top:14px}
+@media (min-width:1000px){.zh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:56px;align-items:start;padding-top:28px;padding-bottom:56px}.zh>.intro{grid-area:1/1}.zh>.desk{grid-area:1/2}}
+.zs{padding-top:8px;padding-bottom:40px}
+@media (min-width:1000px){.zs{padding-bottom:56px}}
+.zs .txt{max-width:800px}
+.zs .txt p{margin-top:14px}
+ul.pr{list-style:none;margin-top:14px;max-width:800px}
+ul.pr li{padding:10px 0 10px 18px;border-top:1px solid var(--rule);position:relative}
+ul.pr li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:2px;background:var(--ink)}
+ul.pr li:last-child{border-bottom:1px solid var(--rule)}
+ol.plan{margin-top:14px}
+ol.plan span{font-size:16px}
+.t{font-weight:600;background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;word-break:break-all}
+/* карточка «как это выглядит» */
+.desk .paper>header{margin-bottom:6px}
+
+.otvet dl{margin-top:4px}
+.otvet dt{color:var(--ink2)}
+.otvet blockquote{margin-top:12px}
+.anat{margin-top:6px}
+.anat div{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-top:1px solid var(--rule)}
+.anat div:first-child{border-top:0}
+.anat b{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:16px;word-break:break-all}
+.anat b i{font-style:normal;color:var(--bad)}
+.anat span{font-size:14px;color:var(--ink2)}
+.anat .hv{background:var(--slot);margin:0 -8px;padding:8px}
+pre.csv{white-space:pre-wrap;word-break:break-all;font:500 14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--slot);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-top:8px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:var(--ink2);margin-top:12px}
+.leg dt{font-weight:650;color:var(--ink);white-space:nowrap}
+/* таблицы */
+.ztbl{width:100%;max-width:1000px;border-collapse:collapse;margin-top:18px;font-size:16px;line-height:1.45}
+.ztbl th,.ztbl td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.ztbl thead th{font-size:14px;font-weight:600;color:var(--meta);padding-top:0;border-bottom:1px solid var(--ink)}
+.ztbl tbody th{font-weight:650;white-space:nowrap}
+.ztbl td:last-child,.ztbl th:last-child{padding-right:0}
+.ztbl .t{font-weight:500}
+@media (max-width:759px){
+  .ztbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ztbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ztbl tbody th,.ztbl td{display:block;border:0;padding:0}
+  .ztbl td+td{margin-top:6px}
+  .ztbl td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--meta)}
+}
+.paper .ztbl{margin-top:4px;font-size:15px}
+.paper .ztbl th,.paper .ztbl td{padding:9px 10px 9px 0}
+.paper .ztbl{table-layout:fixed}.paper .ztbl tbody th{white-space:normal;width:34%}
+@media (max-width:759px){.ztbl.kody tbody th::before{content:"Ошибка "}.ztbl.kody tr{padding:10px 0}.ztbl.kody td+td{margin-top:4px}}
+@media (max-width:759px){.paper .ztbl tr{padding:10px 0}.paper .ztbl th,.paper .ztbl td{padding:0}}
+/* сделаем за вас */
+.sd{display:grid;gap:28px;margin-top:20px}
+@media (min-width:1000px){.sd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}}
+.sd p+p{margin-top:12px}
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:16px;font-size:16px}
+.ceny dt,.ceny dd{padding:12px 0;border-top:1px solid var(--rule)}
+.ceny dt{color:var(--ink2);padding-right:14px}
+.ceny dd{font-weight:650;text-align:right;white-space:nowrap;font-size:18px}
+.ceny dd.big{font-size:24px;line-height:1.2}
+.ceny dt:last-of-type,.ceny dd:last-of-type{border-bottom:1px solid var(--rule)}
+@media (max-width:599px){.ceny{display:block}.ceny dt{padding-bottom:0;padding-right:0}.ceny dt:last-of-type{border-bottom:0}.ceny dd{text-align:left;border-top:0;padding-top:2px}}
+.sd .cta{margin-top:22px}
+.sd aside{background:var(--slot);border-radius:6px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.sd aside b{display:block;color:var(--ink);font-size:18px;font-weight:650;margin-bottom:4px}
+.sd aside p+p{margin-top:8px}
+.faq summary{line-height:1.45}
+.see{margin-top:0;border-top:0;padding-top:0}
+.see a{white-space:normal}
+.ist{font-size:14px;color:var(--meta);padding-top:20px;padding-bottom:32px;border-top:1px solid var(--rule)}
+.ist b{color:var(--ink)}
+.ist ol{margin:8px 0 0 20px}
+.ist li{margin-top:4px}
+.ist a{color:var(--ink2)}
+/* оглавление */
+.spisok{list-style:none;max-width:860px;margin-top:8px}
+.spisok li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.spisok a{font-size:20px;font-weight:650;line-height:1.3}
+.spisok p{font-size:16px;color:var(--ink2);margin-top:4px}
+footer{padding-bottom:96px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Агрегация в Честном знаке: SSCC 18 или 20 знаков и почему не формируется короб", "description": "Код транспортной упаковки SSCC в Честном знаке: 20 цифр с идентификатором применения 00, перейти на этот формат нужно было до 1 декабря 2025 года. Откуда брать префикс GS1, почему не подходит GTIN 029, ошибки 11, 19, 32, 58 при формировании упаковки и как расформировать короб.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ru", "image": "https://gad-production.ru/kody/og.jpg", "mainEntityOfPage": "https://gad-production.ru/znaniya/agregaciya-sscc/", "author": {"@type": "Person", "name": "Артур Гончаров", "url": "https://gad-production.ru/"}, "publisher": {"@type": "Organization", "name": "g.a.d.", "url": "https://gad-production.ru/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "g.a.d.", "item": "https://gad-production.ru/"}, {"@type": "ListItem", "position": 2, "name": "База знаний", "item": "https://gad-production.ru/znaniya/"}, {"@type": "ListItem", "position": 3, "name": "Агрегация и SSCC", "item": "https://gad-production.ru/znaniya/agregaciya-sscc/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SSCC в Честном знаке из 18 или 20 цифр?", "acceptedAnswer": {"@type": "Answer", "text": "Из 20: идентификатор применения 00 и 18 цифр самого кода. Перейти на этот формат Честный знак просил до 1 декабря 2025 года. Искать короб нужно в том виде, в каком его подали."}}, {"@type": "Question", "name": "Можно ли сделать SSCC без членства в GS1?", "acceptedAnswer": {"@type": "Answer", "text": "SSCC строится на префиксе компании GS1, Честный знак предназначает его тем, кто вступил в GS1. Без членства формируют код транспортной упаковки своего формата, от 18 до 74 символов. GTIN 029 из Национального каталога для SSCC не подходит."}}, {"@type": "Question", "name": "Можно ли отменить расформирование короба?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Расформирование выполняется сразу после нажатия, без подтверждения и без возможности отмены. Чтобы добавить или вынуть несколько кодов, используйте «Трансформировать»."}}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><b>g.a.d.</b><span>Артур Гончаров</span></a>
+    <nav aria-label="Разделы"><a href="../">База знаний</a><a href="#sdelaem">Сделаем за вас</a><a href="../../kody/">Коды Честного знака в файлах</a></nav>
+    <a class="btn" data-goal="zn_agregaciya_sscc_tg" href="https://t.me/gonartur?text=%D0%90%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B2%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B5%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A%20" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+<main>
+<div class="w"><p class="crumbs"><a href="../../">g.a.d.</a> › <a href="../">База знаний</a> › Агрегация и SSCC</p></div>
+<div class="w zh">
+  <div class="intro">
+    <p class="what">База знаний · Честный знак</p>
+    <h1>Агрегация в Честном знаке: SSCC 18 или 20 знаков и почему не формируется короб</h1>
+    <p class="lead">Честный знак ждёт SSCC из 20 цифр: идентификатор применения 00 и сам код из 18 цифр. Перенастроить учётные системы на этот формат надо было до 1 декабря 2025 года. Код короба хранится в том виде, в каком его подали. SSCC строят на префиксе компании GS1, от GTIN 029 из Национального каталога его не собрать. Кто не в GS1, делает код упаковки своего формата.</p>
+    <p class="jump">Коробов сотни, а 1С отдаёт не тот SSCC: <a href="#sdelaem">соберём файлы и настроим</a>, от 5&nbsp;000&nbsp;₽.</p>
+  </div>
+  <figure class="desk"><div class="paper"><header><b>Из чего состоит SSCC</b><span>пример docs.crpt.ru</span></header>
+<div class="anat">
+<div class="hv"><b>00</b><span>идентификатор применения: с ним 20 цифр, без него 18</span></div>
+<div><b>0</b><span>цифра расширения, от 0 до 9 на ваш выбор</span></div>
+<div><b>460123456</b><span>префикс компании, его выдаёт GS1 своему члену</span></div>
+<div><b>0000001</b><span>ваш порядковый номер короба</span></div>
+<div><b>6</b><span>контрольная цифра</span></div>
+</div><p class="foot">Целиком: 00046012345600000016. 020–029 — номера ограниченного обращения, их назначает национальная GS1. Это не префикс компании.</p></div></figure>
+</div>
+<section class="w zs" aria-labelledby="h1s"><h2 id="h1s"><span class="n">1.</span>Что вы видите</h2>
+<div class="txt"><p>«Формирование упаковки» вернулось с ошибкой, или 1С не находит короб по SSCC: в 1С 18 цифр, в кабинете 20, с 00 впереди. В ошибках, например, 58 <span class="t">Код идентификации … уже имеет родительский код идентификации</span> или 19 <span class="t">Товарные группы кодов не идентичны</span>.</p></div></section>
+
+<section class="w zs" aria-labelledby="h2s"><h2 id="h2s"><span class="n">2.</span>Почему так бывает</h2>
+<ul class="pr">
+<li>Формат. Какие релизы 1С понимают SSCC из 18 и 20 цифр, 1С перечисляет в <a href="https://v8.1c.ru/lawmonitor/c45738d8-6de8-11f0-8cfe-005056bea45e.htm" target="_blank" rel="noopener">мониторинге законодательства</a>, в УТ 11.0 LTS и Рознице 2.3 поддержку не планируют.</li>
+<li>Чужой префикс. GTIN 029 выдают технической карточкой Национального каталога, это не префикс компании, и номер короба от него может совпасть с чужим.</li>
+<li>Номер уже был: код упаковки сверяют со всеми, что когда-либо формировали. Генератор начал счёт заново.</li>
+<li>Коды не ваши или в разных статусах: нужны «Нанесён» или «В обороте», без особого состояния. Ошибки 11 и 24.</li>
+<li>Код уже лежит в другой упаковке: ошибка 58. У кода упаковки уже есть вложения, номер короба занят: ошибка 32.</li>
+<li>Разные товарные группы: можно только в мультитоварной упаковке из кодов «В обороте», иначе ошибка 19.</li>
+</ul></section>
+
+<section class="w zs" aria-labelledby="h3s"><h2 id="h3s"><span class="n">3.</span>Как исправить самому</h2>
+<ol class="plan">
+<li><div><b>Найдите короб</b><span>Раздел «Коды маркировки», ссылка с кодом в столбце «Код», вкладка «Состав вложения упаковки». Вводите код так, как его подавали: 18 цифр или 20.</span></div></li>
+<li><div><b>Код уже в чужой коробке: выньте его</b><span>В карточке той упаковки кнопка «Трансформировать», «Изъять коды». Кнопка «Расформировать» распускает короб целиком сразу после нажатия, без подтверждения и без отмены.</span></div></li>
+<li><div><b>Соберите упаковку заново</b><span>«Документы», «Создать», «Формирование упаковки»: тип, статус кодов, код упаковки целиком, коды списком или файлом, «Подписать и отправить». Больше 10&nbsp;000 кодов в одну упаковку не советуют.</span></div></li>
+<li><div><b>Возьмите свой префикс</b><span>Кто зарегистрирован в ГС1 РУС, видит префикс в разделе «Членство в ГС1 РУС» Национального каталога. Нет префикса: код упаковки своего формата, 18–74 символа: цифры, латиница и спецсимволы, идентификаторы применения 00, 01, 21 без скобок. Не по маске 02, GTIN, 37, количество: такой код примут за <a href="../osu-upd-kiz/">объёмно-сортовой учёт</a>, ошибка 191.</span></div></li>
+<li><div><b>Обновите 1С</b><span>В Бухгалтерии коды коробов генерируют в «Администрирование», «Обмен с ИС МП (обувь, одежда, табак…)», «См. также», «Групповая генерация и печать штрихкодов упаковок», формат SSCC или GS1-128. В УТ, КА и ERP в «Маркировке товаров ИС МП» есть «Вариант выполнения агрегации».</span></div></li>
+</ol></section>
+
+<section class="w zs" aria-labelledby="h4s"><h2 id="h4s"><span class="n">4.</span>Как понять, что заработало</h2>
+<div class="txt"><p>У короба статус <span class="t">Сформирован</span>, в «Составе вложения упаковки» все коды. Дальше его передают одним кодом, вложенные товары меняют статус вместе с ним. Код короба в УПД разобран на странице <a href="../kody-markirovki-v-upd/">про коды в УПД</a>.</p></div></section>
+<section class="w zs" id="sdelaem" aria-labelledby="h5s"><h2 id="h5s"><span class="n">5.</span>Короба так и не встают? Сделаем за вас</h2>
+<div class="sd"><div><p>Пришлите текст ошибки или список коробов, бесплатно скажем, что не так. Соберём файлы для формирования упаковок, проверим уникальность номеров и состав каждого короба до Честного знака. Если короба собирает 1С, настроим генерацию SSCC в вашей базе.</p>
+<dl class="ceny"><dt>Файлы с кодами и коробами под вашу задачу</dt><dd class="big">от 5&nbsp;000&nbsp;₽</dd>
+<dt>Настройка или обработка в вашей 1С</dt><dd>от 5&nbsp;000&nbsp;₽</dd></dl>
+<div class="cta"><a class="btn btn-act" data-goal="zn_agregaciya_sscc_tg" href="https://t.me/gonartur?text=%D0%90%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B2%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%BC%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B5%2C%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A%20" target="_blank" rel="noopener">Написать в Telegram</a><a class="alt" data-goal="zn_agregaciya_sscc_mail" href="mailto:artur@gad-production.ru?subject=%D0%90%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B8%20SSCC">или на почту</a></div>
+<p class="note">Цену называем до работы. Оплата после того, как короба прошли.</p></div>
+<aside><b>Проверьте файл сами</b><p>Бесплатная проверка покажет повторы, русские буквы и битые строки в файле кодов. Файл не уходит с вашего компьютера.</p><p><a href="../../instrumenty/kody-v-upd/">Бесплатная проверка кодов</a></p></aside></div></section>
+
+<section class="w zs" id="voprosy" aria-labelledby="h6s"><h2 id="h6s"><span class="n">6.</span>Вопросы</h2>
+<div class="faq"><details><summary>SSCC в Честном знаке из 18 или 20 цифр?</summary><p>Из 20: идентификатор применения 00 и 18 цифр самого кода. Перейти на этот формат Честный знак просил до 1 декабря 2025 года. Искать короб нужно в том виде, в каком его подали.</p></details>
+<details><summary>Можно ли сделать SSCC без членства в GS1?</summary><p>SSCC строится на префиксе компании GS1, Честный знак предназначает его тем, кто вступил в GS1. Без членства формируют код транспортной упаковки своего формата, от 18 до 74 символов. GTIN 029 из Национального каталога для SSCC не подходит.</p></details>
+<details><summary>Можно ли отменить расформирование короба?</summary><p>Нет. Расформирование выполняется сразу после нажатия, без подтверждения и без возможности отмены. Чтобы добавить или вынуть несколько кодов, используйте «Трансформировать».</p></details></div>
+<p class="see" style="margin-top:20px">Ещё по теме: <a href="../osu-upd-kiz/">ОСУ в УПД</a> · <a href="../kody-markirovki-v-upd/">Коды маркировки в УПД</a> · <a href="../status-koda-ne-sootvetstvuet/">Статус кода не соответствует операции</a> · <a href="../../kody/">Коды Честного знака в файлах</a> · <a href="../../1c-chestnyj-znak/">Обработки 1С под Честный знак</a> · <a href="../">вся база знаний</a></p></section>
+
+<aside class="w ist" aria-label="Источники"><p><b>Проверено: 06.12.2026.</b> Даты и правила сверены по источникам:</p>
+<ol><li><a href="https://docs.crpt.ru/gismt/%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BE%D0%BA/" target="_blank" rel="noopener">docs.crpt.ru: «Формирование упаковок»: формат SSCC, перенастройка до 01.12.2025, требования к кодам, трансформация и расформирование</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D0%B2%D0%BE%D0%B7%D0%BD%D0%B8%D0%BA%D0%B0%D1%8E%D1%89%D0%B8%D0%BC_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%D0%BC/" target="_blank" rel="noopener">docs.crpt.ru: «Описание ошибок обработки документов», разделы 4.26–4.28, ошибки 11, 19, 24, 32, 58 и 191</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%A4%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%8B_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D1%85_%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B0%D0%B5%D0%BC%D1%8B%D1%85_%D0%9A%D0%9C_%D0%9A%D0%98/" target="_blank" rel="noopener">docs.crpt.ru: «Описание вариантов передачи КМ/КИ/КиЗ», версия 92.0: код упаковки ищут в том виде, в каком заявлен</a></li>
+<li><a href="https://docs.crpt.ru/gismt/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F_%D0%BF%D0%BE_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5_%D0%B2_%D0%9D%D0%9A/" target="_blank" rel="noopener">docs.crpt.ru: «Инструкция по работе в Национальном каталоге»: технические карточки с префиксом 029</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/molochnaya-produkciya/agregirovanie-markirovannogo-tovara-moloko" target="_blank" rel="noopener">markirovka.ru: «Агрегирование маркированного товара» (молоко), 27.08.2026: свой формат кода упаковки</a></li>
+<li><a href="https://markirovka.ru/knowledge/tovarnye-gruppy/obschie-voprosy-gis/chto-dayet-registratsiya-v-gs1-rus" target="_blank" rel="noopener">markirovka.ru: «Что даёт регистрация в ГС1 РУС?», 13.05.2025</a></li>
+<li><a href="https://www.gs1.org/standards/id-keys/company-prefix" target="_blank" rel="noopener">GS1: «GS1 Company Prefix», префиксы 020–029</a></li>
+<li><a href="https://v8.1c.ru/lawmonitor/c45738d8-6de8-11f0-8cf3-005056bea45e.htm" target="_blank" rel="noopener">1С: «Поддержка форматов SSCC 18 и 20», мониторинг законодательства, 31.07.2025</a></li>
+<li><a href="https://its.1c.ru/db/content/marking/src/080008_%D1%82%20%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2_buh30.htm" target="_blank" rel="noopener">1С:ИТС: «Печать кодов маркировки», Бухгалтерия 3.0, 17.04.2026</a></li>
+<li><a href="https://buh.ru/articles/otrazhenie-v-1s-agregatsii-markiruemoy-produktsii-.html" target="_blank" rel="noopener">БУХ.1С: «Агрегация маркируемой продукции в 1С», 15.05.2025</a></li></ol></aside>
+</main>
+<footer>
+  <div class="w"><span>g.a.d. © 2026</span><span>Telegram <a href="https://t.me/gonartur" data-goal="zn_agregaciya_sscc_tg" target="_blank" rel="noopener">@gonartur</a></span><span><a href="mailto:artur@gad-production.ru?subject=%D0%90%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B8%20SSCC" data-goal="zn_agregaciya_sscc_mail">artur@gad-production.ru</a></span><span><a href="../">База знаний</a></span><span><a href="../../kody/">Коды Честного знака в файлах</a></span><span>Яндекс Метрика только с вашего согласия · <a href="../../politika.html">Политика обработки данных</a></span></div>
+</footer>
+<div id="gad-ck" hidden style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#15171A;border:1px solid #D6D9DD;border-radius:6px;padding:6px 6px 6px 12px;font:14px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(21,23,26,.14)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">Cookie для <a href="../../politika.html" style="color:inherit">Метрики</a><span class="ck-x">: считаем посещения</span></span><button type="button" data-ck="1" style="font:inherit;font-weight:700;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid #15171A;background:#fff;color:#15171A;cursor:pointer">Принять</button><button type="button" data-ck="0" style="font:inherit;min-height:38px;padding:0 10px;border-radius:6px;border:1px solid #AEB4BB;background:#fff;color:#15171A;cursor:pointer">Отказаться</button></div></div>
+<script src="../../cz.js"></script>
+<script src="../../metka.js"></script>
+</body>
+</html>
