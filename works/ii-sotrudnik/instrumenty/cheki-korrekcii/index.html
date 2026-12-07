@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/cheki-korrekcii/">
+<meta name="description" content="Бесплатно: положите выписку банка — страница найдёт оплаты от физлиц без чека, разложит по месяцам и соберёт реестр для чеков коррекции. Файлы не уходят из браузера.">
+<meta property="og:title" content="Чеки коррекции из выписки банка: какие оплаты прошли без чека">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/cheki-korrekcii/">
+<meta name="gad-kod" content="instr-cheki-korr">
+<title>Чеки коррекции из выписки банка: какие оплаты прошли без чека</title>
+<meta name="description" content="Положите выписку по расчётному счёту: страница найдёт переводы от физлиц без чека, посчитает их по месяцам и соберёт реестр для чеков коррекции. Файлы не уходят из браузера.">
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:17px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.48}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #2b7969;outline-offset:3px}
+h1,h2,p{margin:0}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:62ch;font-size:1.08rem}
+.drop{margin-top:26px;background:var(--paper);border:2px dashed #a9c3bb;border-radius:14px;padding:24px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.drop.drag{background:var(--wash);border-color:var(--accent)}
+.drop p{flex:1 1 300px;color:var(--muted)}
+.drop strong{color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff;line-height:1.25;text-decoration:none}
+.button:hover{background:var(--accent-dark)}
+.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}
+.secondary:hover{background:var(--wash)}
+.error{margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--red-bg);color:var(--red);overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files:not(:empty){margin-top:14px}
+.files span{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.verdict{margin-top:30px}
+.verdict h2{font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.verdict h2 b{color:var(--accent)}
+.verdict p{margin-top:10px;color:var(--muted);max-width:72ch;font-size:1.06rem}
+.verdict p b{color:var(--ink);white-space:nowrap}
+.tiles{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 17px;min-width:0}
+.tile small{display:block;color:var(--muted);font-size:.9rem}
+.tile b{display:block;font-size:clamp(1.55rem,3.6vw,2.15rem);letter-spacing:-.03em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile span{display:block;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.tile.main b{color:var(--accent)}
+.sub{margin-top:38px;font-size:1.3rem;letter-spacing:-.015em}
+.hint{margin-top:6px;color:var(--muted);max-width:80ch}
+.ops{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.ops summary{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.ops summary b{font-weight:680}
+.ops summary span{color:var(--muted);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border-top:1px solid var(--line);margin-top:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:.86rem;font-weight:600;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.97rem}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.ops th:first-child{width:7.5em}
+.ops th.n{width:9.5em}
+.tile b{white-space:nowrap}
+td.d{white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}
+.tools p{flex:1 1 320px;color:var(--muted);font-size:.92rem}
+.offer{margin-top:40px;background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px}
+.offer h2{font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.15;letter-spacing:-.025em}
+.offer p{margin-top:10px;max-width:70ch;color:#d4e3df}
+.offer p.price{color:#fff;font-size:1.12rem;font-weight:600}
+.offer .button{margin-top:18px;background:#fff;color:var(--ink)}
+.offer .button:hover{background:var(--wash)}
+.notes{margin-top:44px;color:var(--muted);max-width:82ch;font-size:.95rem}
+.notes h2{font-size:1.06rem;color:var(--ink);margin:20px 0 6px}
+.notes h2:first-child{margin-top:0}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes li+li{margin-top:5px}
+.notes b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:inherit}
+@media(max-width:620px){:root{font-size:16px}.shell{width:calc(100% - 32px)}main{padding-top:26px}.drop{padding:17px}.drop .button{width:100%}.drop p{flex-basis:100%}.tools .button{flex:1 1 100%}th,td{padding-inline:8px}td{font-size:.92rem}.ops{padding:11px 12px}.ops th:first-child{width:6.4em}.ops th.n{width:7.4em}.tile b{font-size:1.45rem}.offer{padding:20px 18px}.offer .button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Чеки коррекции из выписки</span><span class="privacy">Файлы никуда не уходят, считается в вашем браузере</span></div></header>
+<main class="shell">
+  <h1>Какие оплаты на счёт прошли без чека</h1>
+  <p class="lead">Положите выписку по расчётному счёту. Страница найдёт переводы от физлиц, на которые касса не пробивала чек, разложит их по месяцам и соберёт реестр для чеков коррекции.</p>
+  <section class="drop" id="drop" aria-label="Выписка банка">
+    <p><strong>Выписка банка за период, один файл или несколько</strong><br>Выгрузка «в 1С» (kl_to_1c.txt), XLSX или CSV из банка или из списка выписок 1С</p>
+    <button class="button" id="pick" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo" type="button">Попробовать на примере</button>
+    <input id="input" type="file" multiple accept=".txt,.csv,.xlsx,.xlsm,.zip,.tsv" hidden>
+  </section>
+  <div class="error" id="error" role="alert" hidden></div>
+
+  <section id="result" aria-live="polite" hidden>
+    <div class="files" id="files"></div>
+    <div class="verdict"><h2 id="say"></h2><p id="more"></p></div>
+    <div class="tiles" id="tiles"></div>
+
+    <div id="todoBox">
+      <h2 class="sub">Без чека по месяцам</h2>
+      <p class="hint">Один чек коррекции на каждую оплату: дата расчёта — день зачисления, сумма — как в выписке, безналичными.</p>
+      <div id="months"></div>
+      <div class="tools">
+        <button class="button" id="csv" type="button">Скачать реестр (CSV)</button>
+        <p>Колонки: дата расчёта, сумма, наименование «Оплата по договору», вид оплаты «безнал». Такой файл принимает программа для кассы.</p>
+      </div>
+    </div>
+
+    <div id="askBox">
+      <h2 class="sub" id="askHead"></h2>
+      <p class="hint">В реестр не вошли: по выписке не ясно, выручка ли это. Решите сами или с бухгалтером.</p>
+      <div id="ask"></div>
+    </div>
+
+    <div id="skipBox">
+      <h2 class="sub" id="skipHead"></h2>
+      <p class="hint">Эти поступления страница в реестр не берёт. Раскройте группу, чтобы проверить строки.</p>
+      <div id="skip"></div>
+    </div>
+
+    <section class="offer" id="offer">
+      <h2 id="offerHead"></h2>
+      <p id="hand"></p>
+      <p class="price">Программа пробьёт их сама на вашей кассе (АТОЛ, Меркурий), кассир не сидит: 10&nbsp;000&nbsp;₽ до 500 чеков, оплата после первых чеков в ОФД.</p>
+      <a class="button" id="contact" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%BB%20%D1%87%D0%B5%D0%BA%D0%B8%20%D0%BA%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D1%8C%20%D0%B8%D1%85%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BE%D0%B9.">Написать в Telegram</a>
+    </section>
+  </section>
+
+  <section class="notes">
+    <h2>Как страница отбирает оплаты</h2>
+    <ul>
+      <li><b>Без чека</b> — переводы физлиц: счёт плательщика 40817, 40820, 423…, перевод через банк вида «БАНК//ФАМИЛИЯ ИМЯ//», СБП или перевод с карты в назначении, ИНН из 12 цифр без признаков ИП, фамилия с именем и отчеством или инициалами.</li>
+      <li><b>Отсеяно</b> — организации и ИП по счёту, свои деньги (тот же ИНН, «перевод собственных средств», между своими счетами), эквайринг и зачисления по реестру, внесение наличных, займы, кредиты, проценты, субсидии.</li>
+      <li><b>Уточнить</b> — возвраты от физлиц и плательщики, про которых по выписке не понять, кто это.</li>
+      <li>Чеки из ОФД страница не видит. Если часть переводов уже пробита, они тоже попадут в список. Перед пробитием реестр сверяется с выгрузкой ОФД по каждой оплате.</li>
+    </ul>
+    <h2>Какие файлы подходят</h2>
+    <ul>
+      <li>Выгрузка из интернет-банка «в 1С» (файл kl_to_1c.txt, первая строка 1CClientBankExchange). Она есть в любом банке, по ней отбор точнее всего.</li>
+      <li>XLSX или CSV из банка или из списка «Банковские выписки» 1С. Нужны колонки с датой, суммой поступления (зачисление, кредит, приход) и плательщиком (контрагент). Назначение платежа, ИНН и счёт плательщика уточняют отбор.</li>
+      <li>Старый XLS и PDF страница не читает: откройте файл в Excel и сохраните как XLSX.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="shell"><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D1%87%D0%B8%D1%82%D0%B0%D0%BB%20%D1%87%D0%B5%D0%BA%D0%B8%20%D0%BA%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D1%8C%20%D0%B8%D1%85%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BE%D0%B9.">Написать в Telegram</a></div></footer>
+<script>
+"use strict";
+const P = {
+  HEAD_ROWS: 40,                 // где искать строку заголовков (как korrekcii.py: первые 40 строк)
+  MIN_PER_CHECK: 2,              // минут на один чек коррекции руками
+  NAME: "Оплата по договору",    // наименование в чеке, как --naimenovanie по умолчанию в korrekcii.py
+  OPEN_FIRST: 1                  // сколько месяцев раскрыть сразу
+};
+
+/* ───── Чтение файлов (копия со страницы wb-dohod-usn) ───── */
+const clean = v => String(v ?? "").replace(/[\s  ]+/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е");
+function money(v) {                         // пусто → 0, «1 234,56», «-12.5», «12 000,00 ₽» → число, не число → NaN (как kopecks в korrekcii.py)
+  const s = String(v ?? "").replace(/[−–]/g, "-").replace(/[^\d,.\-]/g, "").replace(",", ".");
+  if (!s) return 0;
+  return /^-?\d*\.?\d+(e[+-]?\d+)?$/i.test(s) ? +s : NaN;
+}
+const kop = n => Math.round(n * 100);
+function dateOf(v) {                        // «2025-01-05T00:00:00+03:00», «05.01.2025», «05/01/2025», число дней Excel → «2025-01-05»
+  const s = clean(v);
+  let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d\d)[./](\d\d)[./](\d{4})/.exec(s);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m = /^(\d\d)\.(\d\d)\.(\d\d)(?!\d)/.exec(s);
+  if (m) return `20${m[3]}-${m[2]}-${m[1]}`;
+  if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 864e5).toISOString().slice(0, 10);
+  return "";
+}
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, sep, limit = Infinity) {
+  if (!text.includes('"')) {
+    const lines = limit < Infinity ? text.slice(0, 200000).split(/\r\n|\n|\r/, limit) : text.split(/\r\n|\n|\r/);
+    if (lines.length && !lines[lines.length - 1]) lines.pop();
+    return lines.map(line => line.split(sep));
+  }
+  const rows = [], n = text.length, code = sep.charCodeAt(0);
+  let row = [], i = 0;
+  while (i <= n) {
+    if (text[i] === '"') {
+      let s = "", j = i + 1;
+      for (;;) {
+        const k = text.indexOf('"', j);
+        if (k < 0) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+        s += text.slice(j, k);
+        if (text[k + 1] !== '"') { i = k + 1; break; }
+        s += '"'; j = k + 2;
+      }
+      row.push(s);
+      while (i < n && text[i] !== sep && text[i] !== "\n" && text[i] !== "\r") i++;
+    } else {
+      let j = i;
+      for (; j < n; j++) { const c = text.charCodeAt(j); if (c === code || c === 10 || c === 13) break; }
+      row.push(text.slice(i, j)); i = j;
+    }
+    if (i >= n) { if (row.length > 1 || row[0]) rows.push(row); break; }
+    if (text[i] === sep) { i++; continue; }
+    if (text[i] === "\r" && text[i + 1] === "\n") i++;
+    i++; rows.push(row); row = [];
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^\ufeff/, "");
+  const directive = /^sep=(.)\r?\n/i.exec(text);
+  if (directive) return csvRows(text.slice(directive[0].length), directive[1]);
+  let sep = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    let score = -1;
+    try { score = findHeader(csvRows(text, s, P.HEAD_ROWS)).score; } catch { /* чужой разделитель рвёт кавычки */ }
+    if (score > best) { best = score; sep = s; }
+  }
+  return csvRows(text, sep);
+}
+const entity = s => s.includes("&") ? s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, x, d, w) => x ? String.fromCodePoint(parseInt(x, 16)) : d ? String.fromCodePoint(+d) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w] ?? m) : s;
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function unzip(bytes) {
+  const bad = () => new Error("Файл повреждён. Выгрузите его заново или сохраните лист как CSV.");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  let end = bytes.length - 22;
+  const floor = Math.max(0, bytes.length - 65557);
+  while (end >= floor && u32(end) !== 0x06054b50) end--;
+  if (end < floor) throw bad();
+  const entries = new Map();
+  let at = u32(end + 16);
+  for (let i = u16(end + 10); i > 0; i--) {
+    if (at + 46 > end || u32(at) !== 0x02014b50) throw bad();
+    const size = u16(at + 28);
+    entries.set(decode(bytes.subarray(at + 46, at + 46 + size)).replace(/\\/g, "/"), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  async function raw(name) {
+    const e = entries.get(name);
+    if (!e) throw bad();
+    if (e.flags & 1) throw new Error("Файл под паролем. Снимите пароль или сохраните лист как CSV.");
+    if ((budget -= e.size) < 0) throw new Error("Файл слишком большой после распаковки. Сохраните нужный лист как CSV.");
+    if (e.offset + 30 > bytes.length || u32(e.offset) !== 0x04034b50) throw bad();
+    const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28);
+    const data = bytes.subarray(from, from + e.packed);
+    if (e.method === 0) return data;
+    if (e.method !== 8) throw bad();
+    let stream;
+    try { stream = new DecompressionStream("deflate-raw"); }
+    catch { throw new Error("Этот браузер не умеет распаковывать XLSX. Сохраните лист как CSV."); }
+    const out = new Uint8Array(e.size);
+    let done = 0;
+    try {
+      const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+      for (;;) { const step = await reader.read(); if (step.done) break; if (done + step.value.length > e.size) throw 0; out.set(step.value, done); done += step.value.length; }
+    } catch { throw bad(); }
+    let crc = -1;
+    for (let i = 0; i < out.length; i++) crc = CRC[(crc ^ out[i]) & 255] ^ (crc >>> 8);
+    if (done !== e.size || (crc ^ -1) >>> 0 !== e.crc) throw bad();
+    return out;
+  }
+  return { names: [...entries.keys()], has: n => entries.has(n), raw, text: async n => new TextDecoder().decode(await raw(n)) };
+}
+const attr = (tag, name) => { const m = new RegExp("(?:^|\\s)(?:\\w+:)?" + name + '="([^"]*)"').exec(tag); return m ? entity(m[1]) : ""; };
+const plainXml = xml => /<\w+:(?:worksheet|sst|workbook|Relationships)\b/.test(xml.slice(0, 2000)) ? xml.replace(/<(\/?)\w+:/g, "<$1") : xml;
+function joinPath(base, target) {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+}
+function sheetRows(xml, strings, limit = Infinity) {
+  // ponytail: разбор регуляркой вместо DOM ради скорости; комментарии XML внутри листа не поддержаны, Excel их не пишет
+  const rows = [], re = /<row\b([^>]*)>|<c\b([^>]*?)(\/?)>|<v[^>]*>([^<]*)<\/v>|<t(?:\s[^>]*)?>([^<]*)<\/t>/g;
+  let m, row = null, line = 0, col = -1, type = "";
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      if (rows.length >= limit) break;
+      const r = /\br="(\d+)"/.exec(m[1]);
+      line = r ? +r[1] : line + 1;
+      row = []; row.line = line; rows.push(row); col = -1;
+    } else if (m[2] !== undefined) {
+      const ref = /\br="([A-Z]+)/.exec(m[2]);
+      if (ref) { col = 0; for (let i = 0; i < ref[1].length; i++) col = col * 26 + ref[1].charCodeAt(i) - 64; col--; } else col++;
+      const t = /\bt="(\w+)"/.exec(m[2]);
+      type = t ? t[1] : "";
+    } else if (row && col >= 0 && col < 16384) {
+      if (m[4] !== undefined) row[col] = type === "s" ? strings(+m[4]) : type === "e" ? "" : entity(m[4]);
+      else row[col] = (row[col] ?? "") + entity(m[5]);
+    }
+  }
+  return rows;
+}
+async function readXlsx(zip) {
+  const rootRels = zip.has("_rels/.rels") ? plainXml(await zip.text("_rels/.rels")) : "";
+  const main = [...rootRels.matchAll(/<Relationship\b[^>]*>/g)].find(m => attr(m[0], "Type").endsWith("/officeDocument"));
+  const book = main ? joinPath("", attr(main[0], "Target")) : "xl/workbook.xml";
+  const cut = book.lastIndexOf("/") + 1;
+  const xml = plainXml(await zip.text(book));
+  const rels = [...plainXml(await zip.text(book.slice(0, cut) + "_rels/" + book.slice(cut) + ".rels")).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+  const shared = rels.find(r => attr(r, "Type").endsWith("/sharedStrings"));
+  let list = null;
+  const sharedXml = shared && zip.has(joinPath(book, attr(shared, "Target"))) ? plainXml(await zip.text(joinPath(book, attr(shared, "Target")))) : "";
+  const strings = i => {
+    list ??= [...sharedXml.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m => {
+      const body = (m[1] ?? "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+      let s = ""; for (const t of body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) s += t[1];
+      return entity(s);
+    });
+    return list[i] ?? "";
+  };
+  let first = null;
+  for (const [tag] of xml.matchAll(/<sheet\s[^>]*>/g)) {
+    if (/hidden/i.test(attr(tag, "state"))) continue;
+    const rid = /\br:id="([^"]*)"|\bid="([^"]*)"/.exec(tag);
+    const rel = rels.find(r => attr(r, "Id") === (rid?.[1] ?? rid?.[2]));
+    if (!rel || !attr(rel, "Type").endsWith("/worksheet")) continue;
+    const part = joinPath(book, attr(rel, "Target"));
+    if (!zip.has(part)) continue;
+    const sheet = plainXml(await zip.text(part)), head = sheetRows(sheet, strings, P.HEAD_ROWS);
+    // как korrekcii.py: берётся первый лист с заголовками выписки, остальные листы — другое представление тех же операций
+    if (findHeader(head).kind) return [{ sheet: attr(tag, "name"), rows: sheetRows(sheet, strings) }];
+    if (!first && head.length) first = { sheet: attr(tag, "name"), rows: head };
+  }
+  if (first) return [first];
+  throw new Error("В книге нет листа с таблицей.");
+}
+async function readFile(name, bytes) {
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("это старый формат XLS. Откройте файл в Excel и сохраните как XLSX или CSV.");
+  if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) throw new Error("PDF страница не читает. Выгрузите выписку из банка «в 1С» или в Excel.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+    const zip = unzip(bytes);
+    const inner = zip.names.filter(n => /\.(xlsx|xlsm|csv|txt)$/i.test(n) && !n.startsWith("__MACOSX"));
+    if (inner.length && !zip.has("[Content_Types].xml")) {   // архив с выписками
+      const out = [];
+      for (const n of inner) out.push(...await readFile(n.split("/").pop(), await zip.raw(n)));
+      return out;
+    }
+    return (await readXlsx(zip)).map(s => makeTable(name, s.sheet, s.rows));
+  }
+  const text = decode(bytes);
+  if (text.replace(/^\ufeff/, "").trimStart().startsWith("1CClientBankExchange")) return [{ file: name, ops: from1c(name, text) }];
+  return [makeTable(name, "", readCsv(text))];
+}
+
+/* ───── Колонки выписки: названия из BANK_COLS korrekcii.py, после них — добавленные варианты ───── */
+const COLS = {
+  date: ["дата операции", "дата проводки", "дата зачисления", "дата поступления", "дата"],
+  credit: ["зачисление", "поступление", "поступления", "приход", "кредит", "сумма по кредиту", "обороты по кредиту", "зачислено",
+    "сумма зачисления", "сумма поступления", "сумма прихода"],
+  payer: ["контрагент", "плательщик", "наименование плательщика", "наименование контрагента", "корреспондент",
+    "плательщик/получатель", "наименование корреспондента", "отправитель"],
+  inn: ["инн контрагента", "инн плательщика", "инн корреспондента", "инн"],
+  account: ["счет контрагента", "счет плательщика", "счет корреспондента", "номер счета контрагента"],
+  purpose: ["назначение платежа", "назначение", "основание операции", "описание операции"],
+  doc: ["номер документа", "№ документа", "номер док", "номер", "№ док"],
+  docDate: ["дата документа"],
+  kind: ["вид операции", "тип операции", "направление", "приход/расход", "дебет/кредит"],
+  amount: ["сумма", "сумма операции", "сумма в валюте счета", "сумма платежа"]
+};
+const headName = v => norm(v).replace(/\(.*?\)/g, " ").replace(/,?\s*(в )?(руб|rub|rur|₽)\.?\s*$/, "").replace(/\s+/g, " ").trim().replace(/[:.]+$/, "");
+function findHeader(rows) {          // как find_header в korrekcii.py: первая строка, где есть дата, поступление и плательщик
+  let best = { index: -1, score: -1, kind: "", map: {}, sub: false };
+  for (let i = 0; i < Math.min(rows.length, P.HEAD_ROWS); i++) {
+    const cells = Array.from(rows[i] ?? [], headName), map = {}, used = new Set();
+    for (const f in COLS) for (const name of COLS[f]) {
+      const j = cells.indexOf(name);
+      if (j >= 0 && !used.has(j)) { map[f] = j; used.add(j); break; }
+    }
+    let sub = false;                 // СберБизнес: под «Счёт» вторая строка «Дебет | Кредит», плательщик — в ячейке «Дебет»
+    if (map.payer === undefined && map.date !== undefined) {
+      const j = Array.from(rows[i + 1] ?? [], headName).indexOf("дебет");
+      if (j >= 0 && !used.has(j)) { map.payer = j; sub = true; }
+    }
+    const ok = map.date !== undefined && map.payer !== undefined && (map.credit !== undefined || map.amount !== undefined);
+    const score = Object.keys(map).length + (ok ? 100 : 0);
+    if (ok) return { index: i, score, kind: "bank", map, sub };
+    if (score > best.score) best = { index: i, score, kind: "", map, sub };
+  }
+  return best;
+}
+function makeTable(file, sheet, rows) { return { file, sheet, rows, ...findHeader(rows) }; }
+function missing(t) {
+  const m = t.map ?? {}, out = [];
+  if (m.date === undefined) out.push("дата операции");
+  if (m.credit === undefined && m.amount === undefined) out.push("сумма поступления («Зачисление», «Кредит», «Приход»)");
+  if (m.payer === undefined) out.push("плательщик («Контрагент», «Плательщик»)");
+  return `не нашёл колонки: ${out.join(", ")}. Нужны дата, сумма поступления и плательщик; назначение платежа и ИНН плательщика уточняют отбор. Надёжнее всего выгрузка из банка «в 1С» (kl_to_1c.txt).`;
+}
+const DIR_IN = /^(приход|поступлени[ея]|зачислени[ея]|кредит|credit)$/iu, DIR_OUT = /^(расход|списани[ея]|дебет|debit)$/iu;
+function fromTable(t) {             // как read_statement в korrekcii.py
+  const c = t.map, rows = t.rows, get = (r, f) => c[f] !== undefined ? r[c[f]] : "";
+  let own = "";                     // ИНН владельца — из шапки над таблицей
+  for (const r of rows.slice(0, t.index)) for (const x of r ?? []) { const m = OWN_INN.exec(clean(x)); if (m && !own) own = m[1]; }
+  const start = t.index + (t.sub ? 2 : 1), body = rows.slice(start);
+  let bySign = false;
+  if (c.credit === undefined) {     // одна колонка «Сумма»: приход по колонке направления или по знаку
+    const dirs = body.some(r => DIR_IN.test(clean(get(r, "kind"))) || DIR_OUT.test(clean(get(r, "kind"))));
+    bySign = !dirs;
+    if (bySign && !body.some(r => dateOf(get(r, "date")) && money(get(r, "amount")) < 0))
+      throw new Error("в файле одна колонка «Сумма» без признака прихода или расхода. Нужна колонка «Поступление» («Зачисление», «Кредит») или «Тип операции».");
+  }
+  const ops = [];
+  body.forEach((r, i) => {
+    const date = dateOf(get(r, "date")), line = r.line ?? start + i + 1;
+    if (!date) return;
+    let k = c.credit !== undefined ? money(get(r, "credit")) : money(get(r, "amount"));
+    if (Number.isNaN(k)) throw new Error(`строка ${line}: не сумма «${clean(c.credit !== undefined ? get(r, "credit") : get(r, "amount"))}».`);
+    if (c.credit === undefined && !bySign) { const d = clean(get(r, "kind")); if (!DIR_IN.test(d)) return; k = Math.abs(k); }
+    k = kop(k);
+    if (k <= 0) return;
+    let payer = clean(get(r, "payer")), inn = clean(get(r, "inn")), account = clean(get(r, "account"));
+    if (t.sub) {                    // «40817810…\n500100000001\nИванов Иван Иванович» в одной ячейке
+      const parts = String(get(r, "payer") ?? "").split(/\r?\n/).map(clean).filter(Boolean);
+      account = parts.find(p => /^\d{20}$/.test(p)) ?? account;
+      inn = (parts.map(p => /^(?:ИНН\s*)?(\d{12}|\d{10})$/.exec(p)).find(Boolean) ?? [, inn])[1];
+      payer = parts.filter(p => !/^\d{20}$/.test(p) && !/^(?:ИНН\s*)?(\d{12}|\d{10})$/.test(p)).join(" ");
+    }
+    const kind = clean(get(r, "kind"));
+    ops.push({ source: t.file, row: line, date, doc: clean(get(r, "doc")), docDate: dateOf(get(r, "docDate")), kop: k, payer, inn, account,
+      purpose: clean(get(r, "purpose")), kind: DIR_IN.test(kind) || DIR_OUT.test(kind) ? "" : kind, own });
+  });
+  return ops;
+}
+function from1c(file, text) {        // как read_1c в korrekcii.py
+  const own = new Set(), docs = [];
+  let cur = null;
+  for (const line of text.split(/\r\n|\n|\r/)) {
+    const at = line.indexOf("="), key = (at < 0 ? line : line.slice(0, at)).trim(), value = at < 0 ? "" : line.slice(at + 1).trim();
+    if (key === "СекцияДокумент") cur = {};
+    else if (key === "КонецДокумента") { if (cur) docs.push(cur); cur = null; }
+    else if (cur) { if (!(key in cur)) cur[key] = value; }
+    else if (key === "РасчСчет") own.add(value);
+  }
+  if (!own.size) throw new Error("в выгрузке 1С нет строки «РасчСчет=».");
+  const ops = [];
+  docs.forEach((d, i) => {
+    if (!own.has(d["ПолучательСчет"])) return;
+    const date = dateOf(d["ДатаПоступило"] || d["Дата"]);
+    if (!date) throw new Error(`у документа №${d["Номер"] ?? "?"} нет даты.`);
+    const k = money(d["Сумма"]);
+    if (Number.isNaN(k)) throw new Error(`у документа №${d["Номер"] ?? "?"} не сумма «${d["Сумма"]}».`);
+    ops.push({ source: file, row: i + 1, date, doc: d["Номер"] ?? "", docDate: dateOf(d["Дата"]), kop: kop(k),
+      payer: (d["Плательщик1"] || d["Плательщик"] || "").replace(/^ИНН\s*\d+\s*/, ""), inn: d["ПлательщикИНН"] ?? "",
+      account: d["ПлательщикСчет"] ?? "", purpose: d["НазначениеПлатежа"] ?? "", kind: "", own: d["ПолучательИНН"] ?? "" });
+  });
+  return ops;
+}
+
+/* ───── Отбор: правила korrekcii.py (classify), регулярки перенесены исходным текстом ───── */
+const W = "[\\p{L}\\p{N}_]";
+const py = (src, flags = "") => new RegExp(src.replace(/\\b/g, `(?:(?<!${W})(?=${W})|(?<=${W})(?!${W}))`).replace(/\\w/g, W), flags + "u");
+const ORG = py(String.raw`^(ООО|ОАО|ЗАО|ПАО|НАО|АО|НКО|АНО|ФГУП|ГУП|МУП|[ФГМ]?[БАК]У|ТСЖ|СНТ|ИП|УФК|ОБЩЕСТВО|АКЦИОНЕРНОЕ|ИНДИВИДУАЛЬНЫЙ ПРЕДПРИНИМАТЕЛЬ|ФОНД|БАНК|ПУБЛИЧНОЕ|ГОСУДАРСТВЕННОЕ|МУНИЦИПАЛЬНОЕ|ФЕДЕРАЛЬНОЕ)\b|["«]`);
+const FIO = py(String.raw`^[А-ЯЁ][а-яё]+(-[А-ЯЁ][а-яё]+)?\s+([А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]+(вич|вна|ична|оглы|кызы)|[А-ЯЁ]\.\s?[А-ЯЁ]\.)$`);
+const BANK_PERSON = /\/\/\s*([^/]+?)\s*\/\//u;          // ПАО СБЕРБАНК//ИВАНОВ ИВАН ИВАНОВИЧ//...
+const PERSON_ACC = ["40817", "40820", "42301", "42302", "42601", "40914"];
+const ORG_ACC = ["40702", "40701", "40703", "40802", "40807", "40502", "40602", "40603"];
+const PERSON_PAY = py(String.raw`\bсбп\b|систем\w* быстрых платежей|перевод (с карты|по номеру телефона|от физ)|от физ\w* лиц`, "i");
+const OWN = py(String.raw`собственных средств|своих средств|между (своими )?счетами`, "i");
+const CASH_IN = py(String.raw`внесени\w* наличных|взнос наличных|через (атм|банкомат)`, "i");
+const ACQUIRING = py(String.raw`эквайринг|возмещени\w* по (операциям|картам)|операци\w* с (использованием )?(банковских |платежных )?карт|по реестру|реестр (платежей|операций)|зачислени\w* средств по операциям|торгов\w* операци|pos[- ]?терминал`, "i");
+const NOT_SALE = py(String.raw`\bзайм|\bзаем|кредит(ный|ному|ного|а по)|процент\w* (на остаток|по депозиту)|начислени\w* процент|депозит|возмещени\w* ндс|возврат налог|субсиди|грант|уставн\w* капитал|кэшбэк|cashback`, "i");
+const OWN_INN = py(String.raw`ИНН\D{0,3}(\d{12}|\d{10})\b`);
+const R = {                          // причины — тексты korrekcii.py
+  own: "свои деньги владельца счёта",
+  cash: "внесение наличных — чеки по ним бьются при продаже",
+  acq: "эквайринг или зачисление по реестру — чек бьёт касса при оплате",
+  notSale: "не выручка (займ, проценты, субсидия, возврат налога)",
+  org: "платит организация или ИП по счёту",
+  back: "возврат от поставщика или подотчётного лица",
+  retPerson: "возврат от физлица — выручка или нет",
+  unclear: "не ясно, кто платил",
+  todo: "оплата физлица на расчётный счёт"
+};
+const SHOW = {                       // как назвать группу на странице
+  [R.own]: "Свои деньги: перевод между своими счетами или собственных средств",
+  [R.acq]: "Эквайринг и зачисления по реестру — чек бьёт касса при оплате",
+  [R.cash]: "Внесение наличных — чек пробивали при продаже",
+  [R.notSale]: "Не выручка: займы, кредиты, проценты, субсидии",
+  [R.org]: "Платят организации и ИП по счёту",
+  [R.back]: "Возвраты от поставщиков и подотчётных лиц",
+  [R.retPerson]: "Возвраты от физлиц — выручка или нет",
+  [R.unclear]: "Не ясно, кто платил"
+};
+const KIND = [                       // «Вид операции» из списка выписок 1С — добавлено к правилам korrekcii.py
+  [/с другого сч[её]та|между (своими )?сч[её]тами|конвертаци|валют/iu, R.own],
+  [/платежн\S* карт|эквайринг/iu, R.acq],
+  [/взнос наличн|инкассац/iu, R.cash],
+  [/кредит|займ|заем|депозит|процент/iu, R.notSale],
+  [/возврат от (поставщика|подотч[её]тного)/iu, R.back]
+];
+const RETAIL = /^(розничн\S* покупател|физическ\S* лиц|частн\S* лиц)/iu;   // 1С: контрагент «Розничный покупатель»
+const title = s => s.toLowerCase().replace(/\p{L}+/gu, w => w[0].toUpperCase() + w.slice(1));
+function classify(op) {
+  const t = op.purpose;
+  if (op.own && op.inn === op.own || OWN.test(t)) return ["ne_nado", R.own];
+  for (const [re, why] of KIND) if (op.kind && re.test(op.kind)) return ["ne_nado", why];
+  if (CASH_IN.test(t)) return ["ne_nado", R.cash];
+  if (ACQUIRING.test(t) || ACQUIRING.test(op.payer)) return ["ne_nado", R.acq];
+  if (NOT_SALE.test(t)) return ["ne_nado", R.notSale];
+  const person = BANK_PERSON.test(op.payer) || PERSON_PAY.test(t) || PERSON_ACC.some(a => op.account.startsWith(a)) || RETAIL.test(op.payer);
+  const org = ORG.test(op.payer.toUpperCase()) || op.inn.length === 10 || ORG_ACC.some(a => op.account.startsWith(a));
+  if (!person && org) return ["ne_nado", R.org];
+  if (person || op.inn.length === 12 || FIO.test(title(op.payer.trim()))) {
+    if (/возврат/iu.test(t)) return ["utochnit", R.retPerson];
+    return ["bez_cheka", R.todo];
+  }
+  return ["utochnit", R.unclear];
+}
+function analyse(list) {             // как analyse в korrekcii.py, без ОФД: повтор между файлами убирается, порядок — дата, файл, строка
+  const ops = [], seen = new Map();
+  let dups = 0;
+  for (const part of list) for (const op of part) {
+    const key = [op.date, op.doc, op.kop, op.payer, op.purpose].join("\u0001");
+    if ((seen.get(key) ?? op.source) !== op.source) { dups++; continue; }
+    seen.set(key, op.source);
+    ops.push(op);
+  }
+  ops.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.source < b.source ? -1 : a.source > b.source ? 1 : a.row - b.row);
+  for (const op of ops) [op.group, op.reason] = classify(op);
+  return { ops, dups };
+}
+
+/* ───── Показ ───── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const rub = k => String(Math.floor(k / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "," + String(k % 100).padStart(2, "0") + "\u00a0₽";
+const day = d => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
+const plural = (n, [one, few, many]) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
+const count = (n, forms) => `${n} ${plural(n, forms)}`;
+const total = list => list.reduce((s, o) => s + o.kop, 0);
+const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const OPL = ["оплата", "оплаты", "оплат"], POST = ["поступление", "поступления", "поступлений"], CHK = ["чек", "чека", "чеков"];
+function who(payer) {                // ФИО → «Иванов И.»; организации как есть
+  const m = BANK_PERSON.exec(payer), name = clean(m ? m[1] : payer);
+  const person = m || FIO.test(title(name)) || /^[А-ЯЁ][А-ЯЁа-яё-]+(\s+[А-ЯЁ][А-ЯЁа-яё]*\.?){1,2}$/u.test(name);
+  if (!person || (!m && ORG.test(payer.toUpperCase()))) return payer || "—";
+  const w = name.split(" ");
+  return title(w[0]) + (w[1] ? " " + w[1][0].toUpperCase() + "." : "");
+}
+function rowsHtml(list, why) {
+  return `<div class="scroll"><table><thead><tr><th>Дата</th><th class="n">Сумма</th><th>Плательщик и назначение${why ? ", причина" : ""}</th></tr></thead><tbody>` +
+    list.map(o => `<tr><td class="d">${day(o.date)}</td><td class="n">${rub(o.kop)}</td><td>${esc(who(o.payer))}<small>${esc(o.purpose || "назначение не указано")}</small></td></tr>`).join("") +
+    "</tbody></table></div>";
+}
+const block = (head, tail, list, open) => `<details class="ops"${open ? " open" : ""}><summary><b>${esc(head)}</b><span>${tail}</span></summary>${rowsHtml(list)}</details>`;
+function groupBy(list, key) { const m = new Map(); for (const o of list) { const k = key(o); if (!m.has(k)) m.set(k, []); m.get(k).push(o); } return m; }
+function handTime(n) { const min = n * P.MIN_PER_CHECK, h = Math.floor(min / 60); return h ? `${h} ч ${min % 60} мин` : `${min} мин`; }
+
+let ops = [], dups = 0, sources = [], example = false, draws = 0;
+const part = g => ops.filter(o => o.group === g);
+function draw() {
+  const todo = part("bez_cheka"), ask = part("utochnit"), skip = part("ne_nado");
+  $("result").hidden = !ops.length;
+  if (ops.length) {
+    const from = ops[0].date, to = ops[ops.length - 1].date;
+    $("files").innerHTML = sources.map(s => `<span>${esc(s)}</span>`).join("") + (dups ? `<span>повторов между файлами убрано: ${dups}</span>` : "");
+    $("say").innerHTML = todo.length
+      ? `В выписке <b>${count(todo.length, POST)} от физлиц на ${rub(total(todo))}</b> за ${day(from)}–${day(to)} — на них, похоже, нужны чеки коррекции.`
+      : `В выписке за ${day(from)}–${day(to)} нет переводов от физлиц, на которые нужны чеки коррекции.`;
+    $("more").innerHTML = `Всего ${count(ops.length, POST)} на <b>${rub(total(ops))}</b>. ` +
+      (skip.length ? `Отсеяно ${count(skip.length, POST)} на <b>${rub(total(skip))}</b> — ниже, почему. ` : "") +
+      (ask.length ? `Уточнить: ${count(ask.length, POST)} на <b>${rub(total(ask))}</b>.` : "");
+    $("tiles").innerHTML = [
+      ["main", "Чеков коррекции", todo.length, rub(total(todo))],
+      ["", "Уточнить", ask.length, rub(total(ask))],
+      ["", "Отсеяно", skip.length, rub(total(skip))],
+      ["", "Руками за кассой", todo.length ? "≈ " + handTime(todo.length) : "—", `${todo.length} × ${P.MIN_PER_CHECK} мин`]
+    ].map(([cls, label, big, small]) => `<div class="tile ${cls}"><small>${label}</small><b>${big}</b><span>${small}</span></div>`).join("");
+
+    $("todoBox").hidden = !todo.length;
+    $("months").innerHTML = [...groupBy(todo, o => o.date.slice(0, 7))].map(([m, list], i) =>
+      block(`${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`, `${count(list.length, OPL)} · ${rub(total(list))}`, list, i < P.OPEN_FIRST)).join("");
+
+    $("askBox").hidden = !ask.length;
+    $("askHead").textContent = `Уточнить: ${count(ask.length, POST)} на ${rub(total(ask))}`;
+    $("ask").innerHTML = [...groupBy(ask, o => o.reason)].map(([r, list]) => block(SHOW[r] ?? r, `${list.length} · ${rub(total(list))}`, list, true)).join("");
+
+    $("skipBox").hidden = !skip.length;
+    $("skipHead").textContent = `Что страница отсеяла и почему: ${count(skip.length, POST)} на ${rub(total(skip))}`;
+    $("skip").innerHTML = [...groupBy(skip, o => o.reason)].sort((a, b) => total(b[1]) - total(a[1]))
+      .map(([r, list]) => block(SHOW[r] ?? r, `${list.length} · ${rub(total(list))}`, list, false)).join("");
+
+    $("offer").hidden = !todo.length;
+    $("offerHead").textContent = `Пробить ${count(todo.length, CHK)} коррекции на ${rub(total(todo))}`;
+    $("hand").textContent = `Руками это ${count(todo.length, CHK)} × ~${P.MIN_PER_CHECK} минуты — около ${handTime(todo.length)} за кассой: по одному, с датой, суммой, признаком расчёта и основанием.`;
+  }
+  draws++;
+}
+
+/* ───── Реестр для кассы: как «Для АТОЛ — N чеков.csv» из korrekcii.py polnyj ───── */
+function reestrCsv() {
+  const lines = [["Дата расчёта", "Сумма", "Наименование", "Вид оплаты", "Номер документа-основания", "Дата документа-основания"]];
+  for (const o of part("bez_cheka")) lines.push([day(o.date), `${Math.floor(o.kop / 100)},${String(o.kop % 100).padStart(2, "0")}`, P.NAME, "безнал", "", ""]);
+  return "\ufeff" + lines.map(l => l.join(";")).join("\r\n") + "\r\n";
+}
+
+/* ───── Загрузка ───── */
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function load(files) {
+  fail("");
+  const parts = [], names = [], errors = [];
+  for (const f of files) {
+    try {
+      const tables = await readFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      let n = 0;
+      for (const t of tables) {
+        if (!t.ops && !t.kind) throw new Error(missing(t));
+        const list = t.ops ?? fromTable(t);
+        parts.push(list); n += list.length;
+      }
+      names.push(`${f.name}: ${count(n, POST)}`);
+    } catch (e) { errors.push(`${f.name}: ${e.message || "не удалось прочитать"}`); }
+  }
+  ({ ops, dups } = analyse(parts));
+  sources = names; example = false;
+  if (!ops.length && !errors.length) errors.push("В выписке нет поступлений.");
+  fail(errors.join(" "));
+  draw();
+}
+const FILE_OK = /\.(xlsx|xlsm|csv|txt|tsv|zip)$/i;
+function dropped(dt) {                                        // папка, брошенная на страницу, → файлы из неё и вложенных папок
+  const entries = [...(dt.items ?? [])].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (!entries.some(e => e.isDirectory)) return Promise.resolve([...dt.files]);
+  const out = [];
+  const walk = async e => {
+    if (e.isFile) { if (FILE_OK.test(e.name)) out.push(await new Promise((ok, no) => e.file(ok, no))); return; }
+    const reader = e.createReader();
+    for (let part; (part = await new Promise((ok, no) => reader.readEntries(ok, no))).length;) for (const x of part) await walk(x);
+  };
+  return (async () => { for (const e of entries) await walk(e); return out; })()
+    .catch(() => { fail("Папку не удалось прочитать. Выберите файлы через кнопку."); return []; });
+}
+
+/* ───── Пример: выдуманная выписка выдуманного ИП (люди, счета и ИНН ненастоящие) ───── */
+function rng(a) { return () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function exampleRows() {
+  const rnd = rng(26), pick = a => a[Math.floor(rnd() * a.length)], num = (p, n) => p + String(n).padStart(20 - p.length, "0");
+  const OWN_INN = "500100000777", ME = "ИП Лаврова Ольга Сергеевна";
+  const PEOPLE = [["Соколова", "Анна", "Сергеевна"], ["Кузнецов", "Дмитрий", "Игоревич"], ["Морозова", "Елена", "Павловна"], ["Волков", "Артём", "Андреевич"],
+    ["Новикова", "Мария", "Олеговна"], ["Фёдоров", "Илья", "Сергеевич"], ["Попова", "Ирина", "Викторовна"], ["Лебедев", "Павел", "Николаевич"],
+    ["Козлова", "Татьяна", "Юрьевна"], ["Егоров", "Максим", "Петрович"], ["Павлова", "Ольга", "Андреевна"], ["Семёнов", "Роман", "Ильич"],
+    ["Голубева", "Наталья", "Алексеевна"], ["Виноградов", "Кирилл", "Олегович"], ["Богданова", "Юлия", "Дмитриевна"], ["Тарасов", "Денис", "Викторович"]];
+  const WHAT = ["Оплата за занятия", "Абонемент на 8 занятий", "Оплата по договору оказания услуг", "Оплата за курс рисования", "Оплата за пробное занятие"];
+  const PRICE = [240000, 320000, 360000, 480000, 640000, 960000, 175050];
+  const ops = [];   // [дата, контрагент, ИНН, счёт, списание, зачисление (коп.), назначение]
+  const d = (m, x) => `2026-${String(m).padStart(2, "0")}-${String(x).padStart(2, "0")}`;
+  for (let m = 1; m <= 6; m++) {
+    const days = new Date(Date.UTC(2026, m, 0)).getUTCDate();
+    for (let i = 11 + Math.floor(rnd() * 5); i > 0; i--) {
+      const [f, n, o] = pick(PEOPLE), when = d(m, 1 + Math.floor(rnd() * days)), sum = pick(PRICE), what = pick(WHAT), x = rnd();
+      if (x < .4) ops.push([when, `ПАО СБЕРБАНК//${`${f} ${n} ${o}`.toUpperCase()}//${1000 + Math.floor(rnd() * 9000)}//`, "", num("30232810", 9), 0, sum, what]);
+      else if (x < .65) ops.push([when, `${f} ${n} ${o}`, "", num("40817810", 1000 + PEOPLE.findIndex(p => p[0] === f)), 0, sum, what]);
+      else if (x < .85) ops.push([when, "АО ТБАНК", "7710140679", num("30232810", 8), 0, sum, `Перевод по СБП от ${f.toUpperCase()} ${n[0]}.${o[0]}. ${what}`]);
+      else ops.push([when, `${f} ${n} ${o}`, "5003" + String(100 + PEOPLE.findIndex(p => p[0] === f)).padStart(8, "0"), "", 0, sum, what]);
+    }
+    ops.push([d(m, days), "ПАО СБЕРБАНК", "7707083893", num("30233810", 6), 0, 1500000 + Math.floor(rnd() * 25000) * 100,
+      `Зачисление средств по операциям эквайринга. Мерчант 7700123. Дата реестра ${d(m, days - 1).split("-").reverse().join(".")}`]);
+    ops.push([d(m, 5), "ООО \"Арендодатель\"", "7700000002", num("40702810", 2), 4500000, 0, "Оплата аренды помещения по договору 3"]);
+    ops.push([d(m, 28), "УФК по Московской области", "7727406020", num("03100643", 1), 900000, 0, "Налог УСН, авансовый платёж"]);
+  }
+  ops.push(
+    [d(1, 15), ME, OWN_INN, num("40817810", 777), 0, 5000000, "Перевод собственных средств"],
+    [d(3, 3), ME, OWN_INN, num("40802810", 778), 0, 3000000, "Перевод между своими счетами"],
+    [d(2, 9), "ПАО СБЕРБАНК", "7707083893", num("30232810", 5), 0, 6000000, "Взнос наличных через АТМ 60004321"],
+    [d(3, 31), "ПАО СБЕРБАНК", "7707083893", num("47422810", 5), 0, 31240, "Начисление процентов на остаток по счёту за март"],
+    [d(4, 14), "Белов Андрей Викторович", "", num("40817810", 2001), 0, 10000000, "Предоставление займа по договору 1 от 14.04.2026, без процентов"],
+    [d(2, 10), "ИП Смирнов Олег Петрович", "500200000002", num("40802810", 4), 0, 1800000, "Оплата по счёту 14 за аренду зала, без НДС"],
+    [d(4, 20), "ООО \"Школа Радуга\"", "7700000001", num("40702810", 3), 0, 4500000, "Оплата по договору 7 за мастер-класс, без НДС"],
+    [d(3, 12), "ООО \"Канцмир\"", "7700000003", num("40702810", 7), 0, 1245000, "Возврат переплаты по счёту 221"],
+    [d(5, 25), "Орлов Игорь Ильич", "", num("40817810", 2002), 0, 320000, "Возврат ошибочно перечисленных средств"],
+    [d(6, 18), "Центр развития детей", "", "", 0, 600000, "Оплата"]);
+  ops.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  const rub2 = k => k ? k / 100 : "";
+  const rows = [["Выписка по счёту 40802810000000000777 за период с 01.01.2026 по 30.06.2026"], [`Владелец счёта: ${ME}, ИНН ${OWN_INN}`], [],
+    ["Номер документа", "Дата документа", "Дата операции", "Контрагент", "ИНН контрагента", "Счёт контрагента", "Списание", "Зачисление", "Назначение платежа"]];
+  ops.forEach((o, i) => rows.push([String(101 + i), day(o[0]), day(o[0]), o[1], o[2], o[3], rub2(o[4]), rub2(o[5]), o[6]]));
+  rows.push(["Итого", "", "", "", "", "", total(ops.map(o => ({ kop: o[4] }))) / 100, total(ops.map(o => ({ kop: o[5] }))) / 100, ""]);
+  return rows;
+}
+
+/* ───── Кнопки ───── */
+$("demo").addEventListener("click", () => {
+  fail("");
+  const t = makeTable("Пример", "", exampleRows().map(r => r.map(v => typeof v === "number" ? String(v) : v)));
+  ({ ops, dups } = analyse([fromTable(t)]));
+  sources = ["Пример: выписка ИП Лавровой О. С. за январь–июнь 2026, все люди и счета выдуманы"]; example = true;
+  draw();
+});
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", e => { load([...e.target.files]); e.target.value = ""; });
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([reestrCsv()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = `Реестр чеков коррекции — ${count(part("bez_cheka").length, CHK)}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  $("drop").classList.toggle("drag", type === "dragover");
+  if (type === "drop" && e.dataTransfer?.files.length) dropped(e.dataTransfer).then(files => files.length && load(files));
+});
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
