@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/nazvaniya-igrushek/">
+<meta name="description" content="Бесплатно: вставьте названия игрушек или строки шаблона Национального каталога — страница найдёт карточки без слова «игрушка» и возраста, которые модерация Честного знака возвращает. Ничего не уходит в сеть.">
+<meta property="og:title" content="Названия игрушек: проверка до модерации">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/nazvaniya-igrushek/">
+<meta name="gad-kod" content="instr-nazv-igrushek">
+<title>Названия игрушек: проверка до модерации</title>
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;font-family:"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink);font-size:17px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;line-height:1.48}button,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2b7969;outline-offset:3px}h1,h2,p{margin:0}
+.shell{width:min(1060px,calc(100% - 64px));margin-inline:auto}header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:62ch;font-size:1.08rem}
+textarea{display:block;width:100%;min-height:170px;margin-top:24px;padding:16px 18px;border:2px dashed #a9c3bb;border-radius:14px;background:var(--paper);resize:vertical;line-height:1.5}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff}
+.button:hover{background:var(--accent-dark)}.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}.secondary:hover{background:var(--wash)}
+.total{margin-top:34px;display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}
+.big{font-size:clamp(5.6rem,17vw,9.6rem);line-height:.86;font-weight:760;letter-spacing:-.06em;color:var(--red);font-variant-numeric:tabular-nums}.big.ok{color:var(--accent)}
+.say{flex:1 1 320px;min-width:0}.say h2{font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.14;letter-spacing:-.025em}.say p{margin-top:9px;color:var(--muted)}
+.scroll{margin-top:18px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{width:100%;min-width:620px;border-collapse:collapse;text-align:left}th{font-size:.86rem;font-weight:600;color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--line)}
+td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0}td:first-child{border-left:6px solid var(--wash);width:56%;overflow-wrap:anywhere}
+tr.r td:first-child{border-left-color:var(--red)}tr.y td:first-child{border-left-color:#e2b23b}tr.r td+td{color:var(--red);font-weight:640}tr.y td+td{color:var(--yel);font-weight:640}tr.g td+td{color:var(--accent-dark)}
+.copied{color:var(--accent-dark);font-weight:640}.notes{margin-top:34px;color:var(--muted);max-width:80ch;font-size:.95rem}.notes h2{font-size:1.06rem;color:var(--ink);margin-bottom:6px}.notes p+p{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}footer b{color:var(--ink)}footer a{color:var(--accent-dark);font-weight:650}.next{color:var(--ink);margin-bottom:10px}
+@media(max-width:620px){.shell{width:calc(100% - 32px)}main{padding-top:26px}.tools .button{flex:1 1 100%}
+  table{min-width:0}thead{display:none}tr,td{display:block}td{width:auto!important;border-bottom:0!important}td+td{padding-top:0;border-left:6px solid var(--wash)}
+  tr.r td+td{border-left-color:var(--red)}tr.y td+td{border-left-color:#e2b23b}tbody tr+tr{border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Названия игрушек</span><span class="privacy">Ничего не уходит в сеть, проверка в вашем браузере</span></div></header>
+<main class="shell">
+  <h1>Мишке отказали: в названии нет слова «игрушка»</h1>
+  <p class="lead">Модерация Национального каталога (Честный знак) возвращает карточки игрушек без слова «игрушка» или возраста в полном наименовании. Вставьте названия по одному в строке или строки целиком из Excel-шаблона карточек: страница сама найдёт название и возраст из сертификата.</p>
+  <textarea id="t" aria-label="Названия карточек" placeholder="мишка плюшевый 50 см бежевый&#10;игрушка мягкая Мишка 0+ 50 см бежевый&#9;0"></textarea>
+  <div class="tools"><button class="button" id="go" type="button">Проверить</button><button class="button secondary" id="demo" type="button">Попробовать на примере</button></div>
+  <section id="result" aria-live="polite" hidden>
+    <div class="total"><div class="big" id="big">0</div><div class="say"><h2 id="say"></h2><p id="more"></p></div></div>
+    <div class="tools"><button class="button secondary" id="copy" type="button">Скопировать проблемные</button><span class="copied" id="copied" role="status"></span></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Найденные строки"><table><thead><tr><th>Название</th><th>Что не так</th></tr></thead><tbody id="b"></tbody></table></div>
+  </section>
+  <section class="notes">
+    <h2>Что важно знать</h2>
+    <p>Страница ищет слово «игрушка» или понятный вид: игра, конструктор, кукла, пазл, погремушка, головоломка, и возраст вроде «3+», «от 3 лет», «0+». Если слова нет, карточки с такими названиями отклоняли.</p>
+    <p>Возраст в названии берут с упаковки. Отдельное поле «минимальный возраст ребёнка» заполняют по сертификату. Они могут отличаться, это не ошибка. Ниже возраста из сертификата писать нельзя.</p>
+    <p>Страница не знает всех правил модерации и не обещает, что карточку примут. Она ловит два отказа, о которых писали продавцы.</p>
+  </section>
+</main>
+<footer><div class="shell"><p class="next">Коды остатков игрушек под ключ — 10&nbsp;000&nbsp;₽ до 50 моделей, оплата после того, как получите результат. <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%B5%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%BE%D0%B2%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.">Написать в Telegram</a></p><p><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%B5%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%BE%D0%B2%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.">Написать в Telegram</a></p></div></footer>
+<script>
+"use strict";
+// Возраст в годах: «3+», «0+», «от 3 лет», «1,5 года», «3-6 лет» (берём 3), «6 мес», «6 месяцев», «ОТ 3 ЛЕТ» (значение шаблона НК), «для детей от 3»
+const VOZR=/(?:^|[^\d,.]|(?:^|\D)[,.])(\d{1,2}(?:[,.]\d)?)(?:\s*(?:[-–]|до)\s*\d{1,2})?\s*(\+|лет|года?|мес(?:\.|яц[а-яё]*)?)(?![а-яё])|(?:^|[^а-яё])(?:от|с)\s+(\d{1,2})\s*$/i;
+// Слово вида: «игрушка» или сам вид понятен (конструктор, кукла, пазл…)
+const SLOVO=/игруш|конструктор|кукл|пазл|погремуш|головоломк|(?:^|[^а-яё])игр(?:а|ы|овой|овая|овое|овые)(?![а-яё])/i;
+function vozrast(s){const m=VOZR.exec(s);if(!m)return null;const x=parseFloat((m[1]??m[3]).replace(",","."));return /^мес/i.test(m[2]||"")?x/12:x}
+const vz=x=>x<1?Math.round(x*12)+" мес":String(x).replace(".",",")+"+";
+// Строка из Excel целиком: название — первая ячейка с буквами (код ТН ВЭД перед ним пропускаем),
+// возраст из сертификата — первая ячейка после названия с возрастом («ОТ 3 ЛЕТ») или одно число сразу за названием.
+function proverit(tekst){return tekst.split(/\r?\n/).map(r=>{const p=r.split("\t"),i=p.findIndex(x=>/[a-zа-яё]/i.test(x));if(i<0)return null;
+  const n=p[i],ost=p.slice(i+1);let s=null;
+  for(const c of ost){s=vozrast(c);if(s!==null)break}
+  if(s===null&&i===0&&ost.length===1&&/^\s*\d{1,2}(?:[.,]\d)?\s*$/.test(ost[0]))s=parseFloat(ost[0].replace(",","."));
+  const no=[],v=vozrast(n);
+  if(!SLOVO.test(n))no.push("нет слова «игрушка»");
+  if(v===null)no.push("нет возраста");
+  else if(s!==null&&v<s)no.push("возраст в названии меньше, чем в сертификате ("+vz(v)+" < "+vz(s)+")");
+  return {n:n.trim(),no,v,s}}).filter(Boolean)}
+if(typeof window!=="undefined"&&!window.BEZ_UI){
+const $=id=>document.getElementById(id);
+const DEMO="мишка плюшевый 50 см лав ю бежевый\nмишка плюшевый игрушка 50 см бежевый\nигрушка мягкая Мишка 0+ 50 см бежевый\t0\nзаяц плюшевый 30 см белый\nконструктор 120 деталей 6+\nкукла для девочек 40 см\nигрушка машинка 3+ красная\t3\nигрушка кукла 2+ 40 см\t3";
+function go(){
+  const R=proverit($("t").value);const bad=R.filter(x=>x.no.length);
+  $("result").hidden=!R.length;if(!R.length)return;
+  $("big").textContent=bad.length;$("big").classList.toggle("ok",!bad.length);
+  $("say").textContent=bad.length?"Названий с вопросами: "+bad.length+" из "+R.length:"Все "+R.length+" названий с «игрушкой» и возрастом";
+  $("more").textContent=bad.length?"Исправить до отправки на модерацию.":"Этих двух причин отказа нет.";
+  const b=$("b");b.textContent="";
+  for(const x of [...bad,...R.filter(x=>!x.no.length)]){const tr=document.createElement("tr");tr.className=x.no.length?"r":"g";
+    const a=document.createElement("td"),d=document.createElement("td");a.textContent=x.n;d.textContent=x.no.length?x.no.join("; "):"слово и возраст есть"+(x.v!==null&&x.s!==null?", не ниже сертификата":"");tr.append(a,d);b.append(tr)}
+  window.PROBL=bad.map(x=>x.n).join("\n");$("copied").textContent=""}
+$("go").onclick=go;$("demo").onclick=()=>{$("t").value=DEMO;go()};
+$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(window.PROBL||"").then(()=>$("copied").textContent="Скопировано",()=>$("copied").textContent="Не скопировалось: выделите вручную")};
+}
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
