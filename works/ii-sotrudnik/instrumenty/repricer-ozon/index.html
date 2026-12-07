@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/repricer-ozon/">
+<meta name="description" content="Бесплатно: положите выгрузку «Товары и цены» Ozon — страница покажет, какую цену продавца поставил бы репрайсер, чтобы цена с Ozon Картой стояла на вашей цели и не падала ниже минимума. Файлы не уходят из браузера.">
+<meta property="og:title" content="Репрайсер Ozon: сколько вы теряете на ценах">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/repricer-ozon/">
+<meta name="gad-kod" content="instr-repricer-ozon">
+<title>Репрайсер Ozon: сколько вы теряете на ценах</title>
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;--blue:#1d4f91;--blue-bg:#e6eef9;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:17px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.48}
+button,input{font:inherit;color:inherit}
+button,summary,label{cursor:pointer}
+:focus-visible{outline:3px solid #2b7969;outline-offset:3px}
+h1,h2,p{margin:0}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:64ch;font-size:1.08rem}
+.drop{margin-top:26px;background:var(--paper);border:2px dashed #a9c3bb;border-radius:14px;padding:24px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.drop.drag{background:var(--wash);border-color:var(--accent)}
+.drop p{flex:1 1 300px;color:var(--muted)}
+.drop strong{color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff;line-height:1.25}
+.button:hover{background:var(--accent-dark)}
+.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}
+.secondary:hover{background:var(--wash)}
+.error{margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--red-bg);color:var(--red);overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files:not(:empty){margin-top:14px}
+.files span{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.files b{font-weight:640}
+.set{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.set h2{font-size:1.08rem}
+.set .row{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:10px}
+.set label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.set input[type=text]{width:5.2em;min-height:42px;border:1px solid #a9c3bb;border-radius:8px;padding:6px 10px;background:var(--paper);font-variant-numeric:tabular-nums;text-align:right}
+.set input[type=radio]{width:20px;height:20px;accent-color:var(--accent)}
+.set label.off{opacity:.5;cursor:default}
+.say{margin-top:32px;font-size:clamp(1.45rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.025em;text-wrap:balance;max-width:34ch}
+.tiles{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+.tile small{display:block;color:var(--muted);font-size:.9rem}
+.tile b{display:block;font-size:clamp(1.55rem,3.6vw,2.15rem);letter-spacing:-.03em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile.up b{color:var(--accent)}
+.tile.down b{color:var(--blue)}
+.warns{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.warns li{background:var(--yel-bg);color:#4a3500;border-radius:9px;padding:10px 14px;max-width:90ch;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:22px}
+.tools .button{min-height:44px;padding:8px 16px}
+.tools span{color:var(--muted);font-size:.92rem}
+.scroll{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:.86rem;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.97rem}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small,th small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px;font-weight:400}
+td b{font-weight:650}
+td small.why{max-width:46ch;white-space:normal}
+tr.up td.new{color:var(--accent);font-weight:680}
+tr.down td.new{color:var(--blue);font-weight:680}
+.tag{display:inline-block;font-size:.82rem;font-weight:650;border-radius:6px;padding:1px 8px;background:#eef2f1;color:var(--muted)}
+.tag.up{background:var(--wash);color:var(--accent-dark)}
+.tag.down{background:var(--blue-bg);color:var(--blue)}
+.tag.warn{background:var(--yel-bg);color:var(--yel)}
+.tag.over{background:var(--red-bg);color:var(--red)}
+.small{margin-top:8px;color:var(--muted);font-size:.92rem;max-width:80ch}
+.offer{margin-top:40px;background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px}
+.offer h2{font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.02em}
+.offer p{margin-top:10px;max-width:68ch;color:#d9e6e3}
+.offer p b{color:#fff;white-space:nowrap}
+.offer .tg{margin-top:14px;font-size:1.15rem;font-weight:700;color:#fff}
+.notes{margin-top:40px;color:var(--muted);max-width:82ch;font-size:.95rem}
+.notes h2{font-size:1.06rem;color:var(--ink);margin:20px 0 6px}
+.notes h2:first-child{margin-top:0}
+.notes p+p{margin-top:8px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes li+li{margin-top:5px}
+.notes b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:620px){:root{font-size:16px}.shell{width:calc(100% - 32px)}main{padding-top:26px}.drop{padding:17px}.drop .button{width:100%}.drop p{flex-basis:100%}.tools .button{flex:1 1 100%}.set{padding:14px}.offer{padding:20px 18px}
+.plan thead{display:none}.plan,.plan tbody,.plan tr,.plan td{display:block;width:100%}.plan tr{padding:11px 14px;border-bottom:1px solid var(--line)}.plan tbody tr:last-child{border-bottom:0}.plan td{border:0;padding:2px 0}.plan td.n{text-align:left;white-space:normal}.plan td[data-l]::before{content:attr(data-l) " ";color:var(--muted);font-size:.86rem}.plan td small{display:inline;margin-left:6px}.plan td:first-child small,.plan td:last-child small{display:block;margin-left:0}.plan td:last-child{margin-top:6px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Репрайсер Ozon · проверка цен</span><span class="privacy">Файлы никуда не уходят, считается в вашем браузере</span></div></header>
+<main class="shell">
+  <h1>Сколько вы теряете на ценах Ozon</h1>
+  <p class="lead">Ozon даёт свою скидку по Ozon Карте, и цена для покупателя уходит от той, что вы задумали. Положите выгрузку «Товары и цены» из кабинета: страница покажет, какую цену продавца поставил бы репрайсер прямо сейчас, чтобы цена с Картой стояла на вашей цели и не падала ниже минимума.</p>
+  <section class="drop" id="drop" aria-label="Файлы">
+    <p><strong>Выгрузка товаров Ozon и, если есть, файл целей</strong><br>XLSX или CSV. Файл целей: «Артикул», «Цель с Картой», «Минимум», «Максимум»</p>
+    <button class="button" id="pick" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo" type="button">Попробовать на примере</button>
+  </section>
+  <input id="input" type="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,.zip" aria-label="Файлы товаров и целей" multiple hidden>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="files" id="files"></div>
+  <section class="set" id="gen" hidden>
+    <h2>Файла целей нет. Ниже какой цены с Картой не опускаться?</h2>
+    <div class="row">
+      <label><input type="radio" name="basis" value="price" checked> не ниже <input type="text" id="pctPrice" value="90" inputmode="decimal" aria-label="Процент от цены продавца"> % от цены продавца</label>
+      <label id="costLabel"><input type="radio" name="basis" value="cost" id="costRadio"> себестоимость + <input type="text" id="pctCost" value="30" inputmode="decimal" aria-label="Наценка к себестоимости, %"> %</label>
+    </div>
+    <p class="small" id="genNote">Без целей репрайсер держит нынешнюю цену с Картой и только не даёт ей упасть ниже минимума. Свою цель и границы по каждому товару задаёт файл целей.</p>
+  </section>
+  <section class="set" id="est" hidden>
+    <h2>В выгрузке нет цены с Ozon Картой</h2>
+    <div class="row"><label>Какую скидку с Картой вы видите на витрине: <input type="text" id="cardPct" inputmode="decimal" placeholder="10" aria-label="Скидка с Ozon Картой, %"> %</label></div>
+    <p class="small">Это оценка, одна на все товары. Программа берёт точную цену с Картой по каждому товару из Ozon сама.</p>
+  </section>
+  <section id="result" aria-live="polite" hidden>
+    <h2 class="say" id="say"></h2>
+    <div class="tiles">
+      <div class="tile up"><small>Поднял бы</small><b id="tUp"></b><small id="tUpNote"></small></div>
+      <div class="tile down"><small>Опустил бы</small><b id="tDown"></b><small id="tDownNote"></small></div>
+      <div class="tile"><small>Не трогал бы</small><b id="tSame"></b><small id="tSameNote"></small></div>
+    </div>
+    <ul class="warns" id="warns"></ul>
+    <div class="tools"><button class="button" id="csv" type="button">Скачать план цен (CSV)</button><span>Файл только для вас: в Ozon ничего не отправляется.</span></div>
+    <div class="scroll" role="region" aria-label="План цен"><table class="plan"><thead><tr><th>Товар</th><th class="n">Сейчас<small>продавец, с Картой</small></th><th class="n">Поставил бы<small>цена продавца</small></th><th class="n">С Картой станет</th><th>Почему</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="small" id="rowsNote"></p>
+  </section>
+  <section class="offer">
+    <h2>Программа делает это сама</h2>
+    <p>Каждый день в 09:00 на вашем ПК, ключ API никуда не уходит: <b>10 000 ₽</b>, сначала прогон в режиме просмотра на ваших товарах. Цену с Картой она берёт из Ozon по каждому товару, выходит из автоакций, где вы написали «Да», и после записи сверяет, что цена с Картой встала куда надо.</p>
+    <p class="tg"><a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D1%80%D0%B5%D0%BF%D1%80%D0%B0%D0%B9%D1%81%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BD%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B8%D1%85%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85.">Написать в Telegram</a></p>
+  </section>
+  <section class="notes">
+    <h2>Как считает</h2>
+    <ul>
+      <li><b>Доля скидки Ozon</b> = цена с Картой ÷ цена продавца. Новая цена продавца = цель ÷ эта доля, до копейки. Прогноз цены с Картой считается при той же доле.</li>
+      <li><b>За раз не больше 10 %</b> вверх или вниз. Исключение — цена с Картой ниже минимума: тогда сразу до минимума, даже если для этого цена продавца выйдет выше вашего максимума. Такие товары отмечены.</li>
+      <li><b>Границы.</b> Цена продавца не выше максимума, цена с Картой не ниже минимума. Цена с Картой в пределах 1 ₽ от цели — товар не трогается.</li>
+      <li><b>Зачёркнутая цена.</b> Если без неё Ozon не примет новую цену (скидка от зачёркнутой должна быть больше 5 %, до 400 ₽ — не меньше 20 ₽, выше 10 000 ₽ — не меньше 500 ₽), репрайсер поднимает и её. В колонке «Зачёркнутую не трогать» можно запретить.</li>
+      <li><b>Не трогает</b>: скидку Ozon больше 75 %, артикулы-дубли, товары на паузе и строки с ошибкой в целях.</li>
+    </ul>
+    <h2>Чего страница не видит</h2>
+    <p>В выгрузке не видно, в каких акциях участвует товар. Программа товар в действующей акции не трогает, поэтому на ваших товарах изменений может выйти меньше. Файл целей — в формате «Артикул; Цель с Картой; Минимум; Максимум», можно добавить «Выходить из автоакций», «Пауза», «Зачёркнутую не трогать» (Да или Нет).</p>
+  </section>
+</main>
+<footer><div class="shell"><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D1%80%D0%B5%D0%BF%D1%80%D0%B0%D0%B9%D1%81%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BD%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B8%D1%85%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0%D1%85.">Написать в Telegram</a></div></footer>
+<script>
+"use strict";
+const P = {
+  HEAD_ROWS: 20,       // где искать строку заголовков (над таблицей бывают свои строки)
+  SHOW: 300            // сколько строк плана рисовать; всё целиком — в CSV
+};
+const $ = id => document.getElementById(id);
+
+/* ───── Чтение файлов (копия со страницы wb-dohod-usn) ───── */
+const clean = v => String(v ?? "").replace(/[\s  ]+/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е");
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, sep, limit = Infinity) {
+  if (!text.includes('"')) {
+    const lines = limit < Infinity ? text.slice(0, 200000).split(/\r\n|\n|\r/, limit) : text.split(/\r\n|\n|\r/);
+    if (lines.length && !lines[lines.length - 1]) lines.pop();
+    return lines.map(line => line.split(sep));
+  }
+  const rows = [], n = text.length, code = sep.charCodeAt(0);
+  let row = [], i = 0;
+  while (i <= n) {
+    if (text[i] === '"') {
+      let s = "", j = i + 1;
+      for (;;) {
+        const k = text.indexOf('"', j);
+        if (k < 0) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+        s += text.slice(j, k);
+        if (text[k + 1] !== '"') { i = k + 1; break; }
+        s += '"'; j = k + 2;
+      }
+      row.push(s);
+      while (i < n && text[i] !== sep && text[i] !== "\n" && text[i] !== "\r") i++;
+    } else {
+      let j = i;
+      for (; j < n; j++) { const c = text.charCodeAt(j); if (c === code || c === 10 || c === 13) break; }
+      row.push(text.slice(i, j)); i = j;
+    }
+    if (i >= n) { if (row.length > 1 || row[0]) rows.push(row); break; }
+    if (text[i] === sep) { i++; continue; }
+    if (text[i] === "\r" && text[i + 1] === "\n") i++;
+    i++; rows.push(row); row = [];
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^\ufeff/, "");
+  const directive = /^sep=(.)\r?\n/i.exec(text);
+  if (directive) return csvRows(text.slice(directive[0].length), directive[1]);
+  let sep = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    let score = -1;
+    try { score = findHeader(csvRows(text, s, P.HEAD_ROWS)).score; } catch { /* чужой разделитель рвёт кавычки */ }
+    if (score > best) { best = score; sep = s; }
+  }
+  return csvRows(text, sep);
+}
+const entity = s => s.includes("&") ? s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, x, d, w) => x ? String.fromCodePoint(parseInt(x, 16)) : d ? String.fromCodePoint(+d) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w] ?? m) : s;
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function unzip(bytes) {
+  const bad = () => new Error("Файл повреждён. Выгрузите его заново или сохраните лист как CSV.");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  let end = bytes.length - 22;
+  const floor = Math.max(0, bytes.length - 65557);
+  while (end >= floor && u32(end) !== 0x06054b50) end--;
+  if (end < floor) throw bad();
+  const entries = new Map();
+  let at = u32(end + 16);
+  for (let i = u16(end + 10); i > 0; i--) {
+    if (at + 46 > end || u32(at) !== 0x02014b50) throw bad();
+    const size = u16(at + 28);
+    entries.set(decode(bytes.subarray(at + 46, at + 46 + size)).replace(/\\/g, "/"), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  async function raw(name) {
+    const e = entries.get(name);
+    if (!e) throw bad();
+    if (e.flags & 1) throw new Error("Файл под паролем. Снимите пароль или сохраните лист как CSV.");
+    if ((budget -= e.size) < 0) throw new Error("Файл слишком большой после распаковки. Сохраните нужный лист как CSV.");
+    if (e.offset + 30 > bytes.length || u32(e.offset) !== 0x04034b50) throw bad();
+    const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28);
+    const data = bytes.subarray(from, from + e.packed);
+    if (e.method === 0) return data;
+    if (e.method !== 8) throw bad();
+    let stream;
+    try { stream = new DecompressionStream("deflate-raw"); }
+    catch { throw new Error("Этот браузер не умеет распаковывать XLSX. Сохраните лист как CSV."); }
+    const out = new Uint8Array(e.size);
+    let done = 0;
+    try {
+      const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+      for (;;) { const step = await reader.read(); if (step.done) break; if (done + step.value.length > e.size) throw 0; out.set(step.value, done); done += step.value.length; }
+    } catch { throw bad(); }
+    let crc = -1;
+    for (let i = 0; i < out.length; i++) crc = CRC[(crc ^ out[i]) & 255] ^ (crc >>> 8);
+    if (done !== e.size || (crc ^ -1) >>> 0 !== e.crc) throw bad();
+    return out;
+  }
+  return { names: [...entries.keys()], has: n => entries.has(n), raw, text: async n => new TextDecoder().decode(await raw(n)) };
+}
+const attr = (tag, name) => { const m = new RegExp("(?:^|\\s)(?:\\w+:)?" + name + '="([^"]*)"').exec(tag); return m ? entity(m[1]) : ""; };
+const plainXml = xml => /<\w+:(?:worksheet|sst|workbook|Relationships)\b/.test(xml.slice(0, 2000)) ? xml.replace(/<(\/?)\w+:/g, "<$1") : xml;
+function joinPath(base, target) {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+}
+function sheetRows(xml, strings, limit = Infinity) {
+  // ponytail: разбор регуляркой вместо DOM ради скорости на больших листах; комментарии XML внутри листа не поддержаны, Excel их не пишет
+  const rows = [], re = /<row\b([^>]*)>|<c\b([^>]*?)(\/?)>|<v[^>]*>([^<]*)<\/v>|<t(?:\s[^>]*)?>([^<]*)<\/t>/g;
+  let m, row = null, line = 0, col = -1, type = "";
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      if (rows.length >= limit) break;
+      const r = /\br="(\d+)"/.exec(m[1]);
+      line = r ? +r[1] : line + 1;
+      row = []; row.line = line; rows.push(row); col = -1;
+    } else if (m[2] !== undefined) {
+      const ref = /\br="([A-Z]+)/.exec(m[2]);
+      if (ref) { col = 0; for (let i = 0; i < ref[1].length; i++) col = col * 26 + ref[1].charCodeAt(i) - 64; col--; } else col++;
+      const t = /\bt="(\w+)"/.exec(m[2]);
+      type = t ? t[1] : "";
+    } else if (row && col >= 0 && col < 16384) {
+      if (m[4] !== undefined) row[col] = type === "s" ? strings(+m[4]) : type === "e" ? "" : entity(m[4]);
+      else row[col] = (row[col] ?? "") + entity(m[5]);
+    }
+  }
+  return rows;
+}
+async function readXlsx(zip) {
+  const rootRels = zip.has("_rels/.rels") ? plainXml(await zip.text("_rels/.rels")) : "";
+  const main = [...rootRels.matchAll(/<Relationship\b[^>]*>/g)].find(m => attr(m[0], "Type").endsWith("/officeDocument"));
+  const book = main ? joinPath("", attr(main[0], "Target")) : "xl/workbook.xml";
+  const cut = book.lastIndexOf("/") + 1;
+  const xml = plainXml(await zip.text(book));
+  const rels = [...plainXml(await zip.text(book.slice(0, cut) + "_rels/" + book.slice(cut) + ".rels")).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+  const shared = rels.find(r => attr(r, "Type").endsWith("/sharedStrings"));
+  let list = null;
+  const sharedXml = shared && zip.has(joinPath(book, attr(shared, "Target"))) ? plainXml(await zip.text(joinPath(book, attr(shared, "Target")))) : "";
+  const strings = i => {
+    list ??= [...sharedXml.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m => {
+      const body = (m[1] ?? "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+      let s = ""; for (const t of body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) s += t[1];
+      return entity(s);
+    });
+    return list[i] ?? "";
+  };
+  const found = []; let first = null;
+  for (const [tag] of xml.matchAll(/<sheet\s[^>]*>/g)) {
+    if (/hidden/i.test(attr(tag, "state"))) continue;
+    const rid = /\br:id="([^"]*)"|\bid="([^"]*)"/.exec(tag);
+    const rel = rels.find(r => attr(r, "Id") === (rid?.[1] ?? rid?.[2]));
+    if (!rel || !attr(rel, "Type").endsWith("/worksheet")) continue;
+    const part = joinPath(book, attr(rel, "Target"));
+    if (!zip.has(part)) continue;
+    const sheet = plainXml(await zip.text(part)), head = sheetRows(sheet, strings, P.HEAD_ROWS);
+    if (findHeader(head).kind) found.push({ sheet: attr(tag, "name"), rows: sheetRows(sheet, strings) });
+    else if (!first && head.length) first = { sheet: attr(tag, "name"), rows: head };
+  }
+  if (!found.length && first) found.push(first);
+  if (!found.length) throw new Error("В книге нет листа с таблицей.");
+  return found;
+}
+async function readFile(name, bytes) {
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("Это старый формат XLS. Сохраните файл как XLSX или CSV.");
+  if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) throw new Error("PDF не читаю — откройте файл в Excel и сохраните как XLSX.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+    const zip = unzip(bytes);
+    const inner = zip.names.filter(n => /\.(xlsx|xlsm|csv)$/i.test(n) && !n.startsWith("__MACOSX"));
+    if (inner.length && !zip.has("[Content_Types].xml")) {   // архив с файлами внутри
+      const out = [];
+      for (const n of inner) out.push(...await readFile(n.split("/").pop(), await zip.raw(n)));
+      return out;
+    }
+    return (await readXlsx(zip)).map(s => makeTable(name, s.sheet, s.rows));
+  }
+  return [makeTable(name, "", readCsv(decode(bytes)))];
+}
+
+/* ───── Колонки: выгрузка товаров Ozon и файл целей ───── */
+const GOODS = {
+  article: [/^артикул/], name: [/^(?:название|наименование)/],
+  price: [/^текущая цена/, /^ваша цена/, /^цена продавца/, /^цена с учетом скидки/, /^цена со скидкой/, /^цена товара/, /^цена(?:,? ?(?:₽|руб\.?|rub))?$/],
+  card: [/^цена.*карт/], old: [/^цена до скидки/, /перечеркнутая цена/, /^зачеркнутая цена/, /^старая цена/],
+  cost: [/^себестоимост/], auto: [/^автоприменение акций/, /^автодобавление/, /^автоакци/]
+};
+// колонки целей — как show.read_targets: ячейка шапки отходит первой подходящей роли, по началу названия
+const TARGET = {
+  tArticle: ["артикул"], target: ["цель"], low: ["минимум", "стоп_низ", "стоп низ", "мин"],
+  high: ["максимум", "стоп_верх", "стоп_вверх", "стоп верх", "макс"], leave: ["выходить"], pause: ["пауза"], keep_old: ["зачеркнут"]
+};
+const SETTING_ORDER = ["target", "low", "high", "leave", "pause", "keep_old"];
+function propose(row) {
+  const keys = Array.from(row, norm), map = {};
+  for (const role in GOODS) map[role] = keys.findIndex(k => k && GOODS[role].some(re => re.test(k)));
+  for (const role in TARGET) map[role] = -1;
+  keys.forEach((k, i) => { for (const role in TARGET) if (map[role] < 0 && TARGET[role].some(p => k.startsWith(p))) { map[role] = i; break; } });
+  return map;
+}
+function findHeader(rows) {          // как show.py: первая строка, где есть ячейка «Артикул…»
+  for (let i = 0; i < Math.min(rows.length, P.HEAD_ROWS); i++) {
+    if (!Array.from(rows[i] ?? [], norm).some(c => c.startsWith("артикул"))) continue;
+    const map = propose(rows[i]);
+    const kind = (map.price >= 0 ? "g" : "") + (map.target >= 0 && map.low >= 0 && map.high >= 0 ? "t" : "");
+    return { index: i, score: Object.values(map).filter(v => v >= 0).length, kind, map };
+  }
+  return { index: 0, score: 0, kind: "", map: {} };
+}
+function makeTable(file, sheet, rows) {
+  const head = findHeader(rows);
+  return { file, sheet, rows, head: head.index, map: head.map, kind: head.kind };
+}
+
+/* ───── Десятичные числа как decimal.Decimal в Python: 28 значащих цифр, те же округления ───── */
+const P10 = [];
+const pow10 = k => P10[k] ??= 10n ** BigInt(k);
+const len = n => (n < 0n ? -n : n).toString().length;
+const dec = (n, e) => ({ n, e });
+const D = s => { const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(s), f = m[3] ?? ""; return dec(BigInt(m[1] + (m[2] || "0") + f), -f.length); };
+function shift(n, d, mode, sticky = false) {   // n / 10^d с округлением; sticky — за отброшенными цифрами есть ещё ненулевые
+  const neg = n < 0n, a = neg ? -n : n, p = pow10(d), q = a / p, r = a % p, half = p / 2n;
+  const up = mode === "ceil" ? !neg && (r > 0n || sticky) : mode === "floor" ? neg && (r > 0n || sticky)
+    : mode === "half_up" ? r >= half : r > half || (r === half && (sticky || q % 2n === 1n));
+  const v = up ? q + 1n : q;
+  return neg ? -v : v;
+}
+function align(a, b) { const e = Math.min(a.e, b.e); return [a.n * pow10(a.e - e), b.n * pow10(b.e - e), e]; }
+function cmp(a, b) { const [x, y] = align(a, b); return x < y ? -1 : x > y ? 1 : 0; }
+function add(a, b) { const [x, y, e] = align(a, b); return dec(x + y, e); }   // ponytail: сложение точное, у цен до 10⁹ с копейками до 28 цифр не дорастает
+function sub(a, b) { const [x, y, e] = align(a, b); return dec(x - y, e); }
+function mul(a, b) { const n = a.n * b.n, d = len(n) - 28; return d > 0 ? dec(shift(n, d, "even"), a.e + b.e + d) : dec(n, a.e + b.e); }
+function div(a, b) {
+  const neg = (a.n < 0n) !== (b.n < 0n), x = a.n < 0n ? -a.n : a.n, y = b.n < 0n ? -b.n : b.n;
+  if (x === 0n) return dec(0n, 0);
+  const s = Math.max(0, 30 + len(y) - len(x)), num = x * pow10(s), q = num / y, d = len(q) - 28;
+  const v = shift(q, d, "even", num % y !== 0n);
+  return dec(neg ? -v : v, a.e - b.e - s + d);
+}
+const quant = (x, mode = "even") => x.e >= -2 ? dec(x.n * pow10(x.e + 2), -2) : dec(shift(x.n, -2 - x.e, mode), -2);   // .quantize(CENT, rounding)
+const minD = (a, b) => cmp(b, a) < 0 ? b : a, maxD = (a, b) => cmp(b, a) > 0 ? b : a;
+const absD = x => x.n < 0n ? dec(-x.n, x.e) : x;
+const same = (a, b) => a === null || b === null ? a === b : cmp(a, b) === 0;
+const falsy = x => x === null || x.n === 0n;
+function dstr(x) {                  // каноническая запись без лишних нулей: «1300», «730.03»
+  if (x === null) return null;
+  let { n, e } = x;
+  if (n === 0n) return "0";
+  while (n % 10n === 0n) { n /= 10n; e++; }
+  let s = (n < 0n ? -n : n).toString();
+  if (e >= 0) s += "0".repeat(e); else { s = s.padStart(1 - e, "0"); s = s.slice(0, e) + "." + s.slice(e); }
+  return (n < 0n ? "-" : "") + s;
+}
+const [ZERO, ONE, CENT, HUNDRED] = ["0", "1", "0.01", "100"].map(D);
+const [K110, K090, Q25, Q95, Q10, N20, N400, N500, N10000, BILLION] = ["1.10", ".90", ".25", ".95", ".10", "20", "400", "500", "10000", "1000000000"].map(D);
+
+/* ───── Копия ozon.amount и repricer.decide (produkty/repricer-ozon/repricer.py), имена те же ───── */
+const get = (o, k, def) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : def;   // dict.get
+const pyStr = v => v === null || v === undefined ? "None" : v === true ? "True" : v === false ? "False" : String(v);
+function amount(value) {
+  if (value && typeof value === "object") { if (get(value, "currency") !== "RUB") return null; value = get(value, "amount", null); }
+  const s = pyStr(value).trim().replaceAll(",", ".").replaceAll(" ", "").replaceAll("\u00a0", "");
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(s);
+  if (!m || !(m[2] || m[3]) || Math.abs(+(m[4] ?? 0)) > 40) return null;   // ponytail: порядок больше 40 считаем мусором, Python такой принял бы
+  const f = m[3] ?? "", x = dec(BigInt(m[1] + (m[2] || "0") + f), (m[4] ? +m[4] : 0) - f.length);
+  return cmp(x, ZERO) > 0 && cmp(x, BILLION) <= 0 ? x : null;
+}
+const Plan = (text, o = {}) => ({ text, price: null, forecast: null, disable: false, removals: [], low: null, high: null, protect_floor: false, old_price: null, keep_old: false, settings_blocked: false, ...o });
+const changes = p => p.price !== null || p.disable || p.removals.length > 0;
+const subsidy = it => it.card !== null && !falsy(it.base) && cmp(it.card, it.base) <= 0 ? sub(it.base, it.card) : null;
+const flag_text = v => v === null || v === undefined ? "" : pyStr(v).trim().toLowerCase();
+const actionName = a => get(a, "title", null) || pyStr(a.id);
+function money(value) {
+  if (value === null) return "—";
+  const q = quant(value), s = (q.n < 0n ? -q.n : q.n).toString().padStart(3, "0");
+  return (q.n < 0n ? "-" : "") + s.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + s.slice(-2) + " ₽";
+}
+function action_kind(action) {
+  const label = (pyStr(get(action, "action_type", "")) + " " + pyStr(get(action, "title", ""))).toLowerCase();
+  if (get(action, "is_voucher_action") === true || /промокод|voucher|promo[ _-]*code/.test(label)) return "voucher";
+  if (/эластичн|максимальн.*буст|elastic|max(?:imum)?[ _-]*boost|скидка на сток|stock.discount/.test(label)) return "threshold";
+  return "";
+}
+function automatic_queue(product) {
+  const flags = [get(product, "add_mode"), get(product, "is_manually_added")];
+  return flags.some(f => f === false) && flags.every(f => f !== true);
+}
+const above_threshold = limit => add(quant(limit, "floor"), CENT);
+function threshold_exit_price(current, limit, low, high) {
+  if (limit === null) return null;
+  if (cmp(current, limit) > 0) return current;
+  if (low !== null && high !== null) { const wanted = maxD(low, above_threshold(limit)); if (cmp(wanted, high) <= 0) return wanted; }
+  return null;
+}
+const has_other_promotions = members => members.some(([action, product]) => action_kind(action) !== "threshold" || get(product, "add_mode") !== "AUTO");
+
+function decide(item, settings, complete = true) {
+  const [raw_target, raw_low, raw_high] = settings;
+  const [leave, pause, keep_old] = [...settings.slice(3), null, null].slice(0, 3).map(flag_text);
+  const yesNo = v => v === "" || v === "нет" || v === "да";
+  if (!yesNo(pause)) return Plan("Укажите «Да» или «Нет» в колонке «Пауза»", { settings_blocked: true });
+  if (!yesNo(leave)) return Plan("Укажите «Да» или «Нет» для автоакций", { settings_blocked: true });
+  if (!yesNo(keep_old)) return Plan("Укажите «Да» или «Нет» в колонке «Зачёркнутую не трогать»", { settings_blocked: true });
+  if (pause === "да") return Plan("Пауза: цены и акции ведёте вручную", { settings_blocked: true });
+  const [target, low, high] = [raw_target, raw_low, raw_high].map(amount);
+  const have_prices = [raw_target, raw_low, raw_high].some(v => v !== null && v !== undefined && v !== "");
+  if (have_prices && (!(target && low && high && cmp(low, target) <= 0 && cmp(target, high) <= 0) ||
+                      [target, low, high].some(v => cmp(v, quant(v)) !== 0)))
+    return Plan("Проверьте цель, минимум и максимум (до копеек, минимум ≤ цель ≤ максимум)", { settings_blocked: true });
+  if (!have_prices && leave !== "да") return Plan(item.card !== null ? "Настройки не заполнены" : "Цена пропущена: " + item.status);
+  if (!complete || falsy(item.price) || item.quantity_options)
+    return Plan("Изменения пропущены: " + (item.quantity_options ? "особый или повторный артикул" : item.status));
+  const plan = have_prices ? plan_price(item, target, low, high, leave) : Plan("");
+  plan.low = low; plan.high = high;
+  plan.keep_old = keep_old === "да";
+  if (leave === "да") {
+    const actions = [], skips = [];
+    for (const [action, product] of item.members) {
+      const name = actionName(action), kind = action_kind(action);
+      if (kind === "voucher") { skips.push(`${name} — промокод остаётся`); continue; }
+      const mode = get(product, "add_mode");
+      if (mode !== "AUTO") { skips.push(`${name} — ` + (mode === "SELLER" ? "добавлено вручную" : "способ добавления не указан")); continue; }
+      if (kind !== "threshold") { skips.push(`${name} — для этого типа акции проверьте выход в кабинете`); continue; }
+      if (!have_prices) { skips.push(`${name} — для изменения предельной цены заполните три поля цены`); continue; }
+      if (item.own_promo || has_other_promotions(item.members)) { skips.push(`${name} — предельная цена может затронуть другую акцию`); continue; }
+      const limit = amount(get(product, "max_action_price", null));
+      if (amount(get(product, "action_price", null)) === null) { skips.push(`${name} — Ozon не передал прежнюю акционную цену`); continue; }
+      const value = threshold_exit_price(item.price, limit, low, high);
+      if (value !== null && cmp(low, value) <= 0 && cmp(value, high) <= 0 && item.card !== null) actions.push([Math.trunc(Number(action.id)), name, kind, value]);
+      else skips.push(`${name} — товар остаётся в акции. Для выхода нужна цена выше порога, доступная в ваших границах, и сверка цены с Картой`);
+    }
+    for (const [action, date, product] of item.pending) {
+      const name = actionName(action);
+      if (action_kind(action) !== "threshold") continue;
+      if (automatic_queue(product)) actions.push([Math.trunc(Number(action.id)), name, "queued", date]);
+      else if (get(product, "add_mode") !== true && get(product, "is_manually_added") !== true) skips.push(`${name} — способ запланированного добавления не указан`);
+    }
+    const disable = item.auto === true;
+    let parts = disable ? ["выключить автодобавление"] : [];
+    for (const [, name, method, value] of actions) {
+      let instruction = (method === "queued" ? "отменить добавление: " : "выйти: ") + name;
+      if (method === "threshold" && cmp(value, item.price) > 0) instruction += `, подняв цену продавца до ${money(value)}`;
+      parts.push(instruction);
+    }
+    if (item.auto === null) skips.push("Ozon не передал состояние автодобавления");
+    if (actions.length && item.auto === null) parts = ["Выход пропущен. " + skips.join(" · ")];
+    else if (parts.length || skips.length) {
+      if (!have_prices && item.card === null) skips.push("Расчёт цены пропущен: " + item.status);
+      parts.push(...skips);
+      plan.disable = disable;
+      plan.removals = actions;
+    }
+    plan.text = [plan.text, ...parts].filter(Boolean).join(" · ");
+  }
+  if (plan.text) {
+    const exits = plan.removals.filter(r => r[2] === "threshold").map(r => r[3]);
+    const exit_price = exits.length ? exits.reduce((a, b) => maxD(a, b)) : item.price;
+    if (plan.price === null && cmp(exit_price, item.price) > 0 && needed_old_price(item, exit_price) !== null) plan.price = exit_price;
+    return with_old_price(item, plan);
+  }
+  return Plan("Автодобавление выключено. Активных автоматических акций для выхода нет" +
+              (item.card === null ? ". Расчёт цены пропущен: " + item.status : ""));
+}
+
+function plan_price(item, target, low, high, leave) {
+  if (item.card === null) return Plan("Цена пропущена: " + item.status);
+  if (item.members.length || item.own_promo || !same(item.base, item.price)) return Plan("Цена пропущена: действует акция или предельная цена продавца отличается");
+  if (subsidy(item) === null || cmp(item.card, ZERO) <= 0) return Plan("Цена пропущена: " + item.status);
+  const ratio = div(item.card, item.base);
+  const floor_price = quant(div(low, ratio), "ceil");
+  const goal = quant(div(target, ratio), "half_up");
+  if (cmp(item.card, low) < 0) {
+    const ceiling = quant(minD(high, mul(item.price, K110)), "floor");
+    const wanted = maxD(floor_price, minD(ceiling, goal));
+    const forecast = quant(mul(wanted, ratio), "half_up");
+    return Plan("восстановить минимум с Картой", { price: wanted, forecast, protect_floor: true });
+  }
+  if (cmp(ratio, Q25) < 0) return Plan("Цена пропущена: скидка больше 75%, нужна сверка");
+  const maximum = maxD(high, floor_price);
+  const step_up = quant(mul(item.price, K110), "floor");
+  const step_down = quant(mul(item.price, K090), "ceil");
+  let lower = maxD(floor_price, minD(step_down, maximum));
+  const upper = minD(maximum, step_up);
+  const guard = leave === "да" ? item.exit_floor : null;
+  if (guard !== null && cmp(guard, upper) > 0) return Plan("Цена пропущена: порог акции выше доступной цены");
+  if (guard !== null) lower = maxD(lower, guard);
+  const wanted = minD(upper, maxD(lower, goal));
+  if (cmp(low, item.card) <= 0 && cmp(item.card, high) <= 0 && cmp(low, item.price) <= 0 && cmp(item.price, high) <= 0 &&
+      cmp(absD(sub(item.card, target)), ONE) <= 0 && (guard === null || cmp(item.price, guard) >= 0))
+    return Plan("Цена с Картой в пределах 1 ₽ от цели", { forecast: item.card });
+  const result = quant(mul(wanted, ratio), "half_up");
+  let note = cmp(wanted, goal) === 0 ? "цена по цели" : "цена ограничена минимумом, максимумом или шагом";
+  if (guard !== null && cmp(wanted, guard) === 0 && cmp(goal, guard) < 0) {
+    note = "цена удерживается выше порога акции";
+    if (cmp(wanted, item.price) === 0) return Plan(note, { forecast: result });
+  }
+  const kept = cmp(wanted, item.price) === 0;
+  return Plan(kept ? "Границы достигнуты, цену оставить" : note, { price: kept ? null : wanted, forecast: result });
+}
+
+function needed_old_price(item, price) {
+  if (item.old_price === null || price === null || same(price, item.price)) return null;
+  // Скидка считается от зачёркнутой цены, граница строго выше 5 %
+  const boundary = cmp(price, N400) < 0 ? add(price, N20) : cmp(price, N10000) > 0 ? add(price, N500) : div(price, Q95);
+  const minimum = add(quant(boundary, "floor"), CENT);
+  if (cmp(item.old_price, minimum) >= 0) return null;
+  const proportional = quant(div(mul(item.old_price, price), item.price), "ceil");
+  return maxD(proportional, minimum);
+}
+
+function with_old_price(item, plan) {
+  if (plan.price !== null && item.old_price !== null && cmp(plan.price, mul(item.old_price, Q10)) <= 0)
+    return Plan(`Для цены продавца ${money(plan.price)} скидка от зачёркнутой цены ${money(item.old_price)} составит 90% или больше. Проверьте зачёркнутую цену`);
+  plan.old_price = needed_old_price(item, plan.price);
+  if (plan.old_price === null) return plan;
+  if (plan.keep_old) {
+    const reason = plan.protect_floor ? `Для минимума ${money(plan.low)} с Картой` :
+      plan.removals.length && item.members.length ? "Для выхода из автоакции" : "Для движения к цели";
+    return Plan(`${reason} нужна цена продавца ${money(plan.price)}, а зачёркнутая цена ${money(item.old_price)}. Поднимите зачёркнутую цену или снимите запрет`);
+  }
+  return plan;
+}
+
+/* ───── Товары и цели из таблиц → решения ───── */
+const NO_COL = Symbol("нет колонки");
+function goodsRows(t) {
+  const m = t.map, out = [], at = (row, k) => m[k] >= 0 ? row[m[k]] : undefined;
+  for (const row of t.rows.slice(t.head + 1)) {
+    const article = String(at(row, "article") ?? "").trim();
+    if (!article) continue;
+    out.push({ article, name: clean(at(row, "name")), price: at(row, "price"), card: m.card >= 0 ? at(row, "card") : NO_COL, old: at(row, "old"), cost: at(row, "cost"), auto: at(row, "auto") });
+  }
+  return out;
+}
+function targetsOf(t) {               // копия show.read_targets
+  const targets = new Map(), m = t.map;
+  for (const row of t.rows.slice(t.head + 1)) {
+    const cell = k => m[k] >= 0 && m[k] < row.length ? row[m[k]] ?? null : null;
+    const article = String(cell("tArticle") || "").trim();
+    if (!article) continue;
+    if (targets.has(article)) throw new Error(`Артикул «${article}» повторяется в файле целей.`);
+    targets.set(article, SETTING_ORDER.map(k => cell(k) === "" ? null : cell(k)));
+  }
+  return targets;
+}
+const autoFlag = v => { const s = norm(v); return /^(?:да|вкл|включен[оа]?|true|1|yes)$/.test(s) ? true : /^(?:нет|выкл|выключен[оа]?|false|0|no)$/.test(s) ? false : null; };
+function makeItem(g, i, count, est) {
+  const price = amount(g.price);
+  let card = null, status = "Цена с Картой получена";
+  if (!price) status = "Нет цены продавца в рублях";
+  else if (g.card === NO_COL && est) { card = quant(div(mul(price, sub(HUNDRED, est)), HUNDRED), "half_up"); status = "Цена с Картой — оценка"; }
+  else if ((card = amount(g.card === NO_COL ? null : g.card)) === null) status = "в выгрузке нет цены с Ozon Картой";
+  else if (cmp(card, price) > 0) { card = null; status = "Цены Ozon расходятся, нужна сверка"; }
+  return { identity: i + 1, article: g.article, name: g.name, price, base: price, card, status, auto: autoFlag(g.auto),
+           own_promo: false, quantity_options: count.get(g.article) > 1, members: [], pending: [], exit_floor: null, old_price: amount(g.old), cost: amount(g.cost) };
+}
+const EMPTY = [null, null, null, null, null, null];
+function genSettings(it, g) {         // без файла целей: цель — нынешняя цена с Картой, минимум — по правилу из настроек
+  const base = g.basis === "cost" ? it.cost : it.price;
+  if (!base) return EMPTY;
+  const low = quant(g.basis === "cost" ? div(mul(base, add(HUNDRED, g.pct)), HUNDRED) : div(mul(base, g.pct), HUNDRED), "ceil");
+  const card = it.card && quant(it.card, "half_up");
+  const target = card && cmp(card, low) > 0 ? card : low;
+  const top = it.price && quant(it.price, "ceil");
+  const high = top && cmp(top, target) > 0 ? top : target;
+  return [dstr(target), dstr(low), dstr(high), null, null, null];
+}
+function genRule() {
+  const basis = document.querySelector("input[name=basis]:checked").value;
+  const raw = $(basis === "cost" ? "pctCost" : "pctPrice").value;
+  const pct = clean(raw) === "0" && basis === "cost" ? ZERO : amount(raw);
+  if (!pct || cmp(pct, quant(pct)) !== 0 || (basis === "price" && cmp(pct, HUNDRED) > 0))
+    return { error: basis === "cost" ? "Наценку к себестоимости впишите числом, например 30." : "Процент от цены продавца — число от 1 до 100, например 90." };
+  return { basis, pct };
+}
+function cardEstimate() {
+  const v = clean($("cardPct").value);
+  if (!v) return null;
+  const d = amount(v);
+  if (!d || cmp(d, HUNDRED) >= 0) throw new Error("Скидку с Картой впишите числом меньше 100, например 10.");
+  return d;
+}
+function reasonOf(text) {             // как show._reason
+  text = text.split(" · ")[0];
+  for (const p of ["Цена пропущена: ", "Изменения пропущены: "]) if (text.startsWith(p)) text = text.slice(p.length);
+  return text.split(": ")[0];
+}
+function analyze(goods, tgt) {
+  const est = goods.every(t => t.map.card < 0) ? cardEstimate() : null;
+  const raw = goods.flatMap(goodsRows), count = new Map();
+  for (const g of raw) count.set(g.article, (count.get(g.article) ?? 0) + 1);
+  const items = raw.map((g, i) => makeItem(g, i, count, est));
+  const targets = tgt ? targetsOf(tgt) : null, gen = targets ? null : genRule();
+  if (gen?.error) throw new Error(gen.error);
+  const rows = [];
+  for (const item of items) {
+    if (targets && !targets.has(item.article)) continue;
+    const settings = targets ? targets.get(item.article) : genSettings(item, gen);
+    rows.push({ item, settings, plan: decide(item, settings, true) });
+  }
+  const found = new Set(items.map(i => i.article));
+  const up = rows.filter(r => r.plan.price !== null && cmp(r.plan.price, r.item.price) > 0);
+  const down = rows.filter(r => r.plan.price !== null && cmp(r.plan.price, r.item.price) < 0);
+  const skipped = new Map();
+  for (const r of rows) if (!changes(r.plan)) { const k = reasonOf(r.plan.text); skipped.set(k, (skipped.get(k) ?? 0) + 1); }
+  return {
+    rows, gen, est, total: rows.length, changed: up.length + down.length, up: up.length, down: down.length,
+    plus: up.reduce((s, r) => add(s, sub(r.plan.price, r.item.price)), ZERO),
+    minus: down.reduce((s, r) => add(s, sub(r.item.price, r.plan.price)), ZERO),
+    autos: rows.filter(r => r.plan.disable).length,
+    over: rows.filter(r => !gen && r.plan.price !== null && r.plan.high !== null && cmp(r.plan.price, r.plan.high) > 0).length,
+    skipped: [...skipped].sort((a, b) => b[1] - a[1]),
+    missing: targets ? [...targets.keys()].filter(a => !found.has(a)) : [],
+    outside: targets ? new Set(items.filter(i => !targets.has(i.article)).map(i => i.article)).size : 0,
+    noCost: gen?.basis === "cost" ? rows.filter(r => !r.item.cost).length : 0
+  };
+}
+
+/* ───── Рисование ───── */
+let tables = [], example = false, result = null, draws = 0;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const tovarov = n => n % 10 === 1 && n % 100 !== 11 ? "товара" : "товаров";
+function headline(s) {
+  if (!s.changed) return `Репрайсер не поменял бы ни одной цены из ${s.total} ${tovarov(s.total)}.`;
+  const parts = [];
+  if (s.up) parts.push(`у ${s.up} поднял бы (+${money(s.plus)} к выручке за единицу)`);
+  if (s.down) parts.push(`у ${s.down} опустил бы до коридора`);
+  return `Репрайсер поменял бы цену у ${s.changed} из ${s.total} ${tovarov(s.total)}: ${parts.join(", ")}.`;
+}
+function why(r, gen) {                // короткая причина для таблицы
+  const p = r.plan, it = r.item;
+  if (p.price !== null) {
+    const up = cmp(p.price, it.price) > 0;
+    if (p.protect_floor) return ["up", "Ниже минимума с Картой"];
+    if (p.text.startsWith("цена ограничена")) return [up ? "up" : "down", up ? "Ниже цели, упёрлись в максимум или шаг 10 %" : "Выше цели, упёрлись в минимум или шаг 10 %"];
+    return [up ? "up" : "down", up ? "Ниже цели" : "Выше цели"];
+  }
+  if (p.settings_blocked) return ["warn", "Проверьте цели"];
+  if (p.text.includes("зачёркнут")) return ["warn", "Мешает зачёркнутая цена"];
+  if (p.text.startsWith("Границы достигнуты")) return ["", "Упёрлись в стоп-цену"];
+  if (p.text.startsWith("Цена с Картой в пределах")) return ["", "Уже на цели"];
+  if (p.disable) return ["", "Только автоакции"];
+  if (gen && r.settings === EMPTY) return ["", gen.basis === "cost" ? "Нет себестоимости" : "Нет цены"];
+  if (p.text.startsWith("Автодобавление выключено")) return ["", "Без изменений"];
+  return ["", "Пропущен"];
+}
+function pct(a, b) { const v = Number(dstr(sub(a, b))) / Number(dstr(b)) * 100; return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1).replace(".", ",") + " %"; }
+function drawFiles() {
+  $("files").innerHTML = example ? "<span><b>Учебный магазин</b> · товары и цели выдуманы</span>" :
+    tables.map(t => `<span><b>${esc(t.file)}</b>${t.sheet ? " · " + esc(t.sheet) : ""} · ${[t.kind.includes("g") ? "товары" : "", t.kind.includes("t") ? "цели" : ""].filter(Boolean).join(" и ")}</span>`).join("");
+}
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+function draw() {
+  draws++;
+  drawFiles();
+  const goods = tables.filter(t => t.kind.includes("g")), tgt = tables.find(t => t.kind.includes("t"));
+  $("gen").hidden = !goods.length || !!tgt;
+  $("est").hidden = !goods.length || !goods.every(t => t.map.card < 0);
+  const hasCost = goods.some(t => t.map.cost >= 0);
+  $("costRadio").disabled = !hasCost; $("costLabel").classList.toggle("off", !hasCost);
+  if (!hasCost && $("costRadio").checked) document.querySelector("input[name=basis][value=price]").checked = true;
+  $("result").hidden = true; result = null;
+  if (!goods.length) { if (tgt) fail("Файл целей есть. Положите ещё выгрузку товаров из кабинета Ozon — цены берутся из неё."); return; }
+  try { result = analyze(goods, tgt); } catch (e) { fail(e.message); return; }
+  fail("");
+  drawResult(result);
+}
+function drawResult(s) {
+  $("say").textContent = headline(s);
+  $("tUp").textContent = s.up ? `${s.up} · +${money(s.plus)}` : "0";
+  $("tUpNote").textContent = s.up ? "подъём цены продавца, по одной штуке каждого товара" : "ниже цели и минимума никого нет";
+  $("tDown").textContent = s.down ? `${s.down} · −${money(s.minus)}` : "0";
+  $("tDownNote").textContent = s.down ? "цена с Картой выше вашей цели, опускаем к ней" : "дороже цели никого нет";
+  $("tSame").textContent = String(s.total - s.changed);
+  $("tSameNote").textContent = s.skipped.slice(0, 3).map(([k, n]) => `${k} — ${n}`).join("; ") + (s.autos ? `. Выключил бы автодобавление в акции: ${s.autos}` : "");
+  const w = [];
+  if (s.gen) w.push(`Целей нет: минимум цены с Картой — ${s.gen.basis === "cost" ? `себестоимость + ${dstr(s.gen.pct)} %` : `${dstr(s.gen.pct)} % от цены продавца`}, цель — нынешняя цена с Картой.`);
+  if (s.est) w.push(`Цена с Картой — оценка: цена продавца минус ${dstr(s.est)} %. Программа берёт точную цену по каждому товару из Ozon.`);
+  if (!s.est && s.rows.length && s.rows.every(r => r.item.card === null)) w.push("Цены с Ozon Картой в выгрузке нет ни у одного товара. Впишите скидку с Картой с витрины выше или положите файл, где эта цена есть.");
+  if (s.noCost) w.push(`Себестоимости нет у ${s.noCost} из ${s.total}: их страница не считала.`);
+  if (s.over) w.push(`У ${s.over} ${tovarov(s.over)} минимум с Картой не удержать без цены продавца выше вашего максимума. Они отмечены красным.`);
+  if (s.missing.length) w.push(`Нет в выгрузке Ozon: ${s.missing.length} из файла целей (${s.missing.slice(0, 5).join(", ")}${s.missing.length > 5 ? "…" : ""}).`);
+  if (s.outside) w.push(`В выгрузке ещё ${s.outside} ${s.outside % 10 === 1 && s.outside % 100 !== 11 ? "артикул" : [2, 3, 4].includes(s.outside % 10) && ![12, 13, 14].includes(s.outside % 100) ? "артикула" : "артикулов"} без строки в файле целей, их страница не считала.`);
+  $("warns").innerHTML = w.map(t => `<li>${esc(t)}</li>`).join("");
+  const order = s.rows.map((r, i) => [r, i]).sort((a, b) => (changes(b[0].plan) - changes(a[0].plan)) || (a[0].item.article.toLowerCase() < b[0].item.article.toLowerCase() ? -1 : a[0].item.article.toLowerCase() > b[0].item.article.toLowerCase() ? 1 : a[1] - b[1])).map(x => x[0]);
+  $("rows").innerHTML = order.slice(0, P.SHOW).map(r => {
+    const it = r.item, p = r.plan, [kind, tag] = why(r, s.gen), dir = p.price === null ? "" : cmp(p.price, it.price) > 0 ? "up" : "down";
+    const over = !s.gen && p.price !== null && p.high !== null && cmp(p.price, p.high) > 0;
+    const extra = [p.old_price !== null ? `зачёркнутую поднял бы до ${money(p.old_price)}` : "", over ? `выше вашего максимума ${money(p.high)}, иначе минимум с Картой не удержать` : ""].filter(Boolean).join(" · ");
+    return `<tr class="${dir}"><td><b>${esc(it.article)}</b><small>${esc(it.name)}</small></td>` +
+      `<td class="n" data-l="Сейчас:">${money(it.price)}<small>с Картой ${money(it.card)}</small></td>` +
+      `<td class="n new" data-l="Поставил бы:">${p.price !== null ? money(p.price) + `<small>${pct(p.price, it.price)}</small>` : "оставил бы"}</td>` +
+      `<td class="n" data-l="С Картой станет:">${money(p.forecast)}</td>` +
+      `<td><span class="tag ${over ? "over" : kind}">${esc(tag)}</span><small class="why">${esc(p.text)}${extra ? " · " + esc(extra) : ""}</small></td></tr>`;
+  }).join("");
+  $("rowsNote").textContent = s.rows.length > P.SHOW ? `Показаны первые ${P.SHOW} строк из ${s.rows.length}, все — в CSV.` : "";
+  $("result").hidden = false;
+}
+
+/* ───── Пример: выдуманный магазин посуды и текстиля, в нём подложены все ветки решения ───── */
+const EXAMPLE = {
+  goods: [
+    ["Товары и цены · учебный магазин «Тёплая кухня»"],
+    ["Артикул", "Ozon Product ID", "Название товара", "Текущая цена с учетом скидки, ₽", "Цена до скидки (перечеркнутая цена), ₽", "Цена с Ozon Картой, ₽", "Себестоимость, ₽", "Автоприменение акций"],
+    ["TK-101", "900101", "Кружка керамическая 350 мл", "690", "990", "586", "240", "Нет"],
+    ["TK-102", "900102", "Плед флисовый 150×200", "1490", "2190", "1150", "610", "Нет"],
+    ["TK-103", "900103", "Термос стальной 0,5 л", "1990", "2990", "1750", "820", "Нет"],
+    ["TK-104", "900104", "Чайник электрический 1,7 л", "3490", "4990", "3100", "1650", "Нет"],
+    ["TK-105", "900105", "Подушка 50×70", "990", "1490", "870", "380", "Нет"],
+    ["TK-106", "900106", "Набор полотенец, 3 шт.", "2290", "3290", "2010", "900", "Нет"],
+    ["TK-107", "900107", "Сковорода 26 см", "2590", "3590", "2300.40", "1100", "Нет"],
+    ["TK-108", "900108", "Кастрюля 4 л", "3200", "4490", "2850", "1500", "Нет"],
+    ["TK-109", "900109", "Ваза стеклянная", "4000", "5990", "900", "700", "Нет"],
+    ["TK-110", "900110", "Ложки чайные, 6 шт.", "590", "890", "", "210", "Нет"],
+    ["TK-111", "900111", "Салатник 2 л", "750", "1090", "790", "300", "Нет"],
+    ["TK-112", "900112", "Форма для запекания", "1190", "1690", "1010", "450", "Нет"],
+    ["TK-113", "900113", "Доска разделочная, бамбук", "890", "1290", "760", "300", "Нет"],
+    ["TK-114", "900114", "Тёрка четырёхгранная", "490", "690", "420", "150", "Нет"],
+    ["TK-115", "900115", "Прихватки, 2 шт.", "390", "590", "335", "120", "Нет"],
+    ["TK-116", "900116", "Ведро 10 л, серое", "690", "990", "600", "250", "Нет"],
+    ["TK-116", "900161", "Ведро 10 л, синее", "710", "990", "615", "250", "Нет"],
+    ["TK-117", "900117", "Стакан стеклянный 300 мл", "450", "470", "390", "140", "Нет"],
+    ["TK-118", "900118", "Миска керамическая", "600", "620", "520", "210", "Нет"],
+    ["TK-119", "900119", "Набор ножей", "300", "5000", "270", "120", "Нет"],
+    ["TK-120", "900120", "Скатерть 140×180", "1290", "1890", "1100", "520", "Да"],
+    ["TK-121", "900121", "Фартук кухонный", "650", "990", "560", "200", "Да"],
+    ["TK-122", "900122", "Полотенце вафельное", "290", "450", "250", "80", "Нет"],
+    ["TK-123", "900123", "Корзина для белья", "1590", "2290", "1380", "640", ""],
+    ["TK-124", "900124", "Сито 20 см", "", "490", "", "130", "Нет"],
+    ["TK-125", "900125", "Губки для посуды, 10 шт.", "190", "290", "165", "60", "Нет"],
+    ["TK-127", "900127", "Контейнеры для еды, 3 шт.", "790", "1190", "640", "260", "Нет"],
+    ["TK-128", "900128", "Набор бокалов, 4 шт.", "1890", "2690", "1700", "800", "Нет"]
+  ],
+  targets: [
+    ["Артикул", "Цель с Картой", "Минимум", "Максимум", "Выходить из автоакций", "Пауза", "Зачёркнутую не трогать"],
+    ["TK-101", "620", "600", "900", "Нет", "", ""],
+    ["TK-102", "1300", "1300", "1600", "Нет", "", ""],
+    ["TK-103", "1600", "1450", "2200", "Нет", "", ""],
+    ["TK-104", "2500", "2300", "3900", "Нет", "", ""],
+    ["TK-105", "920", "850", "1200", "Нет", "", ""],
+    ["TK-106", "2200", "1900", "2400", "Нет", "", ""],
+    ["TK-107", "2300", "2100", "2900", "Нет", "", ""],
+    ["TK-108", "3000", "2700", "3200", "Нет", "", ""],
+    ["TK-109", "900", "800", "4500", "Нет", "", ""],
+    ["TK-110", "560", "520", "700", "Нет", "", ""],
+    ["TK-111", "700", "650", "900", "Нет", "", ""],
+    ["TK-112", "1100", "1000", "1400", "Нет", "Да", ""],
+    ["TK-113", "800", "750", "1000", "Нет", "иногда", ""],
+    ["TK-114", "500", "600", "700", "Нет", "", ""],
+    ["TK-115", "", "", "", "Нет", "", ""],
+    ["TK-116", "650", "600", "800", "Нет", "", ""],
+    ["TK-117", "430", "380", "600", "Нет", "", ""],
+    ["TK-118", "600", "500", "800", "Нет", "", "Да"],
+    ["TK-119", "250", "240", "400", "Нет", "", ""],
+    ["TK-120", "1150", "1050", "1500", "Да", "", ""],
+    ["TK-121", "", "", "", "Да", "", ""],
+    ["TK-122", "", "", "", "Да", "", ""],
+    ["TK-123", "1450", "1300", "1800", "Да", "", ""],
+    ["TK-124", "400", "350", "500", "Нет", "", ""],
+    ["TK-126", "2400", "2200", "3000", "Нет", "", ""],
+    ["TK-127", "700", "690", "950", "Нет", "", ""],
+    ["TK-128", "1600", "1400", "2100", "Нет", "", ""]
+  ]
+};
+
+/* ───── Кнопки ───── */
+const cell = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(,\d+)?$/.test(s)) s = "'" + s; return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const plain = x => x === null ? "" : money(x).slice(0, -2).replace(/ /g, "");
+function csvText() {
+  const head = ["Артикул", "Название", "Цена продавца сейчас", "Цена с Картой сейчас", "Новая цена продавца", "Изменение, ₽", "Прогноз цены с Картой", "Новая зачёркнутая", "Выключить автодобавление", "Решение", "Почему"];
+  const lines = [head];
+  for (const r of result.rows) {
+    const it = r.item, p = r.plan;
+    lines.push([it.article, it.name, plain(it.price), plain(it.card), plain(p.price), p.price !== null ? plain(sub(p.price, it.price)) : "", plain(p.forecast), plain(p.old_price), p.disable ? "Да" : "", why(r, result.gen)[1], p.text]);
+  }
+  for (const a of result.missing) lines.push([a, "", "", "", "", "", "", "", "", "Нет в выгрузке Ozon", ""]);
+  return "\ufeff" + lines.map(l => l.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([csvText()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = `plan-cen-ozon-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+async function load(files) {
+  fail("");
+  const got = [];
+  try {
+    for (const f of files) {
+      const list = await readFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      if (!list.some(t => t.kind)) throw new Error(`В «${f.name}» не нашёл ни выгрузки товаров (колонки «Артикул» и цена), ни целей («Артикул», «Цель», «Минимум», «Максимум»).`);
+      got.push(...list.filter(t => t.kind));
+    }
+  } catch (e) { fail(e.message); return; }
+  const kinds = new Set(got.flatMap(t => [...t.kind]));
+  tables = (example ? [] : tables).filter(t => ![...t.kind].some(k => kinds.has(k))).concat(got);
+  example = false;
+  draw();
+}
+$("demo").addEventListener("click", () => {
+  fail(""); example = true;
+  tables = [makeTable("Учебный магазин", "Товары и цены", EXAMPLE.goods), makeTable("Учебный магазин", "Цели", EXAMPLE.targets)];
+  draw();
+});
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", e => { load([...e.target.files]); e.target.value = ""; });
+for (const id of ["pctPrice", "pctCost", "cardPct"]) $(id).addEventListener("input", () => tables.length && draw());
+for (const r of document.querySelectorAll("input[name=basis]")) r.addEventListener("change", () => tables.length && draw());
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  $("drop").classList.toggle("drag", type === "dragover");
+  if (type === "drop" && e.dataTransfer?.files.length) load([...e.dataTransfer.files]);
+});
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
