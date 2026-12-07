@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/akt-sverki-wb/">
+<meta name="description" content="Бесплатно: акт сверки из WB Partners против ваших еженедельных отчётов. Покажет, из чего сложилось сальдо, какие отчёты не сходятся и до какого числа возразить. Файлы не уходят из браузера.">
+<meta property="og:title" content="Акт сверки WB против ваших отчётов — бесплатно">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/akt-sverki-wb/">
+<meta name="gad-kod" content="instr-akt-wb">
+<title>Доход на WB для УСН: отчёты WB против КУДиР</title>
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:17px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.48}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #2b7969;outline-offset:3px}
+h1,h2,p{margin:0}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:62ch;font-size:1.08rem}
+.drop{margin-top:26px;background:var(--paper);border:2px dashed #a9c3bb;border-radius:14px;padding:24px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.drop.drag{background:var(--wash);border-color:var(--accent)}
+.drop p{flex:1 1 300px;color:var(--muted)}
+.drop strong{color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff;line-height:1.25}
+.button:hover{background:var(--accent-dark)}
+.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}
+.secondary:hover{background:var(--wash)}
+.error{margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--red-bg);color:var(--red);overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files:not(:empty){margin-top:14px}
+.files span{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.files b{font-weight:640}
+.seg{display:inline-flex;border:1px solid #a9c3bb;border-radius:9px;overflow:hidden;background:var(--paper);margin-top:30px}
+.seg button{border:0;background:none;min-height:44px;padding:8px 18px;font-weight:640}
+.seg button+button{border-left:1px solid #a9c3bb}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.total{margin-top:30px;display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}
+.big{font-size:clamp(3.2rem,10vw,6.6rem);line-height:.9;font-weight:760;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.say{flex:1 1 300px;min-width:0}
+.say h2{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.say p{margin-top:9px;color:var(--muted);max-width:60ch}
+.say b{color:var(--ink);white-space:nowrap}
+.tiles{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+.tile small{display:block;color:var(--muted);font-size:.9rem}
+.tile b{display:block;font-size:clamp(1.55rem,3.6vw,2.15rem);letter-spacing:-.03em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile.held b{color:var(--red)}
+.sub{margin-top:36px;font-size:1.3rem;letter-spacing:-.015em}
+.scroll{margin-top:12px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:.86rem;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.97rem}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px}
+.bridge td:first-child{width:2.2em;color:var(--muted);font-weight:700;text-align:center;padding-right:0}
+.bridge tr.sum td{background:var(--wash);font-weight:700}
+.bridge tr.minus td.n{color:var(--red)}
+.wide{min-width:760px}
+.compare{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.compare label{display:block;font-weight:650}
+.compare .row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:8px}
+.compare input{width:min(100%,240px);min-height:46px;border:1px solid #a9c3bb;border-radius:8px;padding:6px 11px;background:var(--paper);font-variant-numeric:tabular-nums}
+.compare output{display:block;margin-top:12px;max-width:72ch}
+.compare output b{font-size:1.25rem}
+.compare .hint{display:block;margin-top:6px;color:var(--muted)}
+.small{margin-top:8px;color:var(--muted);font-size:.92rem;max-width:80ch}
+.warns{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.warns li{background:var(--yel-bg);color:#4a3500;border-radius:9px;padding:10px 14px;max-width:90ch;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tools .button{min-height:44px;padding:8px 16px}
+.reports{margin-top:22px}
+.reports summary{font-weight:650}
+.reports summary span{color:var(--muted);font-weight:400}
+.notes{margin-top:40px;color:var(--muted);max-width:82ch;font-size:.95rem}
+.notes h2{font-size:1.06rem;color:var(--ink);margin:20px 0 6px}
+.notes h2:first-child{margin-top:0}
+.notes p+p{margin-top:8px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes li+li{margin-top:5px}
+.notes ul+p{margin-top:12px}
+.notes b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}
+footer b{color:var(--ink)}
+.modes{margin:0 0 24px}
+.verdict{margin-top:30px}
+.verdict h2{font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.verdict h2 b{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.verdict h2.owe b{color:var(--red)}
+.verdict p{margin-top:10px;color:var(--muted);max-width:72ch;font-size:1.06rem}
+.verdict p b{color:var(--ink);white-space:nowrap}
+.due{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.due label{font-weight:650}
+.due input{min-height:44px;border:1px solid #a9c3bb;border-radius:8px;padding:6px 10px;background:var(--paper)}
+.due output{color:var(--muted)}
+.due output b{color:var(--red);font-size:1.15rem}
+.count{margin-top:22px;max-width:90ch}
+.wait{margin-top:22px;color:var(--muted)}
+.mon tr.bad td{background:var(--red-bg)}
+.mon tr.bad td.n:last-child{color:var(--red);font-weight:700}
+.mon .open{border:0;background:none;padding:0;font-weight:680;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.mon .open::after{content:" ▸"}
+.mon .open[aria-expanded=true]::after{content:" ▾"}
+.mon tr.more td{background:#fff8f7;padding:6px 10px 12px}
+.issue{border-left:4px solid var(--red);background:var(--paper);border-radius:6px;padding:10px 13px;margin-top:8px;overflow-wrap:anywhere}
+.issue.ok{border-left-color:var(--accent)}
+.issue b{display:block}
+.issue span{display:block;font-variant-numeric:tabular-nums}
+.issue small{display:block;color:var(--muted);font-size:.86rem}
+.issue p{margin-top:5px;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:650;border-radius:6px;padding:1px 8px;background:var(--red-bg);color:var(--red);white-space:nowrap}
+.ops{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.ops summary small{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
+.ops .scroll{border:0;border-top:1px solid var(--line);border-radius:0;margin-top:10px}
+.ops td:first-child{white-space:nowrap}
+.bridge tr.warn td{color:var(--yel)}
+@media(max-width:620px){:root{font-size:16px}.shell{width:calc(100% - 32px)}main{padding-top:26px}.drop{padding:17px}.drop .button{width:100%}.drop p{flex-basis:100%}.tools .button{flex:1 1 100%}th,td{padding-inline:10px}td{font-size:.92rem}.compare{padding:15px}.compare input{width:100%}.modes{display:flex}.modes button{flex:1 1 50%;padding-inline:8px}.mon th,.mon td{padding-inline:7px;font-size:.84rem}.ops{padding:11px 12px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Отчёты WB: доход и акт сверки</span><span class="privacy">Файлы никуда не уходят, считается в вашем браузере</span></div></header>
+<main class="shell">
+  <div class="seg modes" id="modes" role="group" aria-label="Что сверяем"><button type="button" data-mode="dohod" aria-pressed="true">Доход за год</button><button type="button" data-mode="akt" aria-pressed="false">Акт сверки WB</button></div>
+  <div data-m="dohod">
+  <h1>Сколько вы продали на WB на самом деле</h1>
+  <p class="lead">Закиньте еженедельные отчёты WB за год. Страница сложит продажи, удержания WB и выплаты на счёт, чтобы вы сверили их с доходом в КУДиР и декларации.</p>
+  <section class="drop" id="drop" aria-label="Файлы отчётов">
+    <p><strong>Отчёты WB за год, один файл или много</strong><br>Список отчётов из «Финансовых отчётов» или детализации: XLSX, CSV, ZIP из кабинета</p>
+    <button class="button" id="pick" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo" type="button">Попробовать на примере</button>
+  </section>
+  </div>
+  <div data-m="akt" hidden>
+  <h1>Акт сверки WB против ваших отчётов</h1>
+  <p class="lead">Положите акт сверки из WB Partners и еженедельные отчёты за тот же период. Страница покажет, из чего сложилось сальдо, и найдёт отчёты, по которым акт расходится с вашими цифрами.</p>
+  <section class="drop" id="drop2" aria-label="Акт и отчёты">
+    <p><strong>Акт сверки и отчёты WB, можно сразу папкой</strong><br>Акт в XLSX или CSV. Отчёты те же, что для дохода: список отчётов или детализации</p>
+    <button class="button" id="pick2" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo2" type="button">Попробовать на примере</button>
+  </section>
+  </div>
+  <input id="input" type="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,.zip,.pdf" aria-label="Файлы отчётов и акта" multiple hidden>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="files" id="files"></div>
+  <div data-m="dohod">
+  <section id="result" aria-live="polite" hidden>
+    <div class="seg" id="years" role="group" aria-label="Год" hidden></div>
+    <div class="total"><div class="big" id="big">0</div><div class="say"><h2 id="say"></h2><p id="more"></p></div></div>
+    <div class="tiles">
+      <div class="tile"><small>Продажи покупателям</small><b id="tSale"></b><small id="tSaleNote"></small></div>
+      <div class="tile held"><small>Удержал WB</small><b id="tHeld"></b><small>комиссия, логистика, хранение и прочее</small></div>
+      <div class="tile"><small>К выплате на счёт по отчётам</small><b id="tPay"></b><small>сколько пришло на самом деле, видно в выписке банка</small></div>
+    </div>
+    <h2 class="sub">Из чего складывается</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Расчёт"><table class="bridge"><tbody id="bridge"></tbody></table></div>
+    <section class="compare">
+      <label for="kudir" id="kudirLabel">Доход от WB в вашей КУДиР или декларации, руб.</label>
+      <div class="row"><input id="kudir" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 1 250 000"></div>
+      <output id="cmp" for="kudir"></output>
+    </section>
+    <h2 class="sub">По кварталам, нарастающим итогом</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="По кварталам"><table class="wide"><thead><tr><th>Период</th><th class="n">Доход по отчётам WB</th><th class="n">в том числе продажи</th><th class="n">Удержал WB</th><th class="n">К выплате на счёт</th></tr></thead><tbody id="quarters"></tbody></table></div>
+    <p class="small" id="qnote"></p>
+    <ul class="warns" id="warns"></ul>
+    <div class="tools"><button class="button secondary" id="csv" type="button">Скачать расчёт (CSV)</button></div>
+    <details class="reports"><summary>Отчёты по неделям <span id="nrep"></span></summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Отчёты"><table class="wide"><thead><tr><th>Отчёт</th><th>Период</th><th class="n">Продажи</th><th class="n">Доплаты WB</th><th class="n">Удержал WB</th><th class="n">К выплате</th></tr></thead><tbody id="reports"></tbody></table></div>
+    </details>
+  </section>
+  <section class="notes">
+    <h2>Откуда цифры</h2>
+    <p><b>Продажи покупателям</b> — колонка «Продажа» в списке отчётов. В детализации это «Вайлдберриз реализовал Товар (Пр)» по строкам с типом «Продажа» минус те же суммы по строкам «Возврат». В печатной форме отчёта это «Всего стоимость реализованного товара». Цена здесь покупательская, уже со скидкой, которую WB даёт за свой счёт.</p>
+    <p><b>Доплаты и компенсации WB.</b> Если в отчёте «К перечислению за товар» больше «Продажи», скидка WB оказалась больше комиссии и WB доплатил разницу. Сюда же идут выплаты со знаком минус в «Прочих удержаниях/выплатах» и в «Корректировке вознаграждения», а в детализации компенсации без продажи (ущерб, компенсация при возврате).</p>
+    <p><b>Доход по отчётам WB</b> = продажи + доплаты и компенсации. Комиссия, логистика и прочие удержания его не уменьшают: Минфин в письме от 06.12.2024 № 03-11-06/2/123336 пишет, что суммы, удержанные маркетплейсом, доход на УСН не уменьшают. На «доходах минус расходах» это расходы.</p>
+    <p><b>Удержал WB</b>: вознаграждение («Продажа» минус «К перечислению за товар»), стоимость доставки, хранения, обработки и приёмки, штрафы, прочие удержания, корректировка вознаграждения, программа лояльности и «Вывести сейчас». В прочих удержаниях бывают реклама, подписки и платежи по займу, если заём брали с погашением из выплат WB. Тело займа расходом не бывает, расшифровка открывается по клику на сумму в «Финансовых отчётах».</p>
+    <p><b>К выплате на счёт</b> — «Итого к оплате». Это долг WB перед вами по отчётам. Деньги приходят позже и иногда другими суммами, поэтому поступления на счёт сверяют по выписке.</p>
+    <p><b>Квартал</b> определяется по дате конца отчёта. Если загружена только детализация без списка отчётов, по последней дате продажи в файле. Минфин связывает дату дохода на УСН с днём, когда у продавца появилось право распоряжаться деньгами (письмо от 11.12.2024 № 03-11-11/125183).</p>
+    <h2>Почему у налоговой может выйти другая цифра</h2>
+    <ul>
+      <li>Неизвестно, по каким датам считала налоговая. Отчёт за первую неделю января бывает с 30 декабря: в нём продажи прошлого года. Отчёт за последние дни декабря формируется уже в январе.</li>
+      <li>Выкупы. В отчётах «По выкупам» WB сам покупает товар, а «Продажа» в них — цена, по которой WB продал его дальше. Сумму самой сделки показывает «Уведомление о выкупе» в разделе «Документы».</li>
+      <li>Компенсации. В «Продаже» списка отчётов бывают внутри компенсации, например кешбэк по программе лояльности. В печатных формах их показывают отдельно.</li>
+      <li>Скидка WB. «Продажа» считается по цене покупателя. Если кто-то считает по вашей цене до скидки WB, сумма выйдет больше.</li>
+      <li>Возвраты. В отчётах они уже вычтены. Если сложить продажи без возвратов, сумма выйдет больше.</li>
+    </ul>
+    <p>Страница налог не считает и ничего не отправляет. Она показывает, что написано в ваших отчётах WB и куда смотреть.</p>
+  </section>
+  </div>
+  <div data-m="akt" hidden>
+  <p class="wait" id="aWait" hidden></p>
+  <section id="aRes" aria-live="polite" hidden>
+    <div class="verdict"><h2 id="aSay"></h2><p id="aMore"></p></div>
+    <div class="due"><label for="aPosted">Когда акт появился в WB Partners</label><input id="aPosted" type="date"><output id="aDue" for="aPosted"></output></div>
+    <ul class="warns" id="aWarns"></ul>
+    <div id="aCheck">
+      <p class="count" id="aCount"></p>
+      <h2 class="sub">Продажи по месяцам: акт и ваши отчёты</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Продажи по месяцам"><table class="mon"><thead><tr><th>Месяц</th><th class="n">В акте</th><th class="n">По отчётам</th><th class="n">Разница</th></tr></thead><tbody id="aMonths"></tbody></table></div>
+      <p class="small">Месяц считается по дате конца отчёта. Красный месяц открывается нажатием: там номер отчёта, суммы и причина.</p>
+    </div>
+    <div class="tools"><button class="button secondary" id="aCsv" type="button">Скачать расхождения (CSV)</button></div>
+    <h2 class="sub">Из чего сложилось сальдо</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Сальдо по видам операций"><table class="bridge"><tbody id="aKinds"></tbody></table></div>
+    <p class="small" id="aKindsNote"></p>
+    <h2 class="sub">Операции акта без еженедельного отчёта</h2>
+    <div id="aOps"></div>
+  </section>
+  <section class="notes">
+    <h2>Как страница читает акт</h2>
+    <p>Берутся колонки «Дата», «Документ», «Дебет», «Кредит» по данным WB, это левая половина акта. <b>Кредит</b> — что WB начислил вам: продажи, выкупы, компенсации. <b>Дебет</b> — что WB удержал и перевёл на счёт. Сальдо в кредите значит, что WB должен вам, в дебете — что вы должны WB.</p>
+    <p><b>Продажи сверяются по каждому отчёту.</b> Строка «Отчет о розничных продажах» в акте против «Продажи» основного еженедельного отчёта. Пара ищется по номеру отчёта. Если номера в акте свои (в акте 2025 года так и было), то по дате: дата документа в акте совпадает с датой конца отчёта.</p>
+    <p><b>Компенсации.</b> В еженедельном отчёте они бывают внутри «Продажи», а в акте стоят отдельной операцией в вашу пользу. Если разница по отчёту равна такой операции той же даты, страница так и пишет.</p>
+    <p><b>Выкупы.</b> «Поступление» в акте несёт номер отчёта по выкупам. Сумма в акте — сумма выкупа, с колонками отчёта она обычно не совпадает, поэтому сверяется только номер.</p>
+    <p><b>Удержания WB по отчётам не сверяются.</b> Вознаграждение, логистику и услуги WB в акте раскладывает между «Отчётом комитенту» и актами услуг иначе, чем в еженедельном отчёте. Они показаны итогом по видам.</p>
+    <p><b>Срок.</b> С декабря 2026 WB выкладывает акты сверки в WB Partners: «Документы» → «Акты сверки». Возразить можно в течение 15 календарных дней с даты размещения, потом акт считается принятым. Дату размещения впишите сами, страница прибавит 15 дней.</p>
+    <p><b>PDF</b> страница не читает. Откройте акт в Excel и сохраните как XLSX.</p>
+    <p>Строки, которые страница не объяснила, разбираем по детализации и пишем текст возражения в WB до конца срока. 5 000 ₽ за одного ИП, оплата после того, как получите текст. <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%B0%D0%BA%D1%82%20WB%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B8%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F.">Написать в Telegram</a>.</p>
+  </section>
+  </div>
+</main>
+<footer><div class="shell"><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%B0%D0%BA%D1%82%20WB%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B8%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F.">Telegram</a></div></footer>
+<script>
+"use strict";
+const P = {
+  HEAD_ROWS: 20,       // где искать строку заголовков (у акта сверки над таблицей шапка в 6–10 строк)
+  NEAR: 0.05,          // «близко» для подсказки при сравнении с КУДиР: 5 % (выплаты приходят со сдвигом на неделю)
+  NEAR_MIN: 100000,    // но не меньше 1 000 руб. (в копейках)
+  MISMATCH: 100        // коп. Расхождение сводки с колонками или с детализацией больше 1 руб. — показываем
+};
+
+/* ───── Чтение файлов (как на странице проверки габаритов) ───── */
+const clean = v => String(v ?? "").replace(/[\s  ]+/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е");
+function money(v) {                         // пусто → 0, «1 234,56», «-12.5», «−3» → число, не число → NaN
+  const s = String(v ?? "").replace(/[\s  ']/g, "").replace(/[−–]/g, "-").replace(",", ".");
+  if (!s) return 0;
+  return /^-?\d*\.?\d+(e[+-]?\d+)?$/i.test(s) ? +s : NaN;
+}
+const kop = n => Math.round(n * 100);
+function dateOf(v) {                        // «2025-01-05T00:00:00+03:00», «05.01.2025», число дней Excel → «2025-01-05»
+  const s = clean(v);
+  let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d\d)\.(\d\d)\.(\d{4})/.exec(s);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m = /^(\d\d)\.(\d\d)\.(\d\d)$/.exec(s);                   // акт сверки пишет «04.01.26»
+  if (m) return `20${m[3]}-${m[2]}-${m[1]}`;
+  if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 864e5).toISOString().slice(0, 10);
+  return "";
+}
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, sep, limit = Infinity) {
+  if (!text.includes('"')) {
+    const lines = limit < Infinity ? text.slice(0, 200000).split(/\r\n|\n|\r/, limit) : text.split(/\r\n|\n|\r/);
+    if (lines.length && !lines[lines.length - 1]) lines.pop();
+    return lines.map(line => line.split(sep));
+  }
+  const rows = [], n = text.length, code = sep.charCodeAt(0);
+  let row = [], i = 0;
+  while (i <= n) {
+    if (text[i] === '"') {
+      let s = "", j = i + 1;
+      for (;;) {
+        const k = text.indexOf('"', j);
+        if (k < 0) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+        s += text.slice(j, k);
+        if (text[k + 1] !== '"') { i = k + 1; break; }
+        s += '"'; j = k + 2;
+      }
+      row.push(s);
+      while (i < n && text[i] !== sep && text[i] !== "\n" && text[i] !== "\r") i++;
+    } else {
+      let j = i;
+      for (; j < n; j++) { const c = text.charCodeAt(j); if (c === code || c === 10 || c === 13) break; }
+      row.push(text.slice(i, j)); i = j;
+    }
+    if (i >= n) { if (row.length > 1 || row[0]) rows.push(row); break; }
+    if (text[i] === sep) { i++; continue; }
+    if (text[i] === "\r" && text[i + 1] === "\n") i++;
+    i++; rows.push(row); row = [];
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^﻿/, "");
+  const directive = /^sep=(.)\r?\n/i.exec(text);
+  if (directive) return csvRows(text.slice(directive[0].length), directive[1]);
+  let sep = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    let score = -1;
+    try { score = findHeader(csvRows(text, s, P.HEAD_ROWS)).score; } catch { /* чужой разделитель рвёт кавычки */ }
+    if (score > best) { best = score; sep = s; }
+  }
+  return csvRows(text, sep);
+}
+const entity = s => s.includes("&") ? s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, x, d, w) => x ? String.fromCodePoint(parseInt(x, 16)) : d ? String.fromCodePoint(+d) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w] ?? m) : s;
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function unzip(bytes) {
+  const bad = () => new Error("Файл повреждён. Выгрузите его заново или сохраните лист как CSV.");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  let end = bytes.length - 22;
+  const floor = Math.max(0, bytes.length - 65557);
+  while (end >= floor && u32(end) !== 0x06054b50) end--;
+  if (end < floor) throw bad();
+  const entries = new Map();
+  let at = u32(end + 16);
+  for (let i = u16(end + 10); i > 0; i--) {
+    if (at + 46 > end || u32(at) !== 0x02014b50) throw bad();
+    const size = u16(at + 28);
+    entries.set(decode(bytes.subarray(at + 46, at + 46 + size)).replace(/\\/g, "/"), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  async function raw(name) {
+    const e = entries.get(name);
+    if (!e) throw bad();
+    if (e.flags & 1) throw new Error("Файл под паролем. Снимите пароль или сохраните лист как CSV.");
+    if ((budget -= e.size) < 0) throw new Error("Файл слишком большой после распаковки. Сохраните нужный лист как CSV.");
+    if (e.offset + 30 > bytes.length || u32(e.offset) !== 0x04034b50) throw bad();
+    const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28);
+    const data = bytes.subarray(from, from + e.packed);
+    if (e.method === 0) return data;
+    if (e.method !== 8) throw bad();
+    let stream;
+    try { stream = new DecompressionStream("deflate-raw"); }
+    catch { throw new Error("Этот браузер не умеет распаковывать XLSX. Сохраните лист как CSV."); }
+    const out = new Uint8Array(e.size);
+    let done = 0;
+    try {
+      const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+      for (;;) { const step = await reader.read(); if (step.done) break; if (done + step.value.length > e.size) throw 0; out.set(step.value, done); done += step.value.length; }
+    } catch { throw bad(); }
+    let crc = -1;
+    for (let i = 0; i < out.length; i++) crc = CRC[(crc ^ out[i]) & 255] ^ (crc >>> 8);
+    if (done !== e.size || (crc ^ -1) >>> 0 !== e.crc) throw bad();
+    return out;
+  }
+  return { names: [...entries.keys()], has: n => entries.has(n), raw, text: async n => new TextDecoder().decode(await raw(n)) };
+}
+const attr = (tag, name) => { const m = new RegExp("(?:^|\\s)(?:\\w+:)?" + name + '="([^"]*)"').exec(tag); return m ? entity(m[1]) : ""; };
+const plainXml = xml => /<\w+:(?:worksheet|sst|workbook|Relationships)\b/.test(xml.slice(0, 2000)) ? xml.replace(/<(\/?)\w+:/g, "<$1") : xml;
+function joinPath(base, target) {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+}
+function sheetRows(xml, strings, limit = Infinity) {
+  // ponytail: разбор регуляркой вместо DOM ради скорости на больших детализациях; комментарии XML внутри листа не поддержаны, Excel их не пишет
+  const rows = [], re = /<row\b([^>]*)>|<c\b([^>]*?)(\/?)>|<v[^>]*>([^<]*)<\/v>|<t(?:\s[^>]*)?>([^<]*)<\/t>/g;
+  let m, row = null, line = 0, col = -1, type = "";
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      if (rows.length >= limit) break;
+      const r = /\br="(\d+)"/.exec(m[1]);
+      line = r ? +r[1] : line + 1;
+      row = []; row.line = line; rows.push(row); col = -1;
+    } else if (m[2] !== undefined) {
+      const ref = /\br="([A-Z]+)/.exec(m[2]);
+      if (ref) { col = 0; for (let i = 0; i < ref[1].length; i++) col = col * 26 + ref[1].charCodeAt(i) - 64; col--; } else col++;
+      const t = /\bt="(\w+)"/.exec(m[2]);
+      type = t ? t[1] : "";
+    } else if (row && col >= 0 && col < 16384) {
+      if (m[4] !== undefined) row[col] = type === "s" ? strings(+m[4]) : type === "e" ? "" : entity(m[4]);
+      else row[col] = (row[col] ?? "") + entity(m[5]);
+    }
+  }
+  return rows;
+}
+async function readXlsx(zip) {
+  const rootRels = zip.has("_rels/.rels") ? plainXml(await zip.text("_rels/.rels")) : "";
+  const main = [...rootRels.matchAll(/<Relationship\b[^>]*>/g)].find(m => attr(m[0], "Type").endsWith("/officeDocument"));
+  const book = main ? joinPath("", attr(main[0], "Target")) : "xl/workbook.xml";
+  const cut = book.lastIndexOf("/") + 1;
+  const xml = plainXml(await zip.text(book));
+  const rels = [...plainXml(await zip.text(book.slice(0, cut) + "_rels/" + book.slice(cut) + ".rels")).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+  const shared = rels.find(r => attr(r, "Type").endsWith("/sharedStrings"));
+  let list = null;
+  const sharedXml = shared && zip.has(joinPath(book, attr(shared, "Target"))) ? plainXml(await zip.text(joinPath(book, attr(shared, "Target")))) : "";
+  const strings = i => {
+    list ??= [...sharedXml.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m => {
+      const body = (m[1] ?? "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+      let s = ""; for (const t of body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) s += t[1];
+      return entity(s);
+    });
+    return list[i] ?? "";
+  };
+  const found = []; let first = null;
+  for (const [tag] of xml.matchAll(/<sheet\s[^>]*>/g)) {
+    if (/hidden/i.test(attr(tag, "state"))) continue;
+    const rid = /\br:id="([^"]*)"|\bid="([^"]*)"/.exec(tag);
+    const rel = rels.find(r => attr(r, "Id") === (rid?.[1] ?? rid?.[2]));
+    if (!rel || !attr(rel, "Type").endsWith("/worksheet")) continue;
+    const part = joinPath(book, attr(rel, "Target"));
+    if (!zip.has(part)) continue;
+    const sheet = plainXml(await zip.text(part)), head = sheetRows(sheet, strings, P.HEAD_ROWS);
+    if (findHeader(head).kind) found.push({ sheet: attr(tag, "name"), rows: sheetRows(sheet, strings) });
+    else if (!first && head.length) first = { sheet: attr(tag, "name"), rows: head };
+  }
+  if (!found.length && first) found.push(first);
+  if (!found.length) throw new Error("В книге нет листа с таблицей.");
+  return found;
+}
+async function readFile(name, bytes) {
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("Это старый формат XLS. Сохраните файл как XLSX или CSV.");
+  if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) throw new Error(`PDF пока не читаю — откройте ${mode === "akt" ? "акт" : "файл"} в Excel и сохраните как XLSX.`);
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+    const zip = unzip(bytes);
+    const inner = zip.names.filter(n => /\.(xlsx|xlsm|csv)$/i.test(n) && !n.startsWith("__MACOSX"));
+    if (inner.length && !zip.has("[Content_Types].xml")) {   // кабинет WB отдаёт детализацию архивом
+      const out = [];
+      for (const n of inner) out.push(...await readFile(n.split("/").pop(), await zip.raw(n)));
+      return out;
+    }
+    return (await readXlsx(zip)).map(s => makeTable(name, s.sheet, s.rows));
+  }
+  return [makeTable(name, "", readCsv(decode(bytes)))];
+}
+
+/* ───── Колонки отчётов WB ───── */
+const COLS = {
+  num: [/^№ отчета$/, /^номер отчета$/], start: [/^дата начала$/], end: [/^дата конца$/], type: [/^тип отчета$/],
+  sale: [/^продажа$/], pr: [/^вайлдберриз реализовал товар/],
+  k: [/^к перечислению (?:за товар|продавцу за реализованный товар)$/],
+  doc: [/^тип документа$/], date: [/^дата продажи$/],
+  delivery: [/^стоимость (?:доставки|логистики)$/, /^услуги по доставке товара покупателю$/],
+  storage: [/^(?:стоимость )?хранени[ея]$/],
+  accept: [/^стоимость (?:обработки товара|платной приемки|операций (?:на|при) приемке)$/, /^услуга по обработке товара$/, /^платная приемка$/, /^операции на приемке$/],
+  other: [/^прочие удержания/, /^удержания$/],
+  fines: [/^общая сумма штрафов$/],
+  corr: [/^корректировка вознаграждения/],
+  loyal: [/^стоимость участия в программе лояльности$/],
+  points: [/^сумма(?: баллов)?,? удержанн/],
+  now: [/^разовое изменение срока перечисления/],
+  total: [/^итого к оплате$/],
+  // акт сверки: берётся первое вхождение, это колонки «по данным WB»
+  aDate: [/^дата(?: документа| операции)?$/], aDoc: [/^документ$/, /^(?:вид|наименование) (?:документа|операции)$/, /^содержание(?: операции)?$/],
+  aDt: [/^дебет$/], aKt: [/^кредит$/]
+};
+const MONEY = ["delivery", "storage", "accept", "other", "fines", "corr", "loyal", "points", "now"];
+function propose(headers) {
+  const keys = Array.from(headers, norm), map = {};
+  for (const role in COLS) map[role] = keys.findIndex(k => k && COLS[role].some(re => re.test(k)));
+  return map;
+}
+function findHeader(rows) {
+  let best = { index: 0, score: 0, kind: "", map: {} };
+  for (let i = 0; i < Math.min(rows.length, P.HEAD_ROWS); i++) {
+    const map = propose(rows[i] ?? []), score = Object.values(map).filter(v => v >= 0).length;
+    const kind = map.sale >= 0 && map.k >= 0 && map.total >= 0 && map.end >= 0 ? "svodka" : map.pr >= 0 && map.k >= 0 && map.doc >= 0 ? "detal" : map.aDoc >= 0 && map.aDt >= 0 && map.aKt >= 0 ? "akt" : "";
+    if ((kind && !best.kind) || ((!!kind === !!best.kind) && score > best.score)) best = { index: i, score, kind, map };
+  }
+  return best;
+}
+function makeTable(file, sheet, rows) {
+  const head = findHeader(rows);
+  return { file, sheet, rows, head: head.index, map: head.map, kind: head.kind };
+}
+
+/* ───── Счёт. Все суммы в копейках ───── */
+const AMOUNTS = ["sale", "returns", "kGoods", "comp", "k", "total", "prevYear", ...MONEY];
+function blank(extra) { const r = { ...extra }; for (const a of AMOUNTS) r[a] = 0; return r; }
+function fromSvodka(t, notes) {
+  const out = [], m = t.map, get = (r, k) => m[k] >= 0 ? r[m[k]] : "";
+  for (let i = t.head + 1; i < t.rows.length; i++) {
+    const r = t.rows[i], end = r && dateOf(get(r, "end"));
+    if (!end || /^итого/i.test(clean(r[0]))) continue;     // пустые, итоговые и служебные строки
+    const rec = blank({ num: clean(get(r, "num")) || `${t.file}:${r.line ?? i + 1}`, type: clean(get(r, "type")), start: dateOf(get(r, "start")) || end, end, exact: true, src: "список отчётов", file: t.file });
+    for (const key of ["sale", "k", "total", ...MONEY]) {
+      const v = money(get(r, key));
+      if (Number.isNaN(v)) notes.bad++; else rec[key] = kop(v);
+    }
+    rec.kGoods = rec.k;
+    out.push(rec);
+  }
+  return out;
+}
+function fromDetal(t, notes) {
+  const m = t.map, get = (r, k) => m[k] >= 0 ? r[m[k]] : "", num = /№\s*(\d+)/.exec(t.file)?.[1] ?? t.file;
+  const rec = blank({ num, type: "", exact: false, src: "детализация", file: t.file, gross: 0, rows: 0, dates: [] });
+  const sales = [];
+  for (let i = t.head + 1; i < t.rows.length; i++) {
+    const r = t.rows[i];
+    if (!r || /^итого/i.test(clean(r[0]))) continue;
+    const val = key => { const v = money(get(r, key)); if (Number.isNaN(v)) { notes.bad++; return 0; } return kop(v); };
+    const sign = norm(get(r, "doc")) === "возврат" ? -1 : 1, pr = val("pr"), k = val("k"), d = dateOf(get(r, "date"));
+    if (pr) { if (sign > 0) rec.gross += pr; else rec.returns += pr; rec.kGoods += sign * k; if (d) sales.push([d, sign * pr]); }
+    else rec.comp += sign * k;                               // компенсации и выплаты без продажи товара
+    for (const key of MONEY) rec[key] += (key === "loyal" || key === "points" ? sign : 1) * val(key);
+    if (d) rec.dates.push(d);
+    rec.rows++;
+  }
+  rec.dates.sort();
+  rec.sales = sales;
+  return rec.rows ? [rec] : [];
+}
+function finishDetal(rec) {                                  // части одного отчёта уже сложены
+  rec.sale = rec.gross - rec.returns;
+  rec.k = rec.kGoods + rec.comp;
+  rec.total = rec.k - MONEY.reduce((s, key) => s + rec[key], 0);
+  if (!rec.exact) { rec.start = rec.dates[0] ?? ""; rec.end = rec.dates[rec.dates.length - 1] ?? ""; }
+  const y = rec.end.slice(0, 4);
+  rec.prevYear = rec.sales.reduce((s, [d, v]) => d.slice(0, 4) < y ? s + v : s, 0);
+}
+function derive(r) {
+  const reward = r.sale - r.kGoods;
+  r.reward = Math.max(0, reward); r.extra = Math.max(0, -reward);   // скидка WB больше комиссии: доплата
+  r.otherOut = Math.max(0, r.other); r.otherIn = Math.max(0, -r.other);
+  r.corrOut = Math.max(0, r.corr); r.corrIn = Math.max(0, -r.corr);
+  r.plus = r.extra + r.comp + r.otherIn + r.corrIn;
+  r.income = r.sale + r.plus;
+  r.held = r.reward + r.delivery + r.storage + r.accept + r.fines + r.otherOut + r.corrOut + r.loyal + r.points + r.now;
+  r.diff = r.income - r.held - r.total;                     // 0, если «Итого к оплате» сходится с колонками
+  r.year = +r.end.slice(0, 4);
+  r.q = Math.floor((+r.end.slice(5, 7) - 1) / 3) + 1;
+  r.buy = /выкуп/i.test(r.type);
+  return r;
+}
+function collect(list) {
+  const notes = { bad: 0, replaced: 0, dup: 0, mismatch: [], unknownDates: 0 }, det = new Map(), recs = new Map();
+  for (const t of list) if (t.kind === "detal") for (const r of fromDetal(t, notes)) {
+    const was = det.get(r.num);
+    if (!was) { det.set(r.num, r); continue; }
+    for (const a of AMOUNTS) was[a] += r[a];
+    was.gross += r.gross; was.rows += r.rows; was.dates.push(...r.dates); was.sales.push(...r.sales); was.dates.sort();
+    was.file += ", " + r.file;
+  }
+  for (const r of det.values()) recs.set(r.num, r);
+  const svodka = list.filter(t => t.kind === "svodka").flatMap(t => fromSvodka(t, notes));
+  for (const r of svodka) {
+    const d = recs.get(r.num);
+    if (!d) { recs.set(r.num, r); continue; }
+    if (d.src !== "детализация" || d.exact) { notes.dup++; continue; }
+    Object.assign(d, { type: r.type, start: r.start, end: r.end, exact: true, check: r });
+    notes.replaced++;
+  }
+  for (const r of det.values()) {
+    finishDetal(r);
+    if (r.check && (Math.abs(r.sale - r.check.sale) > P.MISMATCH || Math.abs(r.total - r.check.total) > P.MISMATCH)) notes.mismatch.push(r);
+  }
+  const out = [];
+  for (const r of recs.values()) if (r.end) out.push(derive(r)); else notes.unknownDates++;
+  return { recs: out, notes };
+}
+const KEYS = ["sale", "returns", "plus", "extra", "comp", "otherIn", "corrIn", "income", "reward", "delivery", "storage", "accept", "fines", "otherOut", "corrOut", "loyal", "points", "now", "held", "total", "k", "prevYear"];
+function sum(list) {
+  const s = Object.fromEntries(KEYS.map(k => [k, 0]));
+  for (const r of list) for (const k of KEYS) s[k] += r[k];
+  s.count = list.length;
+  s.detal = list.filter(r => r.src === "детализация").length;
+  const buys = list.filter(r => r.buy);
+  s.buySale = buys.reduce((a, r) => a + r.sale, 0); s.buyK = buys.reduce((a, r) => a + r.kGoods, 0); s.buys = buys.length;
+  return s;
+}
+
+/* ───── Экран ───── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const rub = k => (k / 100).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₽";
+const rubInt = k => Math.round(k / 100).toLocaleString("ru-RU") + " ₽";
+const day = d => d ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : "?";
+const QN = ["I квартал", "Полугодие", "9 месяцев", "Год"];
+let tables = [], data = null, year = null, example = false, mode = "dohod", akt = null;
+
+function drawFiles() {
+  $("files").innerHTML = tables.map(t => {
+    const n = t.kind === "svodka" ? t.rows.length - t.head - 1 : 0;
+    const what = t.kind === "akt" ? "акт сверки" : t.kind === "svodka" ? `список отчётов, строк ${n}` : `детализация${/№\s*(\d+)/.test(t.file) ? " отчёта № " + /№\s*(\d+)/.exec(t.file)[1] : ""}, строк ${t.rows.length - t.head - 1}`;
+    return `<span><b>${esc(t.file)}</b>${t.sheet ? " · " + esc(t.sheet) : ""} · ${what}</span>`;
+  }).join("");
+}
+function draw() {
+  drawFiles();
+  data = collect(tables);
+  drawAkt();
+  $("result").hidden = !data.recs.length;
+  if (!data.recs.length) return;
+  const count = new Map();
+  for (const r of data.recs) count.set(r.year, (count.get(r.year) ?? 0) + 1);
+  const years = [...count.keys()].sort();
+  if (!years.includes(year)) year = years.reduce((a, b) => count.get(b) > count.get(a) ? b : a);
+  $("years").hidden = years.length < 2;
+  $("years").innerHTML = years.map(y => `<button type="button" data-year="${y}" aria-pressed="${y === year}">${y}</button>`).join("");
+  drawYear();
+}
+function drawYear() {
+  const list = data.recs.filter(r => r.year === year).sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start) || String(a.num).localeCompare(String(b.num)));
+  const s = sum(list), from = list.reduce((a, r) => !a || r.start < a ? r.start : a, ""), to = list.reduce((a, r) => r.end > a ? r.end : a, "");
+  for (const b of $("years").children) b.setAttribute("aria-pressed", String(+b.dataset.year === year));
+  $("big").textContent = rubInt(s.income);
+  $("say").textContent = `доход по отчётам WB за ${year} год`;
+  const more = [`Продажи покупателям <b>${rubInt(s.sale)}</b>${s.plus ? `, доплаты и компенсации WB <b>${rubInt(s.plus)}</b>` : ""}.`,
+    `${s.count} ${plural(s.count, "отчёт", "отчёта", "отчётов")} с ${day(from)} по ${day(to)}.`];
+  if (example) more.push("Это учебный пример, цифры выдуманы. В поле КУДиР для примера стоят только выплаты на счёт.");
+  $("more").innerHTML = more.join(" ");
+  $("tSale").textContent = rubInt(s.sale);
+  $("tSaleNote").textContent = s.detal ? `возвраты ${rubInt(s.returns)} уже вычтены` : "возвраты в отчётах уже вычтены";
+  $("tHeld").textContent = rubInt(s.held);
+  $("tPay").textContent = rubInt(s.total);
+  const line = (sign, label, v, note = "", cls = "") => `<tr class="${cls}"><td>${sign}</td><td>${label}${note ? `<small>${note}</small>` : ""}</td><td class="n">${rub(v)}</td></tr>`;
+  const opt = (sign, label, v, note) => v ? line(sign, label, v, note, "minus") : "";
+  $("bridge").innerHTML = [
+    line("", "Продажи покупателям", s.sale, s.buys ? `из них отчёты по выкупам ${rub(s.buySale)}` : "возвраты уже вычтены"),
+    line("+", "Доплаты и компенсации WB", s.plus, s.plus ? [s.extra && `скидка WB больше комиссии ${rub(s.extra)}`, s.comp && `компенсации ${rub(s.comp)}`, (s.otherIn + s.corrIn) && `выплаты в прочих ${rub(s.otherIn + s.corrIn)}`].filter(Boolean).join(", ") : "в этих отчётах нет"),
+    line("=", "Доход по отчётам WB", s.income, "комиссии и удержания доход не уменьшают", "sum"),
+    line("−", "Вознаграждение WB", s.reward, "«Продажа» минус «К перечислению за товар»: комиссия и эквайринг", "minus"),
+    line("−", "Логистика", s.delivery, "", "minus"),
+    opt("−", "Хранение", s.storage),
+    opt("−", "Приёмка и обработка товара", s.accept),
+    opt("−", "Штрафы", s.fines),
+    opt("−", "Прочие удержания", s.otherOut, "реклама, подписки, платежи по займу; расшифровка по клику на сумму в «Финансовых отчётах»"),
+    opt("−", "Корректировка вознаграждения WB", s.corrOut),
+    opt("−", "Программа лояльности", s.loyal + s.points),
+    opt("−", "«Вывести сейчас»", s.now),
+    line("=", "К выплате на счёт по отчётам", s.total, "«Итого к оплате»", "sum")
+  ].join("");
+  const rows = [];
+  const last = Math.max(...list.map(r => r.q));
+  for (let q = 1; q <= last; q++) {
+    const c = sum(list.filter(r => r.q <= q));
+    rows.push(`<tr><td>${QN[q - 1]}</td><td class="n">${rub(c.income)}</td><td class="n">${rub(c.sale)}</td><td class="n">${rub(c.held)}</td><td class="n">${rub(c.total)}</td></tr>`);
+  }
+  $("quarters").innerHTML = rows.join("");
+  $("qnote").textContent = `Квартал по дате конца отчёта${s.detal && s.detal > list.filter(r => r.exact && r.src === "детализация").length ? ", у детализации без списка отчётов по последней дате продажи" : ""}.${last < 4 ? " Отчётов за следующие кварталы нет." : ""}`;
+  $("kudirLabel").textContent = `Доход от WB в вашей КУДиР или декларации за ${year} год, руб.`;
+  drawWarns(list, s, from, to);
+  $("nrep").textContent = `(${s.count})`;
+  $("reports").innerHTML = list.map(r => `<tr><td>${esc(r.num)}<small>${esc(r.type || r.src)}</small></td><td>${day(r.start)} – ${day(r.end)}</td><td class="n">${rub(r.sale)}</td><td class="n">${rub(r.plus)}</td><td class="n">${rub(r.held)}</td><td class="n">${rub(r.total)}</td></tr>`).join("");
+  drawCompare();
+}
+function drawWarns(list, s, from, to) {
+  const w = [], n = data.notes;
+  const cross = (rs, text) => {                              // отчёты одного периода (основной и по выкупам) одной строкой
+    const by = new Map();
+    for (const r of rs) by.set(r.start + r.end, [...(by.get(r.start + r.end) ?? []), r]);
+    for (const g of by.values()) {
+      const prev = g.reduce((a, r) => a + r.prevYear, 0), r = g[0];
+      w.push(`${g.length > 1 ? "Отчёты" : "Отчёт"} ${g.map(x => esc(x.num)).join(", ")} с ${day(r.start)} по ${day(r.end)} ${text(prev, g.length > 1)}`);
+    }
+  };
+  cross(list.filter(r => r.start && r.start.slice(0, 4) < r.end.slice(0, 4)), (prev, many) => `${many ? "начинаются" : "начинается"} в ${year - 1} году и ${many ? "посчитаны" : "посчитан"} в ${year} целиком.${prev ? ` Продаж с датами ${year - 1} года в ${many ? "них" : "нём"} ${rub(prev)}.` : ` В ${many ? "них" : "нём"} могут быть продажи прошлого года.`}`);
+  cross(data.recs.filter(r => r.year === year + 1 && r.start && +r.start.slice(0, 4) === year), (prev, many) => `${many ? "кончаются" : "кончается"} в ${year + 1} году и ${many ? "посчитаны" : "посчитан"} там. В ${many ? "них" : "нём"} продажи последних дней ${year} года.`);
+  if (s.buys) w.push(`Отчёты по выкупам (${s.buys}): продажи ${rub(s.buySale)}, к перечислению за товар ${rub(s.buyK)}. По выкупам WB сам покупает товар, сумму сделки показывает «Уведомление о выкупе» в разделе «Документы». Её стоит сверить с КУДиР отдельно.`);
+  const main = list.filter(r => r.exact && !r.buy).sort((a, b) => a.start.localeCompare(b.start));
+  for (let i = 1; i < main.length; i++) {
+    const next = new Date(Date.parse(main[i - 1].end) + 864e5).toISOString().slice(0, 10);
+    if (main[i].start > next) w.push(`Нет отчёта за ${day(next)} – ${day(new Date(Date.parse(main[i].start) - 864e5).toISOString().slice(0, 10))}. Без него доход за год будет меньше.`);
+  }
+  if (main.length && (from > `${year}-01-07` || to < `${year}-12-25`)) w.push(`Отчёты есть только с ${day(from)} по ${day(to)}. Для сверки за год нужны все недели.`);
+  if (n.replaced) w.push(`Для ${n.replaced} ${plural(n.replaced, "отчёта", "отчётов", "отчётов")} загружены и список, и детализация. Посчитано по детализации, один раз.`);
+  if (n.dup) w.push(`${n.dup} ${plural(n.dup, "отчёт встретился", "отчёта встретились", "отчётов встретились")} дважды, второй раз не посчитаны.`);
+  for (const r of n.mismatch) w.push(`Детализация отчёта ${esc(r.num)} не сходится со списком отчётов: продажи ${rub(r.sale)} против ${rub(r.check.sale)}, итого ${rub(r.total)} против ${rub(r.check.total)}. Возможно, загружены не все части.`);
+  for (const r of list) if (r.src === "список отчётов" && Math.abs(r.diff) > P.MISMATCH) w.push(`В отчёте ${esc(r.num)} «Итого к оплате» не сходится с колонками на ${rub(r.diff)}. Похоже, в отчёте есть колонка, которую страница не знает.`);
+  if (n.bad) w.push(`${n.bad} ${plural(n.bad, "ячейка", "ячейки", "ячеек")} с суммой не похожи на число и посчитаны как ноль.`);
+  if (n.unknownDates) w.push(`${n.unknownDates} ${plural(n.unknownDates, "отчёт", "отчёта", "отчётов")} без дат не посчитаны.`);
+  $("warns").innerHTML = w.map(t => `<li>${t}</li>`).join("");
+}
+function drawCompare() {
+  const out = $("cmp"), raw = $("kudir").value;
+  if (!clean(raw)) { out.innerHTML = ""; return; }
+  const v = money(raw);
+  if (Number.isNaN(v)) { out.innerHTML = `<span class="hint">Введите сумму цифрами, например 1 250 000,50.</span>`; return; }
+  const s = sum(data.recs.filter(r => r.year === year)), mine = kop(v), diff = s.income - mine;
+  const near = (a, b) => Math.abs(a - b) <= Math.max(P.NEAR * Math.abs(b), P.NEAR_MIN);
+  let hint;
+  if (Math.abs(diff) < 100) hint = "Сходится с доходом по отчётам WB.";
+  else if (near(mine, s.total)) hint = `Ваша цифра близка к выплатам на счёт по отчётам (${rub(s.total)}). Так бывает, когда в доход записаны только деньги, пришедшие от WB. Выплаты приходят со сдвигом, поэтому до рубля они с отчётами за год обычно не совпадают. Удержания WB, ${rub(s.held)}, тогда не попадают ни в доходы, ни в расходы.`;
+  else if (near(mine, s.k)) hint = `Ваша цифра близка к сумме «К перечислению за товар» (${rub(s.k)}). Похоже, из дохода вычтено вознаграждение WB, ${rub(s.reward)}.`;
+  else if (s.plus && near(mine, s.sale)) hint = `Ваша цифра близка к продажам без доплат и компенсаций WB (${rub(s.plus)}).`;
+  else if (diff < 0) hint = "В КУДиР больше, чем по отчётам WB. Проверьте, нет ли там других поступлений или отчётов за другой год.";
+  else hint = "Разница не похожа ни на выплаты, ни на одну из удержанных сумм. Сверьте по кварталам ниже и проверьте, все ли недели загружены.";
+  out.innerHTML = `${diff > 0 ? "По отчётам WB доход больше на" : diff < 0 ? "По отчётам WB доход меньше на" : "Разницы нет"} <b>${diff ? rub(Math.abs(diff)) : ""}</b><span class="hint">${hint}</span>`;
+}
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function load(files) {
+  fail(""); if (example) { tables = []; example = false; $("kudir").value = ""; $("aPosted").value = ""; }
+  const errors = [];
+  for (const f of files) {
+    try {
+      const fresh = await readFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      const good = fresh.filter(t => t.kind);
+      if (!good.length) throw new Error(mode === "akt" ? "не нашёл ни акта сверки (колонки «Документ», «Дебет», «Кредит»), ни отчёта WB." : "не нашёл колонок отчёта WB: «Продажа», «К перечислению за товар», «Итого к оплате» или «Вайлдберриз реализовал Товар (Пр)».");
+      if (good.some(t => t.kind === "akt")) { tables = tables.filter(t => t.kind !== "akt"); setMode("akt"); }   // акт один, новый заменяет прежний
+      tables = tables.filter(t => t.file !== f.name && !good.some(g => g.file === t.file)).concat(good);
+    } catch (e) { errors.push(`${f.name}: ${e.message || "не удалось прочитать"}`); }
+  }
+  fail(errors.join(" "));
+  draw();
+  if (mode === "dohod" && tables.length && !data.recs.length && !errors.length) fail("В файлах нет строк с отчётами WB.");
+}
+const FILE_OK = /\.(xlsx|xlsm|csv|txt|tsv|zip|pdf)$/i;
+function dropped(dt) {                                        // папка, брошенная на страницу, → файлы из неё и вложенных папок
+  const entries = [...(dt.items ?? [])].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (!entries.some(e => e.isDirectory)) return Promise.resolve([...dt.files]);
+  const out = [];
+  const walk = async e => {
+    if (e.isFile) { if (FILE_OK.test(e.name)) out.push(await new Promise((ok, no) => e.file(ok, no))); return; }
+    const reader = e.createReader();
+    for (let part; (part = await new Promise((ok, no) => reader.readEntries(ok, no))).length;) for (const x of part) await walk(x);
+  };
+  return (async () => { for (const e of entries) await walk(e); return out; })()
+    .catch(() => { fail("Папку не удалось прочитать. Выберите файлы через кнопку."); return []; });
+}
+
+/* ───── Акт сверки WB. Все суммы в копейках ───── */
+const AKT = [ // сторона, ключ, как показать, как узнать вид документа (виды взяты из настоящего акта 2025 года)
+  ["kt", "sales", "Отчёты о розничных продажах", /^отчет о розничных продажах/],
+  ["kt", "buy", "Поступление: выкупы WB", /^поступление/],
+  ["kt", "back", "Возврат товаров поставщику", /^возврат товаров поставщику/],
+  ["kt", "comp", "Операции в пользу продавца", /^операция/],
+  ["dt", "agent", "Отчёт комитенту — вознаграждение и логистика", /^отчет комитенту/],
+  ["dt", "serv", "Реализация — услуги WB", /^реализация/],
+  ["dt", "pay", "Выплаты на расчётный счёт", /^списание с расчетного счета/],
+  ["dt", "loan", "Операции — платежи по займу", /^операция/]
+];
+const OPS = [ // операции без еженедельного отчёта: ключ, заголовок, подсказка, метка, пояснение в CSV
+  ["comp", "Компенсации и другие выплаты WB в вашу пользу", "В отчёте они бывают внутри «Продажи», в акте стоят отдельной строкой. Если сумма равна разнице по отчёту той же даты, это отмечено в таблице по месяцам.", "", "Компенсация отдельной строкой акта."],
+  ["loan", "Платежи по займу и другие удержания операциями", "Если брали заём с погашением из выплат WB, сверьте с графиком в кабинете. В еженедельном отчёте они сидят в «Прочих удержаниях». Тело займа расходом не бывает.", "", "Сверьте с графиком займа."],
+  ["pay", "Выплаты на расчётный счёт", "Деньги, которые WB перевёл вам. Банк страница не видит.", "сверьте с выпиской", "Сверьте с выпиской банка."],
+  ["back", "Возвраты товаров поставщику", "Товар, который WB выкупал, вернулся к вам. В еженедельных отчётах таких строк нет.", "", "Возврат выкупленного товара, в отчётах его нет."],
+  ["other", "Не разобраны", "Такой вид документа страница не знает. Строки учтены в сальдо и показаны как есть, разберите их вручную.", "не разобран", "Вид документа страница не знает, разберите вручную."]
+];
+const DOC = /^(.*?)\s*\(\s*(?:№\s*)?([^\s()]+)\s+от\s+(\d\d\.\d\d\.\d{2,4})\s*\)\s*$|^(.*?)\s*№\s*(\S+)\s+от\s+(\d\d\.\d\d\.\d{2,4})/i;
+function fromAkt(t) {
+  const m = t.map, get = (r, k) => m[k] >= 0 ? r[m[k]] : "", edge = Math.min(m.aDt, m.aKt);
+  const a = { file: t.file, lines: [], open: 0, close: null, turn: null, on: "", from: "", to: "", bad: 0 };
+  for (const r of t.rows) for (const c of r ?? []) {         // шапка и подпись: период и «на … задолженность»
+    const s = clean(c); let x;
+    if ((x = /за период\D*?(\d\d\.\d\d\.\d{4})\D+?(\d\d\.\d\d\.\d{4})/i.exec(s))) { a.from = dateOf(x[1]); a.to = dateOf(x[2]); }
+    else if ((x = /за период\s*:?\s*(\d{4})\s*г/i.exec(s))) { a.from = `${x[1]}-01-01`; a.to = `${x[1]}-12-31`; }
+    if ((x = /на\s+(\d\d\.\d\d\.\d{4})\D{0,20}задолженност/i.exec(s))) a.on = dateOf(x[1]);
+  }
+  for (let i = t.head + 1; i < t.rows.length; i++) {
+    const r = t.rows[i];
+    if (!r) continue;
+    const lead = norm(r.slice(0, edge).map(clean).join(" ")), dt = money(get(r, "aDt")), kt = money(get(r, "aKt"));
+    if (/сальдо|^обороты/.test(lead)) {
+      if (Number.isNaN(dt) || Number.isNaN(kt)) { a.bad++; continue; }
+      if (/сальдо начальное/.test(lead)) a.open = kop(kt) - kop(dt);
+      else if (/сальдо конечное/.test(lead)) a.close = kop(kt) - kop(dt);
+      else if (/за период/.test(lead)) a.turn = { dt: kop(dt), kt: kop(kt) };
+      continue;
+    }
+    const doc = clean(get(r, "aDoc"));
+    if (!doc || /^(документ|дебет|кредит)$/.test(norm(doc))) continue;    // пустые строки и повтор шапки на новой странице
+    if (Number.isNaN(dt) || Number.isNaN(kt)) { a.bad++; continue; }
+    const d = DOC.exec(doc), kind = clean(d ? d[1] ?? d[4] : doc), num = d ? d[2] ?? d[5] : "", date = dateOf(d ? d[3] ?? d[6] : "") || dateOf(get(r, "aDate"));
+    for (const [side, v] of [["kt", kt], ["dt", dt]]) if (v) {
+      const hit = AKT.find(k => k[0] === side && k[3].test(norm(kind)));
+      a.lines.push({ side, amount: kop(v), kind, num, date, doc, key: hit ? hit[1] : "other", label: hit ? hit[2] : `Не разобран: ${kind}` });
+    }
+  }
+  const dates = a.lines.map(l => l.date).filter(Boolean).sort();
+  a.from ||= dates[0] ?? "";
+  a.to = a.on || a.to || dates[dates.length - 1] || "";
+  a.kt = a.lines.reduce((s, l) => l.side === "kt" ? s + l.amount : s, 0);
+  a.dt = a.lines.reduce((s, l) => l.side === "dt" ? s + l.amount : s, 0);
+  a.calc = a.open + a.kt - a.dt;                              // > 0: WB должен вам
+  return a;
+}
+function aktCheck(a, recs) {
+  const inside = recs.filter(r => r.end >= a.from && r.end <= a.to);
+  const res = { a, inside, outside: recs.length - inside.length, slots: [], months: [] };
+  const nums = new Map(inside.map(r => [String(r.num), r])), slots = new Map(), paired = new Set();
+  const slot = (key, date) => slots.get(key) ?? slots.set(key, { key, date, akt: [], reps: [] }).get(key);
+  for (const l of a.lines) if (l.key === "sales") {           // пара по номеру отчёта, иначе по дате конца отчёта
+    const r = nums.get(l.num);
+    if (r && !r.buy) { paired.add(r); slot("№" + r.num, r.end).akt.push(l); } else slot(l.date, l.date).akt.push(l);
+  }
+  for (const r of inside) if (!r.buy) slot(paired.has(r) ? "№" + r.num : r.end, r.end).reps.push(r);
+  const comps = a.lines.filter(l => l.key === "comp");
+  for (const s of [...slots.values()].sort((x, y) => x.date.localeCompare(y.date))) {
+    s.inAkt = s.akt.reduce((x, l) => x + l.amount, 0); s.inRep = s.reps.reduce((x, r) => x + r.sale, 0); s.diff = s.inAkt - s.inRep;
+    s.status = !s.reps.length ? "miss" : !s.akt.length ? "extra" : Math.abs(s.diff) > P.MISMATCH ? "diff" : "ok";
+    if (s.status === "diff") {                                // компенсация той же даты: в отчёте внутри «Продажи», в акте отдельно
+      const same = comps.filter(l => l.date === s.date && !l.explains), all = same.reduce((x, l) => x + l.amount, 0);
+      const one = same.find(l => Math.abs(l.amount + s.diff) <= P.MISMATCH);
+      s.comp = one ? [one] : same.length && Math.abs(all + s.diff) <= P.MISMATCH ? same : null;
+      for (const l of s.comp ?? []) l.explains = s;
+    }
+    res.slots.push(s);
+  }
+  const months = new Map();
+  for (let mo = a.from.slice(0, 7); mo && mo <= a.to.slice(0, 7); mo = new Date(Date.UTC(+mo.slice(0, 4), +mo.slice(5, 7), 1)).toISOString().slice(0, 7)) months.set(mo, []);
+  for (const s of res.slots) months.set(s.date.slice(0, 7), [...(months.get(s.date.slice(0, 7)) ?? []), s]);
+  for (const [mo, ss] of [...months].sort()) {
+    const inAkt = ss.reduce((x, s) => x + s.inAkt, 0), inRep = ss.reduce((x, s) => x + s.inRep, 0), issues = ss.filter(s => s.status !== "ok");
+    res.months.push({ mo, inAkt, inRep, diff: inAkt - inRep, issues, bad: Math.abs(inAkt - inRep) > P.MISMATCH || issues.length > 0 });
+  }
+  const buys = a.lines.filter(l => l.key === "buy"), buyNums = new Set(buys.map(l => l.num));
+  // отчёт по выкупам без продаж (только логистика или возврат) выкупом не бывает, «Поступления» по нему нет
+  res.buy = { n: buys.length, found: buys.filter(l => nums.has(l.num)).length, miss: buys.filter(l => !nums.has(l.num)), extra: inside.filter(r => r.buy && r.sale > 0 && !buyNums.has(String(r.num))) };
+  res.ops = a.lines.filter(l => OPS.some(o => o[0] === l.key));
+  return res;
+}
+const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const monthName = mo => /^\d{4}-\d\d$/.test(mo) ? `${MONTHS[+mo.slice(5, 7) - 1]} ${mo.slice(0, 4)}` : "Без даты";
+const signed = k => (k > 0 ? "+" : k < 0 ? "−" : "") + rub(Math.abs(k));
+const owe = k => k > 0 ? "WB должен вам" : "вы должны WB";
+const docs = ls => ls.map(l => `${l.kind} № ${l.num} от ${day(l.date)}`).join(", ");
+function why(s) {
+  if (s.status === "miss") return "Отчёта нет среди загруженных. Скачайте отчёт за неделю, которая кончается этой датой, в «Финансовых отчётах» и добавьте сюда.";
+  if (s.status === "extra") return "В акте нет продаж по этому отчёту. Если отчёт настоящий, его продажи в акт не попали: это строка для возражения.";
+  if (s.comp) return `Разницу объясняет ${s.comp.length > 1 ? "операции" : "операция"} в вашу пользу ${s.comp.map(l => `№ ${l.num} от ${day(l.date)} на ${rub(l.amount)}`).join(", ")}. В отчёте компенсация сидит внутри «Продажи», в акте стоит отдельной строкой. По деньгам сходится.`;
+  return "Других операций той же даты, которые объясняли бы разницу, в акте нет. Это строка для возражения или вопроса в поддержку WB.";
+}
+function drawDue() {
+  const v = $("aPosted").value;
+  if (!/^\d{4}-\d\d-\d\d$/.test(v)) { $("aDue").textContent = "впишите дату, и страница посчитает срок на возражение: 15 календарных дней"; return; }
+  const due = new Date(Date.parse(v) + 15 * 864e5).toISOString().slice(0, 10), now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  $("aDue").innerHTML = due < today ? `срок на возражение вышел <b>${day(due)}</b>` : `возразить до <b>${day(due)}</b>`;
+}
+function drawAkt() {
+  const t = tables.find(x => x.kind === "akt");
+  akt = t ? aktCheck(fromAkt(t), data.recs) : null;
+  $("aRes").hidden = !akt;
+  $("aWait").hidden = !!akt || !data.recs.length;
+  $("aWait").textContent = "Отчёты загружены. Теперь положите акт сверки: WB Partners, «Документы» → «Акты сверки».";
+  if (!akt) return;
+  const { a, slots, buy, ops } = akt, has = akt.inside.some(r => !r.buy);
+  const miss = slots.filter(s => s.status === "miss"), extra = slots.filter(s => s.status === "extra"), diff = slots.filter(s => s.status === "diff");
+  const sales = a.lines.filter(l => l.key === "sales"), inAkt = sales.reduce((x, l) => x + l.amount, 0), inRep = akt.inside.reduce((x, r) => r.buy ? x : x + r.sale, 0), z = inAkt - inRep;
+  $("aSay").className = a.calc < 0 ? "owe" : "";
+  $("aSay").innerHTML = `Акт на ${day(a.to)}: ${a.calc ? `${owe(a.calc)} <b>${rub(Math.abs(a.calc))}</b>` : "долгов нет"}`;
+  const more = [];
+  if (!has) more.push(`Добавьте еженедельные отчёты с ${day(a.from)} по ${day(a.to)}: страница сверит продажи по каждому отчёту.`);
+  else {
+    const parts = [];
+    if (miss.length) parts.push(`${miss.length} ${plural(miss.length, "отчёт не загружен", "отчёта не загружены", "отчётов не загружено")}`);
+    if (diff.length) { const e = diff.filter(s => s.comp).length; parts.push(`${diff.length} с другой суммой${e ? ` (${e} из них объясняет компенсация)` : ""}`); }
+    if (extra.length) parts.push(`${extra.length} ${plural(extra.length, "отчёта", "отчётов", "отчётов")} нет в акте`);
+    more.push(`Продажи по вашим отчётам за тот же период <b>${rub(inRep)}</b>, в акте <b>${rub(inAkt)}</b>.`);
+    more.push(Math.abs(z) > P.MISMATCH || parts.length ? `Разница <b>${rub(Math.abs(z))}</b>${z ? `, в акте ${z > 0 ? "больше" : "меньше"}` : ""}${parts.length ? ": " + parts.join(", ") : ""}.` : "По продажам акт сошёлся с отчётами до рубля.");
+  }
+  if (ops.length) more.push(`Ещё ${ops.length} ${plural(ops.length, "операция", "операции", "операций")} акта без еженедельного отчёта, они ниже.`);
+  if (example) more.push("Это учебный пример, цифры выдуманы.");
+  $("aMore").innerHTML = more.join(" ");
+  drawDue();
+  $("aCheck").hidden = !has;
+  let count = `В акте ${sales.length} ${plural(sales.length, "отчёт", "отчёта", "отчётов")} о розничных продажах, загружено ${akt.inside.filter(r => !r.buy).length} за тот же период.`;
+  if (miss.length) count += ` Нет в загруженных: ${miss.map(s => esc(docs(s.akt).replace(/^Отчет о розничных продажах /, ""))).join("; ")}.`;
+  if (extra.length) count += ` Нет в акте: ${extra.map(s => s.reps.map(r => `№ ${esc(r.num)} за ${day(r.start)} – ${day(r.end)}`).join(", ")).join("; ")}.`;
+  if (buy.n || buy.extra.length) count += ` Выкупы: в акте ${buy.n} ${plural(buy.n, "поступление", "поступления", "поступлений")}, отчёты по выкупам с тем же номером найдены для ${buy.found}.${buy.miss.length ? ` Без отчёта среди загруженных: ${buy.miss.map(l => `№ ${esc(l.num)} от ${day(l.date)}`).join(", ")}.` : ""}${buy.extra.length ? ` Отчёты по выкупам с продажами, но без поступления в акте: ${buy.extra.map(r => `№ ${esc(r.num)} за ${day(r.start)} – ${day(r.end)}`).join(", ")}.` : ""}`;
+  $("aCount").innerHTML = count;
+  $("aMonths").innerHTML = akt.months.map(m => {
+    const name = m.issues.length ? `<button type="button" class="open" data-mo="${m.mo}" aria-expanded="false">${monthName(m.mo)}</button>` : monthName(m.mo);
+    const row = `<tr class="${m.bad ? "bad" : ""}" data-mo="${m.mo}"><td>${name}</td><td class="n">${rub(m.inAkt)}</td><td class="n">${rub(m.inRep)}</td><td class="n">${signed(m.diff)}</td></tr>`;
+    return row + (m.issues.length ? `<tr class="more" data-for="${m.mo}" hidden><td colspan="4">${m.issues.map(s => {
+      const r = s.reps[0], title = r ? `Отчёт № ${esc(r.num)} за ${day(r.start)} – ${day(r.end)}` : `Отчёт за неделю по ${day(s.date)}`;
+      return `<div class="issue ${s.comp ? "ok" : ""}"><b>${title}</b><span>в акте ${s.akt.length ? rub(s.inAkt) : "нет"} · в отчёте ${s.reps.length ? rub(s.inRep) : "не загружен"} · разница ${signed(s.diff)}</span>${s.akt.length ? `<small>в акте: ${esc(docs(s.akt))}</small>` : ""}<p>${esc(why(s))}</p></div>`;
+    }).join("")}</td></tr>` : "");
+  }).join("");
+  const groups = side => {
+    const g = new Map();
+    for (const l of a.lines) if (l.side === side) { const x = g.get(l.label) ?? g.set(l.label, { label: l.label, key: l.key, n: 0, sum: 0 }).get(l.label); x.n++; x.sum += l.amount; }
+    const at = x => { const i = AKT.findIndex(k => k[0] === side && k[1] === x.key); return i < 0 ? 99 : i; };
+    return [...g.values()].sort((x, y) => at(x) - at(y));
+  };
+  const NOTE = { sales: "продажи по еженедельным отчётам", buy: "WB сам покупает товар, номер документа — номер отчёта по выкупам", comp: "компенсации отдельными строками", agent: "вознаграждение WB и логистика", serv: "хранение, приёмка, реклама и другие услуги", pay: "сверьте с выпиской", loan: "сверьте с графиком займа" };
+  const line = (sign, label, v, note, cls = "") => `<tr class="${cls}"><td>${sign}</td><td>${esc(label)}${note ? `<small>${esc(note)}</small>` : ""}</td><td class="n">${rub(v)}</td></tr>`;
+  const kinds = side => groups(side).map(x => line(side === "kt" ? "+" : "−", `${x.label} (${x.n})`, x.sum, x.key === "other" ? "вид документа страница не знает" : NOTE[x.key] ?? "", x.key === "other" ? "warn" : side === "dt" ? "minus" : ""));
+  $("aKinds").innerHTML = [
+    line("", `Сальдо на начало, ${day(a.from)}`, Math.abs(a.open), a.open ? owe(a.open) : "долгов нет"),
+    ...kinds("kt"),
+    line("=", "Кредит: WB начислил вам", a.kt, "", "sum"),
+    ...kinds("dt"),
+    line("=", "Дебет: WB удержал и перевёл", a.dt, "", "sum"),
+    line("=", `Сальдо на ${day(a.to)}`, Math.abs(a.calc), a.calc ? owe(a.calc) : "долгов нет", "sum")
+  ].join("");
+  const fits = (!a.turn || (a.turn.kt === a.kt && a.turn.dt === a.dt)) && (a.close === null || a.close === a.calc);
+  $("aKindsNote").textContent = (a.turn || a.close !== null) && fits ? "Строки акта сходятся с его оборотами и конечным сальдо до копейки. " : "";
+  $("aKindsNote").textContent += "Удержания WB по отчётам не сверяются: в акте WB раскладывает их между «Отчётом комитенту» и актами услуг иначе, чем в еженедельном отчёте.";
+  $("aOps").innerHTML = OPS.map(([key, title, note, tag]) => {
+    const ls = a.lines.filter(l => l.key === key);
+    if (!ls.length) return "";
+    const total = key === "other" ? `${ls.length} ${plural(ls.length, "строка", "строки", "строк")}` : `${ls.length} на ${rub(ls.reduce((x, l) => x + l.amount, 0))}`;
+    return `<details class="ops"><summary><b>${title}</b>: ${total}${tag ? ` <span class="tag">${tag}</span>` : ""}<small>${note}</small></summary>`
+      + `<div class="scroll" tabindex="0" role="region" aria-label="${title}"><table><tbody>${ls.map(l => `<tr><td>${day(l.date)}</td><td>${esc(l.doc)}${l.explains ? `<small>объясняет разницу по отчёту за неделю по ${day(l.explains.date)}</small>` : ""}${key === "other" ? `<small>${l.side === "kt" ? "кредит" : "дебет"}</small>` : ""}</td><td class="n">${rub(l.amount)}</td></tr>`).join("")}</tbody></table></div></details>`;
+  }).join("") || `<p class="small">Таких операций в акте нет.</p>`;
+  const w = [];
+  if (a.turn && (a.turn.kt !== a.kt || a.turn.dt !== a.dt)) w.push(`Обороты в акте: дебет ${rub(a.turn.dt)}, кредит ${rub(a.turn.kt)}. По прочитанным строкам вышло ${rub(a.dt)} и ${rub(a.kt)}: часть строк страница не прочитала, проверьте файл.`);
+  if (a.close !== null && a.close !== a.calc) w.push(`Конечное сальдо в акте: ${owe(a.close)} ${rub(Math.abs(a.close))}. По строкам выходит ${a.calc ? owe(a.calc) + " " + rub(Math.abs(a.calc)) : "ноль"}.`);
+  if (!sales.length) w.push("В акте нет строк «Отчет о розничных продажах», продажи сверять не с чем.");
+  if (a.lines.some(l => l.key === "other")) w.push(`В акте есть документы, которые страница не знает: ${[...new Set(a.lines.filter(l => l.key === "other").map(l => esc(l.kind)))].join(", ")}. В сальдо они учтены, список в блоке «Не разобраны».`);
+  if (has && akt.outside) w.push(`${akt.outside} ${plural(akt.outside, "загруженный отчёт кончается", "загруженных отчёта кончаются", "загруженных отчётов кончаются")} вне периода акта (${day(a.from)} – ${day(a.to)}), с актом не сверялись.`);
+  if (a.bad) w.push(`${a.bad} ${plural(a.bad, "ячейка", "ячейки", "ячеек")} с суммой не похожи на число, эти строки не посчитаны.`);
+  $("aWarns").innerHTML = w.map(t => `<li>${t}</li>`).join("");
+}
+function aktCsv() {
+  const { a, slots, buy, ops } = akt, WHAT = { miss: "Отчёт не загружен", extra: "Отчёта нет в акте", diff: "Сумма продаж другая" };
+  const lines = [["Месяц", "Что", "Отчёт", "Период отчёта", "Документ в акте", "Дата документа", "В акте, руб.", "В отчётах, руб.", "Разница, руб.", "Пояснение"]];
+  for (const s of slots) if (s.status !== "ok") {
+    const r = s.reps[0];
+    lines.push([monthName(s.date.slice(0, 7)), s.comp ? "Сумма продаж другая, объяснено" : WHAT[s.status], s.reps.map(x => x.num).join(", "), r ? `${day(r.start)} – ${day(r.end)}` : "", s.akt.map(l => l.doc).join(", "), day(s.date),
+      s.akt.length ? plain(s.inAkt) : "", s.reps.length ? plain(s.inRep) : "", plain(s.diff), why(s)]);
+  }
+  for (const l of buy.miss) lines.push([monthName(l.date.slice(0, 7)), "Поступление без отчёта по выкупам", l.num, "", l.doc, day(l.date), plain(l.amount), "", "", "Отчёта по выкупам с этим номером нет среди загруженных."]);
+  for (const r of buy.extra) lines.push([monthName(r.end.slice(0, 7)), "Выкуп: нет поступления в акте", r.num, `${day(r.start)} – ${day(r.end)}`, "", "", "", plain(r.sale), "", "В акте нет «Поступления» с номером этого отчёта по выкупам."]);
+  for (const l of ops) { const o = OPS.find(x => x[0] === l.key); lines.push([monthName(l.date.slice(0, 7)), o[1] + (l.key === "other" ? (l.side === "kt" ? ", кредит" : ", дебет") : ""), "", "", l.doc, day(l.date), plain(l.amount), "", "", l.explains ? `Объясняет разницу по отчёту за неделю по ${day(l.explains.date)}.` : o[4]]); }
+  lines.push(["", `Сальдо по акту на ${day(a.to)}`, "", "", a.calc ? owe(a.calc) : "долгов нет", "", plain(Math.abs(a.calc)), "", "", ""]);
+  return "﻿" + lines.map(l => l.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+function aktExample() {      // учебный акт 01.01–31.10.2026 и отчёты к нему; в отчёты подложены все случаи сверки, цифры выдуманы
+  let seed = 20261201;
+  const rnd = (lo, hi) => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return lo + Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * (hi - lo + 1)); };
+  const add = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+  const amt = k => (k < 0 ? "-" : "") + (Math.abs(k) / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+,)/g, " ");
+  const dot = k => (k / 100).toFixed(2), dmy = d => day(d), short = d => day(d).slice(0, 6) + d.slice(2, 4);
+  const NOT_LOADED = ["2026-03-15", "2026-09-06"], NOT_IN_AKT = "2026-09-27", OTHER_SUM = "2026-09-13", COMP = "2026-03-22";
+  const reports = [HEAD], lines = [];
+  let num = 401100000, doc = 3100000;
+  const line = (date, kind, dt, kt) => lines.push([date, kind, doc += rnd(9000, 40000), dt, kt]);
+  line("2026-01-06", "Списание с расчетного счета", 1234050, 0);                  // долг на 01.01 закрыт выплатой
+  let d = "2026-01-04";
+  for (let i = 0; d <= "2026-10-25"; i++, d = add(d, 7)) {
+    const end = d, start = add(end, -6), n = num += rnd(400000, 900000);
+    const sale = rnd(3800000, 7200000) + (end === COMP ? 185000 : 0), k = Math.round(sale * rnd(740, 800) / 1000);
+    const dl = Math.round(sale * rnd(100, 160) / 1000), st = rnd(30000, 90000), ob = i % 6 === 2 ? rnd(15000, 60000) : 0, fine = i % 11 === 5 ? 50000 : 0;
+    const ads = [0, 100000, 250000][i % 3], loan = end >= "2026-05-03" && end <= "2026-08-30" ? 410000 : 0;
+    let pay = k - dl - st - ob - ads - loan - fine;
+    if (!NOT_LOADED.includes(end)) reports.push([String(n), "ИП Пример", start + "T00:00:00+03:00", end + "T00:00:00+03:00", add(end, 1), "Основной", dot(sale), "0", dot(k), "0", dot(dl), dot(st), dot(ob), dot(ads + loan), dot(fine), "0", "0", "0", "0", dot(pay), "руб."]);
+    if (end !== NOT_IN_AKT) {
+      line(end, "Отчет комитенту", sale - k + dl, 0);
+      line(end, "Отчет о розничных продажах", 0, sale + (end === OTHER_SUM ? 60000 : 0) - (end === COMP ? 185000 : 0));
+      line(end, "Реализация (акты, накладные, УПД)", st + ob + fine + ads, 0);
+      if (loan) line(end, "Операция", loan, 0);
+      if (end === COMP) line(end, "Операция", 0, 185000);
+    }
+    if (i % 4 === 1) {                                         // отчёт по выкупам: в акте «Поступление» с его номером
+      const bs = rnd(200000, 600000), bk = Math.round(bs * .78), bdl = rnd(30000, 70000);
+      reports.push([String(n + 1), "ИП Пример", start + "T00:00:00+03:00", end + "T00:00:00+03:00", add(end, 1), "По выкупам", dot(bs), "0", dot(bk), "0", dot(bdl), "0", "0", "0", "0", "0", "0", "0", "0", dot(bk - bdl), "руб."]);
+      lines.push([add(end, 1), "Поступление (акты, накладные, УПД)", n + 1, 0, bk - Math.round(bdl / 3)]);
+      pay += bk - bdl;
+    }
+    if (add(end, 9) <= "2026-10-31") line(add(end, 9), "Списание с расчетного счета", pay, 0);
+  }
+  line("2026-06-30", "Корректировка реализации", 15000, 0);
+  line("2026-07-19", "Возврат товаров поставщику", 0, -124000);
+  line("2026-08-16", "Операция", 0, 64000);
+  lines.sort((x, y) => x[0].localeCompare(y[0]));
+  const open = 1234050, dt = lines.reduce((s, l) => s + l[3], 0), kt = lines.reduce((s, l) => s + l[4], 0), close = open + kt - dt;
+  const akt = [["Акт сверки"], ["взаимных расчетов за период: с 01.01.2026 по 31.10.2026"], ["между WB и ИП Пример. Учебный пример, цифры выдуманы"], [],
+    ["По данным WB, руб.", "", "", "", "По данным ИП Пример, руб."], ["Дата", "Документ", "Дебет", "Кредит", "Дата", "Документ", "Дебет", "Кредит"],
+    ["Сальдо начальное", "", "", amt(open), "Сальдо начальное", "", amt(open), ""],
+    ...lines.map(([date, kind, n, ldt, lkt]) => [short(date), `${kind} (${n} от ${dmy(date)})`, ldt ? amt(ldt) : "", lkt ? amt(lkt) : "", "", "", "", ""]),
+    ["Обороты за период", "", amt(dt), amt(kt), "Обороты за период", "", "", ""], ["Сальдо конечное", "", close < 0 ? amt(-close) : "", close > 0 ? amt(close) : "", "Сальдо конечное", "", "", ""], [],
+    [`По данным WB на 31.10.2026 задолженность в пользу ${close >= 0 ? "ИП Пример" : "WB"} ${amt(Math.abs(close))} руб.`]];
+  return { akt, reports };
+}
+
+/* ───── Учебный пример: 5 недель марта и апреля, цифры выдуманы ───── */
+const HEAD = ["№ отчета", "Юридическое лицо", "Дата начала", "Дата конца", "Дата формирования", "Тип отчета", "Продажа", "В том числе Компенсация скидки по программе лояльности", "К перечислению за товар", "Согласованная скидка, %", "Стоимость доставки", "Стоимость хранения", "Стоимость обработки товара", "Прочие удержания/выплаты", "Общая сумма штрафов", "Корректировка Вознаграждения Вайлдберриз (ВВ)", "Стоимость участия в программе лояльности", "Сумма баллов, удержанных по программе лояльности", "Разовое изменение срока перечисления денежных средств", "Итого к оплате", "Валюта"];
+function exampleTables() {
+  const weeks = [ // начало, конец, тип, продажа, к перечислению, доставка, хранение, обработка, прочие, штрафы
+    ["2026-03-16", "2026-03-22", "Основной", 184350, 151230.40, 28410.15, 1210.30, 0, 4500, 0],
+    ["2026-03-16", "2026-03-22", "По выкупам", 12480, 9360.25, 1150.40, 0, 0, 0, 0],
+    ["2026-03-23", "2026-03-29", "Основной", 162900, 166104.80, 25980.60, 1180.10, 0, 4500, 300],
+    ["2026-03-30", "2026-03-31", "Основной", 51240, 42117.85, 8120.40, 340.20, 0, 0, 0],
+    ["2026-04-01", "2026-04-05", "Основной", 129760, 106455.10, 19870.25, 860.45, 1500, -1850, 0],
+    ["2026-04-06", "2026-04-12", "Основной", 176420, 145830.60, 27140.90, 1240.75, 0, 9000, 500],
+    ["2026-04-06", "2026-04-12", "По выкупам", 8960, 6900.10, 860.30, 0, 0, 0, 0]
+  ];
+  const rows = [HEAD];
+  weeks.forEach(([a, b, type, sale, k, dl, st, ob, pr, sh], i) => {
+    const total = Math.round((k - dl - st - ob - pr - sh) * 100) / 100;
+    rows.push([String(910000101 + i), "ИП Пример", a + "T00:00:00+03:00", b + "T00:00:00+03:00", b, type, String(sale), "0", String(k), "0", String(dl), String(st), String(ob), String(pr), String(sh), "0", "0", "0", "0", String(total), "руб."]);
+  });
+  return [makeTable("Учебный пример", "", rows)];
+}
+
+/* ───── Кнопки ───── */
+const cell = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(,\d+)?$/.test(s)) s = "'" + s; return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const plain = k => (k / 100).toFixed(2).replace(".", ",");
+function csvText() {
+  const list = data.recs.filter(r => r.year === year).sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start));
+  const head = ["Отчёт", "Тип", "Начало", "Конец", "Квартал", "Продажи покупателям", "Возвраты (вычтены)", "Доплаты и компенсации WB", "Доход по отчётам WB", "Вознаграждение WB", "Логистика", "Хранение", "Приёмка и обработка", "Штрафы", "Прочие удержания", "Корректировка ВВ", "Лояльность", "Вывести сейчас", "Удержал WB всего", "К выплате на счёт", "Источник", "Файл"];
+  const nums = r => [r.sale, r.returns, r.plus, r.income, r.reward, r.delivery, r.storage, r.accept, r.fines, r.otherOut, r.corrOut, r.loyal + r.points, r.now, r.held, r.total].map(plain);
+  const lines = [head];
+  for (const r of list) lines.push([r.num, r.type, day(r.start), day(r.end), r.q, ...nums(r), r.src, r.file]);
+  const last = Math.max(...list.map(r => r.q));
+  for (let q = 1; q <= last; q++) lines.push([`${QN[q - 1]} ${year}, нарастающим итогом`, "", "", "", "", ...nums(sum(list.filter(r => r.q <= q))), "", ""]);
+  return "﻿" + lines.map(l => l.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([csvText()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = `wb-dohod-${year}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+$("demo").addEventListener("click", () => {
+  fail(""); example = true; tables = exampleTables(); year = null; draw();
+  $("kudir").value = (sum(data.recs).total / 100).toLocaleString("ru-RU", { minimumFractionDigits: 2 }); drawCompare();
+});
+$("pick").addEventListener("click", () => $("input").click());
+$("pick2").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", e => { load([...e.target.files]); e.target.value = ""; });
+$("kudir").addEventListener("input", drawCompare);
+$("years").addEventListener("click", e => { const y = e.target.closest("[data-year]"); if (y) { year = +y.dataset.year; drawYear(); } });
+function setMode(m) {
+  mode = m;
+  for (const el of document.querySelectorAll("[data-m]")) el.hidden = el.dataset.m !== m;
+  for (const b of $("modes").children) b.setAttribute("aria-pressed", String(b.dataset.mode === m));
+  document.title = m === "akt" ? "Акт сверки WB против еженедельных отчётов" : "Доход на WB для УСН: отчёты WB против КУДиР";
+  try { history.replaceState(null, "", m === "akt" ? "#akt" : location.pathname + location.search); } catch { /* file:// в некоторых браузерах */ }
+}
+$("modes").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { fail(""); setMode(b.dataset.mode); } });
+if (location.hash === "#akt") setMode("akt");
+$("demo2").addEventListener("click", () => {
+  fail(""); example = true; year = null;
+  const x = aktExample();
+  tables = [makeTable("Учебный акт сверки", "", x.akt), makeTable("Учебные отчёты WB", "", x.reports)];
+  $("aPosted").value = "2026-12-01";
+  draw();
+});
+$("aPosted").addEventListener("input", drawDue);
+$("aMonths").addEventListener("click", e => {
+  const b = e.target.closest(".open");
+  if (!b) return;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open));
+  $("aMonths").querySelector(`tr[data-for="${b.dataset.mo}"]`).hidden = !open;
+});
+$("aCsv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([aktCsv()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = `wb-akt-rashozhdeniya-${akt.a.to}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  for (const d of document.querySelectorAll(".drop")) d.classList.toggle("drag", type === "dragover");
+  if (type === "drop" && e.dataTransfer?.files.length) dropped(e.dataTransfer).then(files => files.length && load(files));
+});
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
