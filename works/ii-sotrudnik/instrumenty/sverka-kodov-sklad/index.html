@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/sverka-kodov-sklad/">
+<meta name="description" content="Бесплатно: положите выгрузку кодов из Честного знака и файл со сканера — страница покажет, какие коды на месте, каких на складе нет и что лежит лишнее. Файлы не уходят из браузера.">
+<meta property="og:title" content="Сверка кодов маркировки со складом">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/sverka-kodov-sklad/">
+<meta name="gad-kod" content="instr-sverka-kodov">
+<title>Сверка кодов маркировки со складом</title>
+<style>
+  :root { color-scheme: light; --paper:#f5f5ee; --white:#fff; --ink:#192d29; --muted:#4e615a; --line:#cbd5cc; --green:#155044; --soft:#e3eee7; --rust:#973d24; --clay:#f5e5dd; --sand:#f1ebd9; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.52 var(--sans); }
+  main { width:min(1160px,100% - 64px); margin:auto; }
+  h1,h2,h3,p { margin:0; }
+  h1 { max-width:17ch; font-size:clamp(2.55rem,6.4vw,5rem); line-height:.99; letter-spacing:-.067em; }
+  h2 { font-size:clamp(1.65rem,3.5vw,2.45rem); letter-spacing:-.044em; line-height:1.1; }
+  h3 { font-size:1.07rem; line-height:1.3; }
+  button,input,select,textarea { font:inherit; }
+  button,summary { cursor:pointer; }
+  button { min-height:44px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink); padding:8px 13px; font-weight:650; }
+  button:hover:not(:disabled) { border-color:var(--green); background:var(--soft); }
+  button:disabled { opacity:.52; cursor:default; }
+  :focus-visible { outline:3px solid #397463; outline-offset:3px; }
+  textarea,select,input:not([type=file]) { display:block; width:100%; min-height:44px; padding:9px 11px; border:1px solid var(--line); border-radius:5px; background:var(--white); color:var(--ink); }
+  textarea { min-height:92px; resize:vertical; font-family:var(--mono); font-size:.86rem; }
+  .mast { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:19px 0; border-bottom:1px solid var(--line); font-weight:700; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .barcode { display:flex; align-items:stretch; gap:3px; height:20px; }
+  .barcode i { display:block; width:2px; background:var(--green); }
+  .barcode i:nth-child(3n+1) { width:4px; }
+  .privacy { display:inline-flex; align-items:center; gap:8px; color:var(--green); font-size:.86rem; }
+  .privacy::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--green); }
+  .hero { padding:clamp(29px,5vw,65px) 0 clamp(28px,4vw,48px); display:grid; grid-template-columns:1.55fr 1fr; align-items:end; gap:22px 44px; }
+  .hero p { max-width:39ch; color:var(--muted); font-size:1.05rem; margin:0 0 17px; }
+  .workspace,.data-panel { background:var(--white); border:1px solid var(--line); border-radius:10px; }
+  .workspace { padding:clamp(15px,3vw,29px); }
+  .section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-bottom:17px; }
+  .section-head p,.hint,small { color:var(--muted); font-size:.87rem; }
+  .sources { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .source { display:flex; flex-direction:column; min-width:0; gap:9px; padding:15px; border:1px dashed #a3b6a8; border-radius:7px; background:#fafbf8; }
+  .source[data-drag=true] { background:var(--soft); border-color:var(--green); }
+  .source-head { display:flex; align-items:center; gap:8px; min-height:26px; }
+  .step { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border:1px solid var(--line); border-radius:50%; font:700 .76rem var(--mono); color:var(--green); }
+  .source .choose { width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .choose span { color:var(--green); font-size:1.15rem; }
+  .source-info,.filename,.source-error { overflow-wrap:anywhere; }
+  .source-error,.error { color:var(--rust); font-weight:650; }
+  .source label:not([hidden]) { display:block; font-size:.88rem; font-weight:650; }
+  .source label select { margin-top:5px; }
+  .source details summary { color:var(--green); font-size:.9rem; font-weight:650; }
+  .source details textarea { margin-top:7px; }
+  .file-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; }
+  .quiet { background:transparent; min-height:34px; padding:3px 8px; font-size:.86rem; }
+  #documents-files { display:grid; gap:6px; }
+  #documents-files .file-actions { flex-wrap:nowrap; }
+  .workspace-actions { display:flex; align-items:center; gap:12px 17px; flex-wrap:wrap; margin-top:17px; }
+  .primary { background:var(--green); color:white; border-color:var(--green); padding-inline:21px; }
+  .primary:hover:not(:disabled) { background:#113f36; color:white; }
+  #results { padding-top:clamp(28px,5vw,49px); }
+  .tally { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+  .metric { display:flex; flex-direction:column; justify-content:space-between; min-width:0; gap:7px; background:var(--white); padding:clamp(12px,2.4vw,23px); border-right:1px solid var(--line); }
+  .metric:last-child { border-right:0; }
+  .metric span { font-size:.9rem; font-weight:700; }
+  .metric strong { font-size:clamp(1.8rem,4.8vw,3.65rem); line-height:1; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
+  .metric.good { background:var(--soft); color:var(--green); }
+  .metric.missing { background:var(--clay); color:var(--rust); }
+  .metric.extra { background:var(--sand); }
+  .scan-tally { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:8px; overflow:hidden; border:1px solid var(--line); border-radius:7px; background:var(--line); }
+  .scan-tally div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:3px 10px; padding:9px 13px; background:var(--white); }
+  .scan-tally span { font-size:.85rem; font-weight:650; }
+  .scan-tally strong { font-size:clamp(1.35rem,3vw,2rem); line-height:1.15; letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+  .minor-tally { display:flex; flex-wrap:wrap; gap:6px 19px; padding:12px 0; font-size:.91rem; }
+  .minor-tally strong { font-variant-numeric:tabular-nums; margin-left:4px; }
+  .balances { padding:11px 14px; border-left:3px solid var(--green); background:var(--soft); font-size:.85rem; overflow-wrap:anywhere; }
+  .balances.error { border-color:var(--rust); background:var(--clay); }
+  .balances p + p { margin-top:3px; }
+  .balance-math { display:block; font-family:var(--mono); font-weight:700; }
+  .data-panel { margin-top:22px; padding:clamp(12px,2.5vw,22px); }
+  .filters { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:10px; }
+  .filters label { font-size:.86rem; font-weight:700; }
+  .filters :is(input,select) { margin-top:5px; }
+  .views { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0 10px; }
+  .views button { font-size:.85rem; }
+  .views [aria-pressed=true] { background:var(--green); border-color:var(--green); color:white; }
+  .views [aria-pressed=true]:hover { background:#113f36; color:white; }
+  .table-wrap { overflow:auto; padding:1px; }
+  table { border-collapse:collapse; width:100%; text-align:left; font-size:.88rem; }
+  th,td { padding:9px 8px; vertical-align:top; border-bottom:1px solid var(--line); }
+  th { background:#f1f5ef; font-size:.8rem; }
+  td { overflow-wrap:anywhere; }
+  td.code { font-family:var(--mono); min-width:195px; max-width:370px; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .pages { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .pages span { flex:1; min-width:100px; }
+  .downloads { display:flex; flex-wrap:wrap; gap:7px; padding:12px; background:var(--white); border:1px solid var(--line); border-radius:7px; margin-bottom:12px; }
+  .downloads p { width:100%; }
+  footer { border-top:1px solid var(--line); margin:clamp(27px,5vw,52px) 0 0; padding:16px 0 25px; color:var(--muted); font-size:.91rem; }
+  footer p { max-width:77ch; }
+  footer .next { margin-top:14px; color:var(--ink); font-size:1rem; font-weight:650; }
+  footer a { color:var(--green); text-underline-offset:3px; white-space:nowrap; }
+  @media (max-width:780px) { main { width:calc(100% - 38px); } .hero { grid-template-columns:1fr; } .sources { grid-template-columns:1fr; } }
+  @media (max-width:510px) { main { width:calc(100% - 28px); } .mast { font-size:.85rem; } .privacy { font-size:.72rem; } .barcode { height:16px; gap:2px; } .hero { gap:17px; } .tally { grid-template-columns:repeat(2,minmax(0,1fr)); } .metric:nth-child(2) { border-right:0; } .metric:nth-child(-n+2) { border-bottom:1px solid var(--line); } .filters { grid-template-columns:1fr 1fr; } .filters label:last-child { grid-column:1/-1; } }
+  @media (max-width:640px) {
+    .table-wrap table,.table-wrap tbody { display:block; }
+    .table-wrap thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .table-wrap tbody tr { display:grid; gap:7px; padding:11px 9px; border-top:1px solid var(--line); }
+    .table-wrap tbody tr:nth-child(odd) { background:#f4f7f2; }
+    .table-wrap td { display:grid; grid-template-columns:minmax(93px,34%) minmax(0,1fr); gap:8px; min-width:0; max-width:none; padding:0; border:0; white-space:normal; }
+    .table-wrap td[data-label]::before { content:attr(data-label); font:650 .77rem/1.45 var(--sans); color:var(--muted); }
+    .table-wrap td[data-empty=true] { display:none; }
+    .table-wrap td[colspan] { display:block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div class="brand"><span class="barcode" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Сверка маркировки</div>
+    <span class="privacy">Работает без интернета</span>
+  </header>
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Что числится и что лежит на складе</h1>
+    <div><p>Добавьте выгрузку кодов из Честного знака и файл со сканера. Страница покажет, какие коды на месте, каких на складе нет и что лежит лишнее. Файлы обрабатываются в браузере и никуда не отправляются.</p>
+    <button type="button" id="example">Попробовать на примере</button></div>
+  </section>
+  <section class="workspace" aria-labelledby="workspace-title">
+    <div class="section-head"><h2 id="workspace-title">Данные для сверки</h2><p>Выберите или перетащите файлы</p></div>
+    <div class="sources">
+      <div class="source" data-source="inventory">
+        <div class="source-head"><span class="step" aria-hidden="true">1</span><h3>Выгрузка</h3></div>
+        <button type="button" class="choose" id="inventory-button">Числится в Честном знаке <span aria-hidden="true">↥</span></button>
+        <input type="file" id="inventory-file" aria-label="Числится в Честном знаке" accept=".xlsx,.csv,.txt,.tsv" hidden>
+        <p class="hint">XLSX, CSV или TXT · до 200 000 строк</p>
+        <div id="inventory-info" class="file-actions" hidden><strong class="filename" id="inventory-name"></strong><button type="button" class="quiet" id="inventory-clear" aria-label="Убрать выгрузку">Убрать</button></div>
+        <label id="inventory-column-wrap" hidden>Колонка с кодом <select id="inventory-column"></select></label>
+        <p id="inventory-meta" class="hint source-info" hidden></p>
+        <p id="inventory-error" class="source-error" role="alert" hidden></p>
+      </div>
+      <div class="source" data-source="scan">
+        <div class="source-head"><span class="step" aria-hidden="true">2</span><h3>Склад</h3></div>
+        <button type="button" class="choose" id="scan-button">Насканировано <span aria-hidden="true">↥</span></button>
+        <input type="file" id="scan-file" aria-label="Насканировано" accept=".xlsx,.csv,.txt,.tsv" hidden>
+        <p class="hint">Файл со сканера или ТСД · до 50 000 строк</p>
+        <div id="scan-info" class="file-actions" hidden><strong class="filename" id="scan-name"></strong><button type="button" class="quiet" id="scan-clear" aria-label="Убрать файл сканов">Убрать</button></div>
+        <details id="paste"><summary>Вставить сканы текстом</summary><textarea id="scan-text" aria-label="Сканы текстом" placeholder="Один код в строке" spellcheck="false"></textarea></details>
+        <p id="scan-meta" class="hint source-info" hidden></p>
+        <p id="scan-error" class="source-error" role="alert" hidden></p>
+      </div>
+      <div class="source" data-source="documents">
+        <div class="source-head"><span class="step" aria-hidden="true">3</span><h3>Документы <small>· по желанию</small></h3></div>
+        <button type="button" class="choose" id="documents-button">Ушло по документам <span aria-hidden="true">↥</span></button>
+        <input type="file" id="documents-file" aria-label="Ушло по документам" accept=".xlsx,.csv,.txt,.tsv" multiple hidden>
+        <p class="hint">Можно несколько файлов · до 50 000 строк всего. Имя файла станет именем документа.</p>
+        <div id="documents-files"></div>
+        <p id="documents-error" class="source-error" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="workspace-actions"><button type="button" class="primary" id="compare" disabled>Сверить коды</button><p id="message" class="hint" role="status">Добавьте выгрузку. Если сканов нет, оставьте поле пустым.</p></div>
+  </section>
+  <section id="results" aria-labelledby="results-title" hidden>
+    <div class="section-head"><h2 id="results-title" tabindex="-1">Результат сверки</h2><button type="button" id="download-menu" aria-expanded="false" aria-controls="downloads">Скачать списки</button></div>
+    <div class="downloads" id="downloads" hidden><p class="hint">Скачивание включает весь список. В CSV перед кодами и GTIN стоит апостроф, чтобы Excel прочитал их как текст.</p></div>
+    <div class="tally">
+      <div class="metric"><span>Числится</span><strong id="total-listed"></strong></div>
+      <div class="metric good"><span>На месте</span><strong id="total-present"></strong></div>
+      <div class="metric missing"><span>Не найдено</span><strong id="total-missing"></strong></div>
+      <div class="metric extra"><span>Лишнее</span><strong id="total-extra"></strong></div>
+    </div>
+    <div class="scan-tally">
+      <div><span>Повторы скана</span><strong id="total-repeats"></strong></div><div><span>Неоднозначно</span><strong id="total-ambiguous"></strong></div><div><span>Не прочитал</span><strong id="total-unread"></strong></div>
+    </div>
+    <div class="minor-tally">
+      <span>Повторы выгрузки <strong id="total-duplicates"></strong></span><span>Ошибки выгрузки и документов <strong id="total-inputErrors"></strong></span>
+    </div>
+    <div class="balances" id="balances" aria-label="Проверка итогов">
+      <p>На месте + не найдено = числится <span class="balance-math" id="balance-inventory"></span></p>
+      <p>На месте + лишнее + повторы + неоднозначно + не прочитал = непустых строк скана <span class="balance-math" id="balance-scan"></span></p>
+    </div>
+    <section class="data-panel" aria-labelledby="lists-title">
+      <div class="section-head"><h3 id="lists-title">Списки кодов</h3><p id="filter-info" class="hint"></p></div>
+      <div class="filters">
+        <label>GTIN<input type="search" inputmode="numeric" id="filter-gtin" autocomplete="off" maxlength="14"></label>
+        <label>Статус кода<select id="filter-status"><option value="">Все статусы</option></select></label>
+        <label>Поиск по коду<input type="search" id="filter-code" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div id="views" class="views" role="group" aria-label="Выбор списка"></div>
+      <div class="table-wrap" tabindex="0" role="region" id="list-region" aria-label="Список кодов"><table id="list-table" role="table"><thead role="rowgroup"></thead><tbody role="rowgroup"></tbody></table></div>
+      <div class="pages"><span class="hint" id="list-page" aria-live="polite"></span><button type="button" id="list-prev" aria-label="Предыдущая страница списка">←</button><button type="button" id="list-next" aria-label="Следующая страница списка">→</button></div>
+    </section>
+    <section class="data-panel" aria-labelledby="gtin-title">
+      <div class="section-head"><h3 id="gtin-title">Сводка по GTIN</h3><p>Разница = числится − найдено</p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Сводка по GTIN"><table id="gtin-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col">GTIN</th><th scope="col">Числится</th><th scope="col">Найдено</th><th scope="col">Разница</th><th scope="col">Статусы в выгрузке</th></tr></thead><tbody role="rowgroup"></tbody></table></div>
+      <div class="pages"><span class="hint" id="gtin-page" aria-live="polite"></span><button type="button" id="gtin-prev" aria-label="Предыдущая страница GTIN">←</button><button type="button" id="gtin-next" aria-label="Следующая страница GTIN">→</button></div>
+    </section>
+  </section>
+  <footer><p>Выгрузка показывает состояние на момент скачивания. Страница не знает, кто владеет кодом сейчас, и не советует, что выводить из оборота.</p>
+    <p class="next">Разберём расхождения и подготовим файлы для Честного знака — от 5&nbsp;000&nbsp;₽, оплата после того, как получите результат. <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%A7%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B0%20%D1%81%D0%BE%20%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F.">Написать в Telegram</a></p></footer>
+</main>
+<script>
+"use strict";
+
+const Inventory = (() => {
+  const GS = "\x1d";
+  const LIMIT = { inventory: 200000, scan: 50000, documents: 50000 };
+  const XLSX_LIMIT = 300 * 1024 * 1024;
+  const X82 = /^[A-Za-z0-9!"%&'()*+,./:;<=>?_\-]+$/;
+  const HEADER = /^01(\d{14})21/;
+  const TYPICAL_LENGTHS = [6, 13, 20];
+  const formatNumber = new Intl.NumberFormat("ru-RU");
+  const labels = { code:"Код", gtin:"GTIN", status:"Статус кода", group:"Товарная группа", pack:"Тип упаковки", way:"Способ ввода в оборот" };
+  const sources = { inventory:"Выгрузка", scan:"Скан", documents:"Документ" };
+
+  function headerKind(value) {
+    const key = value.trim().toLowerCase().replace(/[ _-]+/g, " ");
+    if (/^(?:код(?: маркировки| идентификации| ки| км)?|ки|км|киз|sgtin|data ?matrix|code|marking code|cis|uit)$/.test(key)) return "code";
+    if (/^(?:gtin|гтин)$/.test(key)) return "gtin";
+    if (/^(?:статус(?: кода)?|status)$/.test(key)) return "status";
+    if (key === "товарная группа") return "group";
+    if (key === "тип упаковки") return "pack";
+    if (key === "способ ввода в оборот") return "way";
+    return "";
+  }
+
+  function looksLikeCode(value) {
+    return /^(?:\s*["'«“])?\s*(?:\]d2)?01\d{14}21/.test(value);
+  }
+
+  function decodeText(bytes) {
+    try { return { text: new TextDecoder("utf-8", { fatal:true }).decode(bytes), encoding:"UTF-8" }; }
+    catch { return { text: new TextDecoder("windows-1251").decode(bytes), encoding:"Windows-1251" }; }
+  }
+
+  function readRecord(input, start, separator, multiline) {
+    const cells = [];
+    let quoted;
+    let end = start;
+    let extraLines = 0;
+    let malformed = false;
+    while (end <= input.length) {
+      const field = end;
+      let quote = end;
+      while ((input[quote] === " " || input[quote] === "\t") && input[quote] !== separator) quote++;
+      if (input[quote] === '"') {
+        let from = quote + 1;
+        let value = "";
+        let closed = false;
+        while (from < input.length) {
+          const next = input.indexOf('"', from);
+          if (next === -1 || (!multiline && /[\r\n]/.test(input.slice(from, next)))) break;
+          value += input.slice(from, next);
+          if (input[next + 1] === '"') { value += '"'; from = next + 2; continue; }
+          end = next + 1;
+          while ((input[end] === " " || input[end] === "\t") && input[end] !== separator) end++;
+          if (end === input.length || input[end] === separator || input[end] === "\r" || input[end] === "\n") {
+            quoted ??= {};
+            quoted[cells.length] = quote !== field || end !== next + 1 ? 2 : 1;
+            extraLines += (value.match(/\r\n|\r|\n/g) ?? []).length;
+            cells.push(value);
+            closed = true;
+          }
+          break;
+        }
+        if (!closed) { end = field; malformed = true; }
+        if (closed && input[end] === separator) { end++; continue; }
+        if (closed) break;
+      }
+      while (end < input.length && input[end] !== separator && input[end] !== "\r" && input[end] !== "\n") end++;
+      cells.push(input.slice(field, end));
+      if (input[end] !== separator) break;
+      end++;
+    }
+    const raw = input.slice(start, end);
+    const next = end + (input[end] === "\r" && input[end + 1] === "\n" ? 2 : 1);
+    return { cells, quoted, malformed, extraLines, next, raw };
+  }
+
+  function detectSeparator(text, name) {
+    const lines = text.slice(0, 96000).split(/\r\n|\r|\n/, 64).filter(line => line.trim());
+    let best = { separator:null, score:0 };
+    for (const separator of [";", "\t", ","]) {
+      let headers = 0, quoted = 0, separated = 0;
+      const widths = new Map();
+      for (const line of lines) {
+        if (!line.includes(separator)) continue;
+        const record = readRecord(line, 0, separator, false);
+        if (record.malformed || record.cells.length < 2) continue;
+        const detected = record.cells.map(headerKind).filter(Boolean);
+        if (detected.includes("code") || detected.length > 1) headers = Math.max(headers, detected.length);
+        if (record.cells.some(looksLikeCode)) {
+          if (record.quoted) quoted++;
+          const complex = record.cells.some(cell => /^(?:\s*["'«“])?\s*(?:\]d2)?01\d{14}21.+/.test(cell));
+          if (complex && !/^\s*(?:\]d2)?01\d{14}21[^\x1d]*\x1d/.test(line)) {
+            const width = record.cells.length;
+            widths.set(width, (widths.get(width) ?? 0) + 1);
+            separated++;
+          }
+        }
+      }
+      const widthScore = Math.max(0, ...widths.values());
+      const isTable = /\.(?:csv|tsv)$/i.test(name);
+      const score = headers * 10000 + quoted * 100 + (separator === "\t" ? separated * 4 : isTable ? Math.max(0, widthScore * 2 + separated - (lines.length - widthScore)) : 0);
+      if (score > best.score) best = { separator, score };
+    }
+    return best.separator;
+  }
+
+  function readText(text, role, name = "", encoding = "UTF-8") {
+    text = text.replace(/^\ufeff/, "");
+    const separator = detectSeparator(text, name);
+    const rows = [];
+    const lineLimit = LIMIT[role];
+    if ((!separator && !/\.csv$/i.test(name)) || !text.includes('"')) {
+      const lines = text.split(/\r\n|\r|\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        if (raw.trim()) rows.push({ line:i + 1, cells:separator ? raw.split(separator) : [raw], raw });
+        if (rows.length > lineLimit + 64) throw rowLimit(role);
+      }
+    } else {
+      let line = 1;
+      for (let start = 0; start < text.length;) {
+        const record = readRecord(text, start, separator, role !== "scan");
+        if (record.raw.trim()) rows.push({ ...record, line });
+        line += 1 + record.extraLines;
+        start = record.next;
+        if (rows.length > lineLimit + 64) throw rowLimit(role);
+      }
+    }
+    return prepareTable(rows, role, { encoding, separator, name });
+  }
+
+  function rowLimit(role) {
+    return new Error(`Слишком много строк. Допустимо до ${formatNumber.format(LIMIT[role])} строк с данными.`);
+  }
+
+  function prepareTable(rows, role, meta) {
+    const sample = rows.slice(0, 30);
+    let headerIndex = -1;
+    let headerScore = 0;
+    let width = 1;
+    const hits = new Map();
+    for (const [index, row] of sample.entries()) {
+      const kinds = row.cells.map(headerKind);
+      const count = kinds.filter(Boolean).length;
+      const score = row.cells.some(looksLikeCode) ? 0 : Number(kinds.includes("code")) * 10 + (count > 1 ? count : 0);
+      if (score > headerScore) { headerIndex = index; headerScore = score; }
+      width = Math.max(width, row.cells.length);
+      row.cells.forEach((cell, column) => {
+        if (looksLikeCode(cell)) hits.set(column, (hits.get(column) ?? 0) + 1);
+      });
+    }
+    const header = rows[headerIndex];
+    const columns = {};
+    header?.cells.forEach((cell, column) => {
+      const kind = headerKind(cell);
+      if (kind && columns[kind] === undefined) columns[kind] = column;
+    });
+    const guesses = [...hits].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+    const column = columns.code ?? guesses[0]?.[0] ?? 0;
+    const data = header && role !== "scan" ? rows.slice(headerIndex + 1) : rows;
+    if (data.length > LIMIT[role]) throw rowLimit(role);
+    return { ...meta, rows:data, width, columns, column, header, foundCode:columns.code !== undefined };
+  }
+
+  const crcTable = Uint32Array.from({ length:256 }, (_, byte) => {
+    for (let bit = 0; bit < 8; bit++) byte = (byte >>> 1) ^ (byte & 1 ? 0xedb88320 : 0);
+    return byte >>> 0;
+  });
+
+  function zipDirectory(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const u16 = offset => view.getUint16(offset, true);
+    const u32 = offset => view.getUint32(offset, true);
+    const decoder = new TextDecoder("utf-8", { fatal:true });
+    const entries = new Map();
+    let end = bytes.length - 22;
+    for (; end >= Math.max(0, bytes.length - 65557); end--) {
+      if (u32(end) === 0x06054b50 && end + 22 + u16(end + 20) === bytes.length) break;
+    }
+    if (end < Math.max(0, bytes.length - 65557) || u16(end + 4) || u16(end + 6) || u16(end + 8) !== u16(end + 10)) throw Error();
+    let position = u32(end + 16);
+    if (position + u32(end + 12) !== end) throw Error();
+    let unpacked = 0;
+    for (let i = 0; i < u16(end + 10); i++) {
+      if (position + 46 > end || u32(position) !== 0x02014b50 || u16(position + 34)) throw Error();
+      const method = u16(position + 10);
+      const flags = u16(position + 8);
+      const crc = u32(position + 16);
+      const compressed = u32(position + 20);
+      const size = u32(position + 24);
+      const length = u16(position + 28);
+      const local = u32(position + 42);
+      const next = position + 46 + length + u16(position + 30) + u16(position + 32);
+      unpacked += size;
+      if (unpacked > XLSX_LIMIT) throw Error("size");
+      if (next > end || local + 30 > u32(end + 16) || u32(local) !== 0x04034b50 || u16(local + 8) !== method || u16(local + 6) !== flags || flags & 0x2041 || ![0, 8].includes(method)) throw Error();
+      const name = decoder.decode(bytes.subarray(position + 46, position + 46 + length));
+      const localLength = u16(local + 26);
+      const start = local + 30 + localLength + u16(local + 28);
+      if (!name || entries.has(name) || length !== localLength || start + compressed > u32(end + 16) || decoder.decode(bytes.subarray(local + 30, local + 30 + localLength)) !== name) throw Error();
+      if (method === 0 && compressed !== size) throw Error();
+      if (!(flags & 8) && (u32(local + 14) !== crc || u32(local + 18) !== compressed || u32(local + 22) !== size)) throw Error();
+      entries.set(name, { method, crc, size, data:bytes.subarray(start, start + compressed), checked:false });
+      position = next;
+    }
+    if (position !== end) throw Error();
+    return entries;
+  }
+
+  async function zipContent(entry, keep, budget) {
+    if (!entry) throw Error();
+    const output = keep && entry.method === 8 ? new Uint8Array(entry.size) : null;
+    let length = 0;
+    let crc = 0xffffffff;
+    function add(bytes) {
+      budget.used += bytes.length;
+      if (budget.used > XLSX_LIMIT) throw Error("size");
+      if (length + bytes.length > entry.size) throw Error();
+      for (const byte of bytes) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 255];
+      output?.set(bytes, length);
+      length += bytes.length;
+    }
+    if (entry.method === 0) add(entry.data);
+    else {
+      const reader = new Blob([entry.data]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          add(value);
+        }
+      } catch (error) {
+        await reader.cancel().catch(() => {});
+        throw error;
+      } finally { reader.releaseLock(); }
+    }
+    if (length !== entry.size || ((crc ^ 0xffffffff) >>> 0) !== entry.crc) throw Error();
+    entry.checked = true;
+    return keep ? output ?? entry.data : null;
+  }
+
+  function xmlRoot(bytes, tag) {
+    const source = new TextDecoder("utf-8", { fatal:true }).decode(bytes);
+    if (/<!DOCTYPE/i.test(source)) throw Error();
+    const root = new DOMParser().parseFromString(source, "application/xml").documentElement;
+    if (root.localName !== tag || root.getElementsByTagNameNS("*", "parsererror").length) throw Error();
+    return root;
+  }
+
+  function child(node, name) {
+    for (let item = node?.firstElementChild; item; item = item.nextElementSibling) if (item.localName === name) return item;
+    return null;
+  }
+
+  function relationPath(part, target) {
+    if (!target || /[\\?#]/.test(target) || /^[\w+.-]+:/.test(target)) throw Error();
+    const path = target.startsWith("/") ? [] : part.split("/").slice(0, -1);
+    for (const segment of target.split("/")) {
+      if (!segment || segment === ".") continue;
+      if (segment === "..") {
+        if (!path.length) throw Error();
+        path.pop();
+      } else path.push(segment);
+    }
+    return path.join("/");
+  }
+
+  function xlsxText(value) {
+    return value.includes("_x") ? value.replace(/_x([\da-f]{4})_/gi, (_, code) => String.fromCharCode(parseInt(code, 16))) : value;
+  }
+
+  function richText(node) {
+    let value = "";
+    for (let item = node?.firstElementChild; item; item = item.nextElementSibling) {
+      const text = item.localName === "t" ? item : item.localName === "r" ? child(item, "t") : null;
+      if (text) value += xlsxText(text.textContent);
+    }
+    return value;
+  }
+
+  function xlsxStyles(root) {
+    const formats = new Map();
+    for (const format of child(root, "numFmts")?.children ?? []) {
+      const mask = format.getAttribute("formatCode")?.split(";")[0];
+      if (/^0{2,255}$/.test(mask)) formats.set(format.getAttribute("numFmtId"), mask.length);
+    }
+    return Array.from(child(root, "cellXfs")?.children ?? [], style => formats.get(style.getAttribute("numFmtId")) ?? 0);
+  }
+
+  function numericText(raw, width) {
+    const match = /^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(raw);
+    if (!match) return raw;
+    const [, sign, whole, fraction = "", exp = "0"] = match;
+    const exponent = Number(exp);
+    if (Math.abs(exponent) > 308) return raw;
+    const digits = whole + fraction;
+    const point = whole.length + exponent;
+    if (point <= 0 && /[1-9]/.test(digits)) return raw;
+    if (/[1-9]/.test(digits.slice(Math.max(0, point)))) return raw;
+    const integer = point <= 0 ? "0" : digits.slice(0, point).padEnd(point, "0");
+    return sign + integer.padStart(width || 0, "0");
+  }
+
+  function sheetRows(root, shared, styles, role) {
+    const rows = [];
+    const data = child(root, "sheetData");
+    if (!data) throw Error();
+    let line = 0;
+    for (let row = data.firstElementChild; row; row = row.nextElementSibling) {
+      if (row.localName !== "row") continue;
+      line = Number(row.getAttribute("r")) || line + 1;
+      if (!Number.isInteger(line) || line < 1 || line > 1048576) throw Error();
+      const cells = [];
+      let next = 0;
+      let nonempty = false;
+      for (let cell = row.firstElementChild; cell; cell = cell.nextElementSibling) {
+        if (cell.localName !== "c") continue;
+        const address = cell.getAttribute("r");
+        const letters = /^[A-Z]{1,3}(?=\d+$)/.exec(address ?? "")?.[0];
+        if (address && !letters) throw Error();
+        let column = next;
+        if (letters) {
+          column = 0;
+          for (const letter of letters) column = column * 26 + letter.charCodeAt(0) - 64;
+          column--;
+        }
+        if (column < 0 || column >= 16384) throw Error();
+        next = column + 1;
+        const type = cell.getAttribute("t") || "n";
+        const raw = child(cell, "v")?.textContent ?? "";
+        let value = raw;
+        if (type === "s") {
+          if (!/^\d+$/.test(raw) || shared[Number(raw)] === undefined) throw Error();
+          value = shared[Number(raw)];
+        } else if (type === "inlineStr") value = richText(child(cell, "is"));
+        else if (type === "n") value = numericText(raw, styles[Number(cell.getAttribute("s"))]);
+        else value = xlsxText(raw);
+        if (value) cells[column] = value;
+        if (value.trim()) nonempty = true;
+      }
+      if (nonempty) rows.push({ line, cells });
+      if (rows.length > LIMIT[role] + 64) throw rowLimit(role);
+    }
+    return rows;
+  }
+
+  async function readXlsx(bytes, role, name) {
+    let stage = "Поддержка XLSX недоступна в этом браузере.";
+    try {
+      new DecompressionStream("deflate-raw");
+      stage = "Не удалось прочитать XLSX. Файл повреждён или использует неподдерживаемый формат.";
+      const entries = zipDirectory(bytes);
+      const budget = { used:0 };
+      const readXml = async (file, tag) => xmlRoot(await zipContent(entries.get(file), true, budget), tag);
+      const rootRels = await readXml("_rels/.rels", "Relationships");
+      const office = Array.from(rootRels.children).find(relation => relation.getAttribute("Type")?.endsWith("/officeDocument") && relation.getAttribute("TargetMode") !== "External");
+      const bookPath = relationPath("", office?.getAttribute("Target"));
+      const book = await readXml(bookPath, "workbook");
+      const relPath = bookPath.replace(/([^/]+)$/, "_rels/$1.rels");
+      const rels = await readXml(relPath, "Relationships");
+      const links = Array.from(rels.children).filter(relation => relation.getAttribute("TargetMode") !== "External");
+      const linked = relation => relationPath(bookPath, relation.getAttribute("Target"));
+      const sheets = Array.from(child(book, "sheets")?.children ?? []);
+      let selected;
+      let sheetName;
+      for (const sheet of sheets) {
+        const id = Array.from(sheet.attributes).find(attribute => attribute.localName === "id" && attribute.namespaceURI)?.value;
+        selected = links.find(relation => relation.getAttribute("Id") === id && relation.getAttribute("Type")?.endsWith("/worksheet"));
+        if (selected) { sheetName = sheet.getAttribute("name"); break; }
+      }
+      if (!selected) throw Error();
+      const stringsLink = links.find(relation => relation.getAttribute("Type")?.endsWith("/sharedStrings"));
+      const stylesLink = links.find(relation => relation.getAttribute("Type")?.endsWith("/styles"));
+      const strings = stringsLink ? Array.from((await readXml(linked(stringsLink), "sst")).children, richText) : [];
+      const styles = stylesLink ? xlsxStyles(await readXml(linked(stylesLink), "styleSheet")) : [];
+      const rows = sheetRows(await readXml(linked(selected), "worksheet"), strings, styles, role);
+      for (const entry of entries.values()) if (!entry.checked) await zipContent(entry, false, budget);
+      return prepareTable(rows, role, { name, sheetName, encoding:"XLSX" });
+    } catch (error) {
+      if (error.message?.startsWith("Слишком много строк")) throw error;
+      const reason = error.message === "size" ? "Распакованный XLSX превышает 300 МБ." : stage;
+      throw new Error(reason + " Сохраните как CSV и загрузите снова.");
+    }
+  }
+
+  async function readFile(file, role) {
+    if (/\.xls[mb]?$/i.test(file.name)) throw new Error("Этот формат Excel не поддерживается. Сохраните как CSV и загрузите снова.");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (/\.xlsx$/i.test(file.name)) return readXlsx(bytes, role, file.name);
+    const { text, encoding } = decodeText(bytes);
+    return readText(text, role, file.name, encoding);
+  }
+
+  function checkDigit(body) {
+    let sum = 0;
+    for (let i = 0; i < body.length; i++) sum += (body.charCodeAt(i) - 48) * (i % 2 ? 1 : 3);
+    return String((10 - sum % 10) % 10);
+  }
+
+  function parseCode(row, column, index, scanTable) {
+    const value = row.cells[column] ?? "";
+    let raw = value;
+    let code = value;
+    const notes = [];
+    const skipSpace = () => {
+      const trimmed = code.trim();
+      if (trimmed !== code && !notes.includes("Сняты пробелы по краям")) notes.push("Сняты пробелы по краям");
+      code = trimmed;
+    };
+    if (row.quoted?.[column]) {
+      notes.push("Сняты кавычки CSV");
+      if (row.quoted[column] === 2) notes.push("Сняты пробелы по краям");
+      if (row.cells.length === 1) raw = row.raw;
+    }
+    skipSpace();
+    if (code.startsWith("]d2")) {
+      code = code.slice(3);
+      notes.push("Снят префикс ]d2");
+      skipSpace();
+    }
+    const closing = { '"':'"', "'":"'", "«":"»", "“":"”" }[code[0]];
+    if (closing && code.length > 1 && code.endsWith(closing)) {
+      code = code.slice(1, -1);
+      notes.push("Сняты внешние кавычки");
+      skipSpace();
+    }
+    if (code.startsWith("]d2")) {
+      code = code.slice(3);
+      notes.push("Снят префикс ]d2");
+      skipSpace();
+    }
+
+    const parsed = { line:row.line, raw, notes };
+    const bad = reason => Object.assign(parsed, { reason });
+    const header = HEADER.exec(code);
+    if (header) parsed.gtin = header[1];
+    const double = /01\d{14}21(?=.)/s.test(code.slice(header ? 18 : 1)) || /\d{13}\s+\d{13}/.test(code) ||
+      (header && /[ \t]+\d{13}$/.test(code)) || (scanTable && row.cells.some((cell, i) => i !== column &&
+        (looksLikeCode(cell) || (!scanTable.header && /^\d{13}$/.test(cell.trim())))));
+    if (double) {
+      parsed.raw = row.raw ?? row.cells.join("\t");
+      return bad("Два кода в одной строке");
+    }
+    if (row.malformed) return bad("Не закрыты кавычки или нарушена разметка CSV");
+    if (!code) return bad("Пустая колонка с кодом");
+    if (/\p{Script=Cyrillic}/u.test(code)) return bad("Кириллица в коде");
+    if (/^\d{13}$/.test(code)) return bad("Посторонний штрихкод EAN-13");
+    if (!header) {
+      if (/^01\d{14}(?!21)/.test(code) && code.length >= 18) return bad("После GTIN ожидалось поле 21");
+      return bad(code.startsWith("01") && code.length < 19 ? "Код обрезан: не хватает GTIN или поля 21" : "Не найдено начало кода 01 + GTIN + 21");
+    }
+    if (checkDigit(parsed.gtin.slice(0, 13)) !== parsed.gtin[13]) return bad("Неверная контрольная цифра GTIN");
+    if (!X82.test(code.replaceAll(GS, ""))) return bad("Недопустимый символ в коде");
+
+    const body = code.slice(18);
+    const gsAt = body.indexOf(GS);
+    const serialPart = gsAt === -1 ? body : body.slice(0, gsAt);
+    const rest = gsAt === -1 ? "" : body.slice(gsAt + 1);
+    const prefix = code.slice(0, 18);
+    const lengths = index?.lengths.get(parsed.gtin);
+    const accept = serial => Object.assign(parsed, { code:prefix + serial });
+    const ambiguous = candidates => Object.assign(parsed, { candidates:candidates.sort(), reason:"Подходит несколько границ серийного номера" });
+    if (!serialPart) return bad("Код обрезан: отсутствует серийный номер");
+
+    const intactTail = /^(?:91|92|93)[^\x1d]/.test(rest);
+    const lostFirstGS = gsAt !== -1 && rest.startsWith("92") && !index?.records.has(prefix + serialPart);
+    if (index && lengths && (gsAt === -1 || lostFirstGS)) {
+      const matched = [];
+      let incomplete = false;
+      for (const length of lengths) {
+        if (length > serialPart.length) continue;
+        const suffix = serialPart.slice(length);
+        const tail = lostFirstGS ? /^91./.test(suffix) : /^(?:91|92|93)./.test(suffix);
+        if (suffix && !tail && !/^(?:9|91|92|93)$/.test(suffix)) continue;
+        const candidate = prefix + serialPart.slice(0, length);
+        if (!index.records.has(candidate)) continue;
+        if (tail || (!suffix && !lostFirstGS)) matched.push(candidate);
+        else if (suffix) incomplete = true;
+      }
+      if (matched.length > 1) return ambiguous(matched);
+      if (matched.length === 1) {
+        if (matched[0].length < prefix.length + serialPart.length) notes.push("Хвост отделён без GS по коду из выгрузки");
+        return Object.assign(parsed, { code:matched[0] });
+      }
+      if (incomplete) return bad("Код обрезан: неполное поле 91, 92 или 93");
+    }
+
+    if (gsAt !== -1 && serialPart.length <= 20) {
+      if (!intactTail) return bad(!rest || /^(?:9|91|92|93)$/.test(rest) ? "Код обрезан: неполный хвост после GS" : "После GS ожидалось поле 91, 92 или 93");
+      const candidate = prefix + serialPart;
+      if (index && !index.records.has(candidate) && hasLongerCode(index.keys, candidate)) return bad("Код обрезан: не хватает части серийного номера");
+      notes.push("Хвост отделён по GS");
+      return accept(serialPart);
+    }
+
+    if (gsAt === -1 && index && hasLongerCode(index.keys, prefix + serialPart)) return bad("Код обрезан: не хватает части серийного номера");
+    const compact = gsAt === -1 && serialPart.length <= 20;
+    if (compact && (!index || lengths?.has(serialPart.length) || TYPICAL_LENGTHS.includes(serialPart.length))) return accept(serialPart);
+
+    // Unlisted codes can carry a tail too. Short undelimited tails require a recognizable shape.
+    const guesses = [];
+    for (let length = 1; length <= Math.min(20, serialPart.length - 3); length++) {
+      const suffix = serialPart.slice(length);
+      if (compact && !lengths?.has(length) && !TYPICAL_LENGTHS.includes(length)) continue;
+      const tail = lostFirstGS ? /^91./.test(suffix) : compact ? /^(?:93.{4}$|91.{4}92.+$)/.test(suffix) : /^(?:91|92|93)./.test(suffix);
+      if (tail) guesses.push(prefix + serialPart.slice(0, length));
+    }
+    if (guesses.length > 1) return ambiguous(guesses);
+    if (guesses.length === 1) {
+      notes.push("Граница хвоста без GS определена по формату");
+      return Object.assign(parsed, { code:guesses[0] });
+    }
+    if (compact) return accept(serialPart);
+    return bad("Не удалось отделить серийный номер от хвоста: нужен GS");
+  }
+
+  function hasLongerCode(keys, code) {
+    let low = 0;
+    let high = keys.length;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if (keys[middle] <= code) low = middle + 1;
+      else high = middle;
+    }
+    return keys[low]?.startsWith(code) ?? false;
+  }
+
+  function compare(inventory, scan, documents = [], codeColumn = inventory.column) {
+    if (documents.reduce((sum, table) => sum + table.rows.length, 0) > LIMIT.documents) throw rowLimit("documents");
+    const records = new Map();
+    const lengths = new Map();
+    const lists = { present:[], missing:[], extra:[], repeats:[], ambiguous:[], unread:[], duplicates:[], inputErrors:[] };
+
+    for (const row of inventory.rows) {
+      const item = parseCode(row, codeColumn);
+      const status = inventory.columns.status !== codeColumn ? row.cells[inventory.columns.status]?.trim() || "" : "";
+      if (!item.code) {
+        lists.inputErrors.push({ ...item, name:inventory.name, origin:sources.inventory, statuses:[status] });
+        continue;
+      }
+      const exportedGtin = inventory.columns.gtin !== codeColumn ? row.cells[inventory.columns.gtin]?.trim() : "";
+      if (exportedGtin && exportedGtin !== item.gtin) item.notes.push(`GTIN в колонке выгрузки отличается (${exportedGtin})`);
+      const existing = records.get(item.code);
+      if (existing) {
+        if (!existing.statuses.includes(status)) existing.statuses.push(status);
+        if (item.notes.length) existing.notes = [...new Set([...existing.notes, ...item.notes])];
+        lists.duplicates.push({ ...item, statuses:existing.statuses, first:existing.line });
+      } else {
+        item.statuses = [status];
+        records.set(item.code, item);
+        if (!lengths.has(item.gtin)) lengths.set(item.gtin, new Set());
+        lengths.get(item.gtin).add(item.code.length - 18);
+      }
+    }
+
+    const keys = [...records.keys()].sort();
+    const index = { records, lengths, keys };
+    const sent = new Map();
+    for (const table of documents) {
+      for (const row of table.rows) {
+        const item = parseCode(row, table.column, index);
+        if (item.code) {
+          if (!sent.has(item.code)) sent.set(item.code, new Set());
+          sent.get(item.code).add(table.name);
+        } else lists.inputErrors.push({ ...item, name:table.name, origin:sources.documents });
+      }
+    }
+
+    const documentNames = new Map(Array.from(sent, ([code, names]) => [code, [...names].sort()]));
+    const seen = new Map();
+    for (const row of scan.rows) {
+      const item = parseCode(row, scan.column, index, scan);
+      if (!item.code) {
+        const category = item.candidates ? "ambiguous" : "unread";
+        if (scan.header?.line === row.line) item.reason = "Заголовок в файле сканов";
+        lists[category].push(item);
+        continue;
+      }
+      const first = seen.get(item.code);
+      const listed = records.get(item.code);
+      if (first) lists.repeats.push({ ...item, first:first.line, statuses:listed?.statuses, documents:documentNames.get(item.code) });
+      else {
+        seen.set(item.code, item);
+        if (!listed) lists.extra.push({ ...item, documents:documentNames.get(item.code) });
+      }
+    }
+
+    const gtins = new Map();
+    const statuses = new Set();
+    for (const code of keys) {
+      const item = records.get(code);
+      item.statuses.sort();
+      item.notes.sort();
+      item.documents = documentNames.get(code);
+      const matched = seen.get(code);
+      if (matched) lists.present.push({ ...item, scanLine:matched.line, scanNotes:matched.notes, scanRaw:matched.raw });
+      else lists.missing.push(item);
+
+      if (!gtins.has(item.gtin)) gtins.set(item.gtin, { gtin:item.gtin, listed:0, found:0, statuses:new Map() });
+      addSummary(gtins.get(item.gtin), item, Boolean(matched));
+      for (const status of item.statuses) statuses.add(status);
+    }
+
+    lists.extra.sort((a, b) => a.code < b.code ? -1 : a.code > b.code ? 1 : 0);
+    const totals = Object.fromEntries(Object.entries(lists).map(([key, rows]) => [key, rows.length]));
+    totals.listed = records.size;
+    totals.scan = scan.rows.length;
+    const inventorySum = totals.present + totals.missing;
+    const scanSum = totals.present + totals.extra + totals.repeats + totals.ambiguous + totals.unread;
+    const checks = { inventory:inventorySum === totals.listed, scan:scanSum === totals.scan };
+    return { lists, totals, checks, gtins:[...gtins.values()], statuses:[...statuses].sort() };
+  }
+
+  function addSummary(summary, item, found) {
+    summary.listed++;
+    summary.found += Number(found);
+    for (const status of item.statuses) summary.statuses.set(status, (summary.statuses.get(status) ?? 0) + 1);
+  }
+
+  function summaryFor(result, filters, matches) {
+    if (filters.status === null && !filters.code) return result.gtins.filter(row => row.gtin.includes(filters.gtin));
+    const gtins = new Map();
+    for (const [group, found] of [["present", true], ["missing", false]]) {
+      for (const item of result.lists[group]) {
+        if (!matches(item)) continue;
+        if (!gtins.has(item.gtin)) gtins.set(item.gtin, { gtin:item.gtin, listed:0, found:0, statuses:new Map() });
+        addSummary(gtins.get(item.gtin), item, found);
+      }
+    }
+    return [...gtins.values()].sort((a, b) => a.gtin < b.gtin ? -1 : a.gtin > b.gtin ? 1 : 0);
+  }
+
+  return { GS, labels, readFile, readText, compare, summaryFor };
+})();
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const number = new Intl.NumberFormat("ru-RU");
+  const PAGE_SIZE = 30;
+  const config = {
+    present:["На месте", "na-meste.csv"], missing:["Не найдено", "ne-naydeno.csv"], extra:["Лишнее", "lishnee.csv"],
+    repeats:["Повторы скана", "povtory-skana.csv"], ambiguous:["Неоднозначно", "neodnoznachno.csv"], unread:["Не прочитал", "ne-prochital.csv"],
+    duplicates:["Повторы выгрузки", "povtory-vygruzki.csv"], inputErrors:["Ошибки выгрузки и документов", "oshibki-vhodov.csv"]
+  };
+  const resultColumns = {
+    code:"Код идентификации", gtin:"GTIN", statuses:"Статусы в выгрузке", documents:"Отметка по документам", lines:"Строки", notes:"Разбор", raw:"Исходное значение"
+  };
+  const viewColumns = {
+    present:["code", "gtin", "statuses", "documents", "lines", "notes"], missing:["code", "gtin", "statuses", "documents", "lines", "notes"],
+    extra:["code", "gtin", "documents", "lines", "notes"], repeats:["code", "gtin", "statuses", "lines", "notes", "raw"],
+    ambiguous:["raw", "gtin", "lines", "notes"], unread:["raw", "gtin", "lines", "notes"],
+    duplicates:["code", "gtin", "statuses", "lines", "notes", "raw"], inputErrors:["raw", "gtin", "statuses", "lines", "notes"]
+  };
+  const summaryHeaders = ["GTIN", "Числится", "Найдено", "Разница", "Статусы в выгрузке"];
+  const state = {
+    inventory:null, scan:null, documents:[], pending:new Set(), versions:{ inventory:0, scan:0, documents:0 },
+    errors:{ inventory:"", scan:"", documents:"" }, result:null, view:"present", page:{ list:0, gtin:0 }, busy:false, revision:0
+  };
+  const fileAccept = ["inventory", "scan", "documents"];
+  const tabButtons = new Map();
+
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function showText(id, value) {
+    const element = $(id);
+    element.textContent = value;
+    element.hidden = !value;
+  }
+
+  function message(text, error = false) {
+    $("message").textContent = text;
+    $("message").classList.toggle("error", error);
+  }
+
+  function invalidate() {
+    state.revision++;
+    state.result = null;
+    $("results").hidden = true;
+    updateCompare();
+  }
+
+  function updateCompare() {
+    $("compare").disabled = !state.inventory || state.busy || state.pending.size > 0 || Object.values(state.errors).some(Boolean);
+    $("compare").textContent = state.busy ? "Сверяем…" : "Сверить коды";
+    $("workspace-title").parentElement.parentElement.setAttribute("aria-busy", String(state.busy || state.pending.size > 0));
+  }
+
+  function tableDetails(table) {
+    return [table.sheetName ? `Лист «${table.sheetName}»` : table.encoding, `${number.format(table.rows.length)} строк`].join(" · ");
+  }
+
+  function renderInputs() {
+    for (const role of ["inventory", "scan"]) {
+      const table = state[role];
+      $(`${role}-info`).hidden = !table;
+      $(`${role}-name`).textContent = table?.name ?? "";
+    }
+    const table = state.inventory;
+    $("inventory-column-wrap").hidden = !table;
+    if (table && $("inventory-column").dataset.source !== String(state.versions.inventory)) {
+      const options = document.createDocumentFragment();
+      for (let i = 0; i < table.width; i++) {
+        const header = table.header?.cells[i]?.trim();
+        const option = node("option", header ? `${number.format(i + 1)} · ${header}` : `Колонка ${number.format(i + 1)}`);
+        option.value = i;
+        options.append(option);
+      }
+      $("inventory-column").replaceChildren(options);
+      $("inventory-column").value = table.column;
+      $("inventory-column").dataset.source = state.versions.inventory;
+    }
+    if (table) {
+      const found = Object.entries(table.columns).map(([kind, col]) => `${Inventory.labels[kind]} (${col + 1})`);
+      const header = table.header ? `Заголовки в строке ${table.header.line}.` : "Заголовки не найдены.";
+      const known = found.length ? ` Найдены ${found.join(", ")}.` : "";
+      const guessed = table.foundCode ? "" : " Проверьте выбор колонки с кодом.";
+      showText("inventory-meta", `${tableDetails(table)}. ${header}${known}${guessed}`);
+    } else showText("inventory-meta", "");
+    showText("scan-meta", state.scan ? tableDetails(state.scan) : "");
+
+    const documentItems = document.createDocumentFragment();
+    state.documents.forEach((table, index) => {
+      const row = node("div", undefined, "file-actions");
+      const name = node("strong", table.name, "filename");
+      name.title = tableDetails(table);
+      const remove = node("button", "Убрать", "quiet");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Убрать документ ${table.name}`);
+      remove.addEventListener("click", () => {
+        state.documents.splice(index, 1);
+        state.errors.documents = "";
+        invalidate();
+        renderInputs();
+      });
+      row.append(name, remove);
+      documentItems.append(row);
+    });
+    $("documents-files").replaceChildren(documentItems);
+    for (const role of fileAccept) showText(`${role}-error`, state.errors[role]);
+    if (state.pending.size) message("Читаем файлы…");
+    else if (Object.values(state.errors).some(Boolean)) message("Проверьте сообщение у файла или уберите этот вход.", true);
+    else if (!state.inventory) message("Добавьте выгрузку. Если сканов нет, оставьте поле пустым.");
+    else message("Данные готовы к сверке.");
+    updateCompare();
+  }
+
+  async function loadFiles(role, files) {
+    if (!files.length) return;
+    const version = ++state.versions[role];
+    state.pending.add(role);
+    state.errors[role] = "";
+    if (role !== "documents") state[role] = null;
+    if (role === "scan") $("scan-text").value = "";
+    invalidate();
+    renderInputs();
+    let activeFile = files[0];
+    try {
+      if (role === "documents") {
+        const tables = [];
+        for (const file of files) {
+          activeFile = file;
+          tables.push(await Inventory.readFile(file, role));
+          if (state.versions[role] !== version) return;
+        }
+        const merged = [...state.documents, ...tables];
+        if (merged.reduce((sum, table) => sum + table.rows.length, 0) > 50000) throw new Error("В списках документов допустимо до 50 000 строк всего.");
+        state.documents = merged;
+      } else {
+        const table = await Inventory.readFile(activeFile, role);
+        if (state.versions[role] !== version) return;
+        state[role] = table;
+      }
+    } catch (error) {
+      if (state.versions[role] === version) state.errors[role] = `${activeFile.name} — ${error.message}`;
+    } finally {
+      if (state.versions[role] === version) {
+        state.pending.delete(role);
+        renderInputs();
+      }
+    }
+  }
+
+  function clearFile(role) {
+    state.versions[role]++;
+    state.pending.delete(role);
+    state.errors[role] = "";
+    if (role !== "documents") state[role] = null;
+    $(role + "-file").value = "";
+    invalidate();
+    renderInputs();
+  }
+
+  for (const role of fileAccept) {
+    const input = $(role + "-file");
+    const card = document.querySelector(`[data-source="${role}"]`);
+    $(role + "-button").addEventListener("click", () => input.click());
+    $(role + "-clear")?.addEventListener("click", () => clearFile(role));
+    input.addEventListener("change", () => {
+      const files = Array.from(input.files);
+      input.value = "";
+      void loadFiles(role, files);
+    });
+    card.addEventListener("dragover", event => {
+      if (!event.dataTransfer.types.includes("Files")) return;
+      event.preventDefault();
+      card.dataset.drag = "true";
+    });
+    card.addEventListener("dragleave", event => {
+      if (!card.contains(event.relatedTarget)) delete card.dataset.drag;
+    });
+    card.addEventListener("drop", event => {
+      if (!event.dataTransfer.files.length) return;
+      event.preventDefault();
+      delete card.dataset.drag;
+      const files = Array.from(event.dataTransfer.files);
+      if (role !== "documents" && files.length > 1) {
+        message("В это поле можно загрузить только один файл.", true);
+        return;
+      }
+      void loadFiles(role, files);
+    });
+    const error = $(role + "-error");
+    const dismiss = node("button", "Сбросить ошибку", "quiet");
+    dismiss.type = "button";
+    dismiss.hidden = true;
+    dismiss.addEventListener("click", () => clearFile(role));
+    error.after(dismiss);
+    new MutationObserver(() => { dismiss.hidden = error.hidden; }).observe(error, { attributes:true, attributeFilter:["hidden"] });
+  }
+
+  $("scan-text").addEventListener("input", () => clearFile("scan"));
+  $("inventory-column").addEventListener("change", () => {
+    invalidate();
+    message("Колонка изменена. Сверьте коды заново.");
+  });
+
+  async function runCompare(focus = true) {
+    if ($("compare").disabled) return;
+    const version = state.revision;
+    state.busy = true;
+    message("Сравниваем коды…");
+    updateCompare();
+    await new Promise(resolve => setTimeout(resolve, 35));
+    try {
+      if (version !== state.revision) return;
+      const scan = state.scan ?? Inventory.readText($("scan-text").value, "scan");
+      state.result = Inventory.compare(state.inventory, scan, state.documents, Number($("inventory-column").value));
+      renderResult();
+      message(`Сверка завершена. Строк скана: ${number.format(state.result.totals.scan)}.`);
+      if (focus) $("results-title").focus();
+    } catch (error) {
+      message(error.message || "Не удалось сверить коды.", true);
+    } finally {
+      state.busy = false;
+      updateCompare();
+    }
+  }
+
+  $("compare").addEventListener("click", () => void runCompare());
+  $("example").addEventListener("click", () => {
+    if (state.busy) return;
+    for (const role of fileAccept) {
+      state.versions[role]++;
+      state.errors[role] = "";
+      $(role + "-file").value = "";
+    }
+    state.pending.clear();
+    invalidate();
+    const a = "010952000000042421";
+    const b = "010952000000043121";
+    const onHand = a + "Demo01";
+    const missing = a + "Demo02";
+    const long = b + "ExampleSerial0000001";
+    const extra = b + "Demo04";
+    const { GS } = Inventory;
+    const sample = `Пример выгрузки\nКод;Статус кода\n${onHand};В обороте\n${missing};В обороте\n${long};В обороте`;
+    state.inventory = Inventory.readText(sample, "inventory", "Пример выгрузки.csv");
+    state.scan = null;
+    $("paste").open = true;
+    $("scan-text").value = [`]d2${onHand}${GS}93Test`, `${long}${GS}91Test${GS}92Example`, `${onHand}93Test`, extra, "0952000000424"].join("\n");
+    state.documents = [Inventory.readText(`${missing}\n${long}`, "documents", "Пример передачи.txt")];
+    renderInputs();
+    void runCompare();
+  });
+
+  function visibleRaw(raw) {
+    return raw.replaceAll(Inventory.GS, "␝").replace(/\r\n|\r|\n/g, "↵");
+  }
+
+  // Выгрузка из личного кабинета пишет статус латиницей (APPLIED и т. п.); оригинал оставляем в скобках.
+  const STATUS_RU = { EMITTED:"Эмитирован", APPLIED:"Нанесён", INTRODUCED:"В обороте", WRITTEN_OFF:"Списан", RETIRED:"Выбыл", WITHDRAWN:"Выбыл" };
+  function statusName(value) { return STATUS_RU[value] ? `${STATUS_RU[value]} (${value})` : value || "Без статуса"; }
+
+  function rowFields(item, view) {
+    const lines = [];
+    if (item.origin) lines.push(`${item.origin}${item.name ? ` «${item.name}»` : ""} · ${item.line}`);
+    else if (["present", "missing", "duplicates"].includes(view)) lines.push(`Выгрузка · ${item.line}`);
+    else lines.push(`Скан · ${item.line}`);
+    if (item.scanLine) lines.push(`Скан · ${item.scanLine}`);
+    if (item.first) lines.push(`Первое появление · ${item.first}`);
+    let documents = "";
+    if (item.documents?.length) {
+      const names = item.documents.map(name => `«${name}»`).join(", ");
+      documents = view === "present" ? `По документу ушёл, а лежит на складе · ${names}` : view === "missing" ? `Ушёл по документу ${names}` : names;
+    }
+    return {
+      code:item.code ?? "", gtin:item.gtin ?? "", statuses:item.statuses?.map(statusName).join(", ") ?? "", documents,
+      lines:lines.join(" · "), notes:[item.reason, item.candidates?.join(", "), ...item.notes, ...(item.scanNotes ?? [])].filter(Boolean).join(" · "),
+      raw:item.scanRaw ?? item.raw
+    };
+  }
+
+  function summaryValues(row) {
+    const statuses = [...row.statuses].sort(([a], [b]) => a.localeCompare(b, "ru"));
+    return [row.gtin, row.listed, row.found, row.listed - row.found, statuses.map(([status, count]) => `${statusName(status)} (${number.format(count)})`).join(", ")];
+  }
+
+  function cell(value, text = false) {
+    const source = String(value ?? "");
+    const prefix = source && (text || /^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]/u.test(source)) ? "'" : "";
+    return `"${prefix}${source.replaceAll('"', '""')}"`;
+  }
+
+  function csvFile(headers, rows) {
+    return ["\ufeff", headers.map(header => cell(header)).join(";") + "\r\n", ...rows];
+  }
+
+  function clickDownload(parts, name, type) {
+    const url = URL.createObjectURL(new Blob(parts, { type }));
+    const anchor = node("a");
+    anchor.href = url;
+    anchor.download = name;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  function downloadList(view) {
+    const columns = viewColumns[view].includes("raw") ? viewColumns[view] : [...viewColumns[view], "raw"];
+    const rows = state.result.lists[view].map(item => {
+      const values = rowFields(item, view);
+      return columns.map(key => cell(values[key], ["code", "gtin", "raw"].includes(key))).join(";") + "\r\n";
+    });
+    clickDownload(csvFile(columns.map(key => resultColumns[key]), rows), config[view][1], "text/csv;charset=utf-8");
+  }
+
+  function downloadButton(label, name, action) {
+    const button = node("button", label);
+    button.type = "button";
+    button.dataset.download = name;
+    button.addEventListener("click", action);
+    $("downloads").append(button);
+  }
+
+  for (const [view, [label, filename]] of Object.entries(config)) {
+    const tab = node("button", label);
+    tab.type = "button";
+    tab.dataset.view = view;
+    tab.setAttribute("aria-pressed", "false");
+    tab.addEventListener("click", () => {
+      state.view = view;
+      state.page.list = 0;
+      renderLists();
+    });
+    tabButtons.set(view, tab);
+    $("views").append(tab);
+    downloadButton(`${label} · CSV`, filename, () => downloadList(view));
+  }
+  downloadButton("Не найдено · TXT", "ne-naydeno.txt", () => {
+    clickDownload(state.result.lists.missing.map(item => item.code + "\r\n"), "ne-naydeno.txt", "text/plain;charset=utf-8");
+  });
+  downloadButton("Сводка по GTIN · CSV", "svodka-gtin.csv", () => {
+    const rows = state.result.gtins.map(item => summaryValues(item).map((value, i) => cell(value, i === 0)).join(";") + "\r\n");
+    clickDownload(csvFile(summaryHeaders, rows), "svodka-gtin.csv", "text/csv;charset=utf-8");
+  });
+
+  function showDownloads(show) {
+    $("downloads").hidden = !show;
+    $("download-menu").setAttribute("aria-expanded", String(show));
+  }
+
+  $("download-menu").addEventListener("click", () => showDownloads($("downloads").hidden));
+
+  function renderResult() {
+    const { totals, checks, statuses } = state.result;
+    for (const [key, value] of Object.entries(totals)) if ($(`total-${key}`)) $(`total-${key}`).textContent = number.format(value);
+    const formula = (groups, total, matches) => `${groups.map(key => number.format(totals[key])).join(" + ")} ${matches ? "=" : "≠"} ${number.format(totals[total])} · ${matches ? "Сходится" : "Не сходится"}`;
+    $("balance-inventory").textContent = formula(["present", "missing"], "listed", checks.inventory);
+    $("balance-scan").textContent = formula(["present", "extra", "repeats", "ambiguous", "unread"], "scan", checks.scan);
+    $("balances").classList.toggle("error", !checks.inventory || !checks.scan);
+    const options = document.createDocumentFragment();
+    const allStatuses = node("option", "Все статусы");
+    allStatuses.value = "";
+    options.append(allStatuses);
+    for (const status of statuses) {
+      const option = node("option", statusName(status));
+      option.value = JSON.stringify(status);
+      options.append(option);
+    }
+    $("filter-status").replaceChildren(options);
+    $("filter-gtin").value = "";
+    $("filter-code").value = "";
+    state.view = totals.present ? "present" : totals.missing ? "missing" : totals.extra ? "extra" : totals.unread ? "unread" : "present";
+    showDownloads(false);
+    $("results").hidden = false;
+    refreshFilters();
+  }
+
+  function activeFilters() {
+    const status = $("filter-status").value;
+    return { gtin:$("filter-gtin").value.trim(), status:status ? JSON.parse(status) : null, code:$("filter-code").value.trim() };
+  }
+
+  function rowMatches(item, filters) {
+    if (filters.gtin && !item.gtin?.includes(filters.gtin)) return false;
+    if (filters.status !== null && !item.statuses?.includes(filters.status)) return false;
+    if (!filters.code) return true;
+    return item.code ? item.code.includes(filters.code) : item.raw?.includes(filters.code) || item.candidates?.some(code => code.includes(filters.code));
+  }
+
+  function renderRows(table, rows, headers, classes, empty) {
+    const fragment = document.createDocumentFragment();
+    for (const values of rows) {
+      const tr = node("tr");
+      tr.setAttribute("role", "row");
+      values.forEach((value, i) => {
+        const td = node("td", value === "" ? "—" : value, classes[i]);
+        td.dataset.label = headers[i];
+        td.dataset.empty = String(value === "");
+        td.setAttribute("role", "cell");
+        tr.append(td);
+      });
+      fragment.append(tr);
+    }
+    if (!rows.length) {
+      const tr = node("tr");
+      const td = node("td", empty, "hint");
+      tr.setAttribute("role", "row");
+      td.setAttribute("role", "cell");
+      td.colSpan = headers.length;
+      tr.append(td);
+      fragment.append(tr);
+    }
+    $(table).tBodies[0].replaceChildren(fragment);
+  }
+
+  function rowsPage(panel, rows) {
+    const start = state.page[panel] * PAGE_SIZE;
+    const end = Math.min(start + PAGE_SIZE, rows.length);
+    $(`${panel}-page`).textContent = rows.length ? `${number.format(start + 1)}–${number.format(end)} из ${number.format(rows.length)}` : "0 строк";
+    $(`${panel}-prev`).disabled = !start;
+    $(`${panel}-next`).disabled = end >= rows.length;
+    return rows.slice(start, end);
+  }
+
+  function renderLists() {
+    const filters = activeFilters();
+    const active = Boolean(filters.gtin || filters.code || filters.status !== null);
+    const lists = state.result.lists;
+    const rows = active ? lists[state.view].filter(item => rowMatches(item, filters)) : lists[state.view];
+    for (const [view, button] of tabButtons) {
+      button.textContent = `${config[view][0]} · ${number.format(lists[view].length)}`;
+      button.setAttribute("aria-pressed", String(view === state.view));
+    }
+    $("filter-info").textContent = active ? "Фильтры применены к списку и сводке" : "";
+    $("list-region").setAttribute("aria-label", config[state.view][0]);
+    const columns = viewColumns[state.view];
+    const header = node("tr");
+    header.setAttribute("role", "row");
+    for (const key of columns) {
+      const th = node("th", resultColumns[key]);
+      th.scope = "col";
+      header.append(th);
+    }
+    $("list-table").tHead.replaceChildren(header);
+    const values = rowsPage("list", rows).map(item => {
+      const record = rowFields(item, state.view);
+      return columns.map(key => key === "raw" ? visibleRaw(record[key]) : record[key]);
+    });
+    renderRows("list-table", values, columns.map(key => resultColumns[key]), columns.map(key => ({ code:"code", raw:"code", gtin:"num" })[key]), active ? "По заданным фильтрам строк нет." : "В этом списке строк нет.");
+  }
+
+  let filteredGtins = [];
+  function renderGtins() {
+    const values = rowsPage("gtin", filteredGtins).map(row => summaryValues(row).map((value, i) => i > 0 && i < 4 ? number.format(value) : value));
+    renderRows("gtin-table", values, summaryHeaders, ["num", "num", "num", "num"], "Нет кодов в выгрузке для этой сводки.");
+  }
+
+  function refreshFilters() {
+    const filters = activeFilters();
+    state.page = { list:0, gtin:0 };
+    filteredGtins = Inventory.summaryFor(state.result, filters, item => rowMatches(item, filters));
+    renderLists();
+    renderGtins();
+  }
+
+  let filterTimer;
+  for (const field of ["filter-gtin", "filter-code", "filter-status"]) $(field).addEventListener("input", () => {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(() => { if (state.result) refreshFilters(); }, 100);
+  });
+  for (const [panel, render] of [["list", renderLists], ["gtin", renderGtins]]) {
+    for (const [direction, delta] of [["prev", -1], ["next", 1]]) $(panel + "-" + direction).addEventListener("click", () => {
+      state.page[panel] += delta;
+      render();
+    });
+  }
+})();
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
