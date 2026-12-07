@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/gabarity-wb-ozon/">
+<meta name="description" content="Бесплатно: положите выгрузку карточек WB или Ozon — страница найдёт миллиметры вместо сантиметров, граммы вместо килограммов и габариты, которые не сходятся с весом. Файл не уходит из браузера.">
+<meta property="og:title" content="Миллиметры вместо сантиметров: проверка карточек WB и Ozon">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/gabarity-wb-ozon/">
+<meta name="gad-kod" content="instr-gabarity">
+<title>Миллиметры вместо сантиметров: проверка карточек WB и Ozon</title>
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:17px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.48}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid #2b7969;outline-offset:3px}
+h1,h2,p{margin:0}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:60ch;font-size:1.08rem}
+.drop{margin-top:26px;background:var(--paper);border:2px dashed #a9c3bb;border-radius:14px;padding:24px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.drop.drag{background:var(--wash);border-color:var(--accent)}
+.drop p{flex:1 1 300px;color:var(--muted)}
+.drop strong{color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff;line-height:1.25}
+.button:hover{background:var(--accent-dark)}
+.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}
+.secondary:hover{background:var(--wash)}
+.error{margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--red-bg);color:var(--red);overflow-wrap:anywhere}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px;align-items:start}
+.tables details[open]{grid-column:1/-1}
+.tables:not(:empty){margin-top:14px}
+.tables details{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 14px}
+.tables summary{overflow-wrap:anywhere;font-weight:640}
+.tables summary span{color:var(--muted);font-weight:400}
+.tables .warn{color:var(--yel)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:10px 0 6px}
+.fields label{display:grid;gap:3px;font-size:.88rem;color:var(--muted);min-width:0}
+select,input[type=number]{width:100%;min-width:0;min-height:42px;border:1px solid #a9c3bb;border-radius:7px;padding:5px 9px;background:var(--paper)}
+.total{margin-top:34px;display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap}
+.big{font-size:clamp(5.6rem,17vw,9.6rem);line-height:.86;font-weight:760;letter-spacing:-.06em;color:var(--red);font-variant-numeric:tabular-nums}
+.big.ok{color:var(--accent)}
+.say{flex:1 1 320px;min-width:0}
+.say h2{font-size:clamp(1.45rem,3.4vw,2.1rem);line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.say p{margin-top:9px;color:var(--muted);max-width:58ch}
+.say b{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.tools .button{min-height:44px;padding:8px 16px}
+.seg{display:inline-flex;border:1px solid #a9c3bb;border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;min-height:44px;padding:8px 15px;font-weight:640}
+.seg button+button{border-left:1px solid #a9c3bb}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.scroll{margin-top:14px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:.86rem;font-weight:600;color:var(--muted);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.97rem}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{border-left:6px solid var(--yel-bg);min-width:165px;max-width:240px;overflow-wrap:anywhere}
+tr.r td:first-child{border-left-color:var(--red)}
+tr.y td:first-child{border-left-color:#e2b23b}
+td small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px}
+td.n{white-space:nowrap}
+tr.r .was{color:var(--red);font-weight:660}
+tr.r small.was{font-size:.97rem}
+td.n .fix{font-weight:700;color:var(--accent-dark)}
+td.why{min-width:270px;max-width:360px}
+.empty{padding:20px;color:var(--muted)}
+.tariff{margin-top:20px;display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+.tariff input{width:120px}
+.tariff output{color:var(--muted);flex:1 1 320px}
+.tariff output b{color:var(--ink)}
+.copied{color:var(--accent-dark);font-weight:640}
+.notes{margin-top:34px;color:var(--muted);max-width:80ch;font-size:.95rem}
+.notes h2{font-size:1.06rem;color:var(--ink);margin-bottom:6px}
+.notes p+p{margin-top:8px}
+.offer{margin-top:34px;padding:18px 20px;border-radius:12px;background:var(--wash);max-width:80ch}
+.offer p{font-size:1.05rem}
+.offer a{display:inline-block;margin-top:8px;font-weight:680;color:var(--accent-dark)}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}
+footer a{color:inherit}
+footer b{color:var(--ink)}
+@media(max-width:620px){:root{font-size:16px}.shell{width:calc(100% - 32px)}main{padding-top:26px}.drop{padding:17px}.drop .button{width:100%}.drop p{flex-basis:100%}.total{margin-top:26px}.tools .button{flex:1 1 100%}.seg{width:100%}.seg button{flex:1;padding-inline:6px}th,td{padding-inline:10px}td{font-size:.92rem}td:first-child{min-width:124px;max-width:150px}table{min-width:800px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Проверка габаритов WB и Ozon</span><span class="privacy">Файл никуда не уходит, считается в вашем браузере</span></div></header>
+<main class="shell">
+  <h1>Миллиметры вместо сантиметров</h1>
+  <p class="lead">Закиньте выгрузку карточек. Страница покажет строки, где перепутаны единицы или габариты не сходятся с весом.</p>
+  <section class="drop" id="drop" aria-label="Файлы карточек">
+    <p><strong>WB, Ozon или обе выгрузки сразу</strong><br>XLSX, CSV или архив ZIP из кабинета WB</p>
+    <button class="button" id="pick" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo" type="button">Попробовать на примере</button>
+    <input id="input" type="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,.zip" aria-label="Файлы карточек" multiple hidden>
+  </section>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="tables" id="tables"></div>
+  <section id="result" aria-live="polite" hidden>
+    <div class="total"><div class="big" id="big">0</div><div class="say"><h2 id="say"></h2><p id="more"></p></div></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Какие строки показать">
+        <button type="button" data-show="2">Красные <span id="n2"></span></button><button type="button" data-show="1">Желтые <span id="n1"></span></button><button type="button" data-show="0">Все <span id="n0"></span></button>
+      </div>
+      <button class="button secondary" id="csv" type="button">Скачать список (CSV)</button>
+      <button class="button secondary" id="copy" type="button">Скопировать артикулы</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Найденные строки"><table><thead><tr><th>Артикул</th><th>Как введено</th><th>Как похоже правильно</th><th>Литры</th><th>Почему</th></tr></thead><tbody id="rows"></tbody></table><p class="empty" id="empty" hidden></p></div>
+    <p class="tools" id="pager" hidden><button class="button secondary" id="next" type="button">Показать еще</button></p>
+    <div class="tariff"><label for="tariff">Мой тариф за литр, руб. (не обязательно)</label><input id="tariff" type="number" min="0" step="0.01" inputmode="decimal"><output id="money" for="tariff"></output></div>
+  </section>
+  <section class="notes">
+    <h2>Что важно знать</h2>
+    <p>Красный значит, что цифры в строке между собой не сходятся. Желтый значит, что строку стоит проверить. Настоящий размер знаете только вы, поэтому перед правкой измерьте коробку. Карточки страница не меняет.</p>
+    <p>Литры считаются так: длина × ширина × высота, без округления. У Ozon в справке та же формула, в отчете он показывает не меньше 0,01 л. WB сверяет габариты по объему трех сторон. Ступени тарифов у площадок свои и меняются, страница их не знает.</p>
+    <p>Иногда виноват вес. Если вместо него стоит заглушка вроде 0,1 кг, большая коробка тоже станет красной.</p>
+    <p>Если в строке перепутаны сразу и размеры, и вес, они могут сойтись между собой. Такую ошибку видно, когда загружены обе выгрузки, WB и Ozon.</p>
+  </section>
+  <section class="offer" aria-label="Следующий шаг">
+    <p><b>WB уже списал штраф за габариты?</b> Досудебная претензия в WB с расчетом&nbsp;— 7&nbsp;000&nbsp;₽, оплата после того, как получите результат. Исход не обещаем.</p>
+    <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%B3%D0%B0%D0%B1%D0%B0%D1%80%D0%B8%D1%82%D1%8B%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20%D0%B2%20WB%20%D0%BF%D0%BE%20%D1%88%D1%82%D1%80%D0%B0%D1%84%D1%83%20%D0%B7%D0%B0%20%D0%B3%D0%B0%D0%B1%D0%B0%D1%80%D0%B8%D1%82%D1%8B.">Написать в Telegram</a>
+  </section>
+</main>
+<footer><div class="shell"><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%B3%D0%B0%D0%B1%D0%B0%D1%80%D0%B8%D1%82%D1%8B%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20%D0%B2%20WB%20%D0%BF%D0%BE%20%D1%88%D1%82%D1%80%D0%B0%D1%84%D1%83%20%D0%B7%D0%B0%20%D0%B3%D0%B0%D0%B1%D0%B0%D1%80%D0%B8%D1%82%D1%8B.">Написать в Telegram</a></div></footer>
+<script>
+"use strict";
+/* ───── Пороги. Плотность = вес, кг / объем коробки, л. Вода 1, подушка около 0,011, надутый фитбол около 0,004, чугун в коробке до 7,5. ───── */
+const P = {
+  LIGHT_RED: 0.0012,    // кг/л. Коробка весит меньше воздуха внутри нее (1,2 г/л). Самое легкое честное в наборе проверки: надутый шар из фольги, 0,0015
+  LIGHT_YELLOW: 0.006,  // кг/л. Бывает (кресло-мешок, надутый фитбол, абажур), поэтому только «проверь»
+  LIGHT_YELLOW_L: 100,  // л. Ниже этого объема легкие мелочи (букет, шарик, пух) не беспокоим
+  MM_RED_L: 30,         // л. Красное «мм вместо см» от 30 л: у мелкой коробки легкость может дать заглушка в весе
+  MM_YELLOW_L: 5,       // л. От 5 до 30 л то же самое желтым
+  MM_SIDE: 5,           // Наименьшая введенная сторона: после деления на 10 остается хотя бы 0,5 см
+  HEAVY_RED: 25,        // кг/л. Тяжелее вольфрама (19) и свинца (11,3): такого груза не бывает
+  HEAVY_YELLOW: 9,      // кг/л. Тяжелее стали и чугуна (7,8)
+  OK_FROM: 0.005,       // кг/л. Обычная плотность после исправления, снизу
+  OK_TO: 12,            // кг/л. И сверху (свинцовые грузила)
+  G_MIN: 10,            // «кг». Граммы в поле килограммов: красное от 10. WB сам советует округлять вес вверх до целого, 1 кг у мелочи законен
+  KG_MAX: 100,          // «г». Килограммы в поле граммов: введено до 100 и коробка от литра
+  KG_MIN_L: 1,          // л
+  TINY_G: 10,           // г. Ozon не принимает дробные граммы, у товара до 10 г округление портит плотность, красным не считаем
+  HUGE_L: 1000, HUGE_KG: 1,  // «тысяча литров при весе 0,3 кг»
+  LONG_CM: 120, LONG_KG: 1,  // «сторона больше 120 см при весе до 1 кг», желтое: карниз и тубус тоже такие
+  NOWEIGHT_L: 300,      // л. Веса нет, а коробка с холодильник
+  BOTH_L: 1000, BOTH_KG: 300, // и миллиметры, и граммы разом: 9 000 л и 2 000 кг
+  PAIR_DIFF: 1.01,      // см. WB просит округлять сторону вверх до целого, до 1 см разница с Ozon законная
+  PAIR_X: 10, PAIR_TOL: 0.12, // разница ровно в 10 раз с допуском на округление: (10 × 0,88 … 10 × 1,12) плюс 1 см
+  SAME_MIN: 10,         // карточек. Одни и те же стороны у 10+ карточек и у половины файла: похоже на заглушку: одна коробка на все товары при разном весе
+  HEAD_ROWS: 10,        // где искать строку заголовков
+  HINT_ROWS: 3,         // сколько строк подсказок может стоять под заголовком
+  PAGE: 300             // строк таблицы за раз
+};
+
+/* ───── Чтение файлов ───── */
+const clean = v => String(v ?? "").replace(/[\s  ]+/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е").replace(/\*/g, "").trim();
+function number(v) {                       // пусто → null, не число → NaN
+  const s = String(v ?? "").replace(/[\s  ']/g, "").replace(",", ".");
+  if (!s) return null;
+  return /^\d*\.?\d+(e[+-]?\d+)?$/i.test(s) ? +s : NaN;
+}
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, sep, limit = Infinity) {
+  if (!text.includes('"')) {
+    const lines = limit < Infinity ? text.slice(0, 200000).split(/\r\n|\n|\r/, limit) : text.split(/\r\n|\n|\r/);
+    if (lines.length && !lines[lines.length - 1]) lines.pop();
+    return lines.map(line => line.split(sep));
+  }
+  const rows = [], n = text.length, code = sep.charCodeAt(0);
+  let row = [], i = 0;
+  while (i <= n) {
+    if (text[i] === '"') {
+      let s = "", j = i + 1;
+      for (;;) {
+        const k = text.indexOf('"', j);
+        if (k < 0) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+        s += text.slice(j, k);
+        if (text[k + 1] !== '"') { i = k + 1; break; }
+        s += '"'; j = k + 2;
+      }
+      row.push(s);
+      while (i < n && text[i] !== sep && text[i] !== "\n" && text[i] !== "\r") i++;
+    } else {
+      let j = i;
+      for (; j < n; j++) { const c = text.charCodeAt(j); if (c === code || c === 10 || c === 13) break; }
+      row.push(text.slice(i, j)); i = j;
+    }
+    if (i >= n) { if (row.length > 1 || row[0]) rows.push(row); break; }
+    if (text[i] === sep) { i++; continue; }
+    if (text[i] === "\r" && text[i + 1] === "\n") i++;
+    i++; rows.push(row); row = [];
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^﻿/, "");
+  const directive = /^sep=(.)\r?\n/i.exec(text);
+  if (directive) return csvRows(text.slice(directive[0].length), directive[1]);
+  let sep = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    let score = -1;
+    try { const head = csvRows(text, s, P.HEAD_ROWS); score = findHeader(head).score * 100 + Math.max(0, ...head.map(r => r.length)); } catch { /* чужой разделитель рвет кавычки */ }
+    if (score > best) { best = score; sep = s; }
+  }
+  return csvRows(text, sep);
+}
+const entity = s => s.includes("&") ? s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, x, d, w) => x ? String.fromCodePoint(parseInt(x, 16)) : d ? String.fromCodePoint(+d) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w] ?? m) : s;
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function unzip(bytes) {
+  const bad = () => new Error("Файл поврежден. Выгрузите его заново или сохраните лист как CSV.");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  let end = bytes.length - 22;
+  const floor = Math.max(0, bytes.length - 65557);
+  while (end >= floor && u32(end) !== 0x06054b50) end--;
+  if (end < floor) throw bad();
+  const entries = new Map();
+  let at = u32(end + 16);
+  for (let i = u16(end + 10); i > 0; i--) {
+    if (at + 46 > end || u32(at) !== 0x02014b50) throw bad();
+    const size = u16(at + 28);
+    entries.set(decode(bytes.subarray(at + 46, at + 46 + size)).replace(/\\/g, "/"), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  async function raw(name) {
+    const e = entries.get(name);
+    if (!e) throw bad();
+    if (e.flags & 1) throw new Error("Файл под паролем. Снимите пароль или сохраните лист как CSV.");
+    if ((budget -= e.size) < 0) throw new Error("Файл слишком большой после распаковки. Сохраните нужный лист как CSV.");
+    if (e.offset + 30 > bytes.length || u32(e.offset) !== 0x04034b50) throw bad();
+    const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28);
+    const data = bytes.subarray(from, from + e.packed);
+    if (e.method === 0) return data;
+    if (e.method !== 8) throw bad();
+    let stream;
+    try { stream = new DecompressionStream("deflate-raw"); }
+    catch { throw new Error("Этот браузер не умеет распаковывать XLSX. Сохраните лист как CSV."); }
+    const out = new Uint8Array(e.size);
+    let done = 0;
+    try {
+      const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+      for (;;) { const step = await reader.read(); if (step.done) break; if (done + step.value.length > e.size) throw 0; out.set(step.value, done); done += step.value.length; }
+    } catch { throw bad(); }
+    let crc = -1;
+    for (let i = 0; i < out.length; i++) crc = CRC[(crc ^ out[i]) & 255] ^ (crc >>> 8);
+    if (done !== e.size || (crc ^ -1) >>> 0 !== e.crc) throw bad();
+    return out;
+  }
+  return { names: [...entries.keys()], has: n => entries.has(n), raw, text: async n => new TextDecoder().decode(await raw(n)) };
+}
+const attr = (tag, name) => { const m = new RegExp("(?:^|\\s)(?:\\w+:)?" + name + '="([^"]*)"').exec(tag); return m ? entity(m[1]) : ""; };
+const plainXml = xml => /<\w+:(?:worksheet|sst|workbook|Relationships)\b/.test(xml.slice(0, 2000)) ? xml.replace(/<(\/?)\w+:/g, "<$1") : xml;
+function joinPath(base, target) {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+}
+function sheetRows(xml, strings, limit = Infinity) {
+  // ponytail: разбор регуляркой вместо DOM, чтобы 50 000 строк шли меньше 1,5 с; комментарии XML внутри листа не поддержаны, Excel их не пишет
+  const rows = [], re = /<row\b([^>]*)>|<c\b([^>]*?)(\/?)>|<v[^>]*>([^<]*)<\/v>|<t(?:\s[^>]*)?>([^<]*)<\/t>/g;
+  let m, row = null, line = 0, col = -1, type = "";
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      if (rows.length >= limit) break;
+      const r = /\br="(\d+)"/.exec(m[1]);
+      line = r ? +r[1] : line + 1;
+      row = []; row.line = line; rows.push(row); col = -1;
+    } else if (m[2] !== undefined) {
+      const ref = /\br="([A-Z]+)/.exec(m[2]);
+      if (ref) { col = 0; for (let i = 0; i < ref[1].length; i++) col = col * 26 + ref[1].charCodeAt(i) - 64; col--; } else col++;
+      const t = /\bt="(\w+)"/.exec(m[2]);
+      type = t ? t[1] : "";
+    } else if (row && col >= 0 && col < 16384) {
+      if (m[4] !== undefined) row[col] = type === "s" ? strings(+m[4]) : type === "e" ? "" : entity(m[4]);
+      else row[col] = (row[col] ?? "") + entity(m[5]);
+    }
+  }
+  return rows;
+}
+async function readXlsx(zip) {
+  const rootRels = zip.has("_rels/.rels") ? plainXml(await zip.text("_rels/.rels")) : "";
+  const main = [...rootRels.matchAll(/<Relationship\b[^>]*>/g)].find(m => attr(m[0], "Type").endsWith("/officeDocument"));
+  const book = main ? joinPath("", attr(main[0], "Target")) : "xl/workbook.xml";
+  const cut = book.lastIndexOf("/") + 1;
+  const xml = plainXml(await zip.text(book));
+  const rels = [...plainXml(await zip.text(book.slice(0, cut) + "_rels/" + book.slice(cut) + ".rels")).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+  const shared = rels.find(r => attr(r, "Type").endsWith("/sharedStrings"));
+  let list = null;
+  const sharedXml = shared && zip.has(joinPath(book, attr(shared, "Target"))) ? plainXml(await zip.text(joinPath(book, attr(shared, "Target")))) : "";
+  const strings = i => {
+    list ??= [...sharedXml.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m => {
+      const body = (m[1] ?? "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+      let s = ""; for (const t of body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) s += t[1];
+      return entity(s);
+    });
+    return list[i] ?? "";
+  };
+  const found = []; let first = null;
+  for (const [tag] of xml.matchAll(/<sheet\s[^>]*>/g)) {
+    if (/hidden/i.test(attr(tag, "state"))) continue;
+    const rid = /\br:id="([^"]*)"|\bid="([^"]*)"/.exec(tag);
+    const rel = rels.find(r => attr(r, "Id") === (rid?.[1] ?? rid?.[2]));
+    if (!rel || !attr(rel, "Type").endsWith("/worksheet")) continue;
+    const part = joinPath(book, attr(rel, "Target"));
+    if (!zip.has(part)) continue;
+    const sheet = plainXml(await zip.text(part)), head = sheetRows(sheet, strings, P.HEAD_ROWS);
+    if (findHeader(head).sides >= 2) found.push({ sheet: attr(tag, "name"), rows: sheetRows(sheet, strings) });
+    else if (!first && head.length > 1) first = { sheet: attr(tag, "name"), xml: sheet };
+  }
+  if (!found.length && first) found.push({ sheet: first.sheet, rows: sheetRows(first.xml, strings) });
+  if (!found.length) throw new Error("В книге нет листа с таблицей.");
+  return found;
+}
+async function readFile(name, bytes) {
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("Это старый формат XLS. Сохраните файл как XLSX или CSV.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+    const zip = unzip(bytes);
+    const inner = zip.names.filter(n => /\.(xlsx|xlsm|csv)$/i.test(n) && !n.startsWith("__MACOSX"));
+    if (inner.length && !zip.has("[Content_Types].xml")) {   // кабинет WB отдает выгрузку архивом
+      const out = [];
+      for (const n of inner) out.push(...await readFile(n.split("/").pop(), await zip.raw(n)));
+      return out;
+    }
+    return (await readXlsx(zip)).map(s => makeTable(name, s.sheet, s.rows));
+  }
+  return [makeTable(name, "", readCsv(decode(bytes)))];
+}
+
+/* ───── Колонки ───── */
+const UNIT = /[,(\s](мм|см|кг|гр|г)\.?\)?$/;
+const side = word => [[new RegExp("^" + word + " упаковки"), 3], [new RegExp("^" + word + " (?:товара )?(?:в|с) упаковк"), 2], [new RegExp("^" + word + "(?:, ?(?:см|мм)| \\((?:см|мм)\\))?$"), 1]];
+const ROLES = {
+  art: [[/^артикул продавца$/, 5], [/^артикул$/, 5], [/^артикул (?:товара|поставщика)$/, 4], [/^ваш артикул$/, 4], [/^(?:offer.?id|vendor.?code)$/, 3], [/^артикул wb$/, 2], [/^(?:sku|номенклатура|код номенклатуры)$/, 1]],
+  bar: [[/^баркоды?$/, 3], [/^штрих-?коды?/, 3], [/^(?:barcode|ean)/, 2]],
+  name: [[/^наименование(?: товара)?$/, 2], [/^название(?: товара)?$/, 2]],
+  l: [...side("длина"), [/^глубина упаковки/, 2]], w: side("ширина"), h: side("высота"),
+  kg: [[/^вес (?:с|в) упаковк/, 3], [/^вес товара (?:с|в) упаковк/, 2], [/^вес(?: брутто| товара)?(?:, ?(?:кг|г)| \((?:кг|г)\))?$/, 1]]
+};
+const LABEL = { art: "Артикул", bar: "Штрихкод", name: "Название", l: "Длина", w: "Ширина", h: "Высота", kg: "Вес" };
+function propose(headers) {
+  const keys = Array.from(headers, norm), map = {};
+  for (const role in ROLES) {
+    map[role] = -1; let best = 0;
+    keys.forEach((key, i) => { if (key) for (const [re, score] of ROLES[role]) if (score > best && re.test(key)) { best = score; map[role] = i; } });
+  }
+  return map;
+}
+function findHeader(rows) {
+  let best = { index: 0, score: 0, sides: 0 };
+  for (let i = 0; i < Math.min(rows.length, P.HEAD_ROWS); i++) {
+    const map = propose(rows[i]);
+    const sides = (map.l >= 0) + (map.w >= 0) + (map.h >= 0);
+    const score = sides * 3 + (map.art >= 0) * 2 + (map.kg >= 0) * 2 + (map.bar >= 0) + (map.name >= 0);
+    if (score > best.score) best = { index: i, score, sides };
+  }
+  return best;
+}
+function makeTable(file, sheet, rows) {
+  const head = findHeader(rows), headers = Array.from(rows[head.index] ?? [], clean), map = propose(headers), keys = headers.map(norm);
+  const unitOf = i => i >= 0 ? (UNIT.exec(keys[i])?.[1] ?? "") : "";
+  const len = [map.l, map.w, map.h].map(unitOf).find(Boolean) || "", wt = unitOf(map.kg).replace("гр", "г");
+  const ozon = len === "мм" || (!len && (/ozon|озон/i.test(file) || (keys.some(k => /^штрих-?код|^sku$/.test(k)) && !keys.includes("артикул продавца"))));
+  return { file, sheet, rows, head: head.index, headers, map, place: ozon ? "Ozon" : "WB", len: len || (ozon ? "мм" : "см"), wt: wt || (ozon ? "г" : "кг") };
+}
+
+/* ───── Счет ───── */
+const litersOf = s => s[0] * s[1] * s[2] / 1000;
+const okDensity = d => d >= P.OK_FROM && d <= P.OK_TO;
+function rowsOf(t) {
+  const out = [], { map } = t, first = t.head + 1, div = t.len === "мм" ? 10 : 1, wdiv = t.wt === "г" ? 1000 : 1;
+  for (let i = first; i < t.rows.length; i++) {
+    const r = t.rows[i], get = k => map[k] >= 0 ? r[map[k]] : "";
+    const raw = [get("l"), get("w"), get("h")], vals = raw.map(number), w = number(get("kg"));
+    const art = clean(get("art")), bar = clean(get("bar"));
+    const empty = vals.every(v => v === null) && w === null;
+    if (empty && !art && !bar) continue;
+    const digits = vals.some(v => v !== null && !Number.isNaN(v)) || (w !== null && !Number.isNaN(w));
+    if (!digits && i < first + P.HINT_ROWS) {              // строки подсказок в шаблонах площадок
+      const text = raw.map(clean).concat(clean(get("kg"))).some(s => s.length > 3) || art.length > 25 || /^обязательное поле$/i.test(art);
+      if (text) continue;
+    }
+    out.push({ t, line: r.line ?? i + 1, art, bar, name: clean(get("name")), raw: raw.map(clean), rawW: clean(get("kg")), vals, w, cm: vals.map(v => v / div), kg: w === null || Number.isNaN(w) ? null : w / wdiv, level: 0, why: [], fixCm: null, fixKg: null, pair: null });
+  }
+  return out;
+}
+const fmt = (n, d = 2) => n.toLocaleString("ru-RU", { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? Math.min(d, 1) : n >= 0.1 ? d : 4 });
+const litText = n => fmt(n) + " л";
+const weight = kg => kg >= 1 ? fmt(kg) + " кг" : fmt(kg * 1000, 1) + " г";
+const sizes = cm => cm.map(v => v.toLocaleString("ru-RU", { maximumFractionDigits: 2 })).join(" × ");
+function flag(row, level, text) { if (level > row.level) { row.level = level; row.why.unshift(text); } else row.why.push(text); }
+function check(row) {
+  const { vals, w, kg, t } = row, mm = t.len === "мм", grams = t.wt === "г";
+  if (vals.some(v => Number.isNaN(v)) || Number.isNaN(w)) { flag(row, 1, "В размере или весе не число."); if (vals.some(v => !(v > 0))) return; }
+  if (vals.some(v => v === null)) return flag(row, 1, vals.every(v => v === null) ? "Размеры не заполнены." : "Одна из сторон не заполнена.");
+  if (vals.some(v => v === 0)) return flag(row, 1, "Одна из сторон равна нулю.");
+  const lit = row.lit = litersOf(row.cm), max = Math.max(...row.cm);
+  if (vals.every(v => v === 1)) return flag(row, 1, `Стороны 1 × 1 × 1 ${t.len}, похоже на заглушку.`);
+  if (!kg) { if (lit >= P.NOWEIGHT_L) flag(row, 1, `${litText(lit)}, а веса нет. Проверьте единицы.`); return; }
+  const d = kg / lit, fixD = d * 1000;                    // ÷10 по каждой стороне меняет плотность ровно в 1000 раз, как и кг ↔ г
+  if (d < P.LIGHT_RED && grams && mm && w <= P.KG_MAX && okDensity(fixD) && lit >= P.KG_MIN_L) {
+    row.fixKg = kg * 1000;
+    flag(row, 2, `Похоже, килограммы в поле граммов. Введено ${fmt(w)} г на коробку ${litText(lit)}.`);
+  } else if (d < P.LIGHT_RED && okDensity(fixD) && Math.min(...vals) >= P.MM_SIDE && lit >= P.MM_YELLOW_L) {
+    const small = row.cm.map(v => v / 10), text = `${litText(lit)} при весе ${weight(kg)}, а если поделить стороны на 10, выходит ${litText(lit / 1000)}.`;
+    row.fixCm = small;
+    flag(row, lit >= P.MM_RED_L ? 2 : 1, (mm ? "Похоже, размеры завышены в 10 раз. " : "Похоже, миллиметры в поле сантиметров. ") + text);
+  } else if (lit >= P.HUGE_L && kg < P.HUGE_KG) {
+    flag(row, 2, `${litText(lit)} при весе ${weight(kg)}. Так не бывает, проверьте размеры и вес.`);
+  } else if (d < P.LIGHT_YELLOW && lit >= P.LIGHT_YELLOW_L) {
+    flag(row, 1, `Очень легкая коробка, ${litText(lit)} при весе ${weight(kg)}. Проверьте единицы.`);
+  } else if (!grams && w >= P.G_MIN && d >= P.HEAVY_YELLOW && okDensity(d / 1000)) {
+    row.fixKg = kg / 1000;
+    flag(row, d >= P.HEAVY_RED ? 2 : 1, `Похоже, граммы в поле килограммов. Введено ${fmt(w)} кг на коробку ${litText(lit)}.`);
+  } else if (mm && d >= P.HEAVY_YELLOW && okDensity(d / 1000)) {
+    row.fixCm = row.cm.map(v => v * 10);
+    flag(row, d >= P.HEAVY_RED && kg * 1000 >= P.TINY_G ? 2 : 1, `Похоже, сантиметры в поле миллиметров. ${weight(kg)} в коробке ${litText(lit)}, а если умножить стороны на 10, выходит ${litText(lit * 1000)}.`);
+  } else if (d >= P.HEAVY_RED && !(kg <= 1 && Number.isInteger(w) && !grams) && kg * 1000 >= P.TINY_G) {
+    flag(row, 1, `${weight(kg)} в коробке ${litText(lit)}. Слишком тяжело, проверьте размеры и вес.`);
+  } else if (!grams && lit >= P.BOTH_L && kg >= P.BOTH_KG) {
+    flag(row, 1, `${litText(lit)} и ${fmt(kg)} кг. Проверьте, не миллиметры ли это с граммами.`);
+  }
+  if (max > P.LONG_CM && kg <= P.LONG_KG && row.level < 2) flag(row, 1, `Сторона ${fmt(max)} см при весе ${weight(kg)}. Проверьте единицы.`);
+}
+const keyOf = s => s.toLowerCase();
+const bars = row => row.bar.split(/[;,\s]+/).filter(s => s.length > 5);
+function checkPairs(all) {
+  const byArt = new Map(), byBar = new Map();
+  for (const r of all) if (r.t.place === "Ozon" && r.lit) {
+    if (r.art && !byArt.has(keyOf(r.art))) byArt.set(keyOf(r.art), r);
+    for (const b of bars(r)) if (!byBar.has(b)) byBar.set(b, r);
+  }
+  if (!byArt.size && !byBar.size) return 0;
+  let pairs = 0;
+  const odd = r => r.kg ? Math.abs(Math.log(r.kg / r.lit / 0.2)) : 0;   // насколько плотность далека от обычной посылки (0,2 кг/л)
+  for (const wb of all) if (wb.t.place === "WB" && wb.lit) {
+    const oz = bars(wb).map(b => byBar.get(b)).find(Boolean) || (wb.art && byArt.get(keyOf(wb.art)));
+    if (!oz) continue;
+    pairs++;
+    const a = [...wb.cm].sort((x, y) => x - y), b = [...oz.cm].sort((x, y) => x - y);
+    const big = litersOf(a) >= litersOf(b) ? a : b, low = big === a ? b : a;
+    const ten = big.every((v, i) => v >= low[i] * P.PAIR_X * (1 - P.PAIR_TOL) - 1 && v <= low[i] * P.PAIR_X * (1 + P.PAIR_TOL) + 1) && big[2] >= low[2] * 5;
+    if (!ten && a.every((v, i) => Math.abs(v - b[i]) <= P.PAIR_DIFF)) continue;
+    wb.pair = oz; oz.pair = wb;
+    if (wb.level === 2 && wb.fixCm) { wb.why.push(`В Ozon у этого товара ${sizes(oz.cm)} см.`); continue; }
+    if (oz.level === 2 && oz.fixCm) { oz.why.push(`В WB у этого товара ${sizes(wb.cm)} см.`); continue; }
+    if (ten) {
+      const bad = odd(wb) === odd(oz) ? (big === a ? wb : oz) : odd(wb) > odd(oz) ? wb : oz, good = bad === wb ? oz : wb;
+      bad.fixCm = good.cm;
+      flag(bad, 2, `Размеры в WB и Ozon различаются в 10 раз, ${sizes(wb.cm)} см и ${sizes(oz.cm)} см.`);
+    } else flag(wb, 1, `Размеры в WB и Ozon разные, ${sizes(wb.cm)} см и ${sizes(oz.cm)} см.`);
+  }
+  return pairs;
+}
+function analyse(tables) {
+  const all = [];
+  for (const t of tables) if (t.map.l >= 0 && t.map.w >= 0 && t.map.h >= 0) for (const r of rowsOf(t)) { check(r); all.push(r); }
+  const pairs = checkPairs(all);
+  const marked = all.filter(r => r.level);
+  for (const r of marked) if (r.fixCm && r.lit) r.fixLit = litersOf(r.fixCm);
+  marked.sort((a, b) => b.level - a.level || Math.abs((b.fixLit ?? b.lit ?? 0) - (b.lit ?? 0)) - Math.abs((a.fixLit ?? a.lit ?? 0) - (a.lit ?? 0)));
+  const red = marked.filter(r => r.level === 2), over = red.filter(r => r.fixLit && r.fixLit < r.lit);
+  const seen = new Map();
+  for (const r of all) if (r.lit) { const k = r.cm.join("x"); seen.set(k, (seen.get(k) ?? 0) + 1); }
+  const [sameKey, sameN] = [...seen].reduce((a, b) => b[1] > a[1] ? b : a, ["", 0]);
+  const same = sameN >= P.SAME_MIN && sameN * 2 >= all.length ? { sides: sizes(sameKey.split("x").map(Number)), n: sameN } : null;
+  return { count: all.length, marked, red, yellow: marked.filter(r => r.level === 1), over, worst: over[0] ?? null, pairs, same, noWeight: tables.length > 0 && tables.every(t => t.map.kg < 0) };
+}
+
+/* ───── Экран ───── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const int = n => n.toLocaleString("ru-RU");
+let tables = [], result = null, show = 2, limit = P.PAGE, example = false;
+const entered = r => `${r.raw.map(s => s || "пусто").join(" × ")} ${r.t.len}`;
+const enteredW = r => r.rawW ? `${r.rawW} ${r.t.wt}` : "";
+const fixText = r => [r.fixCm ? sizes(r.fixCm) + " см" : "", r.fixKg ? weight(r.fixKg) : ""].filter(Boolean).join(", ");
+const visible = () => show ? result.marked.filter(r => r.level === show) : result.marked;
+const rowId = r => r.art || r.bar || "строка " + r.line;
+function rowHtml(r) {
+  const lit = r.lit === undefined ? "" : r.fixLit ? `<span class="was">${litText(r.lit)}</span> → <span class="fix">${litText(r.fixLit)}</span>` : litText(r.lit);
+  return `<tr class="${r.level === 2 ? "r" : "y"}"><td><b>${esc(rowId(r))}</b><small>${esc(r.t.place)}${r.name ? " · " + esc(r.name) : ""}</small></td><td class="n"><span${r.fixKg ? "" : ' class="was"'}>${esc(entered(r))}</span><small${r.fixKg ? ' class="was"' : ""}>${esc(enteredW(r))}</small></td><td class="n">${fixText(r) ? `<span class="fix">${esc(fixText(r))}</span>` : "измерить"}</td><td class="n">${lit}</td><td class="why">${esc(r.why.join(" "))}</td></tr>`;
+}
+function drawRows() {
+  const list = visible();
+  $("rows").innerHTML = list.slice(0, limit).map(rowHtml).join("");
+  $("empty").hidden = list.length > 0;
+  $("empty").textContent = "Таких строк нет.";
+  $("pager").hidden = list.length <= limit;
+  for (const b of document.querySelectorAll("[data-show]")) b.setAttribute("aria-pressed", String(+b.dataset.show === show));
+}
+function drawMoney() {
+  const rate = number($("tariff").value), box = $("money");
+  if (!(rate > 0) || !result?.over.length) { box.textContent = ""; return; }
+  const extra = result.over.reduce((s, r) => s + r.lit - r.fixLit, 0);
+  box.innerHTML = `Лишних литров в красных строках ${int(Math.round(extra))}. По вашему тарифу это <b>${int(Math.round(extra * rate))} руб.</b> за одну отправку каждого товара. Коэффициенты и ступени тарифа не учтены.`;
+}
+function draw() {
+  drawTables();
+  result = analyse(tables);
+  const { red, yellow, worst, count } = result;
+  $("result").hidden = !count;
+  if (!count) return;
+  $("big").textContent = int(red.length);
+  $("big").className = red.length ? "big" : "big ok";
+  $("say").textContent = red.length
+    ? `${plural(red.length, "карточка", "карточки", "карточек")} с перепутанными единицами из ${int(count)}`
+    : `явных ошибок в единицах на ${int(count)} ${plural(count, "карточку", "карточки", "карточек")}`;
+  const more = [];
+  if (worst) more.push(`У худшей объем завышен в <b>${int(Math.round(worst.lit / worst.fixLit))} раз</b>: ${litText(worst.lit)} вместо ${litText(worst.fixLit)}.`);
+  if (yellow.length) more.push(`Еще ${int(yellow.length)} ${plural(yellow.length, "желтую", "желтые", "желтых")} стоит проверить.`);
+  if (result.same) more.push(`У ${int(result.same.n)} из ${int(count)} карточек одинаковые стороны <b>${result.same.sides} см</b>. Если товары лежат в разных коробках, это заглушка, измерьте их.`);
+  if (result.pairs) more.push(`Сверено ${int(result.pairs)} ${plural(result.pairs, "пара", "пары", "пар")} WB и Ozon.`);
+  if (result.noWeight) more.push("Колонки веса в файле нет, поэтому проверка слабее.");
+  if (example) more.push("Это учебный пример, товары и артикулы выдуманы.");
+  $("more").innerHTML = more.join(" ");
+  $("n2").textContent = int(red.length); $("n1").textContent = int(yellow.length); $("n0").textContent = int(result.marked.length);
+  show = red.length ? 2 : yellow.length ? 1 : 0; limit = P.PAGE;
+  $("copied").textContent = "";
+  drawRows(); drawMoney();
+}
+function drawTables() {
+  $("tables").innerHTML = tables.map((t, n) => {
+    const missing = ["l", "w", "h", "kg"].filter(k => t.map[k] < 0);
+    const note = missing.length ? `<span class="warn">не нашел: ${missing.map(k => LABEL[k].toLowerCase()).join(", ")}. Выберите колонку сами</span>` : `<span>${t.place}, ${t.len} и ${t.wt}</span>`;
+    const pick = (key, label, options) => `<label>${label}<select data-t="${n}" data-k="${key}">${options}</select></label>`;
+    const opts = (list, now) => list.map(v => `<option${v === now ? " selected" : ""}>${v}</option>`).join("");
+    const cols = now => `<option value="-1">нет</option>` + t.headers.map((h, i) => `<option value="${i}"${i === now ? " selected" : ""}>${esc(h || "колонка " + (i + 1))}</option>`).join("");
+    return `<details${missing.some(k => k !== "kg") ? " open" : ""}><summary>${esc(t.file)}${t.sheet ? " · " + esc(t.sheet) : ""} ${note}</summary><div class="fields">${pick("place", "Площадка", opts(["WB", "Ozon"], t.place))}${pick("len", "Размеры в файле", opts(["см", "мм"], t.len))}${pick("wt", "Вес в файле", opts(["кг", "г"], t.wt))}${["art", "bar", "name", "l", "w", "h", "kg"].map(k => pick(k, LABEL[k], cols(t.map[k]))).join("")}</div></details>`;
+  }).join("");
+}
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function load(files) {
+  fail(""); if (example) { tables = []; example = false; }
+  const errors = [];
+  for (const f of files) {
+    try {
+      const fresh = await readFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      tables = tables.filter(t => t.file !== f.name).concat(fresh);
+    } catch (e) { errors.push(`${f.name}: ${e.message || "не удалось прочитать"}`); }
+  }
+  fail(errors.join(" "));
+  draw();
+  if (tables.length && !result.count && !errors.length) fail(tables.every(t => t.map.l >= 0 && t.map.w >= 0 && t.map.h >= 0)
+    ? "Колонки нашел, а карточек в файле нет. Похоже на пустой шаблон: выгрузите файл с заполненными товарами."
+    : "Строк с карточками не нашел. Выберите колонки в списке ниже или проверьте файл.");
+}
+
+/* ───── Учебный пример: 760 строк WB и 480 строк Ozon, товары выдуманы ───── */
+function exampleTables() {
+  let seed = 20240709;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const kinds = [["Кружка керамическая", 12, 10, 10, .33], ["Плед флисовый", 34, 28, 10, .11], ["Чехол для телефона", 19, 11, 3, .09], ["Настольная лампа", 36, 22, 18, .1], ["Подушка декоративная", 46, 44, 16, .013], ["Набор контейнеров", 30, 22, 16, .07], ["Футболка хлопок", 28, 22, 3, .12], ["Сковорода 26 см", 46, 28, 8, .13], ["Гирлянда светодиодная", 16, 12, 7, .2], ["Рюкзак городской", 44, 30, 10, .05], ["Блокнот А5", 22, 16, 3, .4], ["Люстра потолочная", 58, 58, 30, .03], ["Кроссовки", 34, 22, 13, .09], ["Набор гантелей 2 кг", 22, 16, 8, .74]];
+  const ean = n => "2000" + String(100000000 + n * 7).slice(0, 9);
+  const mmOf = v => Math.round(v * 10 * (0.82 + rnd() * .3));
+  const goods = Array.from({ length: 920 }, (_, i) => {
+    const [name, l, w, h, d] = kinds[Math.floor(rnd() * kinds.length)], mm = [mmOf(l), mmOf(w), mmOf(h)];
+    return { art: "GD-" + (1001 + i), bar: ean(i), name, mm, g: Math.max(20, Math.round(mm[0] * mm[1] * mm[2] / 1e6 * d * (0.85 + rnd() * .3) * 100) * 10) };
+  });
+  const up = v => Math.ceil(v / 10), kg = g => String(Math.round(g / 10) / 100).replace(".", ",");
+  const wb = goods.slice(0, 760).map(g => ({ ...g, side: g.mm.map(up), weight: kg(g.g) }));      // общих с Ozon 320: с 440 по 759
+  const oz = goods.slice(440, 920).map(g => ({ ...g, side: [...g.mm], weight: String(g.g) }));
+  const put = (list, i, name, side, weight) => Object.assign(list[i], { name, side, weight });
+  const both = (i, name, mm, g) => { put(wb, i, name, mm.map(up), kg(g)); put(oz, i - 440, name, mm, String(g)); };
+  // 7 красных
+  put(wb, 57, "Органайзер для обуви", [300, 200, 120], "0,6");
+  put(wb, 212, "Чехол для телефона", [190, 110, 30], "0,06");
+  put(wb, 348, "Набор кистей", [240, 80, 30], "0,12");
+  both(503, "Термокружка 450 мл", [220, 90, 90], 400); wb[503].side = [220, 90, 90];
+  both(611, "Фоторамка 21 × 30", [330, 240, 30], 520); wb[611].side = [330, 240, 30];
+  both(702, "Плед детский", [340, 280, 100], 900); oz[262].side = [34, 28, 10];
+  put(wb, 129, "Шампунь 400 мл", [22, 7, 7], "450");
+  // 9 желтых
+  put(wb, 84, "Карниз 2 м", [205, 12, 6], "0,9");
+  put(wb, 301, "Кресло-мешок XXL", [110, 100, 100], "4,2");
+  put(wb, 265, "Салфетки сервировочные", [30, 22, ""], "0,2");
+  put(wb, 390, "Магнит на холодильник", [1, 1, 1], "0,04");
+  put(oz, 350, "Постер в тубусе", [1250, 70, 70], "250");
+  put(oz, 415, "Ложка чайная", [160, 0, 20], "40");
+  for (const i of [455, 580, 745]) { wb[i].side = [...wb[i].side]; wb[i].side[0] += 5; }
+  const wbRows = [["", "", "", "", "Основная информация", "", "Габариты"], [""], ["Группа", "Артикул продавца", "Артикул WB", "Наименование", "Категория продавца", "Баркод", "Вес с упаковкой (кг)", "Высота упаковки", "Длина упаковки", "Ширина упаковки"], ["", "Это номер или название, по которому вы сможете идентифицировать свой товар.", "Уникальный идентификатор карточки."]];
+  for (const g of wb) wbRows.push(["", g.art, "", g.name, "", g.bar, g.weight, String(g.side[2]), String(g.side[0]), String(g.side[1])]);
+  const ozRows = [["", "", "Название"], ["№", "Артикул*", "Название товара", "Штрихкод (Серийный номер / EAN)", "Вес в упаковке, г*", "Ширина упаковки, мм*", "Высота упаковки, мм*", "Длина упаковки, мм*"], ["", "Обязательное поле", "", "", "Обязательное поле", "Обязательное поле", "Обязательное поле", "Обязательное поле"]];
+  oz.forEach((g, i) => ozRows.push([String(i + 1), g.art, g.name, g.bar, g.weight, String(g.side[1]), String(g.side[2]), String(g.side[0])]));
+  return [makeTable("Учебный пример", "", wbRows), makeTable("Учебный пример", "", ozRows)];
+}
+
+/* ───── Кнопки ───── */
+const cell = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s) || /^\d{11,}$/.test(s)) s = "'" + s; return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const plain = n => n === undefined ? "" : String(Math.round(n * 1e6) / 1e6).replace(".", ",");
+function csvText() {
+  const lines = [["Площадка", "Артикул", "Штрихкод", "Название", "Файл", "Строка", "Отметка", "Размеры как введены", "Вес как введен", "Похоже правильно", "Литры было", "Литры стало", "Причина"]];
+  for (const r of visible()) lines.push([r.t.place, r.art, r.bar, r.name, r.t.file, r.line, r.level === 2 ? "красная" : "желтая", entered(r), enteredW(r), fixText(r), plain(r.lit), plain(r.fixLit), r.why.join(" ")]);
+  return "﻿" + lines.map(l => l.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([csvText()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = "gabarity.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+$("copy").addEventListener("click", async () => {
+  const list = [...new Set(visible().map(rowId))], text = list.join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch { const area = document.createElement("textarea"); area.value = text; document.body.append(area); area.select(); document.execCommand("copy"); area.remove(); }
+  $("copied").textContent = `Скопировано: ${int(list.length)}`;
+});
+$("demo").addEventListener("click", () => { fail(""); example = true; tables = exampleTables(); draw(); });
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", e => { load([...e.target.files]); e.target.value = ""; });
+$("tariff").addEventListener("input", drawMoney);
+$("next").addEventListener("click", () => { limit += P.PAGE; drawRows(); });
+for (const b of document.querySelectorAll("[data-show]")) b.addEventListener("click", () => { show = +b.dataset.show; limit = P.PAGE; $("copied").textContent = ""; drawRows(); });
+$("tables").addEventListener("change", e => {
+  const { t, k } = e.target.dataset, table = tables[t];
+  if (!table) return;
+  if (k in table.map) table.map[k] = +e.target.value;
+  else { table[k] = e.target.value; if (k === "place") { table.len = e.target.value === "WB" ? "см" : "мм"; table.wt = e.target.value === "WB" ? "кг" : "г"; } }
+  const opened = [...$("tables").children].map(d => d.open);
+  fail(""); draw();
+  [...$("tables").children].forEach((d, i) => { if (opened[i]) d.open = true; });
+});
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  $("drop").classList.toggle("drag", type === "dragover");
+  if (type === "drop" && e.dataTransfer?.files.length) load([...e.dataTransfer.files]);
+});
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
