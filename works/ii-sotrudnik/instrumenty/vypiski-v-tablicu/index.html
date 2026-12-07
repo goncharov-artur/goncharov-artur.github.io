@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/vypiski-v-tablicu/">
+<meta name="description" content="Бесплатно: положите выписки банка всех ИП и ООО — страница соберёт одну таблицу операций для Excel, сводку по месяцам, налоги и эквайринг отдельно и проверит остатки. Файлы не уходят из браузера.">
+<meta property="og:title" content="Выписки в таблицу">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/vypiski-v-tablicu/">
+<meta name="gad-kod" content="instr-vypiski">
+<title>Выписки в таблицу</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172e27;
+    --muted: #50665e;
+    --page: #f4f7f5;
+    --line: #d5e2da;
+    --green: #135e46;
+    --mint: #e8f4ed;
+    --amber: #77480f;
+    --paper: #fff;
+    font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1184px, calc(100% - 64px)); margin-inline: auto; }
+  .mast { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .mast .wrap { min-height: 67px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .brand-mark { width: 27px; height: 27px; border: 2px solid var(--green); border-radius: 5px; display: grid; place-items: center; }
+  .brand-mark::before { content: ""; width: 13px; height: 11px; border-block: 2px solid var(--green); border-left: 4px solid var(--green); }
+  .offline { color: var(--green); font-size: .875rem; font-weight: 650; }
+  .offline::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: .1em; }
+  main { padding: 52px 0 38px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5.1vw, 4.25rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 750; }
+  h2 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+  h3 { font-size: 1.125rem; line-height: 1.35; }
+  .lead { color: var(--muted); font-size: clamp(1rem, 2vw, 1.19rem); margin-top: 17px; }
+  .upload-panel { margin-top: 31px; padding: 18px; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(235px, 1fr); gap: 16px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+  .drop-zone { border: 1.5px dashed #87a99a; border-radius: 11px; min-height: 206px; padding: 23px; display: grid; align-content: center; justify-items: start; }
+  .drop-zone[data-dragging] { border-color: var(--green); background: var(--mint); }
+  .drop-zone h2 { font-size: 1.3rem; letter-spacing: -.015em; }
+  .drop-zone p { margin-top: 7px; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+  button, input, select { font: inherit; }
+  button {
+    min-height: 43px; border: 1px solid #bbd0c4; background: var(--paper);
+    color: var(--green); border-radius: 8px; padding: 8px 15px; font-weight: 650; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--mint); }
+  button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #0d4936; }
+  button:disabled { color: #607369; border-color: var(--line); background: var(--page); cursor: default; }
+  :focus-visible { outline: 3px solid #237b9b; outline-offset: 3px; }
+  .privacy { background: var(--mint); border-radius: 11px; padding: 24px; display: grid; align-content: center; gap: 9px; }
+  .privacy h3 { color: var(--green); }
+  .privacy p { max-width: 30ch; }
+  .privacy small, .muted { color: var(--muted); }
+  .privacy small, .small { font-size: .89rem; }
+  .section { margin-top: 33px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-bottom: 13px; }
+  .notice { margin-top: 13px; }
+  .notice:empty { display: none; }
+  .warning { color: var(--amber); }
+  .error { color: #912d32; }
+  .ok { color: var(--green); }
+  .report { padding: 17px 20px; }
+  .report + .report { border-top: 1px solid var(--line); }
+  .report h3 { overflow-wrap: anywhere; }
+  .report p { margin-top: 5px; }
+  .report-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; }
+  .report-head strong { font-size: .89rem; }
+  .report .table-scroll { margin-top: 12px; }
+  .report ul { margin: 8px 0 0; padding-left: 22px; }
+  .filters { display: grid; grid-template-columns: minmax(200px, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 12px; padding: 17px 20px; }
+  .filters label { font-size: .89rem; font-weight: 650; min-width: 0; }
+  input[type="search"], select {
+    min-width: 0; width: 100%; display: block; margin-top: 4px; min-height: 43px; border-radius: 7px; border: 1px solid #b8cbc0;
+    padding: 7px 9px; background: #fff; color: var(--ink); font-size: 1rem; text-overflow: ellipsis;
+  }
+  .table-scroll { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: .94rem; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  th { color: #304b41; font-size: .85rem; background: #edf4ef; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: #f8faf8; }
+  .operations { min-width: 830px; }
+  .operations td:nth-child(2), .operations td:nth-child(3) { min-width: 130px; }
+  .operations td:nth-child(7) { width: 31%; min-width: 200px; }
+  .balances { min-width: 1000px; table-layout: fixed; font-size: .875rem; }
+  .balances th, .balances td { padding-inline: 10px; }
+  .balances th:first-child { width: 19%; }
+  .balances th:nth-child(2) { width: 11%; }
+  .balances th:last-child { width: 18%; }
+  .balances th, .balances .number { white-space: normal; }
+  .balances summary { padding: 4px 0 0; font-size: .89rem; }
+  .number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .amount { text-align: right; }
+  .tag { display: inline-block; margin-top: 4px; margin-right: 5px; padding: 1px 6px; border-radius: 5px; background: var(--mint); color: var(--green); font-size: .77rem; font-weight: 650; }
+  .tag.warning { background: #fff0d8; color: var(--amber); }
+  .empty { padding: 24px 20px; color: var(--muted); }
+  .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 11px 20px; border-top: 1px solid var(--line); }
+  .pagination button { min-height: 36px; padding: 4px 11px; }
+  .pager-buttons { display: flex; gap: 7px; }
+  .summary-note { margin-bottom: 12px; }
+  details + details { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 13px 20px; font-weight: 650; }
+  summary small { margin-left: 8px; color: var(--muted); font-size: .88rem; font-weight: 400; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 24px; color: var(--muted); }
+  footer .next { color: var(--ink); font-size: 1rem; margin-bottom: 8px; }
+  footer a { color: var(--green); font-weight: 650; }
+  .scroll-hint { display: none; }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 32px); }
+    main { padding-top: 34px; }
+    .upload-panel { grid-template-columns: 1fr; padding: 12px; gap: 12px; margin-top: 23px; }
+    .privacy, .drop-zone { padding: 16px; }
+    .privacy p { max-width: none; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 10px; }
+  }
+  @media (max-width: 620px) {
+    .stackable, .stackable tbody { display: block; min-width: 0; }
+    .stackable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stackable tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
+    .stackable td:nth-child(n) { display: block; padding: 0; border: 0; min-width: 0; width: auto; text-align: left; white-space: normal; }
+    .stackable td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .operations td:first-child, .operations td:nth-child(5) { font-weight: 650; }
+    .operations td:first-child::before, .operations td:nth-child(5)::before, .operations td:nth-child(6)::before { display: none; }
+    .operations td:nth-child(5), .operations td:nth-child(6) { text-align: right; grid-column: 2; }
+    .operations td:nth-child(5) { grid-row: 1; }
+    .operations td:nth-child(6) { grid-row: 2; }
+    .operations td:nth-child(n+7) { grid-column: 1 / -1; }
+    summary small { display: block; margin-left: 16px; }
+    .scroll-hint { display: block; margin-top: 6px; }
+  }
+  @media (max-width: 420px) {
+    .offline { font-size: .75rem; }
+    .brand { font-size: .9rem; gap: 6px; }
+    .drop-zone .actions { align-items: stretch; flex-direction: column; width: 100%; }
+    .filters label:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Выписки в таблицу</div>
+    <span class="offline">Работает офлайн</span>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Выписки нескольких<br> фирм в одну таблицу</h1>
+  <p class="lead">Загрузите выписки всех ИП и ООО — получите одну таблицу операций для Excel, сводку по месяцам, налоги и эквайринг отдельно и проверку остатков.</p>
+  <section class="panel upload-panel" aria-label="Загрузка выписок">
+    <div class="drop-zone" id="drop-zone">
+      <h2>Перетащите сюда выписки</h2>
+      <p class="muted">Выписка из банк-клиента для 1С (.txt, обычно kl_to_1c.txt) · до 20 файлов · до 20 МБ всего</p>
+      <input id="files" type="file" accept=".txt,text/plain" multiple hidden>
+      <div class="actions">
+        <button type="button" class="primary" id="upload">Загрузить выписки</button>
+        <button type="button" id="example">Попробовать на примере</button>
+      </div>
+    </div>
+    <aside class="privacy">
+      <h3>Файлы остаются у вас</h3>
+      <p>Выписки обрабатываются в браузере и никуда не отправляются.</p>
+      <small>Кодировки UTF-8 и Windows-1251</small>
+    </aside>
+  </section>
+  <p class="notice" id="notice" role="status"></p>
+  <section class="section" id="checks" aria-labelledby="checks-heading" hidden>
+    <div class="section-head"><h2 id="checks-heading">Проверка выписок</h2></div>
+    <div class="panel" id="reports"></div>
+  </section>
+  <section class="section" aria-labelledby="operations-heading">
+    <div class="section-head">
+      <h2 id="operations-heading">Операции</h2>
+      <button type="button" id="download-operations" disabled>Скачать таблицу</button>
+    </div>
+    <div class="panel">
+      <div class="filters" id="filters" hidden>
+        <label>Поиск<input type="search" id="search" placeholder="Контрагент, ИНН, назначение"></label>
+        <label>Владелец<select id="owner"></select></label>
+        <label>Месяц<select id="month"></select></label>
+        <label>Движение<select id="direction">
+          <option value="">Все движения</option><option value="in">Приход</option><option value="out">Расход</option>
+        </select></label>
+      </div>
+      <div id="operations"></div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="summary-heading" id="summaries" hidden>
+    <div class="section-head">
+      <h2 id="summary-heading">Сводки</h2>
+      <button type="button" id="download-summary" disabled>Скачать сводку</button>
+    </div>
+    <p class="muted summary-note">Сводки охватывают все загруженные выписки. Возможные повторы и переводы между своими счетами входят в обороты. Эквайринг и налоги определяются по назначению платежа.</p>
+    <div class="panel" id="summary-body"></div>
+  </section>
+</main>
+<footer><div class="wrap small">
+  <p class="next">Сводка доходов по выпискам для налоговой или разбор под 1С — 5&nbsp;000&nbsp;₽ за ИП, оплата после того, как получите результат. <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A1%D0%B2%D1%91%D0%BB%20%D0%B2%D1%8B%D0%BF%D0%B8%D1%81%D0%BA%D0%B8%20%D0%B2%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%83%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B2%D0%BE%D0%B4%D0%BA%D1%83%20%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B9." target="_blank" rel="noopener">Написать в Telegram</a></p>
+  <p>Страница показывает налоговые платежи по выпискам и не подтверждает, что ФНС их зачла.</p>
+</div></footer>
+<script id="statement-core">
+const Statements = (() => {
+  "use strict";
+
+  const MAX_FILES = 20;
+  const MAX_BYTES = 20 * 1024 * 1024;
+  const CONTROL_FIELDS = ["НачальныйОстаток", "ВсегоПоступило", "ВсегоСписано", "КонечныйОстаток"];
+  const BALANCE_OK = "Остаток и обороты сходятся.";
+  const moneyFormat = new Intl.NumberFormat("ru-RU");
+
+  function checkLimits(files) {
+    if (files.length > MAX_FILES) return "Выбрано больше 20 файлов. Загрузите до 20 выписок за один раз.";
+    if (files.reduce((size, file) => size + file.size, 0) > MAX_BYTES) {
+      return "Общий размер больше 20 МБ. Выберите файлы меньшего размера.";
+    }
+    return "";
+  }
+
+  function decode(bytes) {
+    const utf8Bom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+    let text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      if (utf8Bom) throw new Error("Повреждён текст в кодировке UTF-8.");
+      text = new TextDecoder("windows-1251", { fatal: true }).decode(bytes);
+    }
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/.test(text)) {
+      throw new Error("В файле есть повреждённый текст. Поддерживаются UTF-8 и Windows-1251.");
+    }
+    return text;
+  }
+
+  function normalize(value) {
+    return (value || "").trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ");
+  }
+
+  function parseDate(value) {
+    const match = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(value || "");
+    if (!match) return null;
+    const [, day, month, year] = match;
+    const iso = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+    const date = new Date(iso);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : null;
+  }
+
+  function kopecks(value) {
+    const match = /^(-?)(\d+)(?:[.,](\d{1,2}))?$/.exec((value || "").replace(/[ \u00a0\u202f]/g, ""));
+    if (!match) return null;
+    const [, sign, rubles, cents = ""] = match;
+    return BigInt(sign + rubles + cents.padEnd(2, "0"));
+  }
+
+  function parseSections(text) {
+    const lines = text.split(/\r\n|\n|\r/);
+    if (lines.shift()?.trim() !== "1CClientBankExchange") {
+      throw new Error("Нужна выгрузка .txt в формате 1CClientBankExchange.");
+    }
+    const header = Object.create(null);
+    const accounts = new Set();
+    const controls = [];
+    const documents = [];
+    let section = null;
+    let ended = false;
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (ended) throw new Error("После конца выписки остались данные.");
+      const separator = line.indexOf("=");
+      const key = separator < 0 ? line : line.slice(0, separator).trim();
+      const value = separator < 0 ? "" : line.slice(separator + 1).trim();
+
+      if (line === "СекцияРасчСчет" || (key === "СекцияДокумент" && value)) {
+        if (section) throw new Error("В файле пропущен конец раздела.");
+        section = { type: line === "СекцияРасчСчет" ? "account" : "document", kind: value, fields: Object.create(null) };
+      } else if (line === "КонецРасчСчет" || line === "КонецДокумента") {
+        const type = line === "КонецРасчСчет" ? "account" : "document";
+        if (section?.type !== type) throw new Error("В файле нарушена структура разделов.");
+        if (type === "account") {
+          if (!section.fields.РасчСчет) throw new Error("В разделе остатков отсутствует номер счёта.");
+          accounts.add(section.fields.РасчСчет);
+          controls.push(section.fields);
+        } else {
+          documents.push(section);
+        }
+        section = null;
+      } else if (line === "КонецФайла") {
+        if (section) throw new Error("В файле пропущен конец раздела.");
+        ended = true;
+      } else if (separator > 0) {
+        if (!section && key === "РасчСчет" && value) accounts.add(value);
+        (section?.fields || header)[key] = value;
+      } else {
+        throw new Error("В выписке есть строка неизвестного формата.");
+      }
+    }
+    if (!ended) throw new Error("Выписка обрывается. Выгрузите файл заново.");
+    if (normalize(header.Кодировка) === "dos") {
+      throw new Error("Выберите выгрузку в кодировке Windows-1251 или UTF-8.");
+    }
+    if (!accounts.size) throw new Error("В выписке не указан расчётный счёт.");
+    return { header, accounts, controls, documents };
+  }
+
+  function party(fields, prefix) {
+    const combined = fields[prefix] || "";
+    const prefixMatch = /^ИНН\s*[:=]?\s*(\d{12}|\d{10}|0)(?=\s|$)\s*/i.exec(combined);
+    const inn = fields[prefix + "ИНН"] || prefixMatch?.[1] || "";
+    return {
+      account: fields[prefix + "Счет"] || "",
+      name: fields[prefix + "1"] || combined.slice(prefixMatch?.[0].length || 0),
+      inn: /^\d{10}(?:\d{2})?$/.test(inn) && /[1-9]/.test(inn) ? inn : ""
+    };
+  }
+
+  function period(start, end, fallback = {}) {
+    const from = start ? parseDate(start) : fallback.from || null;
+    const to = end ? parseDate(end) : fallback.to || null;
+    const invalid = Boolean((start && !from) || (end && !to) || (from && to && from > to));
+    return { from, to, invalid };
+  }
+
+  function parseFile(bytes, name, id) {
+    const { header, accounts, controls, documents } = parseSections(decode(bytes));
+    const filePeriod = period(header.ДатаНачала, header.ДатаКонца);
+    const operations = [];
+    const parties = new Map();
+    let skipped = 0;
+    let fallbackDates = 0;
+
+    function remember(account, identity, preferred = false) {
+      if (!account || (!identity.name && !identity.inn)) return;
+      if (!parties.has(account)) parties.set(account, { names: new Set(), preferred: new Set(), inns: new Set() });
+      const known = parties.get(account);
+      if (identity.name) (preferred ? known.preferred : known.names).add(identity.name);
+      if (identity.inn) known.inns.add(identity.inn);
+    }
+
+    function rememberOwner(fields, account) {
+      const name = fields.ВладелецСчета || fields.Владелец || fields.НаименованиеОрганизации || fields.Организация;
+      const identity = party({ Владелец: name, ВладелецИНН: fields.ИННВладельца || fields.ИННОрганизации }, "Владелец");
+      remember(account, identity, true);
+    }
+
+    for (const control of controls) rememberOwner(control, control.РасчСчет);
+    if (accounts.size === 1) rememberOwner(header, accounts.values().next().value);
+    for (const doc of documents) {
+      const fields = doc.fields;
+      const payer = party(fields, "Плательщик");
+      const receiver = party(fields, "Получатель");
+      if (accounts.has(payer.account)) remember(payer.account, payer);
+      if (accounts.has(receiver.account)) remember(receiver.account, receiver);
+      const docDate = parseDate(fields.Дата);
+      const amount = kopecks(fields.Сумма);
+      const purpose = fields.НазначениеПлатежа || Array.from({ length: 6 }, (_, i) => fields["НазначениеПлатежа" + (i + 1)]).filter(Boolean).join(" ");
+      const hasBankDate = Boolean(fields.ДатаСписано || fields.ДатаПоступило);
+      const before = operations.length;
+      let invalidLeg = false;
+
+      function addLeg(own, other, direction, bankDate) {
+        if (!accounts.has(own.account) || (hasBankDate && !bankDate)) return;
+        const date = hasBankDate ? parseDate(bankDate) : docDate;
+        if (!date || amount === null || amount < 0n) {
+          invalidLeg = true;
+          return;
+        }
+        if (!hasBankDate) fallbackDates++;
+        operations.push({
+          fileId: id, fileName: name, account: own.account, own, other, direction, date, amount, purpose,
+          payer: payer.account, receiver: receiver.account, docDate, kind: doc.kind, number: fields.Номер || ""
+        });
+      }
+
+      if (hasBankDate || !accounts.has(payer.account) || !accounts.has(receiver.account)) {
+        addLeg(payer, receiver, "out", fields.ДатаСписано);
+        addLeg(receiver, payer, "in", fields.ДатаПоступило);
+      }
+      if (invalidLeg || operations.length === before) skipped++;
+    }
+
+    const warnings = [];
+    if (skipped) warnings.push(`Документов с пропущенными движениями: ${skipped}. Проверьте счёт, дату проведения и сумму.`);
+    if (fallbackDates) warnings.push(`Строк с датой документа вместо даты проведения: ${fallbackDates}.`);
+    if (filePeriod.invalid) warnings.push("Даты периода в заголовке файла некорректны.");
+    return { id, name, accounts, filePeriod, controls, parties, operations, warnings, skipped };
+  }
+
+  function totals() {
+    return { count: 0, in: 0n, out: 0n };
+  }
+
+  function add(total, op) {
+    total.count++;
+    total[op.direction] += op.amount;
+  }
+
+  function addBreakdown(total, op) {
+    add(total, op);
+    if (op.acquiring) total.acquiring += op.amount;
+    if (op.tax) total.tax += op.amount;
+  }
+
+  function lowerBound(operations, date, after) {
+    let low = 0;
+    let high = operations.length;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      const current = operations[middle].date;
+      if (current < date || (after && current === date)) low = middle + 1;
+      else high = middle;
+    }
+    return low;
+  }
+
+  function checkAccount(file, account, operations, sections) {
+    operations.sort((a, b) => a.date.localeCompare(b.date));
+    const prefix = [totals()];
+    for (const op of operations) {
+      const total = { ...prefix[prefix.length - 1] };
+      add(total, op);
+      prefix.push(total);
+    }
+    const total = prefix[prefix.length - 1];
+    function movementsFor(range) {
+      const start = range.from ? lowerBound(operations, range.from, false) : 0;
+      const end = range.to ? lowerBound(operations, range.to, true) : operations.length;
+      return { count: end - start, in: prefix[end].in - prefix[start].in, out: prefix[end].out - prefix[start].out };
+    }
+
+    const checks = (sections.length ? sections : [null]).map(fields => {
+      const fallback = sections.length === 1 && !file.filePeriod.invalid ? file.filePeriod : {};
+      const range = fields
+        ? period(fields.ДатаНачала, fields.ДатаКонца, fallback)
+        : file.filePeriod;
+      const rangeIncomplete = sections.length > 1 && (!range.from || !range.to);
+      const supplied = fields || {};
+      const [opening, statedIn, statedOut, closing] = CONTROL_FIELDS.map(field => kopecks(supplied[field]));
+      const invalidMoney = [opening, statedIn, statedOut, closing].some((value, index) => supplied[CONTROL_FIELDS[index]] && value === null)
+        || statedIn < 0n || statedOut < 0n;
+      const movements = range.invalid || rangeIncomplete ? null : movementsFor(range);
+      const expected = opening === null || !movements ? null : opening + movements.in - movements.out;
+      const notes = [];
+      let mismatch = false;
+      if (range.invalid) notes.push("Некорректный период сверки.");
+      else if (rangeIncomplete) notes.push("Не хватает дат для сверки этого периода.");
+      if (invalidMoney) notes.push("Некорректные контрольные суммы.");
+      if ([opening, statedIn, statedOut, closing].includes(null)) notes.push("Нет контрольных сумм или остатков для полной сверки.");
+      if (expected !== null && closing !== null && expected !== closing) {
+        mismatch = true;
+        notes.push(`Остаток не сходится. По операциям ${formatMoney(expected)}, в файле ${formatMoney(closing)}.`);
+      }
+      if (movements && ((statedIn !== null && statedIn !== movements.in) || (statedOut !== null && statedOut !== movements.out))) {
+        mismatch = true;
+        notes.push("Обороты по операциям расходятся с итогами банка.");
+      }
+      if (file.skipped) notes.push("Часть движений не прочитана.");
+      const status = mismatch ? "error" : notes.length ? "warning" : "ok";
+      return { range, opening, statedIn, statedOut, closing, movements, notes, status };
+    });
+    return { account, total, checks, summary: summarizeChecks(checks, file.filePeriod, movementsFor) };
+  }
+
+  function summarizeChecks(checks, filePeriod, movementsFor) {
+    if (checks.length === 1) {
+      const [check] = checks;
+      return { ...check, notes: [], issues: check.status === "ok" ? [] : [check] };
+    }
+
+    const dated = checks.every(({ range }) => !range.invalid && range.from && range.to);
+    const ordered = dated ? [...checks].sort((a, b) => a.range.from.localeCompare(b.range.from)) : checks;
+    const first = ordered[0];
+    let last = ordered.at(-1);
+    let overlap = false;
+    if (dated) {
+      last = first;
+      for (const check of ordered.slice(1)) {
+        if (last.range.to >= check.range.from) {
+          overlap = true;
+          if (check.status === "ok") check.status = "warning";
+          check.notes.push("Период пересекается с предыдущим.");
+        } else if (last.closing !== null && check.opening !== null && last.closing !== check.opening) {
+          check.status = "error";
+          check.notes.push(`Разрыв остатка. На конец ${formatDate(last.range.to)} — ${formatMoney(last.closing)}, на начало ${formatDate(check.range.from)} — ${formatMoney(check.opening)}.`);
+        }
+        if (check.range.to >= last.range.to) last = check;
+      }
+    }
+
+    const range = dated ? { from: first.range.from, to: last.range.to } : filePeriod;
+    const movements = dated ? movementsFor(range) : null;
+    const notes = [];
+    if (dated && !overlap && movements.count !== checks.reduce((count, check) => count + check.movements.count, 0)) {
+      notes.push("В периоде есть операции за дни без разделов сверки.");
+    }
+    const issues = ordered.filter(check => check.status !== "ok");
+    const status = issues.some(check => check.status === "error") ? "error" : issues.length || notes.length ? "warning" : "ok";
+    function bankTotal(field) {
+      if (!dated || overlap || checks.some(check => check[field] === null)) return null;
+      return checks.reduce((sum, check) => sum + check[field], 0n);
+    }
+    return {
+      range, movements, status, notes, issues, opening: first.opening, closing: last.closing,
+      statedIn: bankTotal("statedIn"), statedOut: bankTotal("statedOut")
+    };
+  }
+
+  function identifyOwners(files) {
+    const identities = new Map();
+    const owners = new Map();
+    const innByName = new Map();
+    for (const file of files) {
+      for (const account of file.accounts) {
+        if (!identities.has(account)) identities.set(account, { names: new Set(), preferred: new Set(), inns: new Set() });
+        const source = file.parties.get(account);
+        if (!source) continue;
+        const target = identities.get(account);
+        for (const kind of ["names", "preferred", "inns"]) {
+          for (const value of source[kind]) target[kind].add(value);
+        }
+      }
+    }
+    for (const identity of identities.values()) {
+      if (identity.inns.size !== 1) continue;
+      const inn = identity.inns.values().next().value;
+      for (const name of [...identity.preferred, ...identity.names]) {
+        const key = normalize(name);
+        if (!innByName.has(key)) innByName.set(key, new Set());
+        innByName.get(key).add(inn);
+      }
+    }
+    for (const [account, identity] of identities) {
+      const name = identity.preferred.values().next().value || identity.names.values().next().value || "";
+      const matchedInns = innByName.get(normalize(name));
+      const conflicting = identity.inns.size > 1;
+      const inn = (identity.inns.size === 1 && identity.inns.values().next().value)
+        || (identity.inns.size === 0 && matchedInns?.size === 1 && matchedInns.values().next().value) || "";
+      const identityKey = name && (!matchedInns || matchedInns.size < 2) ? `name:${normalize(name)}` : `account:${account}`;
+      const key = conflicting ? `account:${account}` : inn ? `inn:${inn}` : identityKey;
+      if (!owners.has(key)) owners.set(key, { key, name, inn });
+      else if (name && !owners.get(key).name) owners.get(key).name = name;
+      identities.set(account, { key, conflicting });
+    }
+    for (const owner of owners.values()) {
+      owner.label = owner.name || (owner.inn ? `ИНН ${owner.inn}` : `Владелец не указан (счёт ${owner.key.slice(8)})`);
+    }
+    const labels = new Map();
+    for (const owner of owners.values()) labels.set(owner.label, (labels.get(owner.label) || 0) + 1);
+    for (const owner of owners.values()) {
+      if (labels.get(owner.label) > 1) {
+        owner.label += owner.inn ? ` · ИНН ${owner.inn}` : ` · счёт ${owner.key.slice(8)}`;
+      }
+    }
+    return { owners, identities };
+  }
+
+  function operationKey(op) {
+    return JSON.stringify([
+      op.account, op.direction, op.date, op.amount.toString(), op.docDate, normalize(op.kind), op.number,
+      op.payer, op.receiver, op.other.account || op.other.inn || normalize(op.other.name), normalize(op.purpose)
+    ]);
+  }
+
+  function taxPurpose(purpose) {
+    const text = purpose.replace(/без\s+налога(?:\s+на\s+добавленную\s+стоимость|\s*\(ндс\))?|не\s+облагается\s+налогом|в\s+том\s+числе\s+налог\s+на\s+добавленную\s+стоимость/g, " ");
+    return /(?:^|[^\p{L}\p{N}])(?:енс|налог(?:а|и|ов|у|ом|е|ам|ами|ах)?|страхов(?:ые|ых|ым|ыми)\s+взнос(?:ы|ов|ам|ами|ах)?)(?=$|[^\p{L}\p{N}])/u.test(text);
+  }
+
+  function analyze(entries) {
+    const files = entries.filter(entry => !entry.error);
+    const { owners, identities } = identifyOwners(files);
+    const operations = [];
+    const matches = new Map();
+    const monthly = new Map();
+    const byOwner = new Map([...owners.values()].map(owner => [owner.key, { owner, ...totals(), acquiring: 0n, tax: 0n }]));
+    const categories = { acquiring: [], taxes: [], duplicates: [], transfers: [] };
+
+    for (const file of files) {
+      const movements = new Map([...file.accounts].map(account => [account, []]));
+      const sections = new Map([...file.accounts].map(account => [account, []]));
+      const fileTotal = totals();
+      for (const control of file.controls) sections.get(control.РасчСчет).push(control);
+      for (const op of file.operations) {
+        const identity = identities.get(op.account);
+        const otherIdentity = identities.get(op.other.account);
+        op.owner = owners.get(identity.key);
+        op.month = op.date.slice(0, 7);
+        const purpose = normalize(op.purpose);
+        op.acquiring = op.direction === "in" && /эквайринг|зачисление средств по операциям/.test(purpose);
+        op.tax = op.direction === "out" && taxPurpose(purpose);
+        const sameOwner = op.own.inn && op.other.inn
+          ? op.own.inn === op.other.inn
+          : !identity.conflicting && identity.key === otherIdentity?.key;
+        op.transfer = Boolean(op.other.account && op.other.account !== op.account && sameOwner);
+        op.matchKey = operationKey(op);
+        if (!matches.has(op.matchKey)) matches.set(op.matchKey, { first: op.fileId, acrossFiles: false });
+        const match = matches.get(op.matchKey);
+        if (match.first !== op.fileId) match.acrossFiles = true;
+        movements.get(op.account).push(op);
+        add(fileTotal, op);
+        operations.push(op);
+        if (op.acquiring) categories.acquiring.push(op);
+        if (op.tax) categories.taxes.push(op);
+        if (op.transfer) categories.transfers.push(op);
+        const monthlyKey = JSON.stringify([op.month, op.owner.key]);
+        if (!monthly.has(monthlyKey)) monthly.set(monthlyKey, { month: op.month, owner: op.owner, ...totals(), acquiring: 0n, tax: 0n });
+        addBreakdown(monthly.get(monthlyKey), op);
+        addBreakdown(byOwner.get(op.owner.key), op);
+      }
+      file.total = fileTotal;
+      file.balances = [...file.accounts].map(account => ({
+        ...checkAccount(file, account, movements.get(account), sections.get(account)),
+        owner: owners.get(identities.get(account).key)
+      }));
+      if (file.balances.some(({ account }) => identities.get(account).conflicting)) {
+        file.warnings.push("Для одного счёта в выписках указаны разные ИНН. Проверьте владельца.");
+      }
+    }
+    operations.sort((a, b) => b.date.localeCompare(a.date) || a.fileId - b.fileId);
+    const duplicateKeys = new Set();
+    for (const op of operations) {
+      op.duplicate = matches.get(op.matchKey).acrossFiles;
+      if (op.duplicate) {
+        categories.duplicates.push(op);
+        duplicateKeys.add(op.matchKey);
+      }
+    }
+    for (const category of [categories.acquiring, categories.taxes, categories.transfers]) {
+      category.sort((a, b) => b.date.localeCompare(a.date) || a.fileId - b.fileId);
+    }
+    const byName = (a, b) => a.owner.label.localeCompare(b.owner.label, "ru");
+    return {
+      entries, operations, categories, duplicateGroups: duplicateKeys.size,
+      monthly: [...monthly.values()].sort((a, b) => b.month.localeCompare(a.month) || byName(a, b)),
+      byOwner: [...byOwner.values()].sort(byName),
+      owners: [...owners.values()].sort((a, b) => a.label.localeCompare(b.label, "ru"))
+    };
+  }
+
+  async function load(files) {
+    const limit = checkLimits(files);
+    if (limit) throw new Error(limit);
+    const entries = [];
+    for (const [id, file] of files.entries()) {
+      try {
+        if (!/\.txt$/i.test(file.name)) throw new Error("Выберите выгрузку .txt из банка в формате для 1С.");
+        entries.push(parseFile(new Uint8Array(await file.arrayBuffer()), file.name, id));
+      } catch (error) {
+        entries.push({ id, name: file.name, error: error.message });
+      }
+    }
+    return analyze(entries);
+  }
+
+  function filterOperations(operations, filters) {
+    const words = normalize(filters.search).split(" ").filter(Boolean);
+    return operations.filter(op => {
+      if ((filters.owner && op.owner.key !== filters.owner) ||
+          (filters.month && op.month !== filters.month) ||
+          (filters.direction && op.direction !== filters.direction)) return false;
+      if (!words.length) return true;
+      const searchable = normalize([
+        formatDate(op.date), op.owner.label, op.owner.inn, op.account, op.other.name, op.other.inn,
+        op.other.account, op.purpose, csvMoney(op.amount), op.fileName
+      ].join(" "));
+      return words.every(word => searchable.includes(word));
+    });
+  }
+
+  function csvMoney(amount) {
+    if (amount === null || amount === undefined) return "";
+    const absolute = amount < 0n ? -amount : amount;
+    return `${amount < 0n ? "-" : ""}${absolute / 100n},${String(absolute % 100n).padStart(2, "0")}`;
+  }
+
+  function formatMoney(amount) {
+    if (amount === null || amount === undefined) return "—";
+    const [whole, cents] = csvMoney(amount).split(",");
+    return `${whole === "-0" ? "−0" : moneyFormat.format(BigInt(whole))},${cents} ₽`;
+  }
+
+  function formatDate(date) {
+    return date ? date.split("-").reverse().join(".") : "—";
+  }
+
+  function formatPeriod(range) {
+    if (range.invalid) return "Некорректные даты";
+    if (range.from && range.to) return `${formatDate(range.from)} — ${formatDate(range.to)}`;
+    if (range.from) return `С ${formatDate(range.from)}`;
+    if (range.to) return `По ${formatDate(range.to)}`;
+    return "Не указан";
+  }
+
+  function csv(rows) {
+    const cell = value => {
+      const raw = String(value ?? "");
+      const safe = /^[\s\u200b\ufeff]*[=+@\-\t\r\n]/.test(raw) && !/^-\d+,\d{2}$/.test(raw) ? "'" + raw : raw;
+      return /[;"\r\n]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
+    };
+    return "\ufeff" + rows.map(row => row.map(cell).join(";")).join("\r\n") + "\r\n";
+  }
+
+  const OP_HEADERS = ["Дата", "Владелец счёта", "Контрагент", "ИНН контрагента", "Сумма", "Движение", "Назначение", "Счёт владельца", "Файл", "Отметки"];
+  const CATEGORY_LABELS = {
+    acquiring: "Поступления по эквайрингу", taxes: "Налоговые платежи", duplicates: "Возможные повторы", transfers: "Переводы между своими счетами"
+  };
+
+  function directionLabel(direction) {
+    return direction === "in" ? "Приход" : "Расход";
+  }
+
+  function operationTags(op) {
+    return [
+      op.acquiring && "Эквайринг", op.tax && "Налоги", op.duplicate && "Возможный повтор", op.transfer && "Между своими счетами"
+    ].filter(Boolean);
+  }
+
+  function operationRow(op) {
+    return [
+      formatDate(op.date), op.owner.label, op.other.name, op.other.inn, csvMoney(op.amount), directionLabel(op.direction),
+      op.purpose, op.account, op.fileName, operationTags(op).join(", ")
+    ];
+  }
+
+  function operationsCsv(operations) {
+    return csv([OP_HEADERS, ...operations.map(operationRow)]);
+  }
+
+  function summaryCsv(result) {
+    const breakdownHeaders = ["Владелец счёта", "Операций", "Поступления", "Списания", "Эквайринг", "Налоги"];
+    const breakdownRow = row => [row.owner.label, row.count, csvMoney(row.in), csvMoney(row.out), csvMoney(row.acquiring), csvMoney(row.tax)];
+    const rows = [
+      ["По месяцам и владельцам"], ["Месяц", ...breakdownHeaders],
+      ...result.monthly.map(row => [row.month, ...breakdownRow(row)]),
+      [], ["По владельцам"], breakdownHeaders,
+      ...result.byOwner.map(breakdownRow)
+    ];
+    for (const [key, label] of Object.entries(CATEGORY_LABELS)) {
+      const operations = result.categories[key];
+      const total = operations.reduce((acc, op) => { add(acc, op); return acc; }, totals());
+      rows.push([], [label], ["Строк", total.count, "Поступления", csvMoney(total.in), "Списания", csvMoney(total.out)]);
+      if (key === "duplicates") rows.push(["Групп возможных повторов", result.duplicateGroups]);
+      rows.push(OP_HEADERS, ...operations.map(operationRow));
+    }
+    rows.push([], ["Проверка выписок"], [
+      "Файл", "Владелец счёта", "Счёт", "Период", "Начальный остаток", "Поступления по операциям", "Списания по операциям",
+      "Поступления по файлу", "Списания по файлу", "Конечный остаток", "Проверка"
+    ]);
+    for (const entry of result.entries) {
+      if (entry.error) {
+        rows.push([entry.name, "", "", "", "", "", "", "", "", "", `Эту выписку не прочитал. ${entry.error}`]);
+        continue;
+      }
+      for (const balance of entry.balances) {
+        for (const [index, check] of balance.checks.entries()) {
+          const notes = check.notes.length ? [...check.notes] : [BALANCE_OK];
+          if (index === 0) notes.push(...balance.summary.notes);
+          rows.push([
+            entry.name, balance.owner.label, balance.account, formatPeriod(check.range), csvMoney(check.opening),
+            csvMoney(check.movements?.in), csvMoney(check.movements?.out), csvMoney(check.statedIn), csvMoney(check.statedOut),
+            csvMoney(check.closing), [...notes, ...entry.warnings].join(" ")
+          ]);
+        }
+      }
+    }
+    rows.push([], ["Возможные повторы и переводы между своими счетами входят в обороты."],
+      ["Отметки о налогах основаны на назначении платежа. Страница не подтверждает, что ФНС его зачла."]);
+    return csv(rows);
+  }
+
+  return {
+    load, checkLimits, filterOperations, formatMoney, formatDate, formatPeriod, directionLabel, operationTags,
+    operationsCsv, summaryCsv, CATEGORY_LABELS, BALANCE_OK
+  };
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const {
+    load, checkLimits, filterOperations, formatMoney, formatDate, formatPeriod, directionLabel,
+    operationTags, operationsCsv, summaryCsv, CATEGORY_LABELS, BALANCE_OK
+  } = Statements;
+  const monthFormat = new Intl.DateTimeFormat("ru-RU", { month: "long", year: "numeric", timeZone: "UTC" });
+  const byId = id => document.getElementById(id);
+  const picker = byId("files");
+  const upload = byId("upload");
+  const example = byId("example");
+  const dropZone = byId("drop-zone");
+  const notice = byId("notice");
+  const downloadOperations = byId("download-operations");
+  const downloadSummary = byId("download-summary");
+  let result = null;
+  let filtered = [];
+  let loading = false;
+
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text != null) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function makeTable(label, headers, className = "", stackable = true) {
+    const scroller = node("div", null, "table-scroll");
+    scroller.tabIndex = 0;
+    scroller.setAttribute("role", "region");
+    scroller.setAttribute("aria-label", label);
+    const table = node("table", null, className);
+    table.classList.toggle("stackable", stackable);
+    table.setAttribute("role", "table");
+    const head = table.createTHead();
+    head.setAttribute("role", "rowgroup");
+    const heading = head.insertRow();
+    heading.setAttribute("role", "row");
+    for (const [title, style] of headers) {
+      const cell = node("th", title, style);
+      cell.scope = "col";
+      cell.setAttribute("role", "columnheader");
+      heading.append(cell);
+    }
+    const body = table.createTBody();
+    body.setAttribute("role", "rowgroup");
+    scroller.append(table);
+    return { scroller, body };
+  }
+
+  function cells(row, values) {
+    for (const [value, style] of values) {
+      const cell = node("td", value, style);
+      cell.setAttribute("role", "cell");
+      row.append(cell);
+    }
+  }
+
+  function labelCells(row, headers) {
+    row.setAttribute("role", "row");
+    for (const [index, cell] of Array.from(row.cells).entries()) cell.dataset.label = headers[index][0];
+  }
+
+  function renderTable(container, { label, headers, className, rows, renderRow, empty, rangeLabel = "" }) {
+    container.replaceChildren();
+    if (!rows.length) {
+      container.append(node("p", empty, "empty"));
+      return;
+    }
+    const pageSize = matchMedia("(max-width: 620px)").matches ? 25 : 75;
+    const { scroller, body } = makeTable(label, headers, className);
+    const pagination = node("div", null, "pagination");
+    const count = node("p", null, "muted small");
+    count.setAttribute("aria-live", "polite");
+    const actions = node("div", null, "pager-buttons");
+    const previous = node("button", "Назад");
+    const next = node("button", "Далее");
+    previous.type = next.type = "button";
+    previous.setAttribute("aria-label", "Предыдущая страница: " + label);
+    next.setAttribute("aria-label", "Следующая страница: " + label);
+    actions.append(previous, next);
+    pagination.append(count, actions);
+    actions.hidden = rows.length <= pageSize;
+    let page = 0;
+
+    function update() {
+      const first = page * pageSize;
+      const last = Math.min(first + pageSize, rows.length);
+      const content = document.createDocumentFragment();
+      for (const item of rows.slice(first, last)) {
+        const row = node("tr");
+        renderRow(row, item);
+        labelCells(row, headers);
+        content.append(row);
+      }
+      body.replaceChildren(content);
+      previous.disabled = page === 0;
+      next.disabled = last === rows.length;
+      count.textContent = `${first + 1}–${last} из ${rows.length.toLocaleString("ru-RU")}${rangeLabel}`;
+    }
+
+    previous.addEventListener("click", () => { page--; update(); });
+    next.addEventListener("click", () => { page++; update(); });
+    container.append(scroller, pagination);
+    update();
+  }
+
+  const movementHeaders = [["Дата"], ["Владелец счёта"], ["Контрагент"], ["ИНН"], ["Сумма", "amount"], ["Движение"], ["Назначение"]];
+  function movementRow(includeFile) {
+    return (row, op) => {
+      cells(row, [
+        [formatDate(op.date), "number"], [op.owner.label], [op.other.name || "—"], [op.other.inn || "—", "number"],
+        [formatMoney(op.amount), "number amount"], [directionLabel(op.direction), op.direction === "in" ? "ok" : ""],
+        [op.purpose || "—"]
+      ]);
+      for (const tag of operationTags(op)) {
+        row.lastElementChild.append(document.createElement("br"), node("span", tag, tag === "Возможный повтор" ? "tag warning" : "tag"));
+      }
+      if (includeFile) cells(row, [[op.fileName]]);
+    };
+  }
+
+  function updateOperations() {
+    filtered = result ? filterOperations(result.operations, {
+      search: byId("search").value, owner: byId("owner").value,
+      month: byId("month").value, direction: byId("direction").value
+    }) : [];
+    downloadOperations.disabled = loading || filtered.length === 0;
+    const empty = !result ? "Загрузите выписки, чтобы увидеть операции." :
+      result.operations.length ? "По выбранным фильтрам операций нет." : "В прочитанных выписках нет операций.";
+    renderTable(byId("operations"), {
+      label: "Операции", headers: movementHeaders, className: "operations",
+      rows: filtered, renderRow: movementRow(false), empty, rangeLabel: " · В CSV попадут все строки по фильтрам"
+    });
+  }
+
+  const balanceHeaders = [
+    ["Владелец и счёт"], ["Период"], ["Начальный остаток", "amount"], ["Поступления", "amount"], ["Списания", "amount"],
+    ["Конечный остаток", "amount"], ["Результат"]
+  ];
+
+  function reconciliationDetails(issues) {
+    const label = ({ range }) => !range.invalid && range.from && range.from === range.to
+      ? formatDate(range.from) : formatPeriod(range);
+    const dated = issues.filter(({ range }) => !range.invalid && (range.from || range.to));
+    const dates = [...new Set(dated.map(label))];
+    const more = dates.length - 2;
+    const title = dates.length
+      ? `Дни сверки · ${dates.slice(0, 2).join(", ")}${more > 0 ? ` и ещё ${more}` : ""}`
+      : "Подробности сверки";
+    const details = node("details");
+    const list = node("ul", null, "small");
+    for (const issue of issues) list.append(node("li", `${label(issue)} · ${issue.notes.join(" ")}`));
+    details.append(node("summary", title), list);
+    return details;
+  }
+
+  function renderReports() {
+    const reports = byId("reports");
+    reports.replaceChildren();
+    for (const file of result.entries) {
+      const report = node("article", null, "report");
+      const heading = node("div", null, "report-head");
+      heading.append(node("h3", file.name));
+      report.append(heading);
+      reports.append(report);
+      if (file.error) {
+        report.append(node("p", `Эту выписку не прочитал. ${file.error}`, "error"));
+        continue;
+      }
+      const checks = file.balances.map(balance => balance.summary);
+      if (checks.some(check => check.status === "error")) {
+        heading.append(node("strong", "Есть расхождения", "error"));
+      } else if (checks.some(check => check.status === "warning")) {
+        heading.append(node("strong", "Сверка неполная", "warning"));
+      } else {
+        heading.append(node("strong", "Сверка пройдена", "ok"));
+      }
+      report.append(node("p", `По операциям файла · Поступления ${formatMoney(file.total.in)} · Списания ${formatMoney(file.total.out)}`, "muted small"));
+      const { scroller, body } = makeTable("Сверка выписки " + file.name, balanceHeaders, "balances", false);
+      for (const balance of file.balances) {
+        const check = balance.summary;
+        const status = check.status === "ok" ? BALANCE_OK : check.status === "error" ? "Не сошлось." : "Сверка неполная.";
+        const row = body.insertRow();
+        cells(row, [
+          [balance.owner.label], [formatPeriod(check.range), "number"], [formatMoney(check.opening), "number amount"],
+          [formatMoney(check.movements?.in), "number amount"], [formatMoney(check.movements?.out), "number amount"],
+          [formatMoney(check.closing), "number amount"], [[status, ...check.notes].join(" "), check.status]
+        ]);
+        labelCells(row, balanceHeaders);
+        row.cells[0].append(document.createElement("br"), node("span", balance.account, "small muted number"));
+        for (const [index, amount] of [[3, check.statedIn], [4, check.statedOut]]) {
+          row.cells[index].append(document.createElement("br"), node("span", amount === null ? "Без итога банка" : `Банк ${formatMoney(amount)}`, "small muted"));
+        }
+        if (check.issues.length) row.cells[6].append(reconciliationDetails(check.issues));
+      }
+      report.append(scroller, node("p", "Таблицу можно листать вбок.", "scroll-hint muted small"));
+      if (file.warnings.length) {
+        const list = node("ul", null, "warning small");
+        for (const warning of file.warnings) list.append(node("li", warning));
+        report.append(list);
+      }
+    }
+    byId("checks").hidden = false;
+  }
+
+  function formatMonth(month) {
+    const label = monthFormat.format(new Date(month + "-01T00:00:00Z"));
+    return label[0].toUpperCase() + label.slice(1);
+  }
+
+  function renderSummaries() {
+    const body = byId("summary-body");
+    body.replaceChildren();
+    function group(label, caption, open, table) {
+      const details = node("details");
+      const title = node("summary", label);
+      if (caption) title.append(node("small", caption));
+      const content = node("div");
+      details.open = open;
+      details.append(title, content);
+      body.append(details);
+      const render = () => renderTable(content, { label, empty: "Операций нет.", ...table });
+      if (open) render();
+      else details.addEventListener("toggle", () => { if (details.open && !content.hasChildNodes()) render(); });
+    }
+
+    const totalHeaders = [
+      ["Владелец счёта"], ["Операций", "amount"], ["Поступления", "amount"], ["Списания", "amount"],
+      ["Эквайринг", "amount"], ["Налоги", "amount"]
+    ];
+    function totalRow(includeMonth) {
+      return (row, item) => {
+        if (includeMonth) cells(row, [[formatMonth(item.month), "number"]]);
+        cells(row, [[item.owner.label], [item.count, "number amount"]]);
+        for (const amount of [item.in, item.out, item.acquiring, item.tax]) cells(row, [[formatMoney(amount), "number amount"]]);
+      };
+    }
+    group("По месяцам и владельцам", "", true, {
+      headers: [["Месяц"], ...totalHeaders], rows: result.monthly, renderRow: totalRow(true)
+    });
+    group("По владельцам", "", false, { headers: totalHeaders, rows: result.byOwner, renderRow: totalRow(false) });
+
+    for (const [key, label] of Object.entries(CATEGORY_LABELS)) {
+      const rows = result.categories[key];
+      let incoming = 0n;
+      let outgoing = 0n;
+      for (const op of rows) {
+        if (op.direction === "in") incoming += op.amount;
+        else outgoing += op.amount;
+      }
+      const captions = {
+        acquiring: formatMoney(incoming),
+        taxes: formatMoney(outgoing),
+        duplicates: `Групп: ${result.duplicateGroups} · Строк: ${rows.length}`,
+        transfers: `Приход ${formatMoney(incoming)} · Расход ${formatMoney(outgoing)}`
+      };
+      group(label, captions[key], false, {
+        headers: [...movementHeaders, ["Файл"]], rows, className: "operations", renderRow: movementRow(true)
+      });
+    }
+  }
+
+  function setOptions(select, firstLabel, options) {
+    select.replaceChildren(new Option(firstLabel, ""), ...options.map(([value, label]) => new Option(label, value)));
+  }
+
+  function setBusy(value) {
+    loading = value;
+    upload.disabled = example.disabled = value;
+    downloadOperations.disabled = value || !filtered.length;
+    downloadSummary.disabled = value || !result?.entries.some(entry => !entry.error);
+  }
+
+  function showNotice(text, style = "") {
+    notice.textContent = text;
+    notice.className = `notice ${style}`;
+  }
+
+  async function openFiles(fileList, demo = false) {
+    if (loading || !fileList.length) return;
+    const files = Array.from(fileList);
+    const limit = checkLimits(files);
+    if (limit) {
+      showNotice(limit, "error");
+      return;
+    }
+    setBusy(true);
+    showNotice("Читаем выписки…");
+    try {
+      result = await load(files);
+      const good = result.entries.filter(entry => !entry.error).length;
+      const bad = result.entries.length - good;
+      showNotice(`${demo ? "Вымышленный пример · " : ""}Прочитано файлов: ${good} из ${files.length} · Операций: ${result.operations.length.toLocaleString("ru-RU")}`, bad ? "warning" : "ok");
+      renderReports();
+      byId("search").value = byId("direction").value = "";
+      setOptions(byId("owner"), "Все владельцы", result.owners.map(owner => [owner.key, owner.label]));
+      const months = [...new Set(result.operations.map(op => op.month))];
+      setOptions(byId("month"), "Все месяцы", months.map(month => [month, formatMonth(month)]));
+      byId("filters").hidden = result.operations.length === 0;
+      updateOperations();
+      byId("summaries").hidden = !good;
+      if (good) renderSummaries();
+      else byId("summary-body").replaceChildren();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function download(filename, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    const link = node("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exampleFiles() {
+    const ip = { account: "00000000000000000011", name: "ИП Макетный Клевер", inn: "000000000011" };
+    const studio = { account: "00000000000000000022", name: "ООО «Учебный Маяк»", inn: "0000000022" };
+    const bank = { account: "00000000000000000033", name: "Учебный банк", inn: "0000000033" };
+    const taxOffice = { account: "00000000000000000044", name: "Учебное казначейство" };
+    const client = { account: "00000000000000000055", name: "ООО «Макетный Север»", inn: "0000000055" };
+    const otherAccount = { ...ip, account: "00000000000000000066" };
+
+    function statement(filename, account, start, end, opening, incoming, outgoing, closing, operations) {
+      const lines = [
+        "1CClientBankExchange", "ВерсияФормата=1.03", "Кодировка=UTF-8",
+        `ДатаНачала=${start}`, `ДатаКонца=${end}`, `РасчСчет=${account}`,
+        "СекцияРасчСчет", `ДатаНачала=${start}`, `ДатаКонца=${end}`, `РасчСчет=${account}`,
+        `НачальныйОстаток=${opening}`, `ВсегоПоступило=${incoming}`, `ВсегоСписано=${outgoing}`,
+        `КонечныйОстаток=${closing}`, "КонецРасчСчет"
+      ];
+      for (const [number, day, from, to, amount, purpose] of operations) {
+        const date = from.account === account ? "ДатаСписано" : "ДатаПоступило";
+        lines.push(
+          "СекцияДокумент=Платежное поручение", `Номер=${number}`, `Дата=${day}`, `${date}=${day}`, `Сумма=${amount}`,
+          `ПлательщикСчет=${from.account}`, `Плательщик1=${from.name}`, `ПлательщикИНН=${from.inn || ""}`,
+          `ПолучательСчет=${to.account}`, `Получатель1=${to.name}`, `ПолучательИНН=${to.inn || ""}`,
+          `НазначениеПлатежа=${purpose}`, "КонецДокумента"
+        );
+      }
+      return new File([lines.concat("КонецФайла").join("\r\n")], filename, { type: "text/plain" });
+    }
+
+    return [
+      statement("primer-ip.txt", ip.account, "01.10.2026", "31.10.2026", 15000, 24500, 7500, 32000, [
+        [1, "05.10.2026", bank, ip, 24500, "Зачисление средств по операциям эквайринга"],
+        [2, "18.10.2026", ip, taxOffice, 3500, "Пополнение ЕНС"],
+        [3, "25.10.2026", ip, otherAccount, 4000, "Перевод между своими счетами"]
+      ]),
+      statement("primer-ooo.txt", studio.account, "01.11.2026", "30.11.2026", 28000, 69500, 14250, 83250, [
+        [4, "03.11.2026", client, studio, 49500, "Оплата по счёту 14"],
+        [5, "11.11.2026", bank, studio, 20000, "Зачисление средств по операциям"],
+        [6, "24.11.2026", studio, taxOffice, 14250, "Страховые взносы"]
+      ])
+    ];
+  }
+
+  upload.addEventListener("click", () => picker.click());
+  example.addEventListener("click", () => openFiles(exampleFiles(), true));
+  picker.addEventListener("change", () => {
+    openFiles(picker.files);
+    picker.value = "";
+  });
+  for (const id of ["owner", "month", "direction"]) byId(id).addEventListener("change", updateOperations);
+  byId("search").addEventListener("input", updateOperations);
+  for (const eventName of ["dragenter", "dragover", "dragleave", "drop"]) {
+    window.addEventListener(eventName, event => {
+      if (!event.dataTransfer?.types.includes("Files")) return;
+      event.preventDefault();
+      const inside = dropZone.contains(event.target);
+      dropZone.toggleAttribute("data-dragging", inside && (eventName === "dragenter" || eventName === "dragover"));
+      if (eventName === "dragover") event.dataTransfer.dropEffect = inside && !loading ? "copy" : "none";
+      if (eventName === "drop" && inside) openFiles(event.dataTransfer.files);
+    });
+  }
+  downloadOperations.addEventListener("click", () => download("operatsii.csv", operationsCsv(filtered)));
+  downloadSummary.addEventListener("click", () => download("svodka.csv", summaryCsv(result)));
+  updateOperations();
+})();
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
