@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/ostatki-proverka/">
+<meta name="description" content="Бесплатно: положите выгрузку остатков из МоегоСклада, 1С или Excel — страница посчитает, сколько кодов заказать и карточек завести, найдёт негодные штрихкоды и покажет, сколько дней осталось до 28.02.2027. Файл не уходит из браузера.">
+<meta property="og:title" content="Остатки до 28.02 — проверьте свой список">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/ostatki-proverka/">
+<meta name="gad-kod" content="instr-ostatki">
+<title>Остатки до 28.02 — проверьте свой список</title>
+<style>
+:root{color-scheme:light;--page:#e9eef1;--paper:#fff;--ink:#11171b;--muted:#51606a;--line:#cdd7dd;--tag:#ffd91a;--tag-ink:#15120a;--red:#c1122b;--red-bg:#fdecee;--warn:#7a4a00;--warn-bg:#fff1d6;--digits:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-family:"Segoe UI",system-ui,sans-serif;font-size:17px;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.42}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,label{cursor:pointer}
+:focus-visible{outline:3px solid #1769d1;outline-offset:3px}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.privacy{background:var(--ink);color:#fff;font-weight:650;border-radius:99px;padding:6px 16px;font-size:.95rem}
+.hero{padding:20px 0 24px}
+h1{font-family:var(--digits);font-weight:700;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:12px}
+.hero .left{display:inline-block;margin-top:14px;background:var(--tag);color:var(--tag-ink);font-weight:700;border-radius:10px;padding:6px 14px;font-size:1.05rem}
+.drop{background:var(--paper);border:3px dashed #93a4ae;border-radius:18px;padding:38px 24px;text-align:center;margin-bottom:14px}
+.drop.over{background:#fffbe0;border-color:var(--ink)}
+.drop strong{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.drop p{color:var(--muted);margin:6px auto 18px;max-width:60ch}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:10px;min-height:50px;padding:8px 20px;font-weight:700}
+.btn:hover{background:#f2f5f7}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:#2c363c}
+.btn.small{min-height:40px;padding:4px 14px;font-size:.92rem;border-width:1.5px}
+.loaded .hero{padding:4px 0 16px}
+.loaded h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.loaded .hero p{display:none}
+.loaded .drop{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;text-align:left;border-width:2px;border-radius:14px;padding:12px 16px}
+.loaded .drop p,.loaded .drop strong{display:none}
+.file{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.file span{font-weight:400;color:var(--muted)}
+.status{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:600;overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+.tag{position:relative;background:var(--tag);color:var(--tag-ink);border-radius:18px;padding:24px 30px 26px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.tag::after{content:"";position:absolute;right:22px;top:22px;width:26px;height:26px;border-radius:50%;background:var(--page)}
+.tag b{font-size:1.7rem;letter-spacing:-.02em;padding-right:44px}
+.num{font-family:var(--digits);font-weight:700;font-size:clamp(5rem,15vw,11rem);line-height:.88;letter-spacing:-.05em;margin:14px 0 12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.num.long{font-size:clamp(3.6rem,10vw,7.5rem)}
+.num small{font-size:.3em;letter-spacing:-.02em;margin-left:.14em}
+.tag .sub{font-size:1.2rem;font-weight:650}
+.tag .sub2{font-size:1.05rem}
+.tiles{display:grid;gap:14px;min-width:0}
+.tile{background:var(--paper);border:0;border-radius:18px;padding:16px 22px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:2px 12px;min-width:0}
+button.tile:hover{box-shadow:0 0 0 2px var(--ink)}
+.tile b{font-size:1.2rem;letter-spacing:-.01em}
+.tile span{color:var(--muted);grid-column:1}
+.tile strong{grid-column:2;grid-row:1/3;font-family:var(--digits);font-size:clamp(2.6rem,5.4vw,4rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tile.bad{background:var(--red);color:#fff}
+.tile.bad span{color:#ffe3e6}
+.tile.good strong{color:#1d6b3a}
+.sumline{background:var(--paper);border-radius:14px;padding:12px 18px;margin-top:14px;overflow-wrap:anywhere}
+.box{background:var(--paper);border-radius:16px;margin-top:14px;overflow:hidden;scroll-margin-top:10px}
+.box>header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:14px 22px;background:var(--warn-bg);color:var(--warn)}
+.box.clean>header{background:#dbe4e9;color:var(--ink)}
+.box h2{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+.box header p{font-weight:650}
+.reasons{padding:6px 22px 10px;border-bottom:1px solid var(--line)}
+.reasons li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:8px 0;border-top:1px solid var(--line)}
+.reasons li:first-child{border-top:0}
+.reasons b{font-size:1.06rem}
+.reasons span{color:var(--muted);font-size:.94rem;grid-column:1}
+.reasons strong{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--digits);font-size:1.6rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:4px 20px;align-items:center;padding:11px 22px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .n{font-weight:650;font-size:1.06rem;overflow-wrap:anywhere}
+.row .m{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.row .note{color:var(--red);font-size:.94rem;font-weight:600;overflow-wrap:anywhere}
+.stamp{font-family:Consolas,"Courier New",monospace;font-size:1rem;border:1.5px dashed #8698a2;border-radius:6px;padding:3px 8px;max-width:100%;overflow-wrap:anywhere}
+.stamp.empty{color:var(--muted)}
+.row .q{font-family:var(--digits);font-size:1.4rem;font-weight:700;text-align:right;white-space:nowrap}
+.row .q small{font-size:.62em;font-weight:600}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 22px 16px;border-top:1px solid var(--line)}
+.law{background:var(--red-bg);border-radius:14px;padding:14px 18px;margin-top:14px;font-size:.98rem}
+.law h2{font-size:1.15rem;margin-bottom:4px}
+.law p+p{margin-top:6px}
+details.map{background:var(--paper);border-radius:14px;margin-top:14px;padding:12px 18px}
+summary{font-weight:650;min-height:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.field{display:grid;gap:4px;font-size:.92rem;font-weight:650;min-width:0;color:var(--muted)}
+.field input,.field select{min-height:46px;border:1.5px solid #9aabb5;border-radius:10px;background:var(--paper);padding:6px 10px;font-weight:600;color:var(--ink);min-width:0;width:100%}
+.readinfo{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.readinfo li{padding-left:16px;position:relative}
+.readinfo li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#8698a2}
+footer{padding:30px 0 40px;display:flex;gap:6px 24px;justify-content:space-between;flex-wrap:wrap;align-items:baseline;color:var(--muted)}
+footer b{color:var(--ink);font-size:1.15rem}
+footer a{color:var(--ink);font-weight:650;white-space:nowrap}
+footer .nw{white-space:nowrap}
+footer .next{flex-basis:100%;background:var(--paper);border-radius:14px;padding:14px 18px;color:var(--ink);font-size:1.05rem;margin-bottom:10px}
+@media(max-width:860px){.top{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .shell{width:calc(100% - 28px)}
+  .bar{padding-block:12px}.privacy{font-size:.85rem;padding:5px 12px}
+  .drop{padding:26px 14px}.drop .btn{width:100%}
+  .loaded .drop .btn{width:auto}
+  .tag{padding:18px 20px 20px}.tag b{font-size:1.4rem}
+  .tile{padding:13px 18px}
+  .box>header,.row,.reasons,.foot{padding-inline:15px}
+  .row{grid-template-columns:minmax(0,1fr) auto}.row .txt{grid-column:1/-1}.row .stamp{justify-self:start}
+  .foot .btn{width:100%}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell bar"><span class="brand">g.a.d.</span><span class="privacy">Файл никуда не уходит</span></div>
+<main class="shell">
+  <div class="hero">
+    <h1>Остатки до 28.02 — проверьте свой список</h1>
+    <p>Старые остатки радиоэлектроники и игрушек нужно промаркировать до 28 февраля 2027 года. Киньте выгрузку остатков: страница сразу посчитает, сколько кодов заказать, сколько карточек завести в Национальном каталоге и какие штрихкоды не годятся.</p>
+    <span class="left" id="left"></span>
+  </div>
+  <section class="drop" id="drop" aria-label="Файл остатков">
+    <div class="file" id="file" hidden></div>
+    <strong>Перетащите сюда выгрузку остатков</strong>
+    <p>Из МоегоСклада, 1С или своя таблица: XLSX, XLS или CSV. Нужны наименование и количество, штрихкод — если есть.</p>
+    <div class="btns">
+      <button class="btn main" id="pick" type="button">Выбрать файл</button>
+      <button class="btn" id="demo" type="button">Попробовать на примере</button>
+    </div>
+    <input id="input" type="file" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" aria-label="Файл остатков" hidden>
+  </section>
+  <p class="status" id="status" role="status" hidden></p>
+  <div id="result" hidden>
+    <div class="top">
+      <div class="tag" aria-live="polite"><b>Кодов заказать</b><span class="num" id="n-codes"></span><span class="sub" id="s-codes"></span><span class="sub2" id="s-codes2"></span></div>
+      <div class="tiles">
+        <div class="tile"><b>Карточек в каталоге</b><span id="s-models"></span><strong id="n-models"></strong></div>
+        <button class="tile bad" id="t-bad" type="button"><b>Штрихкоды не годятся</b><span id="s-bad"></span><strong id="n-bad"></strong></button>
+        <div class="tile"><b>Дней до 28.02.2027</b><span id="s-days"></span><strong id="n-days"></strong></div>
+      </div>
+    </div>
+    <p class="sumline" id="sumline"></p>
+    <section class="box" id="problems">
+      <header><h2 id="p-title">Что поправить в списке</h2><p id="p-total"></p></header>
+      <ul class="reasons" id="reasons"></ul>
+      <ul id="plist"></ul>
+      <div class="foot"><button class="btn small" id="more" type="button"></button><button class="btn" id="csv" type="button">Скачать проблемные строки, CSV</button></div>
+    </section>
+  </div>
+  <section class="law" aria-label="Сроки">
+    <h2>Что сказано в правилах</h2>
+    <p>Радиоэлектронику, выпущенную или ввезённую по 30.04.2026, нужно промаркировать по 28.02.2027 включительно (постановление Правительства № 1653 от 30.11.2026, сообщение Честного знака на markirovka.ru). Продление касается только разделов I–III перечня: электротехника, лампы и светильники, ноутбуки и телефоны, платы. Электронных сигарет оно не касается.</p>
+    <p>В розницу такой товар без кодов можно продавать до 28.02.2027. Другой компании для перепродажи без кодов передавать нельзя уже с 01.12.2026. У игрушек срок тот же — 28.02.2027.</p>
+  </section>
+  <details class="map" id="map" hidden><summary>Как прочитан файл</summary><div class="grid" id="map-grid"></div><ul class="readinfo" id="readinfo"></ul></details>
+  <footer><p class="next">Карточки, коды и ввод в оборот под ключ — <span class="nw">10 000 ₽</span> до 50 моделей, оплата после того, как получите результат.<span id="more50" hidden></span> <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.">Написать в Telegram</a></p><span><b>g.a.d.</b></span><span>Работает без интернета, файл остаётся на этом устройстве</span></footer>
+</main>
+<script>
+"use strict";
+const DAY = 864e5, MAX_BYTES = 40 * 1024 * 1024, MAX_ROWS = 200000, DEADLINE = Date.UTC(2027, 1, 28) / DAY, PAGE = 50;
+const clean = v => String(v ?? "").replace(/[   ﻿]/g, " ").replace(/\s+/g, " ").trim();
+const normHead = v => clean(v).toLowerCase().replace(/ё/g, "е");
+const low = v => clean(v).toLowerCase().replace(/[^\p{L}\p{N}_]+/gu, "");
+const fmt = new Intl.NumberFormat("ru-RU");
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const count = (n, one, few, many) => fmt.format(n) + " " + plural(n, one, few, many);
+
+/* ---------- штрихкод: правила GS1 и Национального каталога из produkty/ostatki-pod-klyuch/goods.py ---------- */
+function checkDigit(body) {
+  let s = 0;
+  for (let i = 0; i < body.length; i++) s += +body[body.length - 1 - i] * (i % 2 ? 1 : 3);
+  return (10 - s % 10) % 10;
+}
+function gtinStatus(token) {
+  const d = token.replace(/\D/g, "");
+  if (![8, 12, 13, 14].includes(d.length)) return { why: "len" };
+  const g = d.padStart(14, "0");
+  if (checkDigit(g.slice(0, 13)) !== +g[13]) return { why: "check" };
+  if (g[0] !== "0") return { why: "pack" };
+  const p = +g.slice(1, 4);
+  if (p >= 200 && p <= 299) return { why: "store" };
+  if (p >= 20 && p <= 29) return { why: "r020" };
+  if (p >= 40 && p <= 59) return { why: "r040" };
+  if (p >= 977) return { why: "r977" };
+  return { g };
+}
+const WHY = {
+  empty: ["Штрихкода нет", "Нужен штрихкод с коробки производителя или свой код через ГС1 РУС."],
+  len: ["Не 8, 12, 13 или 14 цифр", "Цифр больше или меньше, чем бывает в штрихкоде: обрезан, склеен с чем-то или потерян ноль в начале."],
+  check: ["Контрольная цифра не сходится", "Последняя цифра не совпала с расчётной, значит в цифрах опечатка."],
+  pack: ["Код упаковки, а не штуки", "14 цифр и первая не 0 — так кодируют коробку. Нужен код самой единицы товара."],
+  store: ["Магазинный, начинается с 2", "Штрихкоды с 2 в начале магазин или маркетплейс выдаёт для себя, для карточки в каталоге они не годятся."],
+  r020: ["Внутренний код 020–029", "Внутренние и технические коды, для карточки в каталоге не годятся."],
+  r040: ["Диапазон 040–059", "Коды ограниченного обращения, каталог их не принимает."],
+  r977: ["Диапазон 977–999", "Коды книг, журналов и купонов, для карточки не годятся."],
+  dup: ["Один штрихкод у разных товаров", "Одна карточка на разные товары не подойдёт: нужно решить, чей это штрихкод."],
+  qty: ["Количество непонятное", "Нет числа, дробь или текст. Такие строки не вошли в число кодов."]
+};
+
+/* ---------- колонки: те же заголовки, что ищет goods.py ---------- */
+const RULES = [
+  ["kind", [/^вид товара/]],
+  ["gtin", [/gtin/, /штрих/, /\bean/, /баркод/, /^код товара/]],
+  ["tnved", [/тн[^а-яa-z0-9]*вэд/]],
+  ["okpd2", [/окпд/]],
+  ["permit", [/декларац/, /сертифик/, /разрешит/, /дс\s*\/\s*сс/]],
+  ["model", [/модел/, /артикул/]],
+  ["brand", [/товарн[^ ]* знак/, /бренд/, /торгов[^ ]* марк/, /^марка/, /^производитель$/]],
+  ["qty", [/^штук/, /количеств/, /кол-во/, /остат/, /доступн/, /^шт\.?$/]],
+  ["name", [/полное наименование/, /наименован/, /номенклатур/, /название/, /^товар$/]]
+];
+const FIELDS = { name: "Наименование", model: "Артикул или модель", gtin: "Штрихкод (GTIN)", qty: "Количество, остаток", brand: "Бренд" };
+function mapColumns(row) {
+  const names = Array.from({ length: row.length }, (_, i) => normHead(row[i])), taken = new Set(), map = {};
+  for (const [field, list] of RULES) {
+    for (const re of list) {
+      const cols = names.flatMap((n, i) => n && n.length < 80 && !taken.has(i) && re.test(n) ? [i] : []);
+      if (!cols.length) continue;
+      map[field] = field === "gtin" ? cols : cols.slice(0, 1);
+      map[field].forEach(i => taken.add(i));
+      break;
+    }
+  }
+  return map;
+}
+const usable = map => ["name", "model", "gtin"].some(f => map[f]?.length);
+function findHeader(rows) {
+  let best = { index: -1, n: 1 };
+  for (let i = 0; i < Math.min(30, rows.length); i++) {
+    const map = mapColumns(rows[i] || []), n = Object.keys(map).length;
+    if (n > best.n && usable(map)) best = { index: i, n };
+  }
+  return best;
+}
+
+/* ---------- расчёт ---------- */
+function readQty(v) {
+  if (!v) return { why: "qty" };
+  const t = v.replace(/\s/g, "").replace("−", "-").replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return { why: "qty" };
+  const n = Number(t);
+  if (n <= 0) return { zero: true };
+  return Number.isInteger(n) ? { n } : { why: "qty" };
+}
+function analyze(rows, header, map) {
+  const items = [], info = { zero: 0, group: 0, service: 0 }, head = rows[header] || [], hasQty = !!map.qty?.length;
+  const get = (r, f) => { for (const i of map[f] || []) { const v = clean(r[i]); if (v) return v; } return ""; };
+  for (let i = header + 1; i < rows.length; i++) {
+    const r = rows[i] || [], first = r.find(v => clean(v));
+    if (first === undefined) continue;
+    const name = get(r, "name"), model = get(r, "model"), q = get(r, "qty");
+    const cells = (map.gtin || []).map(c => clean(r[c])).filter(Boolean), raw = cells.flatMap(c => c.split(/[,;\s]+/)).filter(Boolean);
+    if (/^(итого|всего)(?![а-яё])/i.test(name || clean(first))) { info.service++; continue; }
+    if (header >= 0 && ["name", "model", "qty"].every(f => get(r, f) === get(head, f))) { info.service++; continue; }
+    if (hasQty && !q && !raw.length && !model && !get(r, "tnved")) { info.group++; continue; }
+    if (!name && !model && !raw.length) { info.service++; continue; }
+    const qty = hasQty ? readQty(q) : {};
+    if (qty.zero) { info.zero++; continue; }
+    const st = raw.map(gtinStatus), good = [...new Set(st.filter(s => s.g).map(s => s.g))];
+    items.push({ line: i + 1, name, model, brand: get(r, "brand"), cell: cells.join(" / "), qty: qty.n ?? null, qtyWhy: qty.why || "", gtin: good[0] || "", why: good.length ? "" : st.length ? st[0].why : "empty", dup: [] });
+  }
+  /* один штрихкод у разных товаров: разные наименования или артикулы */
+  const byGtin = new Map();
+  for (const it of items) if (it.gtin) { if (!byGtin.has(it.gtin)) byGtin.set(it.gtin, []); byGtin.get(it.gtin).push(it); }
+  for (const list of byGtin.values()) {
+    const names = new Set(list.map(x => low(x.name)).filter(Boolean)), models = new Set(list.map(x => low(x.model)).filter(Boolean));
+    if (names.size > 1 || models.size > 1) for (const it of list) { it.why = "dup"; it.dup = list.filter(x => x !== it).map(x => x.line); }
+  }
+  /* склейка одинаковых, как merge() в goods.py: по годному штрихкоду, иначе по бренду и артикулу, иначе по наименованию */
+  const models = new Map();
+  for (const it of items) {
+    const key = it.gtin && it.why !== "dup" ? "g" + it.gtin : it.model ? "m" + low(it.brand) + "|" + low(it.model) : low(it.name) ? "n" + low(it.name) : "r" + it.line;
+    const m = models.get(key);
+    if (!m) models.set(key, { gtin: key[0] === "g", qty: it.qty ?? 0, bad: it.qty === null, lines: [it.line] });
+    else { m.qty += it.qty ?? 0; m.bad = m.bad || it.qty === null; m.lines.push(it.line); }
+  }
+  const list = [...models.values()], reasons = {};
+  for (const it of items) {
+    if (it.why) reasons[it.why] = (reasons[it.why] || 0) + 1;
+    if (it.qtyWhy) reasons.qty = (reasons.qty || 0) + 1;
+  }
+  return {
+    items, info, hasQty, reasons, hasGtin: !!map.gtin?.length,
+    models: list.length,
+    gtinModels: list.filter(m => m.gtin).length,
+    codes: hasQty ? list.filter(m => !m.bad).reduce((s, m) => s + m.qty, 0) : null,
+    badQtyModels: hasQty ? list.filter(m => m.bad).length : 0,
+    bad: items.filter(it => it.why).length,
+    problems: items.filter(it => it.why || it.qtyWhy)
+  };
+}
+
+/* ---------- чтение файла: CSV и XLSX как на соседних страницах, XLS (Excel 97–2003, МойСклад) свой разбор ---------- */
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, separator, limit = Infinity) {
+  const rows = [];
+  let row = [], value = "", quoted = false, closed = false, from = 0;
+  const flush = at => { if (from >= 0 && at > from) value += text.slice(from, at); from = -1; };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch !== '"') continue;
+      flush(i);
+      if (text[i + 1] === '"') { value += '"'; i++; from = i + 1; }
+      else { quoted = false; closed = true; }
+    } else if (ch === separator || ch === "\r" || ch === "\n") {
+      if (!closed) flush(i);
+      row.push(value);
+      value = ""; closed = false;
+      if (ch !== separator) {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        rows.push(row);
+        if (rows.length >= limit) return rows;
+        row = [];
+      }
+      from = i + 1;
+    } else if (ch === '"' && from === i && !value) { quoted = true; from = i + 1; }
+  }
+  if (quoted) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+  if (!closed) flush(text.length);
+  if (row.length || value || closed) rows.push([...row, value]);
+  return rows;
+}
+function parseCsv(text) {
+  const sep = /^sep=([;,\t])(?:\r\n|\n|\r)/i.exec(text);
+  if (sep) return csvRows(text.slice(sep[0].length), sep[1]);
+  let choice = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    try {
+      const rows = csvRows(text, s, 40), g = findHeader(rows), width = rows[Math.max(0, g.index)]?.length ?? 0;
+      const score = (g.index >= 0 ? g.n : 0) * 100 + (width > 1 ? 40 + rows.filter(r => r.length === width).length : 0);
+      if (score > best) { best = score; choice = s; }
+    } catch { /* чужой разделитель оставил открытую кавычку */ }
+  }
+  return csvRows(text, choice);
+}
+
+const CRC = Int32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function crc32(b) {
+  let c = -1;
+  for (let i = 0, n = b.length; i < n; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return ~c >>> 0;
+}
+function zipReader(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  const invalid = () => new Error("Повреждён архив XLSX. Выгрузите файл заново.");
+  let end = bytes.length - 22;
+  const lowest = Math.max(0, bytes.length - 65557);
+  while (end >= lowest && !(u32(end) === 0x06054b50 && end + 22 + u16(end + 20) === bytes.length)) end--;
+  if (end < lowest) throw invalid();
+  const total = u16(end + 10), start = u32(end + 16), stop = start + u32(end + 12), entries = new Map(), utf8 = new TextDecoder("utf-8", { fatal: true });
+  if (stop > end || total === 65535) throw invalid();
+  for (let i = 0, at = start; i < total; i++) {
+    if (at + 46 > stop || u32(at) !== 0x02014b50) throw invalid();
+    const size = u16(at + 28);
+    entries.set(utf8.decode(bytes.subarray(at + 46, at + 46 + size)), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  return {
+    has: name => entries.has(name),
+    async read(name) {
+      const e = entries.get(name);
+      if (!e) throw new Error("В XLSX нет нужной части книги. Сохраните лист заново.");
+      if (e.flags & 1) throw new Error("Снимите пароль с XLSX или сохраните лист как CSV.");
+      if (e.method !== 0 && e.method !== 8) throw new Error("Сохраните XLSX обычным способом или выгрузите CSV.");
+      if ((budget -= e.size) < 0) throw new Error("XLSX слишком велик после распаковки. Разделите выгрузку.");
+      if (e.offset + 30 > start || u32(e.offset) !== 0x04034b50) throw invalid();
+      const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28), data = bytes.subarray(from, from + e.packed);
+      let out = data;
+      if (e.method === 8) {
+        let stream;
+        try { stream = new DecompressionStream("deflate-raw"); }
+        catch { throw new Error("Этот браузер не умеет открывать XLSX. Обновите браузер или сохраните лист как CSV."); }
+        try { out = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer()); }
+        catch { throw invalid(); }
+      }
+      if (out.length !== e.size || crc32(out) !== e.crc) throw invalid();
+      return utf8.decode(out);
+    }
+  };
+}
+const xml = text => {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagNameNS("*", "parsererror").length) throw new Error("Повреждена таблица XLSX. Выгрузите файл заново.");
+  return doc;
+};
+const tags = (root, name) => [...root.getElementsByTagNameNS("*", name)];
+const partPath = (base, target) => {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+};
+const unescapeXml = t => t.includes("&") ? t.replace(/&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos));/gi, (_, d, h, n) => n ? { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[n.toLowerCase()] : String.fromCodePoint(d ? +d : parseInt(h, 16))) : t;
+const richText = t => { const one = /^\s*<(?:\w+:)?t(?:\s[^>]*)?>([^<]*)<\/(?:\w+:)?t>\s*$/.exec(t); if (one) return unescapeXml(one[1]); let s = ""; for (const m of t.replace(/<(?:\w+:)?rPh\b[\s\S]*?<\/(?:\w+:)?rPh>/g, "").matchAll(/<(?:\w+:)?t(?:\s[^>]*)?>([^<]*)</g)) s += m[1]; return unescapeXml(s); };
+async function parseXlsx(bytes) {
+  const zip = zipReader(bytes), book = xml(await zip.read("xl/workbook.xml"));
+  const rels = new Map(tags(xml(await zip.read("xl/_rels/workbook.xml.rels")), "Relationship").map(r => [r.getAttribute("Id"), r]));
+  const part = type => { const r = [...rels.values()].find(x => x.getAttribute("Type").endsWith(type)); return r && partPath("xl/workbook.xml", r.getAttribute("Target")); };
+  const ssPart = part("/sharedStrings"), strings = [];
+  if (ssPart && zip.has(ssPart)) for (const m of (await zip.read(ssPart)).matchAll(/<(?:\w+:)?si(?:\s[^>]*)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?si>)/g)) strings.push(richText(m[1] || ""));
+  const sheets = [];
+  for (const sheet of tags(book, "sheet")) {
+    const rel = rels.get([...sheet.attributes].find(a => a.localName === "id" && a.namespaceURI)?.value);
+    if (!rel?.getAttribute("Type").endsWith("/worksheet")) continue;
+    const rows = sheetRows(await zip.read(partPath("xl/workbook.xml", rel.getAttribute("Target"))), strings);
+    if (rows.length) sheets.push({ name: sheet.getAttribute("name") || "Лист", rows });
+  }
+  if (!sheets.length) throw new Error("В XLSX нет листа с данными.");
+  return sheets;
+}
+function sheetRows(text, strings) {
+  const re = /<(?:\w+:)?(row|c)(?=[\s>\/])([^>]*?)(\/)?>/g, prefix = /<(\w+:)?sheetData/.exec(text)?.[1] || "", close = "</" + prefix + "c>", rows = [];
+  let row = null, col = 0, m;
+  while ((m = re.exec(text))) {
+    if (m[1] === "row") {
+      const n = +(/\br="(\d+)"/.exec(m[2])?.[1] || rows.length + 1);
+      if (n > MAX_ROWS + 1000) throw new Error("Больше 200 000 строк. Разделите выгрузку.");
+      while (rows.length < n - 1) rows.push([]);
+      rows.push(row = []); col = 0;
+      continue;
+    }
+    const ref = /\br="([A-Z]{1,3})\d+"/.exec(m[2]);
+    if (ref) { col = 0; for (const l of ref[1]) col = col * 26 + l.charCodeAt(0) - 64; col--; }
+    if (!m[3]) {
+      const end = text.indexOf(close, re.lastIndex);
+      if (end < 0) throw new Error("Повреждена таблица XLSX. Выгрузите файл заново.");
+      const inner = text.slice(re.lastIndex, end), type = /\bt="(\w+)"/.exec(m[2])?.[1];
+      re.lastIndex = end + close.length;
+      let v = type === "inlineStr" ? richText(inner) : unescapeXml(/<(?:\w+:)?v(?:\s[^>]*)?>([^<]*)</.exec(inner)?.[1] || "");
+      if (type === "s") v = strings[+v] ?? "";
+      else if (type === "e") v = "";
+      if (/^[\d.]+E\+?\d+$/i.test(v)) v = String(Number(v)); /* штрихкод, сохранённый числом */
+      if (v !== "" && row) row[col] = v;
+    }
+    col++;
+  }
+  return rows;
+}
+
+/* XLS: контейнер Compound File, в нём поток Workbook с записями BIFF8. Читаются строки, числа и результаты формул. */
+function xlsStream(bytes) {
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), u16 = a => v.getUint16(a, true), u32 = a => v.getUint32(a, true);
+  const bad = () => new Error("Файл XLS повреждён. Откройте его в Excel и сохраните как XLSX.");
+  if (bytes.length < 512) throw bad();
+  const ss = 1 << u16(30), ms = 1 << u16(32), END = 0xfffffffa, nFat = u32(44);
+  if (ss !== 512 && ss !== 4096) throw bad();
+  const sec = id => { const o = (id + 1) * ss; if (o >= bytes.length) throw bad(); return o; };
+  const fatSecs = [];
+  for (let i = 0; i < 109 && fatSecs.length < nFat; i++) fatSecs.push(u32(76 + i * 4));
+  for (let d = u32(68), guard = 0; d < END && fatSecs.length < nFat; d = u32(sec(d) + ss - 4)) {
+    if (++guard > 1e5) throw bad();
+    for (let i = 0, o = sec(d); i < ss / 4 - 1 && fatSecs.length < nFat; i++) fatSecs.push(u32(o + i * 4));
+  }
+  const per = ss / 4, fat = new Uint32Array(fatSecs.length * per);
+  fatSecs.forEach((s, k) => { const o = sec(s); for (let i = 0; i < per && o + i * 4 + 4 <= bytes.length; i++) fat[k * per + i] = u32(o + i * 4); });
+  const chain = (start, table) => { const out = []; for (let s = start; s < END; s = table[s]) { if (s >= table.length || out.length > table.length) throw bad(); out.push(s); } return out; };
+  const read = (start, size) => {
+    const out = new Uint8Array(size);
+    let at = 0;
+    for (const s of chain(start, fat)) { if (at >= size) break; const o = sec(s), n = Math.min(ss, size - at, bytes.length - o); out.set(bytes.subarray(o, o + n), at); at += n; }
+    if (at < size) throw bad();
+    return out;
+  };
+  const dir = read(u32(48), chain(u32(48), fat).length * ss), dv = new DataView(dir.buffer), entries = [];
+  for (let o = 0; o + 128 <= dir.length; o += 128) {
+    const len = dv.getUint16(o + 64, true);
+    entries.push({ name: len >= 2 ? new TextDecoder("utf-16le").decode(dir.subarray(o, o + len - 2)) : "", type: dir[o + 66], start: dv.getUint32(o + 116, true), size: dv.getUint32(o + 120, true) });
+  }
+  const wb = entries.find(e => e.type === 2 && /^(workbook|book)$/i.test(e.name));
+  if (!wb) throw bad();
+  if (wb.size >= u32(56)) return read(wb.start, wb.size);
+  const root = entries[0], mini = read(root.start, root.size), mfRaw = read(u32(60), u32(64) * ss), mfat = new Uint32Array(mfRaw.buffer, 0, mfRaw.length >> 2);
+  const out = new Uint8Array(wb.size);
+  let at = 0;
+  for (const s of chain(wb.start, mfat)) { if (at >= wb.size) break; const n = Math.min(ms, wb.size - at); out.set(mini.subarray(s * ms, s * ms + n), at); at += n; }
+  if (at < wb.size) throw bad();
+  return out;
+}
+function parseXls(bytes) {
+  const b = xlsStream(bytes), v = new DataView(b.buffer, b.byteOffset, b.byteLength), u16 = a => v.getUint16(a, true), u32 = a => v.getUint32(a, true);
+  const latin = (a, n) => { let s = ""; for (let i = 0; i < n; i += 8192) s += String.fromCharCode.apply(null, b.subarray(a + i, a + Math.min(n, i + 8192))); return s; };
+  const utf16dec = new TextDecoder("utf-16le"), utf16 = (a, n) => utf16dec.decode(b.subarray(a, a + n * 2));
+  const str = (a, cch, wide) => wide ? utf16(a, cch) : latin(a, cch);
+  if (u16(0) !== 0x0809) throw new Error("Файл XLS повреждён. Откройте его в Excel и сохраните как XLSX.");
+  if (u16(4) !== 0x0600) throw new Error("Это файл Excel 95 или старше. Откройте его в Excel и сохраните как XLSX.");
+  const sheets = [], sst = [];
+  for (let p = 0; p + 4 <= b.length;) {
+    const type = u16(p), len = u16(p + 2), d = p + 4;
+    p = d + len;
+    if (type === 0x002f) throw new Error("Файл XLS под паролем. Снимите пароль или сохраните как XLSX.");
+    if (type === 0x0085 && b[d + 5] === 0) sheets.push({ pos: u32(d), name: str(d + 8, b[d + 6], b[d + 7] & 1) });
+    if (type === 0x00fc) {
+      /* таблица строк продолжается записями CONTINUE; на стыке строка заново говорит, однобайтная она или двухбайтная */
+      const parts = [[d, len]];
+      while (p + 4 <= b.length && u16(p) === 0x003c) { parts.push([p + 4, u16(p + 2)]); p += 4 + u16(p + 2); }
+      const buf = new Uint8Array(parts.reduce((s, x) => s + x[1], 0)), bounds = [];
+      let at = 0;
+      for (const [o, n] of parts) { if (at) bounds.push(at); buf.set(b.subarray(o, o + n), at); at += n; }
+      const bv = new DataView(buf.buffer), isBound = new Set(bounds), next = pos => bounds.find(x => x > pos) ?? buf.length;
+      for (let k = 0, pos = 8, total = bv.getUint32(4, true); k < total && pos + 3 <= buf.length; k++) {
+        const cch = bv.getUint16(pos, true), flags = buf[pos + 2];
+        pos += 3;
+        const runs = flags & 8 ? bv.getUint16(pos, true) : 0;
+        if (flags & 8) pos += 2;
+        const ext = flags & 4 ? bv.getUint32(pos, true) : 0;
+        if (flags & 4) pos += 4;
+        let s = "", left = cch, wide = flags & 1;
+        while (left > 0 && pos < buf.length) {
+          if (isBound.has(pos)) wide = buf[pos++] & 1;
+          const room = next(pos) - pos, n = Math.min(left, wide ? room >> 1 : room);
+          if (n <= 0) { pos = next(pos); continue; }
+          s += wide ? utf16dec.decode(buf.subarray(pos, pos + n * 2)) : String.fromCharCode.apply(null, buf.subarray(pos, pos + n));
+          pos += wide ? n * 2 : n;
+          left -= n;
+        }
+        pos += runs * 4 + ext;
+        sst.push(s);
+      }
+    }
+    if (type === 0x000a) break;
+  }
+  const rk = x => {
+    let n;
+    if (x & 2) n = (x | 0) >> 2;
+    else { const t = new DataView(new ArrayBuffer(8)); t.setUint32(4, x & 0xfffffffc, true); n = t.getFloat64(0, true); }
+    return x & 1 ? n / 100 : n;
+  };
+  const num = n => !Number.isFinite(n) ? "" : Number.isInteger(n) ? String(n) : String(Math.round(n * 1e9) / 1e9);
+  const out = [];
+  for (const sh of sheets) {
+    const rows = [];
+    const put = (r, c, val) => { if (r > MAX_ROWS + 1000) throw new Error("Больше 200 000 строк. Разделите выгрузку."); if (val === "") return; (rows[r] ||= [])[c] = val; };
+    let pending = null;
+    if (sh.pos + 4 > b.length || u16(sh.pos) !== 0x0809) continue;
+    for (let p = sh.pos + 4 + u16(sh.pos + 2); p + 4 <= b.length;) {
+      const type = u16(p), len = u16(p + 2), d = p + 4;
+      p = d + len;
+      if (type === 0x000a) break;
+      if (type === 0x00fd) put(u16(d), u16(d + 2), sst[u32(d + 6)] ?? "");
+      else if (type === 0x0203) put(u16(d), u16(d + 2), num(v.getFloat64(d + 6, true)));
+      else if (type === 0x027e) put(u16(d), u16(d + 2), num(rk(u32(d + 6))));
+      else if (type === 0x00bd) { const r = u16(d), c0 = u16(d + 2); for (let k = 0; k < (len - 6) / 6; k++) put(r, c0 + k, num(rk(u32(d + 4 + k * 6 + 2)))); }
+      else if (type === 0x0204 || type === 0x00d6) put(u16(d), u16(d + 2), str(d + 9, u16(d + 6), b[d + 8] & 1));
+      else if (type === 0x0006) {
+        if (u16(d + 12) !== 0xffff) put(u16(d), u16(d + 2), num(v.getFloat64(d + 6, true)));
+        else if (b[d + 6] === 0) pending = [u16(d), u16(d + 2)];
+      } else if (type === 0x0207 && pending) { put(pending[0], pending[1], str(d + 3, u16(d), b[d + 2] & 1)); pending = null; }
+    }
+    const dense = Array.from({ length: rows.length }, (_, i) => rows[i] || []);
+    if (dense.length) out.push({ name: sh.name || "Лист", rows: dense });
+  }
+  if (!out.length) throw new Error("В XLS нет листа с данными.");
+  return out;
+}
+
+/* ---------- пример: выдуманный склад, штрихкоды с префиксом 952 (GS1 отдаёт его под примеры) ---------- */
+function exampleCsv() {
+  const ean = k => { const body = "952" + String(100000 + k * 1013).padStart(9, "0"); return body + checkDigit(body); };
+  const store = () => { const body = "200000012345"; return body + checkDigit(body); };
+  const groups = [
+    ["Лампы", [
+      ["Лампа светодиодная E27 9 Вт 3000К", "LED-A60-9-830", 40, 1], ["Лампа светодиодная E27 9 Вт 3000К", "LED-A60-9-830", 25, "same1"],
+      ["Лампа светодиодная E27 12 Вт 4000К", "LED-A60-12-840", 36, 3], ["Лампа светодиодная E14 7 Вт свеча", "LED-C37-7-830", 50, 4],
+      ["Лампа светодиодная E14 7 Вт шар", "LED-G45-7-830", 18, 5], ["Лампа светодиодная GU10 5 Вт", "LED-GU10-5", 60, 6],
+      ["Лампа светодиодная GU5.3 6 Вт", "LED-MR16-6", 44, "check"], ["Лампа филаментная E27 8 Вт", "FIL-ST64-8", 12, 8],
+      ["Лампа для холодильника E14 2 Вт", "LED-T25-2", 20, ""], ["Лампа линейная T8 18 Вт 1200 мм", "T8-18-1200", 30, 10],
+      ["Лампа светодиодная E27 15 Вт груша", "LED-A65-15", 0, 11]]],
+    ["Светильники", [
+      ["Светильник потолочный круглый 18 Вт", "SP-R18", 8, 12], ["Светильник потолочный квадратный 24 Вт", "SP-Q24", 6, 13],
+      ["Светильник настольный с USB", "NL-USB-01", 9, 14], ["Бра настенное 1×E14", "BRA-E14-1", 5, "store"],
+      ["Светильник трековый 20 Вт чёрный", "TR-20-B", 14, 16], ["Светильник трековый 20 Вт белый", "TR-20-W", 14, 17],
+      ["Светильник уличный IP65 30 Вт", "UL-30-IP65", 4, 18], ["Прожектор светодиодный 50 Вт", "PR-50", 7, 19],
+      ["Светильник аварийный 3 ч", "AV-3H", 10, ""], ["Ночник детский «Луна»", "NN-MOON", 16, 21],
+      ["Светильник линейный 36 Вт 1200 мм", "LN-36-1200", 12, 22]]],
+    ["Розетки и выключатели", [
+      ["Розетка двойная с заземлением белая", "RZ-2Z-W", 70, 23], ["Розетка двойная с заземлением серая", "RZ-2Z-G", 35, "same23"],
+      ["Розетка одинарная с заземлением белая", "RZ-1Z-W", 80, 25], ["Розетка с USB белая", "RZ-USB-W", 24, 26],
+      ["Розетка накладная IP44", "RZ-IP44", 15, 27], ["Выключатель одноклавишный белый", "VK-1-W", 65, 28],
+      ["Выключатель двухклавишный белый", "VK-2-W", 40, "short"], ["Выключатель проходной", "VK-PR", 18, 30],
+      ["Удлинитель 3 гнезда 3 м", "UD-3-3", 22, 31], ["Удлинитель 5 гнёзд 5 м", "UD-5-5", 12, 32],
+      ["Сетевой фильтр 6 гнёзд 1,8 м", "SF-6-18", 10, ""], ["Рамка двухместная белая", "RM-2-W", 30, 34]]],
+    ["Игрушки", [
+      ["Конструктор «Город» 240 деталей", "KN-240", 9, 35], ["Машинка инерционная «Самосвал»", "MI-SAM", 24, 36],
+      ["Кукла 30 см в платье", "KK-30", 11, 37], ["Мягкая игрушка «Медведь» 25 см", "MG-MED-25", 15, 38],
+      ["Пазл 500 элементов «Горы»", "PZ-500-G", 20, 39], ["Пазл 1000 элементов «Море»", "PZ-1000-M", 12, 40],
+      ["Набор кубиков 12 шт.", "KB-12", 18, 41], ["Мяч резиновый 22 см", "MCH-22", 30, 42],
+      ["Робот на пульте управления", "RB-RC", 6, 43], ["Игрушка-сортер «Домик»", "SR-DOM", 8, ""],
+      ["Железная дорога 3 м", "ZD-3", 4, 45], ["Настольная игра «Ходилка»", "NI-HOD", 14, 46],
+      ["Юла музыкальная", "YULA-M", 10, 47], ["Кубик-головоломка 3×3", "KG-3", 25, 48]]]
+  ];
+  const code = spec => {
+    if (spec === "") return "";
+    if (spec === "same1") return ean(1);
+    if (spec === "same23") return ean(23);
+    if (spec === "store") return store();
+    if (spec === "short") return ean(29).slice(0, 11);
+    if (spec === "check") { const g = ean(7); return g.slice(0, 12) + (+g[12] + 1) % 10; }
+    return ean(spec);
+  };
+  const lines = ["Остатки на складе «Учебный склад»", "Пример: товары и штрихкоды выдуманы", "", "Код;Артикул;Наименование;Штрихкод;Ед. изм.;Доступно"];
+  let n = 0, sum = 0;
+  for (const [group, list] of groups) {
+    lines.push(group + ";;;;;");
+    for (const [name, article, qty, spec] of list) {
+      n++; sum += qty;
+      lines.push(["0" + String(1000 + n), article, '"' + name.replaceAll('"', '""') + '"', code(spec), "шт", qty].join(";"));
+    }
+  }
+  lines.push("Итого;;;;;" + sum);
+  return lines.join("\r\n");
+}
+
+/* ---------- экран ---------- */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+const state = { name: "", sheets: null, index: 0, header: -1, map: null, data: null, demo: false, shown: 0, ms: 0 };
+const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
+const daysLeft = () => DEADLINE - today();
+const say = text => { $("status").textContent = text; $("status").hidden = !text; };
+{
+  const left = daysLeft();
+  $("left").textContent = left >= 0 ? "До 28.02.2027 " + plural(left, "остался", "осталось", "осталось") + " " + count(left, "день", "дня", "дней") : "Срок 28.02.2027 прошёл";
+}
+
+async function readBytes(bytes) {
+  if (bytes.length > MAX_BYTES) throw new Error("Файл больше 40 МБ. Разделите выгрузку.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return parseXlsx(bytes);
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) return parseXls(bytes);
+  const text = decode(bytes);
+  if (/^\s*<(!doctype|html|table|\?xml)/i.test(text)) throw new Error("Внутри файла веб-страница или XML. Откройте его в Excel и сохраните как XLSX.");
+  const rows = parseCsv(text);
+  if (rows.length > MAX_ROWS) throw new Error("Больше 200 000 строк. Разделите выгрузку.");
+  return [{ name: "", rows }];
+}
+function useSheet(index) {
+  state.index = index;
+  useHeader(findHeader(state.sheets[index].rows).index);
+}
+function useHeader(header) {
+  state.header = header;
+  state.map = header >= 0 ? mapColumns(state.sheets[state.index].rows[header] || []) : {};
+}
+async function load(bytes, name, demo = false) {
+  const t0 = performance.now();
+  say("");
+  try {
+    const sheets = await readBytes(bytes);
+    Object.assign(state, { sheets, name, demo });
+    let best = 0, score = -1;
+    sheets.forEach((s, i) => { const g = findHeader(s.rows); const sc = g.index >= 0 ? g.n : 0; if (sc > score) { score = sc; best = i; } });
+    useSheet(best);
+    run();
+    document.body.offsetHeight;
+    state.ms = performance.now() - t0;
+    showFile();
+  } catch (e) { say(e instanceof RangeError || e instanceof TypeError || !e.message ? "Файл не прочитан: похоже, он повреждён. Откройте его в Excel и сохраните как XLSX или CSV." : e.message); }
+}
+function run() {
+  document.body.classList.add("loaded");
+  $("map").hidden = false;
+  if (!usable(state.map)) {
+    state.data = null;
+    $("result").hidden = true;
+    $("more50").hidden = true;
+    $("map").open = true;
+    say(state.header < 0 ? "Не нашёл строку с заголовками. Впишите её номер и выберите колонки ниже: нужны хотя бы наименование и количество." : "Не нашёл колонку с наименованием, артикулом или штрихкодом. Выберите её ниже.");
+    renderMap();
+    return;
+  }
+  state.data = analyze(state.sheets[state.index].rows, state.header, state.map);
+  say(!state.data.hasQty ? "Не нашёл колонку с количеством, поэтому кодов не посчитать. Выберите её ниже, в «Как прочитан файл»." : !state.data.items.length ? "В файле не нашлось строк с товаром и остатком больше нуля." : "");
+  if (!state.data.hasQty) $("map").open = true;
+  renderMap();
+  render();
+}
+function showFile() {
+  const f = $("file");
+  f.hidden = false;
+  f.replaceChildren(state.name, el("span", "", state.data ? " · " + count(state.data.items.length, "строка товара", "строки товара", "строк товара") : ""));
+  $("pick").textContent = "Другой файл";
+  $("pick").classList.remove("main");
+  $("demo").hidden = state.demo;
+}
+const big = (node, n, unit) => {
+  const t = n === null ? "—" : fmt.format(n);
+  node.replaceChildren(t);
+  if (unit && n !== null) node.append(el("small", "", unit));
+  node.classList.toggle("long", t.length > 5);
+};
+function render() {
+  const d = state.data, left = daysLeft();
+  $("result").hidden = false;
+  big($("n-codes"), d.codes, "шт.");
+  $("s-codes").textContent = d.hasQty ? "по коду на каждую штуку остатка" : "нет колонки с количеством";
+  $("s-codes2").textContent = d.badQtyModels ? "У " + count(d.badQtyModels, "модели", "моделей", "моделей") + " количество непонятное, они не вошли" : count(d.items.length, "строка товара", "строки товара", "строк товара") + " в файле";
+  big($("n-models"), d.models);
+  $("s-models").textContent = d.models === d.items.length ? "по одной на модель" : "одинаковые строки склеены";
+  big($("n-bad"), d.bad);
+  $("t-bad").classList.toggle("bad", d.bad > 0);
+  $("t-bad").classList.toggle("good", d.bad === 0);
+  $("s-bad").textContent = !d.hasGtin ? "в файле нет колонки со штрихкодом" : d.bad ? plural(d.bad, "строка", "строки", "строк") + " из " + fmt.format(d.items.length) + ", список ниже" : "все годятся";
+  big($("n-days"), Math.max(0, left));
+  $("s-days").textContent = left >= 0 ? "столько осталось, чтобы промаркировать" : "срок прошёл " + count(-left, "день", "дня", "дней") + " назад";
+  const lines = ["В файле " + count(d.items.length, "строка товара", "строки товара", "строк товара") + ", после склейки одинаковых — " + count(d.models, "модель", "модели", "моделей") + ": столько карточек в Национальном каталоге нужно."];
+  if (d.gtinModels) lines.push("По " + count(d.gtinModels, "модели", "моделям", "моделям") + " с годным штрихкодом сначала проверяем, нет ли карточки в каталоге уже: есть — новую не заводим.");
+  if (d.models - d.gtinModels) lines.push(upper(count(d.models - d.gtinModels, "модели", "моделям", "моделям")) + " без годного штрихкода нужны свои коды через ГС1 РУС.");
+  $("sumline").textContent = lines.join(" ");
+  const many = d.models > 50;
+  $("more50").hidden = !many;
+  $("more50").textContent = many ? " У вас " + count(d.models, "модель", "модели", "моделей") + (d.models <= 200 ? ": от 51 до 200 моделей — 20 000 ₽." : ", больше 200 — цену назовём по вашему списку.") : "";
+  renderProblems();
+}
+const upper = t => t.charAt(0).toUpperCase() + t.slice(1);
+function reasonText(it) {
+  const list = [];
+  if (it.why) list.push(WHY[it.why][0] + (it.dup.length ? " (ещё " + (it.dup.length > 1 ? "строки " : "строка ") + it.dup.slice(0, 5).join(", ") + (it.dup.length > 5 ? "…" : "") + ")" : ""));
+  if (it.qtyWhy) list.push(WHY.qty[0]);
+  return list.join("; ");
+}
+function renderProblems() {
+  const d = state.data, box = $("problems"), n = d.problems.length;
+  box.classList.toggle("clean", !n);
+  $("p-title").textContent = n ? "Что поправить в списке" : "Штрихкоды и количество в порядке";
+  $("p-total").textContent = n ? count(n, "строка", "строки", "строк") : "";
+  const order = ["empty", "len", "check", "pack", "store", "r020", "r040", "r977", "dup", "qty"];
+  $("reasons").replaceChildren(...order.filter(k => d.reasons[k]).map(k => {
+    const li = el("li");
+    li.append(el("b", "", WHY[k][0]), el("span", "", WHY[k][1]), el("strong", "", fmt.format(d.reasons[k])));
+    return li;
+  }));
+  $("reasons").hidden = !n;
+  $("plist").replaceChildren();
+  state.shown = 0;
+  more();
+  $("csv").hidden = !n;
+  $("problems").querySelector(".foot").hidden = !n;
+}
+function rowNode(it) {
+  const li = el("li", "row"), txt = el("div", "txt");
+  txt.append(el("div", "n", it.name || it.model || "(без названия)"));
+  txt.append(el("div", "m", ["строка " + it.line, it.model && it.name && "артикул " + it.model].filter(Boolean).join(" · ")));
+  txt.append(el("div", "note", reasonText(it)));
+  const q = el("div", "q", it.qty === null ? "—" : fmt.format(it.qty));
+  if (it.qty !== null) q.append(el("small", "", " шт."));
+  li.append(txt, el("span", "stamp" + (it.cell ? "" : " empty"), it.cell || "пусто"), q);
+  return li;
+}
+function more() {
+  const list = state.data.problems, next = list.slice(state.shown, state.shown + PAGE);
+  $("plist").append(...next.map(rowNode));
+  state.shown += next.length;
+  const rest = list.length - state.shown;
+  $("more").hidden = rest <= 0;
+  $("more").textContent = "Показать ещё " + fmt.format(Math.min(PAGE, rest)) + " из " + fmt.format(rest);
+}
+function renderMap() {
+  const rows = state.sheets[state.index].rows, head = rows[state.header] || [], list = [];
+  const field = (title, node) => { const l = el("label", "field", title + " "); l.append(node); list.push(l); return node; };
+  if (state.sheets.length > 1) {
+    const s = field("Лист", el("select"));
+    s.append(...state.sheets.map((x, i) => new Option(x.name, i)));
+    s.value = state.index;
+    s.addEventListener("change", () => { useSheet(+s.value); run(); showFile(); });
+  }
+  const h = field("Строка с заголовками", el("input"));
+  Object.assign(h, { type: "number", min: 0, max: rows.length, value: state.header + 1, id: "header" });
+  h.addEventListener("change", () => { const n = Math.max(-1, Math.min(rows.length - 1, (parseInt(h.value) || 0) - 1)); if (n !== state.header) { useHeader(n); run(); showFile(); } });
+  const width = rows.slice(0, 300).reduce((w, r) => Math.max(w, r.length), 0);
+  const letter = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const sample = i => { for (let k = state.header + 1; k < Math.min(rows.length, state.header + 40); k++) if (clean(rows[k]?.[i])) return clean(rows[k][i]).slice(0, 24); return ""; };
+  const cols = Array.from({ length: width }, (_, i) => letter(i) + ": " + (clean(head[i]) || "без заголовка") + (sample(i) ? " (" + sample(i) + ")" : ""));
+  for (const [f, title] of Object.entries(FIELDS)) {
+    const s = field(title, el("select")), now = state.map[f] || [];
+    s.id = "col-" + f;
+    s.append(new Option("нет", -1));
+    if (now.length > 1) s.append(new Option("все со штрихкодом: " + now.map(letter).join(", "), "all"));
+    s.append(...cols.map((c, i) => new Option(c, i)));
+    s.value = now.length > 1 ? "all" : now.length ? now[0] : -1;
+    s.addEventListener("change", () => { if (s.value !== "all") state.map[f] = +s.value >= 0 ? [+s.value] : []; run(); showFile(); });
+  }
+  $("map-grid").replaceChildren(...list);
+  const i = state.data?.info, notes = [];
+  if (i) {
+    if (i.group) notes.push("Строк-групп без данных пропущено: " + fmt.format(i.group) + ".");
+    if (i.zero) notes.push("Строк с нулём или минусом в остатке пропущено: " + fmt.format(i.zero) + ".");
+    if (i.service) notes.push("Служебных строк пропущено (итого, повтор шапки, пустые): " + fmt.format(i.service) + ".");
+    if (state.map.gtin?.length > 1) notes.push("Штрихкод берётся из нескольких колонок, годится первый подходящий.");
+  }
+  $("readinfo").replaceChildren(...notes.map(t => el("li", "", t)));
+}
+
+/* ---------- CSV проблемных строк ---------- */
+const csvCell = v => {
+  if (typeof v === "number") return String(v);
+  let t = String(v ?? "");
+  if (/^[\s\u0000-\u001f]*[=+@\-−＝＋＠－]/u.test(t)) t = "'" + t;
+  return '"' + t.replaceAll('"', '""') + '"';
+};
+function makeCsv() {
+  const head = ["Строка файла", "Наименование", "Артикул", "Штрихкод в файле", "Что не так", "Количество"];
+  const lines = state.data.problems.map(it => [it.line, it.name, it.model, it.cell, reasonText(it), it.qty ?? ""].map(csvCell).join(";"));
+  return "﻿" + [head.map(csvCell).join(";"), ...lines].join("\r\n") + "\r\n";
+}
+
+/* ---------- события ---------- */
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", async () => {
+  const f = $("input").files[0];
+  if (f) { const bytes = new Uint8Array(await f.arrayBuffer()); $("input").value = ""; await load(bytes, f.name); }
+});
+const demo = () => load(new TextEncoder().encode(exampleCsv()), "Учебный пример", true);
+$("demo").addEventListener("click", demo);
+addEventListener("dragover", e => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); $("drop").classList.add("over"); } });
+addEventListener("dragleave", e => { if (!e.relatedTarget) $("drop").classList.remove("over"); });
+addEventListener("drop", async e => {
+  const f = e.dataTransfer.files[0];
+  $("drop").classList.remove("over");
+  if (!f) return;
+  e.preventDefault();
+  await load(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+$("more").addEventListener("click", more);
+$("t-bad").addEventListener("click", () => $("problems").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([makeCsv()], { type: "text/csv;charset=utf-8" })), a = el("a");
+  a.href = url; a.download = "ostatki-problemy.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+window.Ostatki = { state, load, demo, exampleCsv, analyze, gtinStatus, checkDigit, makeCsv, daysLeft };
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
