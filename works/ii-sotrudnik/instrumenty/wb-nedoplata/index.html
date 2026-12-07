@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/wb-nedoplata/">
+<meta name="description" content="Бесплатно: положите детализации еженедельных отчётов WB — страница найдёт пропавшие заказы и возвраты, лишние штрафы, двойную логистику, хранение на закрытом складе и комиссию выше ИУ. Файлы не уходят из браузера.">
+<meta property="og:title" content="Сколько WB вам недоплатил: проверка детализации отчётов">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/wb-nedoplata/">
+<meta name="gad-kod" content="instr-wb-nedoplata">
+<title>Сколько WB вам недоплатил: проверка детализации отчётов</title>
+<style>
+:root{color-scheme:light;--page:#f2f5f4;--paper:#fff;--ink:#182b2c;--muted:#49615f;--line:#cddbd7;--accent:#14594e;--accent-dark:#0d453c;--wash:#e4efeb;--red:#b3261e;--red-bg:#fdecea;--yel:#7a5200;--yel-bg:#fff4d6;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:17px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.48}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #2b7969;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.privacy{font-size:.92rem;color:var(--accent-dark);font-weight:650;background:var(--wash);border-radius:20px;padding:5px 14px}
+main{padding-block:42px 30px}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);letter-spacing:-.045em;line-height:1.04;font-weight:740;text-wrap:balance}
+.lead{margin-top:14px;color:var(--muted);max-width:64ch;font-size:1.08rem}
+.drop{margin-top:26px;background:var(--paper);border:2px dashed #a9c3bb;border-radius:14px;padding:24px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.drop.drag{background:var(--wash);border-color:var(--accent)}
+.drop p{flex:1 1 300px;color:var(--muted)}
+.drop strong{color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 20px;font-weight:680;background:var(--accent);color:#fff;line-height:1.25}
+.button:hover{background:var(--accent-dark)}
+.secondary{background:var(--paper);color:var(--accent-dark);border-color:#a9c3bb}
+.secondary:hover{background:var(--wash)}
+.error{margin-top:14px;padding:11px 14px;border-radius:8px;background:var(--red-bg);color:var(--red);overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files:not(:empty){margin-top:14px}
+.files span{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.files b{font-weight:640}
+.verdict{margin-top:30px}
+.verdict h2{font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.verdict h2 b{color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.verdict p{margin-top:10px;color:var(--muted);max-width:74ch;font-size:1.06rem}
+.verdict p b{color:var(--ink);white-space:nowrap}
+.sub{margin-top:36px;font-size:1.3rem;letter-spacing:-.015em}
+.scroll{margin-top:18px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.97rem}
+tbody tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px}
+td a{color:var(--ink);font-weight:640;text-decoration-color:#a9c3bb;text-underline-offset:3px}
+.bridge td:first-child{width:2.2em;color:var(--muted);font-weight:700;text-align:center;padding-right:0}
+.bridge tr.sum td{background:var(--wash);font-weight:700}
+.bridge tr.warn td{color:var(--yel)}
+.bridge tr.warn td small{color:var(--yel)}
+.bridge tr.zero td{color:var(--muted)}
+.params{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:16px}
+.params h2{font-size:1.15rem}
+.params label{display:block;font-weight:650}
+.params .row{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:6px}
+.params input,.params textarea{min-height:44px;border:1px solid #a9c3bb;border-radius:8px;padding:6px 10px;background:var(--paper);font-variant-numeric:tabular-nums;max-width:100%}
+.params input[list]{width:min(100%,240px)}
+.params input[inputmode]{width:120px}
+.params textarea{width:100%;margin-top:6px;resize:vertical}
+.params .pair{display:inline-flex;align-items:center;gap:8px}
+.params small{display:block;margin-top:4px;color:var(--muted);font-size:.88rem}
+.warns{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.warns li{background:var(--yel-bg);color:#4a3500;border-radius:9px;padding:10px 14px;max-width:90ch;overflow-wrap:anywhere}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tools .button{min-height:44px;padding:8px 16px}
+.kind{margin-top:34px}
+.kind h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.2}
+.kind h3 span{color:var(--muted);font-weight:500;font-size:1rem;white-space:nowrap}
+.todo{margin-top:6px;color:var(--muted);max-width:80ch}
+.groups{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.groups li{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 13px;overflow-wrap:anywhere}
+.groups small{display:block;color:var(--muted);font-size:.88rem}
+.cases{margin-top:12px;display:grid;gap:8px}
+.case{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:11px 14px;overflow-wrap:anywhere}
+.case.manual{border-left-color:#c99a2e}
+.case.skip{border-left-color:var(--line)}
+.case .top{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.case .top b{font-size:1.12rem;font-variant-numeric:tabular-nums}
+.case .meta{margin-top:3px;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.case p{margin-top:5px;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:650;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tag.demand{background:var(--red-bg);color:var(--red)}
+.tag.manual{background:var(--yel-bg);color:var(--yel)}
+.tag.skip{background:var(--wash);color:var(--muted)}
+.more{margin-top:10px;border:0;background:none;padding:4px 0;font-weight:650;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+.ops{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.ops summary small{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
+.offer{margin-top:44px;background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px}
+.offer h2{font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.18;letter-spacing:-.02em;text-wrap:balance}
+.offer p{margin-top:8px;font-size:1.1rem;color:#d7e6e1}
+.offer .contact{margin-top:14px;font-size:1.2rem;color:#fff}
+.notes{margin-top:40px;color:var(--muted);max-width:82ch;font-size:.95rem}
+.notes h2{font-size:1.06rem;color:var(--ink);margin:20px 0 6px}
+.notes h2:first-child{margin-top:0}
+.notes p+p{margin-top:8px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes li+li{margin-top:5px}
+.notes b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:620px){:root{font-size:16px}.shell{width:calc(100% - 32px)}main{padding-top:26px}.drop{padding:17px}.drop .button{width:100%}.drop p{flex-basis:100%}.tools .button{flex:1 1 100%}td{padding-inline:10px;font-size:.92rem}.params{padding:15px}.case{padding:10px 12px}.offer{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><span class="brand">Сколько WB вам недоплатил</span><span class="privacy">Файлы никуда не уходят, считается в вашем браузере</span></div></header>
+<main class="shell">
+  <h1>Сколько WB вам недоплатил</h1>
+  <p class="lead">Закиньте детализации еженедельных отчётов WB, лучше за 3–6 месяцев. Страница найдёт пропавшие заказы и возвраты, лишние штрафы и удержания, двойную логистику, хранение на закрытом складе и комиссию выше, чем по ИУ.</p>
+  <section class="drop" id="drop" aria-label="Файлы отчётов">
+    <p><strong>Детализации отчётов WB, можно сразу папкой</strong><br>«Финансовые отчёты» → отчёт за неделю → «Детализация»: XLSX, ZIP или CSV</p>
+    <button class="button" id="pick" type="button">Выбрать файлы</button>
+    <button class="button secondary" id="demo" type="button">Попробовать на примере</button>
+  </section>
+  <input id="input" type="file" accept=".xlsx,.xlsm,.csv,.txt,.tsv,.zip" aria-label="Файлы детализации" multiple hidden>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="files" id="files"></div>
+  <section id="result" aria-live="polite" hidden>
+    <div class="verdict"><h2 id="say"></h2><p id="more"></p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Что нашли по видам"><table class="bridge"><tbody id="kinds"></tbody></table></div>
+    <section class="params" aria-label="Уточнить проверку">
+      <h2>Чтобы проверить ещё</h2>
+      <div><label for="sklad">Склад закрылся или сгорел</label>
+        <div class="row"><input id="sklad" list="sklady" placeholder="название склада" autocomplete="off"><span class="pair">с <input id="skladS" type="date" aria-label="Дата закрытия склада"></span></div>
+        <small>Страница найдёт хранение и приёмку, которые WB взял после этой даты.</small></div>
+      <div><label for="iu">Комиссия по ИУ, %</label>
+        <div class="row"><input id="iu" inputmode="decimal" placeholder="например, 15" autocomplete="off"><span class="pair">с <input id="iuS" type="date" aria-label="ИУ действует с"></span><span class="pair">по <input id="iuPo" type="date" aria-label="ИУ действует по"></span></div>
+        <small>Ставка из индивидуальных условий и срок их действия по дате заказа.</small></div>
+      <div><label for="prin">ШК или Srid возвратов, которые к вам пришли</label>
+        <textarea id="prin" rows="2" placeholder="через пробел или с новой строки"></textarea>
+        <small>Без списка возвраты помечены «проверить по кабинету».</small></div>
+      <datalist id="sklady"></datalist>
+    </section>
+    <ul class="warns" id="warns"></ul>
+    <div class="tools"><button class="button secondary" id="csv" type="button">Скачать список (CSV)</button></div>
+    <div id="cases"></div>
+    <div id="aside"></div>
+  </section>
+  <section class="offer" aria-label="Претензия в WB">
+    <h2>Разбираем найденное и пишем претензию в WB.</h2>
+    <p>Платите 20 % от того, что WB вернёт; не вернул — 0 ₽.</p>
+    <p class="contact"><a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D1%8B%20WB%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC%D1%83.">Написать в Telegram</a></p>
+  </section>
+  <section class="notes">
+    <h2>Как читать</h2>
+    <p><b>Видно из отчёта</b> — нарушение видно из самих строк или из того, что вы вписали выше: тот же штраф дважды без сторно, штраф за маркировку при считанном коде, логистика дважды одной суммой, хранение после закрытия склада, комиссия выше ставки ИУ, возврат старше 30 дней, которого нет в вашем списке.</p>
+    <p><b>Проверить по кабинету</b> — отчёт уверенности не даёт. Нужны фото сборки или замеров, переписка, ваши принятые возвраты. В претензию такой случай идёт только после проверки. Цена пропавшего товара — оценка по средней цене продажи артикула.</p>
+    <p>Удержания за продвижение и подписки в сумму не входят: эти услуги вы могли подключить сами. Их страница показывает отдельно, сверьте с кабинетом.</p>
+    <h2>Сроки</h2>
+    <p>Замечания к недельному отчёту — 14 дней со дня после конца периода (п. 5.6 оферты). Позже — досудебная претензия через «Поддержка → Досудебные претензии», WB отвечает до 30 дней (п. 8.9 оферты).</p>
+    <h2>Чего страница не видит</h2>
+    <ul>
+      <li>Остатки на сгоревшем складе: их показывает отчёт «Остатки по складам», в детализации их нет.</li>
+      <li>Возврат комиссии по «Фиксированной ставке»: он виден в разделе кабинета, не в детализации.</li>
+      <li>Пропущенные недели: если отчёта за неделю нет, продажа «пропавшего» заказа может лежать в нём.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="shell"><b>g.a.d.</b> · <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D1%8B%20WB%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BD%D0%BE%D0%BC%D1%83.">Написать в Telegram</a></div></footer>
+<script>
+"use strict";
+const P = {
+  HEAD_ROWS: 20,   // где искать строку заголовков
+  DAYS: 30,        // через сколько дней без продажи, возврата и компенсации заказ считать пропавшим (как --dney в wb-nedoplata)
+  SHOW: 5          // сколько случаев каждого вида показывать сразу, остальные по кнопке и в CSV
+};
+
+/* ───── Чтение файлов (копия со страницы wb-dohod-usn) ───── */
+const clean = v => String(v ?? "").replace(/[\s  ]+/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е");
+function money(v) {                         // пусто → 0, «1 234,56», «-12.5», «−3» → число, не число → NaN
+  const s = String(v ?? "").replace(/[\s  ']/g, "").replace(/[−–]/g, "-").replace(",", ".");
+  if (!s) return 0;
+  return /^-?\d*\.?\d+(e[+-]?\d+)?$/i.test(s) ? +s : NaN;
+}
+const kop = n => Math.round(n * 100);
+function dateOf(v) {                        // «2025-01-05T00:00:00+03:00», «05.01.2025», число дней Excel → «2025-01-05»
+  const s = clean(v);
+  let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d\d)\.(\d\d)\.(\d{4})/.exec(s);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m = /^(\d\d)\.(\d\d)\.(\d\d)$/.exec(s);
+  if (m) return `20${m[3]}-${m[2]}-${m[1]}`;
+  if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 864e5).toISOString().slice(0, 10);
+  return "";
+}
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, sep, limit = Infinity) {
+  if (!text.includes('"')) {
+    const lines = limit < Infinity ? text.slice(0, 200000).split(/\r\n|\n|\r/, limit) : text.split(/\r\n|\n|\r/);
+    if (lines.length && !lines[lines.length - 1]) lines.pop();
+    return lines.map(line => line.split(sep));
+  }
+  const rows = [], n = text.length, code = sep.charCodeAt(0);
+  let row = [], i = 0;
+  while (i <= n) {
+    if (text[i] === '"') {
+      let s = "", j = i + 1;
+      for (;;) {
+        const k = text.indexOf('"', j);
+        if (k < 0) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+        s += text.slice(j, k);
+        if (text[k + 1] !== '"') { i = k + 1; break; }
+        s += '"'; j = k + 2;
+      }
+      row.push(s);
+      while (i < n && text[i] !== sep && text[i] !== "\n" && text[i] !== "\r") i++;
+    } else {
+      let j = i;
+      for (; j < n; j++) { const c = text.charCodeAt(j); if (c === code || c === 10 || c === 13) break; }
+      row.push(text.slice(i, j)); i = j;
+    }
+    if (i >= n) { if (row.length > 1 || row[0]) rows.push(row); break; }
+    if (text[i] === sep) { i++; continue; }
+    if (text[i] === "\r" && text[i + 1] === "\n") i++;
+    i++; rows.push(row); row = [];
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^﻿/, "");
+  const directive = /^sep=(.)\r?\n/i.exec(text);
+  if (directive) return csvRows(text.slice(directive[0].length), directive[1]);
+  let sep = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    let score = -1;
+    try { score = findHeader(csvRows(text, s, P.HEAD_ROWS)).score; } catch { /* чужой разделитель рвёт кавычки */ }
+    if (score > best) { best = score; sep = s; }
+  }
+  return csvRows(text, sep);
+}
+const entity = s => s.includes("&") ? s.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (m, x, d, w) => x ? String.fromCodePoint(parseInt(x, 16)) : d ? String.fromCodePoint(+d) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w] ?? m) : s;
+const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function unzip(bytes) {
+  const bad = () => new Error("Файл повреждён. Выгрузите его заново или сохраните лист как CSV.");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  let end = bytes.length - 22;
+  const floor = Math.max(0, bytes.length - 65557);
+  while (end >= floor && u32(end) !== 0x06054b50) end--;
+  if (end < floor) throw bad();
+  const entries = new Map();
+  let at = u32(end + 16);
+  for (let i = u16(end + 10); i > 0; i--) {
+    if (at + 46 > end || u32(at) !== 0x02014b50) throw bad();
+    const size = u16(at + 28);
+    entries.set(decode(bytes.subarray(at + 46, at + 46 + size)).replace(/\\/g, "/"), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  async function raw(name) {
+    const e = entries.get(name);
+    if (!e) throw bad();
+    if (e.flags & 1) throw new Error("Файл под паролем. Снимите пароль или сохраните лист как CSV.");
+    if ((budget -= e.size) < 0) throw new Error("Файл слишком большой после распаковки. Сохраните нужный лист как CSV.");
+    if (e.offset + 30 > bytes.length || u32(e.offset) !== 0x04034b50) throw bad();
+    const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28);
+    const data = bytes.subarray(from, from + e.packed);
+    if (e.method === 0) return data;
+    if (e.method !== 8) throw bad();
+    let stream;
+    try { stream = new DecompressionStream("deflate-raw"); }
+    catch { throw new Error("Этот браузер не умеет распаковывать XLSX. Сохраните лист как CSV."); }
+    const out = new Uint8Array(e.size);
+    let done = 0;
+    try {
+      const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+      for (;;) { const step = await reader.read(); if (step.done) break; if (done + step.value.length > e.size) throw 0; out.set(step.value, done); done += step.value.length; }
+    } catch { throw bad(); }
+    let crc = -1;
+    for (let i = 0; i < out.length; i++) crc = CRC[(crc ^ out[i]) & 255] ^ (crc >>> 8);
+    if (done !== e.size || (crc ^ -1) >>> 0 !== e.crc) throw bad();
+    return out;
+  }
+  return { names: [...entries.keys()], has: n => entries.has(n), raw, text: async n => new TextDecoder().decode(await raw(n)) };
+}
+const attr = (tag, name) => { const m = new RegExp("(?:^|\\s)(?:\\w+:)?" + name + '="([^"]*)"').exec(tag); return m ? entity(m[1]) : ""; };
+const plainXml = xml => /<\w+:(?:worksheet|sst|workbook|Relationships)\b/.test(xml.slice(0, 2000)) ? xml.replace(/<(\/?)\w+:/g, "<$1") : xml;
+function joinPath(base, target) {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+}
+function sheetRows(xml, strings, limit = Infinity) {
+  // ponytail: разбор регуляркой вместо DOM ради скорости на больших детализациях; комментарии XML внутри листа не поддержаны, Excel их не пишет
+  const rows = [], re = /<row\b([^>]*)>|<c\b([^>]*?)(\/?)>|<v[^>]*>([^<]*)<\/v>|<t(?:\s[^>]*)?>([^<]*)<\/t>/g;
+  let m, row = null, line = 0, col = -1, type = "";
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      if (rows.length >= limit) break;
+      const r = /\br="(\d+)"/.exec(m[1]);
+      line = r ? +r[1] : line + 1;
+      row = []; row.line = line; rows.push(row); col = -1;
+    } else if (m[2] !== undefined) {
+      const ref = /\br="([A-Z]+)/.exec(m[2]);
+      if (ref) { col = 0; for (let i = 0; i < ref[1].length; i++) col = col * 26 + ref[1].charCodeAt(i) - 64; col--; } else col++;
+      const t = /\bt="(\w+)"/.exec(m[2]);
+      type = t ? t[1] : "";
+    } else if (row && col >= 0 && col < 16384) {
+      if (m[4] !== undefined) row[col] = type === "s" ? strings(+m[4]) : type === "e" ? "" : entity(m[4]);
+      else row[col] = (row[col] ?? "") + entity(m[5]);
+    }
+  }
+  return rows;
+}
+async function readXlsx(zip) {
+  const rootRels = zip.has("_rels/.rels") ? plainXml(await zip.text("_rels/.rels")) : "";
+  const main = [...rootRels.matchAll(/<Relationship\b[^>]*>/g)].find(m => attr(m[0], "Type").endsWith("/officeDocument"));
+  const book = main ? joinPath("", attr(main[0], "Target")) : "xl/workbook.xml";
+  const cut = book.lastIndexOf("/") + 1;
+  const xml = plainXml(await zip.text(book));
+  const rels = [...plainXml(await zip.text(book.slice(0, cut) + "_rels/" + book.slice(cut) + ".rels")).matchAll(/<Relationship\b[^>]*>/g)].map(m => m[0]);
+  const shared = rels.find(r => attr(r, "Type").endsWith("/sharedStrings"));
+  let list = null;
+  const sharedXml = shared && zip.has(joinPath(book, attr(shared, "Target"))) ? plainXml(await zip.text(joinPath(book, attr(shared, "Target")))) : "";
+  const strings = i => {
+    list ??= [...sharedXml.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m => {
+      const body = (m[1] ?? "").replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+      let s = ""; for (const t of body.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) s += t[1];
+      return entity(s);
+    });
+    return list[i] ?? "";
+  };
+  const found = []; let first = null;
+  for (const [tag] of xml.matchAll(/<sheet\s[^>]*>/g)) {
+    if (/hidden/i.test(attr(tag, "state"))) continue;
+    const rid = /\br:id="([^"]*)"|\bid="([^"]*)"/.exec(tag);
+    const rel = rels.find(r => attr(r, "Id") === (rid?.[1] ?? rid?.[2]));
+    if (!rel || !attr(rel, "Type").endsWith("/worksheet")) continue;
+    const part = joinPath(book, attr(rel, "Target"));
+    if (!zip.has(part)) continue;
+    const sheet = plainXml(await zip.text(part)), head = sheetRows(sheet, strings, P.HEAD_ROWS);
+    if (findHeader(head).kind) found.push({ sheet: attr(tag, "name"), rows: sheetRows(sheet, strings) });
+    else if (!first && head.length) first = { sheet: attr(tag, "name"), rows: head };
+  }
+  if (!found.length && first) found.push(first);
+  if (!found.length) throw new Error("В книге нет листа с таблицей.");
+  return found;
+}
+async function readFile(name, bytes) {
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("Это старый формат XLS. Сохраните файл как XLSX или CSV.");
+  if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) throw new Error("PDF не читаю — скачайте детализацию в XLSX.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
+    const zip = unzip(bytes);
+    const inner = zip.names.filter(n => /\.(xlsx|xlsm|csv)$/i.test(n) && !n.startsWith("__MACOSX"));
+    if (inner.length && !zip.has("[Content_Types].xml")) {   // кабинет WB отдаёт детализацию архивом
+      const out = [];
+      for (const n of inner) out.push(...await readFile(n.split("/").pop(), await zip.raw(n)));
+      return out;
+    }
+    return (await readXlsx(zip)).map(s => makeTable(name, s.sheet, s.rows));
+  }
+  return [makeTable(name, "", readCsv(decode(bytes)))];
+}
+
+/* ───── Колонки детализации: те же имена, что в wb-nedoplata/proverka.py (FIELDS) ───── */
+const FIELDS = {  // канон finance-api : [старый v5, шапки «Детализации» из кабинета]
+  reportId: ["realizationreport_id", "№ отчёта"],
+  dateFrom: ["date_from", "Дата начала отчётного периода"],
+  dateTo: ["date_to", "Дата конца отчётного периода"],
+  rrdId: ["rrd_id", "№"],
+  nmId: ["nm_id", "Код номенклатуры"],
+  vendorCode: ["sa_name", "Артикул поставщика"],
+  techSize: ["ts_name", "Размер"],
+  docTypeName: ["doc_type_name", "Тип документа"],
+  sellerOperName: ["supplier_oper_name", "Обоснование для оплаты"],
+  bonusTypeName: ["bonus_type_name", "Виды доставок, штрафов и корректировок ВВ", "Виды логистики, штрафов и доплат", "Обоснование штрафов и доплат"],
+  orderDt: ["order_dt", "Дата заказа покупателем"],
+  saleDt: ["sale_dt", "Дата продажи"],
+  rrDate: ["rr_dt", "Дата операции"],
+  quantity: ["quantity", "Кол-во"],
+  retailPrice: ["retail_price", "Цена розничная"],
+  retailPriceWithDisc: ["retail_price_withdisc_rub", "Цена розничная с учетом согласованной скидки"],
+  commissionPercent: ["commission_percent", "Размер кВВ, %"],
+  forPay: ["ppvz_for_pay", "К перечислению Продавцу за реализованный Товар"],
+  deliveryService: ["delivery_rub", "Услуги по доставке товара покупателю"],
+  penalty: ["penalty", "Общая сумма штрафов"],
+  deduction: ["deduction", "Удержания"],
+  paidStorage: ["storage_fee", "Хранение"],
+  paidAcceptance: ["acceptance", "Операции при приёмке", "Платная приемка", "Услуга по обработке Товара"],
+  rebillLogisticCost: ["rebill_logistic_cost", "Возмещение издержек по перевозке/по складским операциям с товаром", "Возмещение издержек по перемещению и операционной обработке товара"],
+  officeName: ["office_name", "Склад"],
+  deliveryMethod: ["delivery_method", "Способ продажи и тип товара", "Способы продажи и тип товара"],
+  giBoxTypeName: ["gi_box_type_name", "Тип коробов"],
+  srid: ["srid", "Srid"],
+  shkId: ["shk_id", "ШК"],
+  kiz: ["kiz", "Код маркировки"],
+  assemblyId: ["assembly_id", "Номер сборочного задания"]
+};
+const ALIAS = new Map(Object.entries(FIELDS).flatMap(([k, names]) => [k, ...names].map(a => [norm(a), k])));
+const KOPS = ["forPay", "deliveryService", "penalty", "deduction", "paidStorage", "paidAcceptance", "rebillLogisticCost", "retailPrice", "retailPriceWithDisc"];
+const TEXTS = ["reportId", "rrdId", "nmId", "vendorCode", "techSize", "docTypeName", "sellerOperName", "bonusTypeName", "officeName", "deliveryMethod", "giBoxTypeName", "srid", "shkId", "kiz", "assemblyId"];
+const DATES = ["dateFrom", "dateTo", "orderDt", "saleDt", "rrDate"];
+function colMap(head) {                     // {колонка: номер}; при двух подходящих шапках берётся первая
+  const cols = {};
+  Array.from(head, norm).forEach((h, i) => { const k = ALIAS.get(h); if (k && !(k in cols)) cols[k] = i; });
+  return cols;
+}
+function findHeader(rows) {                 // шапка — первая из 20 строк, где узнали 5+ колонок
+  let best = { index: 0, score: 0, kind: "", cols: {} };
+  for (let i = 0; i < Math.min(rows.length, P.HEAD_ROWS); i++) {
+    const cols = colMap(rows[i] ?? []), score = Object.keys(cols).length;
+    if (score >= 5) return { index: i, score, kind: "detal", cols };
+    if (score > best.score) best = { index: i, score, kind: "", cols };
+  }
+  return best;
+}
+function makeTable(file, sheet, rows) {
+  const head = findHeader(rows);
+  return { file, sheet, rows, head: head.index, cols: head.cols, kind: head.kind };
+}
+const num = v => { const m = money(v); return Number.isNaN(m) ? 0 : m; };
+const text = v => String(v ?? "").trim().replace(/^(\d+)\.0+$/, "$1");    // ШК и коды бывают числом «1239159661.0»
+const reportOf = file => /№\s*(\d+)/.exec(file)?.[1] ?? /(\d{6,})/.exec(file)?.[1] ?? "";
+function fromDetal(t) {                     // строки таблицы → строки отчёта, как canon() в wb-nedoplata
+  const out = [], c = t.cols, rep = reportOf(t.file);
+  for (let i = t.head + 1; i < t.rows.length; i++) {
+    const raw = t.rows[i];
+    if (!raw || !raw.some(v => v !== undefined && v !== null && v !== "")) continue;
+    const get = k => k in c ? raw[c[k]] : "";
+    const r = { src: t.file, n: raw.line ?? i + 1 };
+    for (const k of KOPS) r[k] = kop(num(get(k)));
+    for (const k of TEXTS) r[k] = text(get(k));
+    for (const k of ["reportId", "rrdId", "nmId", "shkId", "assemblyId"]) if (r[k] === "0") r[k] = "";   // 0 там, где номера нет
+    for (const k of DATES) r[k] = dateOf(get(k));
+    r.quantity = num(get("quantity"));
+    const cp = get("commissionPercent");
+    r.commissionPercent = cp === undefined || cp === null || cp === "" ? null : num(cp);
+    r.date = r.rrDate || r.saleDt || r.orderDt;
+    r.report = r.reportId || rep;
+    out.push(r);
+  }
+  return out;
+}
+const rowKey = r => [r.srid, r.sellerOperName, r.bonusTypeName, r.docTypeName, r.date, ...KOPS.map(k => r[k]), r.quantity].join("\u0001");
+function collect(list) {                    // → строки без повторов, использованные таблицы, замечания
+  const notes = [], seen = new Set(), keys = new Set(), rows = [], used = [];
+  for (const t of list) {
+    const rr = fromDetal(t), sig = rr.map(rowKey).sort().join("\u0002");
+    if (seen.has(sig)) { notes.push(`${t.file}: те же строки, что в другом файле, второй раз не считаем.`); continue; }
+    seen.add(sig); used.push(t);
+    for (const r of rr) {
+      if (r.reportId && r.rrdId) { const k = r.reportId + "\u0001" + r.rrdId; if (keys.has(k)) continue; keys.add(k); }
+      rows.push(r);
+    }
+  }
+  let end = "";
+  for (const p of [...new Set(rows.filter(r => r.dateFrom && r.dateTo).map(r => r.dateFrom + "|" + r.dateTo))].sort()) {
+    const [a, b] = p.split("|");
+    if (end && days(a, end) > 1) notes.push(`Нет отчётов с ${day(add(end, 1))} по ${day(add(a, -1))}: находки на стыке проверить.`);
+    end = end && end > b ? end : b;
+  }
+  return { rows, used, notes };
+}
+
+/* ───── Проверки: перенос wb-nedoplata/proverka.py. Суммы в копейках ───── */
+const DEMAND = "demand", MANUAL = "manual", SKIP = "skip";
+const ORDER = { demand: 0, manual: 1, skip: 2 };
+const LABEL = { demand: "видно из отчёта", manual: "проверить по кабинету", skip: "не спорим" };
+const add = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+const days = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+const has = (s, ...w) => w.some(x => s.includes(x));
+function divRound(n, d) {                   // деление с округлением до чётного, как Decimal.quantize
+  const s = n < 0 ? -1 : 1; n = Math.abs(n);
+  let q = Math.floor(n / d); const r = n - q * d;
+  if (r * 2 > d || (r * 2 === d && q % 2)) q++;
+  return s * q;
+}
+const q2 = x => divRound(Math.round(x * 2), 2);   // медиана бывает с половиной копейки
+const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const op = r => norm(r.sellerOperName), bonus = r => norm(r.bonusTypeName);
+const isSale = r => op(r) === "продажа", isReturn = r => op(r) === "возврат";
+const isStorno = r => has(op(r), "сторно", "коррекц");
+const isComp = r => { const o = op(r); return o.includes("компенсац") && has(o, "ущерб", "подмен", "брак", "утер", "утрат", "потер", "добровольн"); };
+const isLog = r => r.deliveryService !== 0 || op(r).startsWith("логистика");
+const fwd = r => r.deliveryService > 0 && bonus(r).includes("к клиенту");
+const back = r => { const b = bonus(r); return isLog(r) && !b.includes("к клиенту") && has(b, "от клиента", "продавцу", "возврат"); };
+const toSeller = r => isLog(r) && bonus(r).includes("продавцу");
+function scheme(g) {
+  const s = g.map(r => norm(r.deliveryMethod)).join(" ");
+  if (has(s, "fbs", "dbs", "маркетплейс", "склад продавца")) return "FBS";
+  if (has(s, "fbo", "fbw") || g.some(r => r.giBoxTypeName)) return "FBO";
+  return "";
+}
+function finding(status, amount, reason, r, col) {
+  return { status, amount: q2(amount), reason, date: r.date, report: r.report, srid: r.srid, shkId: r.shkId, nmId: r.nmId, vendorCode: r.vendorCode, techSize: r.techSize,
+    officeName: r.officeName, sellerOperName: r.sellerOperName, bonusTypeName: r.bonusTypeName, assemblyId: r.assemblyId, src: r.src, n: r.rrdId || r.n,
+    uid: col === "item" ? "item\u0001" + r.srid : [r.src, r.n, col].join("\u0001") };
+}
+function context(rows, o) {
+  const c = { ...o, notes: [], bySrid: new Map(), price: new Map(), typical: new Map(), kiz: new Set() };
+  const max = a => a.reduce((x, y) => y > x ? y : x, "");
+  c.asOf = max(rows.map(r => r.dateTo)) || max(rows.map(r => r.date)) || new Date().toISOString().slice(0, 10);
+  const prices = new Map(), pays = new Map(), push = (m, k, v) => m.set(k, [...(m.get(k) ?? []), v]);
+  for (const r of rows) {
+    if (r.srid) push(c.bySrid, r.srid, r);
+    if (isSale(r)) {
+      if (r.retailPriceWithDisc > 0 && r.nmId) { push(prices, r.nmId, r.retailPriceWithDisc); push(pays, r.nmId, r.forPay / (r.quantity || 1)); }
+      if (r.kiz.length > 10) c.kiz.add(r.srid);
+    }
+  }
+  for (const [k, v] of prices) c.price.set(k, median(v));
+  for (const [k, v] of pays) c.typical.set(k, median(v));
+  return c;
+}
+function rowPrice(c, r) {
+  if (r.retailPriceWithDisc > 0) return [r.retailPriceWithDisc, "цена в строке отчёта"];
+  if (c.price.has(r.nmId)) return [c.price.get(r.nmId), "оценка: средняя цена продажи артикула за период"];
+  if (r.retailPrice > 0) return [r.retailPrice, "розничная цена без скидки"];
+  return [0, "цены в отчёте нет"];
+}
+const itemPrice = (c, g) => rowPrice(c, g.find(r => r.retailPriceWithDisc > 0) ?? g[0]);
+
+const SERVICE = "услуга WB: сверьте с расходами в кабинете продвижения и подключёнными подписками; списано больше — требовать разницу";
+const PENALTY_RULES = [
+  [["хранение возврата", "пвз"], SKIP, "по правилам WB, оспорить не выйдет"],
+  [["подмен", "вложен", "отличного от заявленного"], MANUAL, "оспорить: нужны фото или видео сборки; попросить у WB фото вскрытия отправления"],
+  [["габарит"], MANUAL, "оспорить, если по замеру до 2 л, отклонение до 1,1 или замеру больше 30 дней; нужны фото замеров из «Отчёта по удержаниям»"],
+  [["недовоз", "поставк"], MANUAL, "если склад закрыт или поставки нет в кабинете — оспорить со скрином поставки"],
+  [["срок", "опоздан", "передач"], MANUAL, "запросить расчёт: создание задания, приёмка по скану, часы просрочки"]
+];
+const DEDUCTION_RULES = [
+  [["продвиж", "реклам", "буст", "джем", "подписк", "аналитик", "отзыв", "балл", "лояльн"], MANUAL, SERVICE],
+  [["логист", "перевоз", "достав"], MANUAL, "запросить расшифровку по заказам"]
+];
+function penaltyRule(r, col, c) {
+  const b = bonus(r) || op(r);
+  if (col === "penalty" && b.includes("маркиров") && !has(b, "тн вэд", "упд"))
+    return c.kiz.has(r.srid) ? [DEMAND, "в продаже этого заказа код маркировки считан, штраф без основания"] : [MANUAL, "проверить фото на вкладке «Маркировка товара» отчёта по удержаниям"];
+  for (const [words, status, advice] of col === "penalty" ? PENALTY_RULES : DEDUCTION_RULES) if (has(b, ...words)) return [status, advice];
+  return [MANUAL, "запросить у WB основание и расчёт по строке"];
+}
+function checkPenalties(rows, c) {          // штрафы и удержания: дубли и маркировка со считанным кодом видны из отчёта, остальное по видам
+  const out = [], refunds = new Map(), seen = new Map(), key = (r, col, v) => [r.srid, bonus(r), col, v].join("\u0001");
+  for (const r of rows) for (const col of ["penalty", "deduction"]) if (r[col] < 0) { const k = key(r, col, -r[col]); refunds.set(k, (refunds.get(k) ?? 0) + 1); }
+  for (const r of rows) for (const [col, kind] of [["penalty", "Штраф"], ["deduction", "Удержание"]]) {
+    const v = r[col];
+    if (v <= 0) continue;
+    const k = key(r, col, v);
+    if (refunds.get(k)) { refunds.set(k, refunds.get(k) - 1); continue; }   // WB уже вернул эту сумму
+    seen.set(k, (seen.get(k) ?? 0) + 1);
+    let [status, advice] = penaltyRule(r, col, c);
+    if (r.srid && seen.get(k) > 1) { status = DEMAND; advice = `тот же штраф ${rub(v)} по этому заказу уже был, сторно нет`; }
+    const name = r.bonusTypeName || r.sellerOperName || "без названия", label = norm(name).startsWith(norm(kind)) ? `«${name}»` : `${kind} «${name}»`;
+    const f = finding(status, v, `${label}: ${advice}`, r, col);
+    f.group = label; f.advice = advice; f.service = status === MANUAL && advice === SERVICE;
+    out.push(f);
+  }
+  return out;
+}
+function checkLost(rows, c) {               // логистика к покупателю есть, а продажи, возврата и компенсации нет дольше 30 дней
+  const out = [];
+  for (const g of c.bySrid.values()) {
+    const legs = g.filter(fwd);
+    if (!legs.length || g.some(r => isSale(r) || isReturn(r) || isComp(r) || back(r))) continue;
+    const ds = g.flatMap(r => [r.orderDt, r.date]).filter(Boolean).sort();
+    const age = ds.length ? days(c.asOf, ds[0]) : 0;
+    if (age <= c.days) continue;
+    const [price, how] = itemPrice(c, g), kinds = [...new Set(legs.map(r => r.bonusTypeName))].sort().join(", ");
+    const what = norm(kinds).includes("отмен") ? "покупатель отказался, а обратной логистики нет: товар не вернулся на склад" : "продажи по заказу в отчётах нет";
+    out.push(finding(MANUAL, price, `Логистика «${kinds}», ${what}; возврата и компенсации нет ${age} дн. Запросить у WB, где товар, и компенсацию (${how})`, legs[0], "item"));
+  }
+  return out;
+}
+function checkReturns(rows, c) {            // товар едет назад к продавцу (FBS-отказ, возврат, «к продавцу»), а продавец его не принял
+  const out = [];
+  for (const [srid, g] of c.bySrid) {
+    if (g.some(isComp)) continue;
+    const sch = scheme(g);
+    let base = g.filter(toSeller);
+    if (!base.length) base = sch !== "FBO" ? g.filter(r => back(r) || isReturn(r)) : [];
+    if (!base.length) continue;
+    const last = base.reduce((a, r) => (r.date || "") > (a.date || "") ? r : a);
+    const age = last.date ? days(c.asOf, last.date) : 0, [price, how] = itemPrice(c, g);
+    const why = last.date ? `«${last.bonusTypeName || last.sellerOperName}» ${day(last.date)}` : "Возврат без даты";
+    const schNote = sch || toSeller(last) ? "" : ", схема продажи в отчёте не видна";
+    if (!c.received) out.push(finding(MANUAL, price, `${why}: товар должен вернуться к вам; сверьте с принятыми возвратами${schNote} (${how})`, last, "item"));
+    else if (![srid, ...g.map(r => r.shkId)].some(x => c.received.has(x)) && age > c.days)
+      out.push(finding(DEMAND, price, `${why}: прошло ${age} дн., в ваших принятых возвратах его нет; требовать вернуть товар или компенсировать (${how})`, last, "item"));
+  }
+  return out;
+}
+function checkDouble(rows, c) {             // один вид логистики дважды по одному заказу без сторно
+  const out = [];
+  for (const g of c.bySrid.values()) {
+    if (g.some(r => r.deliveryService < 0 || (isStorno(r) && r.deliveryService))) continue;   // WB сам пересчитывал
+    const legs = new Map();
+    for (const r of g) if (r.deliveryService > 0 && bonus(r)) legs.set(bonus(r), [...(legs.get(bonus(r)) ?? []), r]);
+    for (const rr of legs.values()) {
+      if (rr.length < 2) continue;
+      const same = new Set(rr.map(r => r.deliveryService)).size === 1;
+      for (const r of rr.slice(1)) out.push(finding(same ? DEMAND : MANUAL, r.deliveryService, `Логистика «${r.bonusTypeName}» по одному заказу взята ${rr.length} раза`
+        + (same ? ", сторно нет" : " с разными суммами: проверить, не пересчёт ли коэффициента"), r, "deliveryService"));
+    }
+  }
+  return out;
+}
+function checkClosed(rows, c) {             // хранение, приёмка, логистика по складу после даты закрытия (склад и дата — от продавца)
+  const out = [], noOffice = new Map();
+  for (const [name, closed] of c.warehouses) {
+    for (const r of rows) {
+      if (!r.date || r.date <= closed) continue;
+      const office = norm(r.officeName);
+      if (!office) { noOffice.set(name + "\u0001" + closed, (noOffice.get(name + "\u0001" + closed) ?? 0) + r.paidStorage); continue; }
+      if (!office.includes(norm(name))) continue;
+      for (const [col, label, status] of [["paidStorage", "Хранение", DEMAND], ["paidAcceptance", "Приёмка", DEMAND], ["deliveryService", "Логистика", MANUAL], ["rebillLogisticCost", "Возмещение издержек", MANUAL]])
+        if (r[col] > 0) out.push(finding(status, r[col], `${label} за ${day(r.date)} на складе «${r.officeName}», а он закрыт с ${day(closed)}`, r, col));
+    }
+  }
+  for (const [k, s] of noOffice) if (s > 0) {
+    const [name, closed] = k.split("\u0001");
+    c.notes.push(`Хранение после ${day(closed)} записано в отчёте без склада: ${rubInt(s)}. Сколько из него за «${name}», видно только в отчёте «Платное хранение».`);
+  }
+  return out;
+}
+function checkCommission(rows, c) {         // ставка в продаже выше договорной по ИУ; возвраты уменьшают переплату
+  const out = [], lim = Math.round(c.commission * 1e4);
+  for (const r of rows) {
+    const cp = r.commissionPercent;
+    if (cp === null || !(isSale(r) || isReturn(r)) || cp - c.commission <= 0.005) continue;
+    const od = r.orderDt || r.date;
+    if (od && ((c.from && od < c.from) || (c.to && od > c.to))) continue;
+    const base = r.retailPriceWithDisc * (r.quantity || 1);
+    const over = divRound(base * (Math.round(cp * 1e4) - lim), 1e6) * (isReturn(r) ? -1 : 1);
+    out.push(finding(DEMAND, over, `${isReturn(r) ? "Возврат: с" : "С"}тавка ${pct(cp)} вместо ${pct(c.commission)} по ИУ с ${rub(base)}; требовать, если ИУ действует на дату заказа и не было акции с другой ставкой`, r, "commission"));
+  }
+  return out;
+}
+function checkComp(rows, c) {               // компенсации ущерба, подмены, брака меньше цены товара
+  const out = [];
+  for (const r of rows) {
+    if (!isComp(r) || norm(r.docTypeName) === "возврат") continue;
+    const got = r.forPay, qty = r.quantity || 1, [price, how] = rowPrice(c, r);
+    if (!price) { out.push(finding(MANUAL, 0, `«${r.sellerOperName}»: начислено ${rub(got)}, цены в отчёте нет — сверить с ценой карточки`, r, "comp")); continue; }
+    const gap = price * qty - got;
+    if (gap < Math.max(100, price * qty / 100)) continue;
+    const typ = c.typical.get(r.nmId);
+    out.push(finding(MANUAL, gap, `«${r.sellerOperName}»: начислено ${rub(got)} при цене ${rub(q2(price * qty))} (${how})${typ ? `; при обычной продаже этого артикула вам перечисляют около ${rubInt(typ)}` : ""}; сверить с методикой компенсации в оферте`, r, "comp"));
+  }
+  return out;
+}
+const CHECKS = [
+  { id: "shtrafy", title: "Штрафы и удержания", fn: checkPenalties, need: ["penalty", "deduction"],
+    todo: "Тот же штраф дважды и штраф за маркировку при считанном коде — замечанием к отчёту. По остальным у каждого вида написано, что нужно для спора." },
+  { id: "poteri", title: "Товар уехал к покупателю и пропал", fn: checkLost, need: ["srid", "deliveryService", "bonusTypeName"],
+    todo: "Список Srid — в поддержку WB с вопросом, где товар. Не найден — компенсация. Сумма — оценка по цене артикула." },
+  { id: "vozvraty", title: "Возвраты, которые не дошли до вас", fn: checkReturns, need: ["srid", "bonusTypeName"],
+    todo: "Сверьте со своими принятыми возвратами. Не пришло — требовать вернуть товар или компенсировать." },
+  { id: "dvojnaya", title: "Двойная логистика по одному заказу", fn: checkDouble, need: ["srid", "deliveryService", "bonusTypeName"],
+    todo: "Замечание к отчёту: вернуть лишнюю логистику." },
+  { id: "sklad", title: "Хранение и операции на закрытом складе", fn: checkClosed, need: ["officeName"], param: "warehouses",
+    todo: "Вернуть хранение и приёмку после закрытия. Остатки на складе детализация не показывает, для них нужен отчёт «Остатки по складам»." },
+  { id: "iu", title: "Комиссия выше, чем по ИУ", fn: checkCommission, need: ["commissionPercent", "retailPriceWithDisc"], param: "commission",
+    todo: "Претензия по соглашению: разница ставки с каждой продажи. Возврат комиссии по «Фиксированной ставке» в детализации не виден, его сверяют по кабинету." },
+  { id: "kompensacii", title: "Компенсации меньше цены товара", fn: checkComp, need: ["sellerOperName", "forPay"],
+    todo: "Сверить с методикой компенсации в оферте и ценой карточки, разницу — в претензию." }
+];
+const HINT = { warehouses: "впишите склад и дату закрытия ниже", commission: "впишите ставку по ИУ ниже" };
+function run(list, o) {
+  const { rows, used, notes } = collect(list);
+  if (!rows.length) return null;
+  const c = context(rows, o), present = new Set(used.flatMap(t => Object.keys(t.cols)));
+  const checks = CHECKS.map(k => {
+    const miss = k.need.filter(x => !present.has(x)).map(x => `«${FIELDS[x][1]}»`);
+    const skipped = miss.length ? "в файлах нет колонок " + miss.join(", ") : k.param && !(k.param === "warehouses" ? c.warehouses.length : c.commission) ? HINT[k.param] : "";
+    const found = skipped ? [] : k.fn(rows, c);
+    for (const f of found) { f.check = k.id; f.counted = f.status !== SKIP && !f.service; }
+    found.sort((a, b) => ORDER[a.status] - ORDER[b.status] || b.amount - a.amount);
+    return { ...k, skipped, found };
+  });
+  const best = new Map();                    // одна и та же сумма в двух видах в итог идёт один раз
+  for (const k of checks) for (const f of k.found) { const b = best.get(f.uid); if (!b || ORDER[f.status] < ORDER[b.status]) best.set(f.uid, f); }
+  const head = { sum: 0, n: 0, demand: 0, manual: 0 };
+  for (const f of best.values()) if (f.counted) { head.sum += f.amount; head.n++; head[f.status] += f.amount; }
+  const all = checks.flatMap(k => k.found), ds = rows.flatMap(r => [r.dateFrom || r.date, r.dateTo || r.date]).filter(Boolean).sort();
+  return { rows: rows.length, files: used.length, notes: [...notes, ...c.notes], asOf: c.asOf, from: ds[0] ?? "", to: ds[ds.length - 1] ?? "", checks, best, head,
+    services: all.filter(f => f.service), skip: all.filter(f => f.status === SKIP), offices: [...new Set(rows.map(r => r.officeName).filter(Boolean))].sort() };
+}
+
+/* ───── Экран ───── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const rub = k => (k / 100).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₽";
+const rubInt = k => Math.round(k / 100).toLocaleString("ru-RU") + " ₽";
+const pct = v => v.toLocaleString("ru-RU", { maximumFractionDigits: 3 }) + " %";
+const day = d => d ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : "?";
+const cases = n => `${n} ${plural(n, "случай", "случая", "случаев")}`;
+const sumOf = fs => fs.reduce((s, f) => s + f.amount, 0);
+let tables = [], example = false, res = null;
+const opened = new Set();
+
+function params() {
+  const sk = clean($("sklad").value), skS = $("skladS").value, iu = money($("iu").value);
+  const prin = $("prin").value.split(/[\s;,"']+/).filter(Boolean);
+  return { days: P.DAYS, warehouses: sk && skS ? [[sk, skS]] : [], commission: Number.isNaN(iu) || !iu ? null : iu,
+    from: $("iuS").value, to: $("iuPo").value, received: prin.length ? new Set(prin) : null };
+}
+function drawFiles() {
+  const det = tables.filter(t => t.kind), chip = t => `<span><b>${esc(t.file)}</b>${t.sheet ? " · " + esc(t.sheet) : ""} · строк ${t.rows.length - t.head - 1}</span>`;
+  $("files").innerHTML = det.length > 4 ? det.slice(0, 3).map(chip).join("") + `<span>и ещё ${det.length - 3} ${plural(det.length - 3, "файл", "файла", "файлов")}</span>` : det.map(chip).join("");
+}
+function card(f) {
+  const art = [f.vendorCode && `арт. ${f.vendorCode}`, f.nmId && `код ${f.nmId}`, f.techSize && f.techSize !== "0" && `размер ${f.techSize}`].filter(Boolean).join(", ");
+  const meta = [f.report && `отчёт № ${f.report}`, f.date && day(f.date), art, f.shkId && `ШК ${f.shkId}`, f.srid && `Srid ${f.srid}`].filter(Boolean);
+  return `<div class="case ${f.status}"><div class="top"><b>${rub(f.amount)}</b><span class="tag ${f.status}">${LABEL[f.status]}</span></div>`
+    + `<div class="meta">${esc(meta.join(" · "))}</div><p>${esc(f.reason)}</p></div>`;
+}
+function caseList(id, fs) {
+  const all = opened.has(id), shown = all ? fs : fs.slice(0, P.SHOW);
+  return `<div class="cases">${shown.map(card).join("")}</div>`
+    + (fs.length > P.SHOW ? `<button type="button" class="more" data-open="${id}">${all ? "Свернуть" : `Показать все ${fs.length}`}</button>` : "");
+}
+function draw() {
+  drawFiles();
+  res = tables.some(t => t.kind) ? run(tables.filter(t => t.kind), params()) : null;
+  $("result").hidden = !res;
+  if (!res) return;
+  const { head: h, checks } = res;
+  $("say").innerHTML = !h.n ? "Спорных сумм в этих отчётах не нашли"   // 07.12: «похоже, недоплатил» только на то, что видно из отчёта
+    : h.demand ? `По отчётам WB недоплатил вам около <b>${rubInt(h.demand)}</b>${h.manual ? `, ещё ${rubInt(h.manual)} стоит проверить по кабинету` : ""}: ${cases(h.n)}`
+    : `Явной недоплаты в отчётах нет, но ${cases(h.n)} на <b>${rubInt(h.manual)}</b> стоит проверить по кабинету`;
+  const more = [];
+  if (h.demand) more.push(`Видно прямо из отчёта — <b>${rubInt(h.demand)}</b>.`);
+  if (h.manual) more.push(`${h.demand ? "Ещё" : "Все"} <b>${rubInt(h.manual)}</b> надо проверить по кабинету: отчёт уверенности не даёт.`);
+  if (h.n) more.push("Сколько из этого вернёт WB, станет ясно после претензии.");
+  more.push(`Отчёты с ${day(res.from)} по ${day(res.to)}: ${res.files} ${plural(res.files, "файл", "файла", "файлов")}, ${res.rows} ${plural(res.rows, "строка", "строки", "строк")}.`);
+  if (example) more.push("Это учебный пример: ИП Пример, цифры выдуманы.");
+  $("more").innerHTML = more.join(" ");
+  const order = [...checks].sort((a, b) => !!a.skipped - !!b.skipped || sumOf(b.found.filter(f => f.counted)) - sumOf(a.found.filter(f => f.counted)));
+  $("kinds").innerHTML = order.map((k, i) => {
+    const fs = k.found.filter(f => f.counted), d = sumOf(fs.filter(f => f.status === DEMAND)), m = sumOf(fs.filter(f => f.status === MANUAL));
+    const note = k.skipped ? `не проверяли: ${k.skipped}` : fs.length ? `${cases(fs.length)}: ${[d && `видно из отчёта ${rub(d)}`, m && `проверить по кабинету ${rub(m)}`].filter(Boolean).join(", ")}` : "не нашли";
+    const title = fs.length ? `<a href="#k-${k.id}">${k.title}</a>` : k.title;
+    return `<tr class="${k.skipped ? "warn" : fs.length ? "" : "zero"}"><td>${i + 1}</td><td>${title}<small>${esc(note)}</small></td><td class="n">${k.skipped ? "—" : rub(d + m)}</td></tr>`;
+  }).join("") + `<tr class="sum"><td>=</td><td>Всего${checks.some(k => k.found.some(f => f.counted && res.best.get(f.uid) !== f)) ? ", один случай в двух видах посчитан один раз" : ""}</td><td class="n">${rub(h.sum)}</td></tr>`;
+  $("sklady").innerHTML = res.offices.map(o => `<option value="${esc(o)}">`).join("");
+  $("warns").innerHTML = res.notes.map(t => `<li>${esc(t)}</li>`).join("");
+  $("cases").innerHTML = order.filter(k => k.found.some(f => f.counted)).map(k => {
+    const fs = k.found.filter(f => f.counted);
+    let groups = "";
+    if (k.id === "shtrafy") {
+      const g = new Map();
+      for (const f of fs) { const x = g.get(f.group) ?? g.set(f.group, { n: 0, sum: 0, advice: "" }).get(f.group); x.n++; x.sum += f.amount; if (!x.advice && !f.advice.startsWith("тот же штраф")) x.advice = f.advice; }
+      groups = `<ul class="groups">${[...g].sort((a, b) => b[1].sum - a[1].sum).map(([name, x]) => `<li><b>${esc(name)}</b>: ${x.n} на ${rub(x.sum)}${x.advice ? `<small>${esc(x.advice)}</small>` : ""}</li>`).join("")}</ul>`;
+    }
+    return `<section class="kind" id="k-${k.id}"><h3>${k.title} <span>${cases(fs.length)} · ${rub(sumOf(fs))}</span></h3><p class="todo">${esc(k.todo)}</p>${groups}${caseList(k.id, fs)}</section>`;
+  }).join("");
+  const aside = [];
+  if (res.services.length) aside.push(`<details class="ops"><summary><b>Удержания за продвижение и подписки</b>: ${res.services.length} на ${rub(sumOf(res.services))}, в сумму не входят<small>Эти услуги вы могли подключить сами. Сверьте с расходами в кабинете продвижения и подписками: списано больше — требуйте разницу.</small></summary>${caseList("uslugi", res.services)}</details>`);
+  if (res.skip.length) aside.push(`<details class="ops"><summary><b>Не спорим</b>: ${res.skip.length} на ${rub(sumOf(res.skip))}<small>По правилам WB, например хранение возврата на ПВЗ.</small></summary>${caseList("skip", res.skip)}</details>`);
+  $("aside").innerHTML = aside.join("");
+}
+function fail(t) { $("error").textContent = t; $("error").hidden = !t; }
+async function load(files) {
+  fail("");
+  if (example) { tables = []; example = false; for (const id of ["sklad", "skladS", "iu", "iuS", "iuPo", "prin"]) $(id).value = ""; }
+  const errors = [];
+  for (const f of files) {
+    try {
+      const fresh = (await readFile(f.name, new Uint8Array(await f.arrayBuffer()))).filter(t => t.kind);
+      if (!fresh.length) throw new Error("не нашёл колонок детализации WB: «Обоснование для оплаты», «Srid», «Услуги по доставке товара покупателю» и других.");
+      tables = tables.filter(t => t.file !== f.name && !fresh.some(g => g.file === t.file)).concat(fresh);
+    } catch (e) { errors.push(`${f.name}: ${e.message || "не удалось прочитать"}`); }
+  }
+  opened.clear();
+  draw();
+  fail(errors.join(" ") || (tables.length && !res ? "В файлах нет строк детализации." : ""));
+}
+const FILE_OK = /\.(xlsx|xlsm|csv|txt|tsv|zip)$/i;
+function dropped(dt) {                                        // папка, брошенная на страницу, → файлы из неё и вложенных папок
+  const entries = [...(dt.items ?? [])].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (!entries.some(e => e.isDirectory)) return Promise.resolve([...dt.files]);
+  const out = [];
+  const walk = async e => {
+    if (e.isFile) { if (FILE_OK.test(e.name)) out.push(await new Promise((ok, no) => e.file(ok, no))); return; }
+    const reader = e.createReader();
+    for (let part; (part = await new Promise((ok, no) => reader.readEntries(ok, no))).length;) for (const x of part) await walk(x);
+  };
+  return (async () => { for (const e of entries) await walk(e); return out; })()
+    .catch(() => { fail("Папку не удалось прочитать. Выберите файлы через кнопку."); return []; });
+}
+
+/* ───── CSV ───── */
+const cell = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(,\d+)?$/.test(s)) s = "'" + s; return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const plain = k => (k / 100).toFixed(2).replace(".", ",");
+function csvText() {
+  const lines = [["Вид", "Статус", "В сумме на странице", "Сумма, руб.", "Что не так", "Дата", "Отчёт", "Srid", "ШК", "Код номенклатуры", "Артикул продавца", "Размер", "Склад", "Обоснование для оплаты", "Вид логистики, штрафа или удержания", "Сборочное задание", "Файл", "Строка или №"]];
+  for (const k of res.checks) for (const f of k.found) {
+    const inSum = f.service ? "нет: услуга, сверить с кабинетом" : f.status === SKIP ? "нет: не спорим" : res.best.get(f.uid) !== f ? `нет: уже посчитан в виде «${CHECKS.find(x => x.id === res.best.get(f.uid).check).title}»` : "да";
+    lines.push([k.title, LABEL[f.status], inSum, plain(f.amount), f.reason, day(f.date), f.report, f.srid, f.shkId, f.nmId, f.vendorCode, f.techSize, f.officeName, f.sellerOperName, f.bonusTypeName, f.assemblyId, f.src, f.n]);
+  }
+  lines.push(["Итого в сумме на странице", "", cases(res.head.n), plain(res.head.sum)]);
+  return "﻿" + lines.map(l => l.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+
+/* ───── Учебный пример: ИП Пример, 12 недель с 07.09 по 29.11.2026, в отчёты подложены все виды случаев, цифры выдуманы ───── */
+const EX_HEAD = ["№", "Код номенклатуры", "Артикул поставщика", "Размер", "Тип документа", "Обоснование для оплаты", "Дата заказа покупателем", "Дата продажи", "Кол-во", "Цена розничная",
+  "Цена розничная с учетом согласованной скидки", "Размер кВВ, %", "К перечислению Продавцу за реализованный Товар", "Услуги по доставке товара покупателю", "Общая сумма штрафов",
+  "Виды доставок, штрафов и корректировок ВВ", "Склад", "Номер сборочного задания", "Код маркировки", "ШК", "Srid", "Возмещение издержек по перемещению и операционной обработке товара",
+  "Хранение", "Удержания", "Услуга по обработке Товара", "Способы продажи и тип товара"];
+const EX_PARAMS = { sklad: "Северный", skladS: "2026-09-12", iu: "15", iuS: "2026-09-01", iuPo: "2026-11-30", prin: "40399000003" };
+function exampleRaw() {
+  const START = "2026-09-07", FBO = "FBW, (МГТ, короба)", FBS = "FBS, (МГТ)";
+  const ARTS = [["300100101", "PLED-150", 189000, 8640], ["300100102", "ORG-6", 69000, 5210], ["300100103", "LAMP-LED", 249000, 7480], ["300100104", "KOVRIK-60", 129000, 6130], ["300100105", "POLKA-3", 315000, 9850]];
+  const sid = n => ((n * 2654435761) >>> 0).toString(16).padStart(8, "0") + "c4" + (n * 7919).toString(16).padStart(6, "0") + ".0.0";
+  const weeks = [];
+  const put = (date, op, x = {}) => (weeks[Math.floor(days(date, START) / 7)] ??= []).push({ date, op, wh: "Коледино", method: FBO, ...x });
+  const art = a => ({ nm: a[0], art: a[1] });
+  const log = (date, a, srid, extra = {}) => put(date, "Логистика", { ...art(a), srid, log: a[3], bonus: "К клиенту при продаже", ...extra });
+  const sales = [];
+  for (let w = 0; w < 12; w++) for (let d = 0; d < 5; d++) {          // фон: 5 продаж в неделю, логистика к клиенту
+    const a = ARTS[(w + d) % 5], date = add(START, 7 * w + d + 1), order = add(date, -2), srid = sid(100 + w * 5 + d);
+    const cp = order >= "2026-10-05" && order <= "2026-11-01" ? 24.5 : 15;   // 4 недели WB брал обычную ставку вместо ставки ИУ
+    const wh = w === 0 && d === 0 ? "Северный" : "Коледино", shk = String(40300000000 + w * 10 + d);
+    put(date, "Продажа", { ...art(a), doc: "Продажа", order, qty: 1, full: Math.round(a[2] * 1.6 / 100) * 100, price: a[2], cp, pay: Math.round(a[2] * (98 - cp) / 100), srid, shk, wh, kiz: w === 1 && d === 2 ? "0104600000000000215ABCDEFGHIJK" : "" });
+    log(date, a, srid, { order, shk, wh });
+    sales[w * 5 + d] = { a, date, order, srid, shk };
+  }
+  const s = (w, d) => sales[w * 5 + d];
+  const fine = (date, x, amount, bonus, extra = {}) => put(date, "Штраф", { ...art(x.a), srid: x.srid, shk: x.shk, fine: amount, bonus, ...extra });
+  // 1. штрафы и удержания
+  fine(add(s(1, 2).date, 5), s(1, 2), 100000, "Штраф за отсутствие маркировки товара");                 // код в продаже считан
+  for (const [w, d] of [[2, 0], [4, 3], [7, 1]]) fine(add(s(w, d).date, 3), s(w, d), 100180, "Занижение фактических габаритов упаковки товара");
+  fine(add(s(5, 4).date, 3), s(5, 4), 100180, "Занижение фактических габаритов упаковки товара");      // этот WB вернул сам
+  fine(add(s(5, 4).date, 10), s(5, 4), -100180, "Занижение фактических габаритов упаковки товара");
+  fine("2026-09-24", { a: ARTS[2], srid: sid(901), shk: "40398000001" }, 255300, "Подмена товара");
+  for (const date of ["2026-10-01", "2026-10-08"]) fine(date, { a: ARTS[0], srid: sid(902), shk: "40398000002" }, 31050, "Нарушение срока передачи товара в доставку", { method: FBS, wh: "Склад продавца", task: "3109400102" });
+  fine("2026-10-15", { a: ARTS[1], srid: sid(903), shk: "40398000003" }, 2000, "Хранение возврата на ПВЗ дольше 3 дней");
+  ["2026-09-13", "2026-10-04", "2026-10-25", "2026-11-15"].forEach((date, i) => put(date, "Удержание", { ded: 750000, bonus: `Оказание услуг «WB Продвижение», документ №1002003${i}`, wh: "" }));
+  // 2. уехал к покупателю и пропал; свежий заказ не трогаем
+  put("2026-09-17", "Логистика", { ...art(ARTS[2]), order: "2026-09-15", srid: sid(911), shk: "40397000001", log: ARTS[2][3], bonus: "К клиенту при отмене" });
+  put("2026-10-02", "Логистика", { ...art(ARTS[4]), order: "2026-09-30", srid: sid(912), shk: "40397000002", log: ARTS[4][3], bonus: "К клиенту при продаже" });
+  put("2026-11-24", "Логистика", { ...art(ARTS[1]), order: "2026-11-22", srid: sid(913), shk: "40397000003", log: ARTS[1][3], bonus: "К клиенту при отмене" });
+  // 3. FBS-отказы едут к продавцу: 40399000003 пришёл, 40399000004 свежий
+  [["2026-09-22", 3], ["2026-09-29", 0], ["2026-10-06", 1], ["2026-11-23", 2]].forEach(([date, i], j) => {
+    for (const bonus of ["К клиенту при отмене", "От клиента при отмене"])
+      put(date, "Логистика", { ...art(ARTS[i]), order: add(date, -1), srid: sid(921 + j), shk: String(40399000001 + j), log: ARTS[i][3], bonus, method: FBS, wh: "Склад продавца", task: String(3109400201 + j) });
+  });
+  // 4. двойная логистика: та же сумма; другая сумма; со сторно — не спорим
+  log(add(s(3, 4).date, 7), s(3, 4).a, s(3, 4).srid, { order: s(3, 4).order, shk: s(3, 4).shk });
+  log(add(s(6, 2).date, 7), s(6, 2).a, s(6, 2).srid, { order: s(6, 2).order, shk: s(6, 2).shk, log: Math.round(s(6, 2).a[3] * 1.5) });
+  log(add(s(8, 1).date, 7), s(8, 1).a, s(8, 1).srid, { order: s(8, 1).order, shk: s(8, 1).shk });
+  put(add(s(8, 1).date, 9), "Логистика сторно", { ...art(s(8, 1).a), srid: s(8, 1).srid, shk: s(8, 1).shk, log: -s(8, 1).a[3], bonus: "К клиенту при продаже" });
+  // FBO-возврат покупателем: товар на складе WB, не про продавца; ставка в возврате уменьшает переплату по ИУ
+  const rv = s(5, 1);
+  put(add(rv.date, 6), "Возврат", { ...art(rv.a), doc: "Возврат", order: rv.order, qty: 1, price: rv.a[2], cp: 24.5, pay: Math.round(rv.a[2] * 0.735), srid: rv.srid, shk: rv.shk });
+  put(add(rv.date, 6), "Логистика", { ...art(rv.a), srid: rv.srid, shk: rv.shk, log: 5000, bonus: "От клиента при возврате" });
+  // 5. склад «Северный» закрыт с 12.09: хранение и приёмка после — видно, возмещение издержек — проверить
+  put("2026-09-07", "Хранение", { store: 28890, wh: "Северный" });
+  for (const [date, v] of [["2026-09-13", 28890], ["2026-09-20", 28890], ["2026-09-27", 27430], ["2026-10-04", 27430]]) put(date, "Хранение", { store: v, wh: "Северный" });
+  put("2026-09-15", "Услуга по обработке Товара", { accept: 145000, wh: "Северный" });
+  put("2026-09-16", "Возмещение издержек по перемещению и операционной обработке товара", { rebill: 64000, wh: "Северный" });
+  for (let w = 0; w < 12; w++) put(add(START, 7 * w + 6), "Хранение", { store: 41260 });
+  // 7. компенсация ущерба меньше цены; полная — не трогаем
+  put("2026-10-20", "Компенсация ущерба", { ...art(ARTS[2]), qty: 1, pay: 120000, srid: sid(931), shk: "40396000001" });
+  put("2026-11-05", "Компенсация ущерба", { ...art(ARTS[2]), qty: 1, pay: 249000, srid: sid(932), shk: "40396000002" });
+  const r2 = k => (k / 100).toFixed(2);
+  const row = (x, n) => [String(n), x.nm ?? "", x.art ?? "", x.nm ? "0" : "", x.doc ?? "", x.op, x.order ?? "", x.date, String(x.qty ?? 0), r2(x.full ?? 0), r2(x.price ?? 0), String(x.cp ?? 0),
+    r2(x.pay ?? 0), r2(x.log ?? 0), r2(x.fine ?? 0), x.bonus ?? "", x.wh, x.task ?? "", x.kiz ?? "", x.shk ?? "", x.srid ?? "", r2(x.rebill ?? 0), r2(x.store ?? 0), r2(x.ded ?? 0), r2(x.accept ?? 0), x.method];
+  return weeks.map((rs, w) => ({ file: `Детализация №${512340001 + w} (пример).xlsx`, rows: [EX_HEAD, ...rs.sort((a, b) => a.date.localeCompare(b.date)).map((x, i) => row(x, i + 1))] }));
+}
+
+/* ───── Кнопки ───── */
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([csvText()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = `wb-nedoplata-${res.to || "spisok"}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+$("demo").addEventListener("click", () => {
+  fail(""); example = true; opened.clear();
+  tables = exampleRaw().map(t => makeTable(t.file, "", t.rows));
+  for (const [id, v] of Object.entries(EX_PARAMS)) $(id).value = v;
+  draw();
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", e => { load([...e.target.files]); e.target.value = ""; });
+for (const id of ["sklad", "skladS", "iu", "iuS", "iuPo", "prin"]) $(id).addEventListener("input", () => res && draw());
+$("result").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]");
+  if (!b) return;
+  if (opened.has(b.dataset.open)) opened.delete(b.dataset.open); else opened.add(b.dataset.open);
+  draw();
+});
+for (const type of ["dragover", "dragleave", "drop"]) document.addEventListener(type, e => {
+  e.preventDefault();
+  $("drop").classList.toggle("drag", type === "dragover");
+  if (type === "drop" && e.dataTransfer?.files.length) dropped(e.dataTransfer).then(files => files.length && load(files));
+});
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
