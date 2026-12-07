@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://gad-production.ru/instrumenty/sroki-godnosti/">
+<meta name="description" content="Бесплатно: положите файл остатков или выгрузку кодов из Честного знака — страница покажет, что кончится завтра, за 3 дня и за неделю, и напечатает лист на открытие. Файл не уходит из браузера.">
+<meta property="og:title" content="Что кончится завтра: сроки годности в магазине">
+<meta property="og:url" content="https://gad-production.ru/instrumenty/sroki-godnosti/">
+<meta name="gad-kod" content="instr-sroki">
+<title>Что кончится завтра: сроки годности в магазине</title>
+<style>
+:root{color-scheme:light;--page:#e9eef1;--paper:#fff;--ink:#11171b;--muted:#51606a;--line:#cdd7dd;--tag:#ffd91a;--tag-ink:#15120a;--red:#c1122b;--red-bg:#fdecee;--warn:#7a4a00;--warn-bg:#fff1d6;--digits:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-family:"Segoe UI",system-ui,sans-serif;font-size:17px;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.42}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,label{cursor:pointer}
+:focus-visible{outline:3px solid #1769d1;outline-offset:3px}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.privacy{background:var(--ink);color:#fff;font-weight:650;border-radius:99px;padding:6px 16px;font-size:.95rem}
+.hero{padding:20px 0 24px}
+h1{font-family:var(--digits);font-weight:700;font-size:clamp(2.5rem,6.6vw,4.8rem);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:12px}
+.drop{background:var(--paper);border:3px dashed #93a4ae;border-radius:18px;padding:38px 24px;text-align:center;margin-bottom:14px}
+.drop.over{background:#fffbe0;border-color:var(--ink)}
+.drop strong{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.drop p{color:var(--muted);margin:6px auto 18px;max-width:58ch}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:10px;min-height:50px;padding:8px 20px;font-weight:700}
+.btn:hover{background:#f2f5f7}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:#2c363c}
+.btn.small{min-height:40px;padding:4px 14px;font-size:.92rem;border-width:1.5px}
+.loaded .hero{padding:4px 0 16px}
+.loaded h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.loaded .hero p{display:none}
+.loaded .drop{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;text-align:left;border-width:2px;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.loaded .drop p,.loaded .drop strong,.loaded .hint{display:none}
+.file{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.file span{font-weight:400;color:var(--muted)}
+.status{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:600;overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+.tag{position:relative;background:var(--tag);color:var(--tag-ink);border-radius:18px;padding:24px 30px 26px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0}
+.tag::after{content:"";position:absolute;right:22px;top:22px;width:26px;height:26px;border-radius:50%;background:var(--page)}
+.tag b{font-size:1.7rem;letter-spacing:-.02em;padding-right:44px}
+.num{font-family:var(--digits);font-weight:700;font-size:clamp(6.2rem,19vw,14rem);line-height:.88;letter-spacing:-.05em;margin:14px 0 12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.num small{font-size:.3em;letter-spacing:-.02em;margin-left:.14em}
+.tag .sub{font-size:1.2rem;font-weight:650}
+.tag .sub2{font-size:1.05rem}
+.tiles{display:grid;gap:14px;min-width:0}
+.tile{background:var(--paper);border:0;border-radius:18px;padding:16px 22px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:2px 12px;min-width:0}
+.tile:hover{box-shadow:0 0 0 2px var(--ink)}
+.tile b{font-size:1.25rem;letter-spacing:-.01em}
+.tile span{color:var(--muted);grid-column:1}
+.tile strong{grid-column:2;grid-row:1/3;font-family:var(--digits);font-size:clamp(3rem,6vw,4.3rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num.long{font-size:clamp(3.6rem,12vw,8rem)}.num.huge{font-size:clamp(2.6rem,8vw,5.4rem)}
+.tile strong.long{font-size:2.5rem}.tile strong.huge{font-size:1.7rem}
+.tile strong small{font-size:.38em;letter-spacing:0;margin-left:.16em}
+.tile.bad{background:var(--red);color:#fff}
+.tile.bad span{color:#ffe3e6}
+.askline{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:12px 22px;background:var(--warn-bg);color:var(--warn);font-weight:700;text-align:left}
+.askline:hover{box-shadow:0 0 0 2px var(--warn)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:16px 0}
+.tools .pair{display:flex;flex-wrap:wrap;gap:12px}
+.field{display:grid;gap:4px;font-size:.92rem;font-weight:650;min-width:0;color:var(--muted)}
+.field input,.field select{min-height:46px;border:1.5px solid #9aabb5;border-radius:10px;background:var(--paper);padding:6px 10px;font-weight:600;color:var(--ink);min-width:0;max-width:100%}
+.rules{background:var(--paper);border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-size:.92rem;font-weight:650;color:var(--muted);margin-bottom:4px}
+.seg{display:inline-flex;border:1.5px solid #9aabb5;border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg label{position:relative;padding:10px 14px;font-weight:600;min-height:44px}
+.seg label:has(:checked){background:var(--ink);color:#fff}
+.seg label:has(:focus-visible){outline:3px solid #1769d1;outline-offset:-3px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.hint{flex-basis:100%;font-size:.92rem;color:var(--muted)}
+.law{display:flex;gap:14px;justify-content:space-between;align-items:start;background:var(--red-bg);border-radius:14px;padding:12px 18px;margin-top:14px;font-size:.96rem}
+.law p{overflow-wrap:anywhere}
+.day{background:var(--paper);border-radius:16px;margin-top:14px;overflow:hidden;scroll-margin-top:10px}
+.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:14px 22px;background:#dbe4e9}
+.day.tomorrow>header{background:var(--tag)}
+.day.expired>header{background:var(--red);color:#fff}
+.day.ask>header{background:var(--warn-bg);color:var(--warn)}
+.day h2{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+.day header p{font-weight:650}
+.askbar{padding:12px 22px 0;display:flex;gap:12px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 108px;gap:4px 20px;align-items:center;padding:11px 22px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .n{font-weight:650;font-size:1.06rem;overflow-wrap:anywhere}
+.row .m{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.row .note{color:var(--warn);font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
+.stamp{font-family:Consolas,"Courier New",monospace;font-size:1.02rem;border:1.5px dashed #8698a2;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.row .q{font-family:var(--digits);font-size:1.5rem;font-weight:700;text-align:right;white-space:nowrap}
+.row .q small{font-size:.62em;font-weight:600}
+.more{margin:4px 22px 16px}
+.rest{padding:16px 4px;color:var(--muted)}
+details.map{background:var(--paper);border-radius:14px;margin-top:14px;padding:12px 18px}
+summary{font-weight:650;min-height:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.grid .field select,.grid .field input{width:100%}
+.readinfo{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.readinfo li{padding-left:16px;position:relative}
+.readinfo li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#8698a2}
+footer{padding:30px 0 40px;display:flex;gap:6px 24px;justify-content:space-between;flex-wrap:wrap;align-items:baseline;color:var(--muted)}
+footer b{color:var(--ink);font-size:1.15rem}
+footer a{color:var(--ink);font-weight:650}
+footer a,footer .nw{white-space:nowrap}
+footer .next{flex-basis:100%;background:var(--paper);border-radius:14px;padding:14px 18px;color:var(--ink);font-size:1.05rem;margin-bottom:10px}
+#sheet{display:none}
+@media(max-width:860px){.top{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .shell{width:calc(100% - 28px)}
+  .bar{padding-block:12px}.privacy{font-size:.85rem;padding:5px 12px}
+  .drop{padding:26px 14px}.drop .btn{width:100%}
+  .loaded .drop .btn{width:auto}
+  .tag{padding:18px 20px 20px}.tag b{font-size:1.4rem}.num:not(.long){font-size:clamp(6rem,40vw,9.6rem)}
+  .tile{padding:13px 18px}
+  .tools,.tools .pair{align-items:stretch}.tools .pair{width:100%}.tools .pair .field,.tools .pair .btn{flex:1 1 100%}
+  .field select,.field input{width:100%}
+  .rules{padding:14px}.rules .field,.rules fieldset{width:100%}.seg{display:flex}.seg label{flex:1;text-align:center}
+  .day>header,.row,.askbar{padding-inline:15px}
+  .row{grid-template-columns:minmax(0,1fr) auto}.row .txt{grid-column:1/-1}.row .stamp{justify-self:start}.more{margin-inline:15px}
+  .law{flex-direction:column}
+  .grid{grid-template-columns:1fr}
+}
+@page{size:A4 portrait;margin:8mm 12mm}
+@media print{
+  html,body{background:#fff;font-size:12pt}
+  body>:not(#sheet){display:none!important}
+  #sheet{display:block;color:#000;font-family:"Segoe UI",Arial,sans-serif}
+  #sheet .head{display:flex;justify-content:space-between;align-items:end;gap:10mm;border-bottom:2.5pt solid #000;padding-bottom:2.5mm}
+  #sheet h2{font-size:25pt;line-height:1.05;letter-spacing:-.02em}
+  #sheet .head p{font-size:12pt}
+  #sheet .sign{font-size:11.5pt;white-space:nowrap;line-height:1.9;text-align:right}
+  #sheet h3{font-size:15pt;margin:2.6mm 0 0;padding:.6mm 2.5mm;border:1.5pt solid #000;display:flex;justify-content:space-between;gap:6mm;break-after:avoid}
+  #sheet h3.full{background:#000;color:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #sheet li{display:grid;grid-template-columns:8mm minmax(0,1fr) 27mm 21mm;gap:0 3mm;align-items:center;padding:.9mm 0;border-bottom:.6pt solid #888;break-inside:avoid}
+  #sheet .box{width:7mm;height:7mm;border:1.6pt solid #000;border-radius:1mm}
+  #sheet .n{font-size:13pt;font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+  #sheet .m{font-size:9.5pt;color:#222;overflow-wrap:anywhere}
+  #sheet .d{font-family:Consolas,monospace;font-size:13pt;text-align:right;overflow-wrap:anywhere}
+  #sheet .q{font-size:17pt;font-weight:700;text-align:right;white-space:nowrap}
+  #sheet .q small{font-size:10pt}
+  #sheet .tight li{padding:.8mm 0;grid-template-columns:5.5mm minmax(0,1fr) 23mm 18mm;line-height:1.15}
+  #sheet .tight .box{width:5mm;height:5mm;border-width:1.2pt}
+  #sheet .tight .n,#sheet .tight .m{display:inline}
+  #sheet .tight .m{font-size:9pt}
+  #sheet .tight .n{font-size:11pt}
+  #sheet .tight .d{font-size:11pt}
+  #sheet .tight .q{font-size:13pt}
+  #sheet .tight .m::before{content:"  "}
+  #sheet .foot{margin-top:3mm;font-size:9pt}
+}
+</style>
+</head>
+<body>
+<div class="shell bar"><span class="brand">g.a.d.</span><span class="privacy">Файл никуда не уходит</span></div>
+<main class="shell" id="main">
+  <div class="hero">
+    <h1>Что кончится завтра</h1>
+    <p>Киньте файл остатков со сроками годности. Страница сразу покажет, что снять с полки сейчас, что кончится завтра и что на неделе.</p>
+  </div>
+  <section class="drop" id="drop" aria-label="Файл остатков">
+    <div class="file" id="file" hidden></div>
+    <strong>Перетащите сюда файл остатков</strong>
+    <p>XLSX, CSV или TXT. Нужны товар, количество и "годен до". Подойдут и дата производства со сроком, и выгрузка кодов из Честного знака.</p>
+    <div class="btns">
+      <button class="btn main" id="pick" type="button">Выбрать файл</button>
+      <button class="btn" id="demo" type="button">Попробовать на примере</button>
+    </div>
+    <input id="input" type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt" aria-label="Файл остатков" hidden>
+  </section>
+  <p class="status" id="status" role="status" hidden></p>
+  <div id="result" hidden>
+    <div class="top">
+      <button class="tag" id="t-tomorrow" type="button" aria-live="polite"><b>Завтра кончится</b><span class="num" id="big"></span><span class="sub" id="big-sub"></span><span class="sub2" id="big-sub2"></span></button>
+      <div class="tiles">
+        <button class="tile bad" id="t-expired" type="button"><b>Уже просрочено</b><span id="s-expired"></span><strong id="n-expired"></strong></button>
+        <button class="tile" id="t-three" type="button"><b>За 3 дня</b><span id="s-three"></span><strong id="n-three"></strong></button>
+        <button class="tile" id="t-week" type="button"><b>За неделю</b><span id="s-week"></span><strong id="n-week"></strong></button>
+      </div>
+    </div>
+    <button class="askline" id="t-check" type="button" hidden></button>
+    <div class="tools">
+      <div class="pair">
+        <label class="field" id="f-place">Место <select id="place"></select></label>
+        <label class="field" id="f-group">Группа <select id="group"></select></label>
+      </div>
+      <div class="pair">
+        <button class="btn main" id="print" type="button">Лист на открытие</button>
+        <button class="btn" id="csv" type="button">Скачать CSV</button>
+      </div>
+    </div>
+  </div>
+  <section class="rules" id="rules" aria-label="Как считать">
+    <label class="field">Сегодня <input id="today" type="date" required></label>
+    <fieldset><legend>Написано "годен до 05.12"</legend><div class="seg">
+      <label><input type="radio" name="incl" value="0" checked>5-го уже нельзя</label>
+      <label><input type="radio" name="incl" value="1">5-го еще можно</label>
+    </div></fieldset>
+    <label class="field">Указан только месяц, "12.2026" <select id="month"><option value="end">до конца месяца</option><option value="start">месяц уже не входит</option></select></label>
+    <p class="hint">Сначала стоит осторожный вариант: в памятке Роспотребнадзора срок идет "до дня, указанного на потребительской таре". Если вы продаете и в последний день, переключите.</p>
+  </section>
+  <div id="days"></div>
+  <div class="law" id="law">
+    <p>С 1 сентября 2026 года за продажу маркированного товара с истекшим сроком после того, как система маркировки сообщила о запрете, штраф: для ИП 10 000 руб., для юрлица 20 000 руб. за каждую проданную единицу. Часть 4 статьи 14.43 КоАП РФ, введена законом 120-ФЗ от 02.05.2026. Текст закона: rg.ru/2026/05/04/fz120-dok.html</p>
+    <button class="btn small" id="law-hide" type="button">Скрыть</button>
+  </div>
+  <details class="map" id="map" hidden><summary>Как прочитан файл</summary><div class="grid" id="map-grid"></div><ul class="readinfo" id="readinfo"></ul></details>
+  <footer><p class="next">Чтобы 1С сама ставила "годен до" от даты производства — обработка <span class="nw">5 000 ₽</span>, оплата после того, как получите результат. <a href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%20%D0%B3%D0%BE%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%2C%20%D1%87%D1%82%D0%BE%D0%B1%D1%8B%201%D0%A1%20%D1%81%D0%B0%D0%BC%D0%B0%20%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%C2%AB%D0%B3%D0%BE%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%BE%C2%BB.">Написать в Telegram</a></p><span><b>g.a.d.</b> <a id="tg" href="https://t.me/gonartur?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D0%BB%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%20%D0%B3%D0%BE%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BD%D0%B0%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%2C%20%D1%87%D1%82%D0%BE%D0%B1%D1%8B%201%D0%A1%20%D1%81%D0%B0%D0%BC%D0%B0%20%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%C2%AB%D0%B3%D0%BE%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%BE%C2%BB.">Написать в Telegram</a></span><span>Работает без интернета, файл остается на этом устройстве</span></footer>
+</main>
+<section id="sheet" aria-hidden="true"></section>
+<script>
+"use strict";
+const DAY = 864e5, MAX_BYTES = 40 * 1024 * 1024, MAX_ROWS = 200000;
+const clean = v => String(v ?? "").replace(/[   ﻿]/g, " ").trim();
+const norm = v => clean(v).toLowerCase().replace(/ё/g, "е").replace(/[_\s]+/g, " ");
+const headKey = v => norm(v).replace(/[,.:;()"«»]/g, " ").replace(/ +/g, " ").trim();
+
+/* ---------- даты: день хранится целым числом суток от 01.01.1970 ---------- */
+const dayNo = (y, m, d) => {
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const t = Date.UTC(y, m - 1, d);
+  return new Date(t).getUTCMonth() === m - 1 ? t / DAY : null;
+};
+const lastDay = (y, m) => Date.UTC(y, m, 0) / DAY;
+const iso = n => new Date(n * DAY).toISOString().slice(0, 10);
+const ru = n => iso(n).split("-").reverse().join(".");
+const MONTHS = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+const monthNo = w => MONTHS.indexOf(w.slice(0, 3) === "мая" ? "май" : w.slice(0, 3)) + 1;
+const MONTHS_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const WEEK = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+const weekday = n => WEEK[new Date(n * DAY).getUTCDay()];
+const longDay = n => weekday(n) + ", " + new Date(n * DAY).getUTCDate() + " " + MONTHS_GEN[new Date(n * DAY).getUTCMonth()];
+const upper = t => t.charAt(0).toUpperCase() + t.slice(1);
+const ORDER = { dmy: "день.месяц.год", mdy: "месяц.день.год", ymd: "год.месяц.день" };
+
+/* Возвращает {empty} | {free} | {bad} | {month:[y,m]} | {c:[[порядок, день]], two} плюс inc и note. Молча ничего не угадывает. */
+function readDate(value, today) {
+  let s = norm(value);
+  if (!s || /^[-–—0]+$/.test(s) || /^0?1\.0?1\.(0001|1900)( 0?0:00(:00)?)?$/.test(s)) return { empty: true };
+  if (/не ?огранич|бессроч|без срок/.test(s)) return { free: true };
+  s = s.replace(/^(\d{4}-\d\d-\d\d)[tт ]00:00(?::00(?:[.,]0+)?)?(?:z|[+-]\d\d:?\d\d)$/, "$1"); /* так дату без времени пишет Честный знак: 2031-08-11T00:00:00Z */
+  if (/\d[tт ]\d{1,2}:\d{2}.*(z|[+-]\d\d:?\d\d)$/.test(s)) return { bad: "время в другом часовом поясе, день может сдвинуться" };
+  const notes = [];
+  let inc = /включ/.test(s) || /^по \d/.test(s);
+  s = s.replace(/\(?включительно\)?/, "").replace(/^(годен|годно|срок годности|срок|употребить|использовать|реализовать|продать)?[:\s]*(до|по)?[:\s]*(конца)?[:\s]*(?=[\dа-я])/, "");
+  const time = /[tт ]?(\d{1,2}):(\d{2})(?::\d{2}(?:[.,]\d+)?)?/.exec(s);
+  if (time) {
+    s = s.replace(time[0], " ").trim();
+    if (!/^(0?0:00|23:59)/.test(time[1] + ":" + time[2])) notes.push("срок до " + time[1] + ":" + time[2]);
+  }
+  s = s.replace(/^до /, "").replace(/(\d)\s*(?:г\.?|год|года)$/, "$1").replace(/[ .,;]+$/, "").trim();
+  const done = o => ({ ...o, inc, note: notes.join(", ") });
+  const full = (y, m, d) => {
+    const n = dayNo(y, m, d);
+    if (n === null) return { bad: "такого дня нет" };
+    if (n < today - 3660 || n > today + 7300) return { bad: "странный год " + y };
+    return done({ c: [["dmy", n]] });
+  };
+  const month = (y, m) => {
+    if (m < 1 || m > 12) return { bad: "такого месяца нет" };
+    return Math.abs(y - +iso(today).slice(0, 4)) > 20 ? { bad: "странный год " + y } : done({ month: [y, m] });
+  };
+  /* Несколько прочтений: оставляем только правдоподобные (3 года назад, 10 лет вперед). */
+  const many = (variants, two) => {
+    const valid = variants.map(([o, y, m, d]) => [o, dayNo(y, m, d)]).filter(x => x[1] !== null);
+    const near = valid.filter(x => x[1] > today - 1100 && x[1] < today + 3660);
+    if (near.length) return done({ c: near, two, multi: true });
+    if (!valid.length) return { bad: "такого дня нет" };
+    return { bad: (two && valid.length > 1 ? "непонятно, где год: " : "странный год: ") + [...new Set(valid.map(x => ru(x[1])))].join(" или ") };
+  };
+  let m;
+  if ((m = /^(\d{4})[.\-\/ ](\d{1,2})[.\-\/ ](\d{1,2})$/.exec(s))) return full(+m[1], +m[2], +m[3]);
+  if ((m = /^(\d{1,2})([.\-\/ ])(\d{1,2})\2(\d{4})$/.exec(s))) {
+    const [a, b, y] = [+m[1], +m[3], +m[4]];
+    if (m[2] === "/") return many([["dmy", y, b, a], ["mdy", y, a, b]]);
+    return dayNo(y, b, a) === null && dayNo(y, a, b) !== null ? { bad: "месяц и день переставлены?" } : full(y, b, a);
+  }
+  if ((m = /^(\d{1,2})([.\-\/ ])(\d{1,2})\2(\d{2})$/.exec(s))) {
+    const [a, b, c] = [+m[1], +m[3], +m[4]];
+    const list = [["dmy", 2000 + c, b, a], ["ymd", 2000 + a, b, c]];
+    if (m[2] === "/") list.push(["mdy", 2000 + c, a, b]);
+    return many(list, true);
+  }
+  if ((m = /^(\d{2})(\d{2})(\d{2})$/.exec(s))) return many([["dmy", 2000 + +m[3], +m[2], +m[1]], ["ymd", 2000 + +m[1], +m[2], +m[3]]], true);
+  if (/^\d{8}$/.test(s)) return many([["ymd", +s.slice(0, 4), +s.slice(4, 6), +s.slice(6)], ["dmy", +s.slice(4), +s.slice(2, 4), +s.slice(0, 2)]]);
+  if ((m = /^(\d{5})(?:[.,]\d+)?$/.exec(s)) && +m[1] >= 36526 && +m[1] <= 73050) { const [y, mm, d] = iso(+m[1] - 25569).split("-").map(Number); return full(y, mm, d); }
+  if ((m = /^(\d{1,2})[.\-\/ ](\d{4})$/.exec(s))) return month(+m[2], +m[1]);
+  if ((m = /^(\d{4})[.\-\/](\d{1,2})$/.exec(s))) return month(+m[1], +m[2]);
+  if ((m = /^(\d{1,2})[ .\-]*([а-я]{3,})\.?[ .\-]*(\d{4}|\d{2})?$/.exec(s)) && monthNo(m[2])) {
+    const mm = monthNo(m[2]);
+    return m[3] ? full(m[3].length === 2 ? 2000 + +m[3] : +m[3], mm, +m[1]) : noYear(mm, +m[1]);
+  }
+  if ((m = /^([а-я]{3,})\.?[ .\-]*(\d{4}|\d{2})$/.exec(s)) && monthNo(m[1])) return month(m[2].length === 2 ? 2000 + +m[2] : +m[2], monthNo(m[1]));
+  if ((m = /^(\d{1,2})([.\/])(\d{2})$/.exec(s))) {
+    const [a, b] = [+m[1], +m[3]];
+    if (b > 12) return month(2000 + b, a);
+    if (m[2] === "/" && a !== b && a <= 12) return { bad: "день или месяц, года нет" };
+    return noYear(b, a);
+  }
+  return { bad: "не похоже на дату" };
+  function noYear(mm, d) {
+    const y = +iso(today).slice(0, 4);
+    const near = [y - 1, y, y + 1].map(x => dayNo(x, mm, d)).filter(n => n !== null).sort((p, q) => Math.abs(p - today) - Math.abs(q - today))[0];
+    if (near === undefined) return { bad: "такого дня нет" };
+    notes.push("года нет, взят " + iso(near).slice(0, 4));
+    return done({ c: [["dmy", near]] });
+  }
+}
+
+const unitOf = t => /^(сут|дн|день|д\.?$)/.test(t) ? "d" : /^(мес|м\.?$)/.test(t) ? "m" : /^(лет|год|г\.?$)/.test(t) ? "y" : /^нед/.test(t) ? "w" : /^(час|ч\.?$)/.test(t) ? "h" : "";
+function readLife(value, unit) {
+  const m = /^(?:годен|срок)?[:\s]*(\d{1,4})(?:[.,]0+)?(?:\s*([а-я]+)(?![а-я]).*)?$/.exec(norm(value)), own = m?.[2] ? unitOf(m[2]) : "";
+  if (!m || +m[1] === 0 || (m[2] && !own)) return null; /* «5 декабря» и «32.01.2027» не срок в днях */
+  return { n: +m[1], unit: own || unit || "" };
+}
+const headerUnit = h => { const k = headKey(h); return /(^| )(сут|дн)/.test(k) ? "d" : /(^| )мес(?!т)/.test(k) ? "m" : /(^| )(лет|год[аы]?)( |$)/.test(k) ? "y" : /(^| )час/.test(k) ? "h" : /(^| )нед/.test(k) ? "w" : ""; };
+function addLife(day, { n, unit }) {
+  if (unit === "d") return day + n;
+  if (unit === "w") return day + 7 * n;
+  if (unit === "h") return day + Math.floor(n / 24);
+  const [y, m, d] = iso(day).split("-").map(Number), total = y * 12 + m - 1 + (unit === "y" ? n * 12 : n);
+  const yy = Math.floor(total / 12), mm = total % 12 + 1;
+  return Math.min(dayNo(yy, mm, 1) + d - 1, lastDay(yy, mm));
+}
+
+/* ---------- чтение файла ---------- */
+function decode(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1251").decode(bytes); }
+}
+function csvRows(text, separator, limit = Infinity) {
+  const rows = [];
+  let row = [], value = "", quoted = false, closed = false, from = 0;
+  const flush = at => { if (from >= 0 && at > from) value += text.slice(from, at); from = -1; };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch !== '"') continue;
+      flush(i);
+      if (text[i + 1] === '"') { value += '"'; i++; from = i + 1; }
+      else { quoted = false; closed = true; }
+    } else if (ch === separator || ch === "\r" || ch === "\n") {
+      if (!closed) flush(i);
+      row.push(value);
+      value = ""; closed = false;
+      if (ch !== separator) {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        rows.push(row);
+        if (rows.length >= limit) return rows;
+        row = [];
+      }
+      from = i + 1;
+    } else if (ch === '"' && from === i && !value) { quoted = true; from = i + 1; }
+  }
+  if (quoted) throw new Error("В CSV не закрыта кавычка. Выгрузите файл заново.");
+  if (!closed) flush(text.length);
+  if (row.length || value || closed) rows.push([...row, value]);
+  return rows;
+}
+function parseCsv(text) {
+  const sep = /^sep=([;,\t])(?:\r\n|\n|\r)/i.exec(text);
+  if (sep) return csvRows(text.slice(sep[0].length), sep[1]);
+  let choice = ";", best = -1;
+  for (const s of [";", "\t", ","]) {
+    try {
+      const rows = csvRows(text, s, 40), g = guessHeader(rows), width = rows[Math.max(0, g.index)]?.length ?? 0;
+      const score = Math.max(0, g.score) * 100 + (width > 1 ? 40 + rows.filter(r => r.length === width).length : 0);
+      if (score > best) { best = score; choice = s; }
+    } catch { /* чужой разделитель оставил открытую кавычку */ }
+  }
+  return csvRows(text, choice);
+}
+
+const CRC = Int32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0); return i; });
+function crc32(b) {
+  let c = -1; /* только int32: с Uint32Array цикл заметно медленнее */
+  for (let i = 0, n = b.length; i < n; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return ~c >>> 0;
+}
+function zipReader(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), u16 = a => view.getUint16(a, true), u32 = a => view.getUint32(a, true);
+  const invalid = () => new Error("Поврежден архив XLSX. Выгрузите файл заново.");
+  let end = bytes.length - 22;
+  const low = Math.max(0, bytes.length - 65557);
+  while (end >= low && !(u32(end) === 0x06054b50 && end + 22 + u16(end + 20) === bytes.length)) end--;
+  if (end < low) throw invalid();
+  const count = u16(end + 10), start = u32(end + 16), stop = start + u32(end + 12), entries = new Map(), utf8 = new TextDecoder("utf-8", { fatal: true });
+  if (stop > end || count === 65535) throw invalid();
+  for (let i = 0, at = start; i < count; i++) {
+    if (at + 46 > stop || u32(at) !== 0x02014b50) throw invalid();
+    const size = u16(at + 28);
+    entries.set(utf8.decode(bytes.subarray(at + 46, at + 46 + size)), { flags: u16(at + 8), method: u16(at + 10), crc: u32(at + 16), packed: u32(at + 20), size: u32(at + 24), offset: u32(at + 42) });
+    at += 46 + size + u16(at + 30) + u16(at + 32);
+  }
+  let budget = 300 * 1024 * 1024;
+  return {
+    has: name => entries.has(name),
+    async read(name) {
+      const e = entries.get(name);
+      if (!e) throw new Error("В XLSX нет нужной части книги. Сохраните лист заново.");
+      if (e.flags & 1) throw new Error("Снимите пароль с XLSX или сохраните лист как CSV.");
+      if (e.method !== 0 && e.method !== 8) throw new Error("Сохраните XLSX обычным способом или выгрузите CSV.");
+      if ((budget -= e.size) < 0) throw new Error("XLSX слишком велик после распаковки. Разделите выгрузку.");
+      if (e.offset + 30 > start || u32(e.offset) !== 0x04034b50) throw invalid();
+      const from = e.offset + 30 + u16(e.offset + 26) + u16(e.offset + 28), data = bytes.subarray(from, from + e.packed);
+      let out = data;
+      if (e.method === 8) {
+        let stream;
+        try { stream = new DecompressionStream("deflate-raw"); }
+        catch { throw new Error("Этот браузер не умеет открывать XLSX. Обновите браузер или сохраните лист как CSV."); }
+        try { out = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer()); }
+        catch { throw invalid(); }
+      }
+      if (out.length !== e.size || crc32(out) !== e.crc) throw invalid();
+      return utf8.decode(out);
+    }
+  };
+}
+const xml = text => {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagNameNS("*", "parsererror").length) throw new Error("Повреждена таблица XLSX. Выгрузите файл заново.");
+  return doc;
+};
+const tags = (root, name) => [...root.getElementsByTagNameNS("*", name)];
+const partPath = (base, target) => {
+  const parts = target.startsWith("/") ? [] : base.split("/").slice(0, -1);
+  for (const s of target.split("/")) if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s);
+  return parts.join("/");
+};
+const unescapeXml = t => t.includes("&") ? t.replace(/&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos));/gi, (_, d, h, n) => n ? { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[n.toLowerCase()] : String.fromCodePoint(d ? +d : parseInt(h, 16))) : t;
+const richText = t => { const one = /^\s*<(?:\w+:)?t(?:\s[^>]*)?>([^<]*)<\/(?:\w+:)?t>\s*$/.exec(t); if (one) return unescapeXml(one[1]); let s = ""; for (const m of t.replace(/<(?:\w+:)?rPh\b[\s\S]*?<\/(?:\w+:)?rPh>/g, "").matchAll(/<(?:\w+:)?t(?:\s[^>]*)?>([^<]*)</g)) s += m[1]; return unescapeXml(s); };
+/* Вид ячейки: 1 дата целиком, 2 только месяц и год, 0 не дата. */
+function dateKind(id, code) {
+  if (id === 17) return 2;
+  if ((id >= 14 && id <= 16) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58)) return 1;
+  if (!code) return 0;
+  const c = code.toLowerCase().replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").split(";")[0];
+  if (/general|основной/.test(c) || !/[yг]/.test(c)) return /[dд]/.test(c) && /[mм]/.test(c) ? 1 : 0;
+  return /[dд]/.test(c) ? 1 : 2;
+}
+async function parseXlsx(bytes) {
+  const zip = zipReader(bytes), book = xml(await zip.read("xl/workbook.xml"));
+  const rels = new Map(tags(xml(await zip.read("xl/_rels/workbook.xml.rels")), "Relationship").map(r => [r.getAttribute("Id"), r]));
+  const part = type => { const r = [...rels.values()].find(x => x.getAttribute("Type").endsWith(type)); return r && partPath("xl/workbook.xml", r.getAttribute("Target")); };
+  const ssPart = part("/sharedStrings"), stPart = part("/styles"), strings = [], kinds = [];
+  if (ssPart && zip.has(ssPart)) for (const m of (await zip.read(ssPart)).matchAll(/<(?:\w+:)?si(?:\s[^>]*)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?si>)/g)) strings.push(richText(m[1] || ""));
+  if (stPart && zip.has(stPart)) {
+    const st = xml(await zip.read(stPart)), codes = new Map(tags(st, "numFmt").map(n => [+n.getAttribute("numFmtId"), n.getAttribute("formatCode")]));
+    for (const xf of tags(tags(st, "cellXfs")[0] || st, "xf")) { const id = +xf.getAttribute("numFmtId"); kinds.push(dateKind(id, codes.get(id))); }
+  }
+  const shift = /^(1|true)$/.test(tags(book, "workbookPr")[0]?.getAttribute("date1904") || "") ? 1462 : 0;
+  const sheets = [];
+  for (const sheet of tags(book, "sheet")) {
+    const rel = rels.get([...sheet.attributes].find(a => a.localName === "id" && a.namespaceURI)?.value);
+    if (!rel?.getAttribute("Type").endsWith("/worksheet")) continue;
+    const rows = sheetRows(await zip.read(partPath("xl/workbook.xml", rel.getAttribute("Target"))), strings, kinds, shift);
+    if (rows.length) sheets.push({ name: sheet.getAttribute("name") || "Лист", rows });
+  }
+  if (!sheets.length) throw new Error("В XLSX нет листа с данными.");
+  return sheets;
+}
+/* Свой проход по листу вместо DOM: 50 000 строк читаются в несколько раз быстрее. */
+function sheetRows(text, strings, kinds, shift) {
+  const re = /<(?:\w+:)?(row|c)(?=[\s>\/])([^>]*?)(\/)?>/g, prefix = /<(\w+:)?sheetData/.exec(text)?.[1] || "", close = "</" + prefix + "c>", rows = [];
+  let row = null, col = 0, m;
+  while ((m = re.exec(text))) {
+    if (m[1] === "row") {
+      const n = +(/\br="(\d+)"/.exec(m[2])?.[1] || rows.length + 1);
+      if (n > MAX_ROWS + 1000) throw new Error("Больше 200 000 строк. Разделите выгрузку.");
+      while (rows.length < n - 1) rows.push([]);
+      rows.push(row = []); col = 0;
+      continue;
+    }
+    const ref = /\br="([A-Z]{1,3})\d+"/.exec(m[2]);
+    if (ref) { col = 0; for (const l of ref[1]) col = col * 26 + l.charCodeAt(0) - 64; col--; }
+    if (!m[3]) {
+      const end = text.indexOf(close, re.lastIndex);
+      if (end < 0) throw new Error("Повреждена таблица XLSX. Выгрузите файл заново.");
+      const inner = text.slice(re.lastIndex, end), type = /\bt="(\w+)"/.exec(m[2])?.[1];
+      re.lastIndex = end + close.length;
+      let v = type === "inlineStr" ? richText(inner) : unescapeXml(/<(?:\w+:)?v(?:\s[^>]*)?>([^<]*)</.exec(inner)?.[1] || "");
+      if (type === "s") v = strings[+v] ?? "";
+      else if (type === "e") v = "";
+      else if (v && (!type || type === "n")) {
+        const kind = kinds[+(/\bs="(\d+)"/.exec(m[2])?.[1] ?? -1)];
+        const serial = Number(v) + shift;
+        if (kind && serial >= 61 && serial < 2958466) {
+          const day = Math.floor(serial) - 25569, minute = Math.round((serial % 1) * 1440) % 1440, date = iso(day);
+          v = kind === 2 && date.endsWith("-01") ? date.slice(5, 7) + "." + date.slice(0, 4)
+            : date + (minute ? " " + String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0") : "");
+        } else if (kind && serial >= 0 && serial < 61) v = "";
+      } else if (type === "d") v = v.replace("T", " ");
+      if (/^[\d.]+E\+?\d+$/i.test(v)) v = String(Number(v)); /* штрихкод, сохраненный числом */
+      if (v !== "" && row) row[col] = v;
+    }
+    col++;
+  }
+  return rows;
+}
+
+/* ---------- колонки ---------- */
+const FIELDS = { name: "Товар", qty: "Количество", exp: "Годен до", prod: "Дата производства", life: "Срок (дней, месяцев)", code: "Штрихкод или артикул", series: "Серия или партия", place: "Место", group: "Группа" };
+const RULES = [
+  ["life", [/срок (годности|хранения|реализации).* (дн|сут|мес(?!т)|час|лет)/, /(^| )(дн|сут|мес(?!т))[а-я]* (годности|хранения)/, /^срок хранения/], /остал|остат/],
+  ["prod", [/дата (производ|изготов|выработ|розлив|фасов|выпуск)/, /^(произведен|изготовлен|выработан)/, /production date|manufactur/]],
+  ["exp", [/^годен до/, /^(годен|срок годности до|срок до|употребить до|реализовать до|продать до)/, /истеч|окончани/, /годн|годен/, /^кдр$|expir|best before/, /^срок( реализации)?$/], /остал|остат|процент|%|(^| )(дн|сут|мес)/],
+  ["qty", [/^(кол-?во|кол|количество|остаток|остатки|конечный остаток|в наличии|наличие|qty|quantity|stock)$/, /^(кол-?во|количество|остат|доступно|наличи|свободн)/, /кол-?во|количество|остат/], /срок|сумм|цен|дата|минимал|годн/],
+  ["code", [/штрих ?-?код|barcode|^ean|^шк$|gtin/, /артикул|^арт$|^sku$/, /^код( товара| номенклатуры)?$/]],
+  ["series", [/^сери|парти|^лот$|batch/], /дата/],
+  ["place", [/место|ячейк|полк|стеллаж|холодильник|витрин|^зона|секци|отдел/, /склад|магазин|торговая точка|подраздел/], /срок|производ|дата/],
+  ["group", [/^(группа|категория)/, /групп|категори|раздел/]],
+  ["name", [/^(номенклатура|товар|товары|наименование|название|продукт|позиция)$/, /номенклатур|наименован|товар|назван|продук/], /код|артик|групп|категор|вид|тип|кол|постав|произв|склад|организ|магазин|цен/]
+];
+function propose(row) {
+  const keys = Array.from({ length: row.length }, (_, i) => headKey(row[i])), used = new Set(), map = Object.fromEntries(Object.keys(FIELDS).map(f => [f, -1]));
+  for (const [field, list, no] of RULES) {
+    for (const re of list) {
+      const i = keys.findIndex((k, n) => k && k.length < 60 && !used.has(n) && re.test(k) && !no?.test(k));
+      if (i >= 0) { map[field] = i; used.add(i); break; }
+    }
+  }
+  return map;
+}
+function guessHeader(rows) {
+  let best = { index: -1, score: 0 };
+  for (let i = 0; i < Math.min(10, rows.length); i++) {
+    const map = propose(rows[i]), hits = Object.values(map).filter(x => x >= 0).length;
+    if (hits < 2) continue;
+    const score = hits + (map.exp >= 0 ? 5 : 0) + (map.prod >= 0 && map.life >= 0 ? 4 : 0) + (map.name >= 0 ? 3 : 0) + (map.qty >= 0 ? 2 : 0);
+    if (score > best.score) best = { index: i, score };
+  }
+  return best;
+}
+const hasDates = map => map.exp >= 0 || (map.prod >= 0 && map.life >= 0) || map.series >= 0;
+
+/* ---------- расчет ---------- */
+const qtyOf = v => {
+  const m = /^([-−]?)(\d+(?:[.,]\d+)?)/.exec(clean(v).replace(/ /g, ""));
+  return m ? (m[1] ? -1 : 1) * Number(m[2].replace(",", ".")) : null;
+};
+function analyze(rows, header, map, opt) {
+  const out = [], cache = new Map(), info = { zero: 0, service: 0, series: 0, carried: 0, auto: "", conflict: false };
+  const cell = (r, f) => map[f] >= 0 ? clean(r[map[f]]) : "";
+  const read = v => { let p = cache.get(v); if (!p) cache.set(v, p = readDate(v, opt.today)); return p; };
+  const head = rows[header] || [], unit = opt.unit || (map.life >= 0 ? headerUnit(head[map.life]) : "");
+  const probe = header >= 0 ? [map.name, map.exp >= 0 ? map.exp : map.prod].filter(c => c >= 0) : [];
+  let last = "";
+  for (let i = header + 1; i < rows.length; i++) {
+    const r = rows[i], first = r.find(v => v !== undefined && clean(v));
+    if (first === undefined) continue;
+    if (/^(итого|всего)(?![а-яё])/i.test(clean(first))) { info.service++; continue; }
+    if (probe.length && probe.every(c => clean(r[c]) === clean(head[c]))) { info.service++; continue; }
+    let name = cell(r, "name"), p = null, raw = cell(r, "exp"), from = "";
+    const series = cell(r, "series"), prod = cell(r, "prod"), life = cell(r, "life");
+    if (raw) p = read(raw);
+    if ((!p || p.empty) && series) {
+      const m = /(?:^|[\s(])(?:годен\s+)?до\s*(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}|\d{4}-\d{2}-\d{2}|\d{1,2}[.\/]\d{4})/i.exec(series);
+      if (m) { raw = m[1]; p = read(raw); from = "дата из серии"; info.series++; }
+    }
+    const lifeText = life || (p?.bad ? raw : "");
+    let made = null;
+    if ((!p || p.empty || p.bad) && prod && lifeText) {
+      const l = readLife(lifeText, unit);
+      if (l) { made = { prod: read(prod), life: l }; raw = prod + " + " + lifeText; }
+    }
+    const dated = made || (p && !p.empty);
+    if (name) last = name;
+    else if (dated || cell(r, "qty")) {
+      if (last) { info.carried++; const prev = out[out.length - 1]; if (prev && prev.state === "nodate" && prev.name === last && prev.own) { out.pop(); info.service++; } }
+      name = last || "(без названия)";
+    }
+    if (!dated && !(map.qty >= 0 ? cell(r, "qty") : r.filter(v => clean(v)).length > 1)) { info.service++; continue; }
+    const qty = map.qty >= 0 ? qtyOf(r[map.qty]) : 1;
+    if (!(qty > 0)) { info.zero++; continue; }
+    out.push({ line: i + 1, name, own: !!cell(r, "name"), code: cell(r, "code"), qty, series, place: cell(r, "place"), group: cell(r, "group"), raw, from, p, made, state: dated ? "" : "nodate" });
+  }
+  /* Порядок цифр в дате: берем из самой колонки, если не меньше трех разных дат читаются единственным образом и все одинаково. */
+  const seen = {};
+  for (const p of cache.values()) if (p.multi && p.c.length === 1) seen[p.c[0][0]] = (seen[p.c[0][0]] || 0) + 1;
+  const orders = Object.keys(seen);
+  info.conflict = orders.length > 1;
+  info.auto = orders.length === 1 && seen[orders[0]] >= 3 ? orders[0] : "";
+  for (const row of out) {
+    if (row.state) { row.note = ""; continue; }
+    const notes = [row.from];
+    let r = row.made ? resolve(row.made.prod, opt, info.auto, true) : resolve(row.p, opt, info.auto);
+    if (row.made && r.day !== undefined) {
+      if (!row.made.life.unit) r = { check: "срок " + row.made.life.n + ": дней или месяцев?" };
+      else { r = { ...r, day: addLife(r.day, row.made.life) }; notes.push("от даты производства" + (row.made.life.unit === "h" ? ", срок в часах" : "")); }
+    }
+    if (row.p?.free && !row.made) { row.state = "free"; row.note = ""; continue; }
+    if (r.empty) { row.state = "nodate"; row.note = ""; continue; }
+    if (r.check) { row.state = "check"; row.check = r.check; row.note = ""; continue; }
+    row.state = "dated"; row.day = r.day; row.inc = !!r.inc;
+    row.note = [...notes, r.note].filter(Boolean).join(", ");
+  }
+  return { rows: out, info };
+}
+function resolve(p, opt, auto, production) {
+  if (p.empty || p.free) return { empty: true };
+  if (p.bad) return { check: p.bad };
+  if (p.month) {
+    const [y, m] = p.month;
+    if (production) return { day: dayNo(y, m, 1), note: "производство только месяцем, считаю от 1-го числа" };
+    const day = opt.monthEnd ? lastDay(y, m) : dayNo(y, m, 1) - 1;
+    return { day, inc: true, note: "указан только месяц, считаю по " + ru(day) + " включительно" };
+  }
+  const order = opt.order || auto, days = new Set(p.c.map(x => x[1]));
+  if (days.size === 1) {
+    if (p.two && p.c.every(x => x[0] === "ymd") && order !== "ymd") return { check: "год в начале? тогда " + ru(p.c[0][1]) };
+    return { day: p.c[0][1], inc: p.inc, note: p.note };
+  }
+  const hit = p.c.find(x => x[0] === order);
+  if (hit) return { day: hit[1], inc: p.inc, note: [p.note, "прочитано как " + ORDER[order]].filter(Boolean).join(", ") };
+  return { check: "может быть " + [...days].map(ru).join(" или ") };
+}
+/* Итоги по выбранным месту и группе. left: через сколько дней дата на упаковке. */
+function summarize(rows, opt, place = "", group = "") {
+  const b = { expired: [], today: [], days: Array.from({ length: 8 }, () => []), later: 0, check: [], nodate: [], free: 0 };
+  for (const r of rows) {
+    if ((place && r.place !== place) || (group && r.group !== group)) continue;
+    if (r.state === "check") b.check.push(r);
+    else if (r.state === "nodate") b.nodate.push(r);
+    else if (r.state === "free") b.free++;
+    else {
+      const left = r.day - opt.today;
+      if (left < 0 || (left === 0 && !(r.inc || opt.inclusive))) b.expired.push(r);
+      else if (left === 0) b.today.push(r);
+      else if (left <= 7) b.days[left].push(r);
+      else b.later++;
+    }
+  }
+  const sort = (x, y) => (x.day - y.day) || byText(x.place, y.place) || byText(x.name, y.name);
+  for (const list of [b.expired, b.today, ...b.days]) list.sort(sort);
+  b.tomorrow = b.days[1];
+  b.three = b.days.slice(1, 4).flat();
+  b.week = b.days.slice(1).flat();
+  return b;
+}
+const byText = new Intl.Collator("ru", { numeric: true }).compare;
+const pieces = list => Math.round(list.reduce((s, r) => s + r.qty, 0) * 1000) / 1000;
+const fmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 });
+const positions = n => fmt.format(n) + " " + (n % 10 === 1 && n % 100 !== 11 ? "позиция" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "позиции" : "позиций");
+const total = list => positions(list.length) + ", " + fmt.format(pieces(list)) + " шт.";
+
+/* ---------- учебный пример ---------- */
+function exampleCsv(today) {
+  let seed = 20261201;
+  const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n); };
+  const base = [
+    ["Молочное", "Холодильник 1", ["Молоко 3,2% 930 мл", "Молоко 2,5% 900 мл", "Кефир 1% 900 г", "Ряженка 4% 450 г", "Творог 5% 180 г", "Сметана 15% 300 г", "Йогурт питьевой вишня 270 г", "Сливки 10% 200 мл", "Простокваша 450 г", "Сырок глазированный ваниль 40 г", "Масло сливочное 82,5% 180 г", "Сыр полутвердый 200 г"]],
+    ["Мясо и колбасы", "Холодильник 2", ["Сосиски молочные 450 г", "Колбаса вареная 400 г", "Ветчина 300 г", "Фарш домашний 500 г", "Филе куриное 700 г", "Паштет печеночный 150 г"]],
+    ["Хлеб", "Стеллаж 1", ["Батон нарезной 400 г", "Хлеб ржаной 650 г", "Лаваш тонкий 200 г", "Булочка с маком 80 г", "Кекс изюм 300 г"]],
+    ["Напитки", "Стеллаж 2", ["Вода питьевая 0,5 л", "Сок яблочный 1 л", "Квас 1,5 л", "Морс клюквенный 0,5 л", "Чай холодный лимон 0,5 л"]],
+    ["Бакалея", "Стеллаж 3", ["Печенье овсяное 300 г", "Крупа гречневая 800 г", "Макароны 450 г", "Майонез 400 г", "Кетчуп 350 г", "Конфеты вафельные 250 г", "Консервы рыбные 240 г"]],
+    ["Заморозка", "Морозилка", ["Пельмени 800 г", "Блинчики с мясом 420 г", "Мороженое пломбир 80 г", "Овощи на пару 400 г"]]
+  ];
+  const makers = ["Учебный луг", "Образец", "Пример плюс", "Тестовая ферма", "Демо двор"];
+  const all = base.flatMap(([g, p, names]) => names.map(n => [n, p, g]));
+  const find = n => all.find(x => x[0] === n);
+  const rows = [];
+  const add = (item, date, qty) => {
+    const i = rows.length, code = "29" + String(1000000000 + i * 137).slice(0, 10);
+    const sum = [...code].reduce((s, c, k) => s + +c * (k % 2 ? 3 : 1), 0);
+    rows.push([item[0] + ' "' + makers[i % makers.length] + '"', code + (10 - sum % 10) % 10, qty, date, "П-" + String(1000 + i), item[1], item[2]]);
+  };
+  [["Молоко 2,5% 900 мл", -1, 3], ["Простокваша 450 г", -1, 2], ["Сырок глазированный ваниль 40 г", -3, 5], ["Паштет печеночный 150 г", -6, 1]].forEach(([n, d, q]) => add(find(n), ru(today + d), q));
+  [["Молоко 3,2% 930 мл", 3], ["Кефир 1% 900 г", 5], ["Творог 5% 180 г", 4], ["Сметана 15% 300 г", 2], ["Йогурт питьевой вишня 270 г", 6], ["Батон нарезной 400 г", 3]].forEach(([n, q]) => add(find(n), ru(today + 1), q));
+  [[2, 4], [3, 4], [4, 6], [5, 6], [6, 5], [7, 6]].forEach(([d, n]) => { for (let k = 0; k < n; k++) add(all[rnd(23)], ru(today + d), 1 + rnd(9)); });
+  const [y, m] = iso(today + 130).split("-");
+  for (let k = 0; k < 5; k++) add(all[28 + k], m + "." + y, 4 + rnd(20));
+  add(find("Консервы рыбные 240 г"), "01.02.03", 2);
+  add(find("Чай холодный лимон 0,5 л"), "03/04/" + y, 6);
+  while (rows.length < 860) { const k = rnd(all.length); add(all[k], ru(today + (k < 18 ? 8 + rnd(40) : 20 + rnd(380))), 1 + rnd(40)); }
+  for (let i = rows.length - 1; i > 0; i--) { const j = rnd(i + 1); [rows[i], rows[j]] = [rows[j], rows[i]]; }
+  const q = v => '"' + String(v).replaceAll('"', '""') + '"';
+  return ["Остатки товаров, учебный пример", "Магазин: Учебный; на " + ru(today), "", "Номенклатура;Штрихкод;Количество;Годен до;Серия;Место;Группа", ...rows.map(r => r.map(q).join(";")), "Итого;;" + rows.reduce((s, r) => s + r[2], 0)].join("\r\n");
+}
+
+/* ---------- экран ---------- */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+const state = { name: "", sheets: null, index: 0, header: -1, map: null, unit: "", order: "", data: null, sum: null, ms: 0, demo: false };
+const localToday = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
+$("today").value = iso(localToday());
+const options = () => {
+  const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("today").value);
+  return { today: t ? dayNo(+t[1], +t[2], +t[3]) ?? localToday() : localToday(), inclusive: document.querySelector("input[name=incl]:checked").value === "1", monthEnd: $("month").value === "end", order: state.order, unit: state.unit };
+};
+const say = text => { $("status").textContent = text; $("status").hidden = !text; };
+
+async function readBytes(bytes, name) {
+  if (bytes.length > MAX_BYTES) throw new Error("Файл больше 40 МБ. Разделите выгрузку.");
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return parseXlsx(bytes);
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new Error("Это старый XLS. Откройте его и сохраните как XLSX или CSV.");
+  const text = decode(bytes);
+  if (/^\s*<(!doctype|html|table|\?xml)/i.test(text)) throw new Error("Внутри файла веб-страница или XML. Откройте его в Excel и сохраните как XLSX.");
+  const rows = parseCsv(text);
+  if (rows.length > MAX_ROWS) throw new Error("Больше 200 000 строк. Разделите выгрузку.");
+  return [{ name: "", rows }];
+}
+function useSheet(index) {
+  state.index = index;
+  const rows = state.sheets[index].rows;
+  useHeader(guessHeader(rows).index);
+}
+function useHeader(header) {
+  const rows = state.sheets[state.index].rows;
+  state.header = header;
+  state.map = header >= 0 ? propose(rows[header]) : Object.fromEntries(Object.keys(FIELDS).map(f => [f, -1]));
+}
+async function load(bytes, name, demo = false) {
+  const t0 = performance.now();
+  say("");
+  try {
+    const sheets = await readBytes(bytes, name);
+    Object.assign(state, { sheets, name, demo, unit: "", order: "" });
+    let best = 0, score = -1;
+    sheets.forEach((s, i) => { const g = guessHeader(s.rows).score; if (g > score) { score = g; best = i; } });
+    useSheet(best);
+    run();
+    document.body.offsetHeight; /* раскладка входит в замер */
+    state.ms = performance.now() - t0;
+    showFile();
+  } catch (e) { say(e.message || "Файл не прочитан."); }
+  return state.ms;
+}
+function run() {
+  document.body.classList.add("loaded");
+  $("map").hidden = false;
+  const ok = state.map && hasDates(state.map);
+  if (!ok) {
+    state.data = state.sum = null;
+    $("result").hidden = true;
+    $("days").replaceChildren();
+    $("map").open = true;
+    say(state.header < 0 ? "Не нашел строку с заголовками. Впишите ее номер и выберите колонки ниже." : "Не нашел колонку со сроком. Выберите ее ниже.");
+    renderMap();
+    return;
+  }
+  say("");
+  state.data = analyze(state.sheets[state.index].rows, state.header, state.map, options());
+  fillFilter("place"); fillFilter("group");
+  renderMap();
+  render();
+}
+function showFile() {
+  const f = $("file");
+  f.hidden = false;
+  f.replaceChildren(state.name, el("span", "", state.data ? " · " + fmt.format(state.data.rows.length) + " строк с остатком за " + fmt.format(Math.max(1, Math.round(state.ms))) + " мс" : ""));
+  $("pick").textContent = "Другой файл";
+  $("pick").classList.remove("main");
+  $("demo").hidden = state.demo;
+}
+function fillFilter(field) {
+  const s = $(field), keep = s.value, values = [...new Set(state.data.rows.map(r => r[field]).filter(Boolean))].sort(byText);
+  s.replaceChildren(new Option(field === "place" ? "Все места" : "Все группы", ""), ...values.map(v => new Option(v, v)));
+  s.value = values.includes(keep) ? keep : "";
+  $("f-" + field).hidden = values.length < 2;
+}
+function rowNode(r, showDate = true) {
+  const li = el("li", "row"), txt = el("div", "txt");
+  txt.append(el("div", "n", r.name));
+  const meta = [r.place, r.group, r.series && "серия " + r.series, r.code].filter(Boolean).join(" · ");
+  if (meta) txt.append(el("div", "m", meta));
+  if (r.check) txt.append(el("div", "note", r.check + " · строка " + r.line));
+  else if (r.note) txt.append(el("div", "note", r.note));
+  const q = el("div", "q", fmt.format(r.qty));
+  q.append(el("small", "", " шт."));
+  li.append(txt, showDate ? el("span", "stamp", r.day === undefined ? r.raw || "нет даты" : ru(r.day)) : el("span"), q);
+  return li;
+}
+function section(id, cls, title, list, extra) {
+  const s = el("section", "day " + cls), h = el("header"), ul = el("ul");
+  s.id = "d-" + id;
+  h.append(el("h2", "", title), el("p", "", total(list)));
+  s.append(h);
+  if (extra) s.append(extra);
+  s.append(ul);
+  let shown = 0;
+  const more = el("button", "btn small more");
+  more.type = "button";
+  const step = () => {
+    ul.append(...list.slice(shown, shown + 100).map(r => rowNode(r)));
+    shown = Math.min(list.length, shown + 100);
+    more.textContent = "Показать еще " + fmt.format(Math.min(100, list.length - shown)) + " из " + fmt.format(list.length - shown);
+    more.hidden = shown >= list.length;
+  };
+  more.addEventListener("click", step);
+  step();
+  s.append(more);
+  return s;
+}
+const bigNumber = (node, n) => {
+  const t = fmt.format(n);
+  node.replaceChildren(t, el("small", "", "шт."));
+  node.classList.toggle("long", t.length > 4);
+  node.classList.toggle("huge", t.length > 7);
+};
+const lastDayText = (opt, shift) => opt.inclusive ? (shift === 0 ? "сегодня последний день продажи" : "завтра последний день продажи") : "сегодня последний день продажи";
+function render() {
+  const opt = options(), b = state.sum = summarize(state.data.rows, opt, $("place").value, $("group").value);
+  $("result").hidden = false;
+  bigNumber($("big"), pieces(b.tomorrow));
+  $("big-sub").textContent = positions(b.tomorrow.length) + ", на упаковке " + ru(opt.today + 1);
+  $("big-sub2").textContent = b.tomorrow.length ? upper(lastDayText(opt, 1)) : "На завтра ничего нет";
+  for (const k of ["expired", "three", "week"]) {
+    bigNumber($("n-" + k), pieces(b[k]));
+    $("s-" + k).textContent = positions(b[k].length);
+  }
+  $("t-check").hidden = !(b.check.length + b.nodate.length);
+  $("t-check").textContent = "Не вошли в счет, список внизу. " + upper([b.check.length && "со спорной датой " + positions(b.check.length), b.nodate.length && "без даты " + positions(b.nodate.length)].filter(Boolean).join(", "));
+  const days = [];
+  if (b.expired.length) days.push(section("expired", "expired", "Просрочено, снять с полки", b.expired));
+  if (b.today.length) days.push(section("today", "tomorrow", "Сегодня последний день, " + longDay(opt.today), b.today));
+  for (let d = 1; d <= 7; d++) if (b.days[d].length) days.push(section("day" + d, d === 1 ? "tomorrow" : "", (d === 1 ? "Завтра, " : d === 2 ? "Послезавтра, " : "") + (d > 2 ? upper(longDay(opt.today + d)) : longDay(opt.today + d)), b.days[d]));
+  if (b.check.length) {
+    const bar = el("div", "askbar"), label = el("label", "field", "Как читать спорные даты "), s = el("select");
+    s.id = "order";
+    s.append(new Option("спрашивать", ""), ...Object.entries(ORDER).map(([k, v]) => new Option(v, k)));
+    s.value = state.order;
+    s.addEventListener("change", () => { state.order = s.value; run(); });
+    label.append(s);
+    bar.append(label);
+    if (b.check.some(r => r.made && !r.made.life.unit)) {
+      const l2 = el("label", "field", "Срок указан в "), u = el("select");
+      u.id = "unit";
+      u.append(new Option("не знаю", ""), new Option("днях", "d"), new Option("месяцах", "m"));
+      u.addEventListener("change", () => { state.unit = u.value; run(); });
+      l2.append(u);
+      bar.append(l2);
+    }
+    days.push(section("check", "ask", "Проверьте дату на упаковке", b.check, bar));
+  }
+  if (b.nodate.length) days.push(section("nodate", "ask", "Даты нет", b.nodate));
+  const rest = el("p", "rest", ["Дальше недели: " + positions(b.later) + ".", b.free ? "Без ограничения срока: " + positions(b.free) + "." : ""].join(" "));
+  $("days").replaceChildren(...days, rest);
+}
+function renderMap() {
+  const rows = state.sheets[state.index].rows, head = rows[state.header] || [], grid = $("map-grid"), list = [];
+  const field = (title, node) => { const l = el("label", "field", title + " "); l.append(node); list.push(l); return node; };
+  if (state.sheets.length > 1) {
+    const s = field("Лист", el("select"));
+    s.append(...state.sheets.map((x, i) => new Option(x.name, i)));
+    s.value = state.index;
+    s.addEventListener("change", () => { useSheet(+s.value); run(); showFile(); });
+  }
+  const h = field("Строка с заголовками (0, если нет)", el("input"));
+  Object.assign(h, { type: "number", min: 0, max: rows.length, value: state.header + 1, id: "header" });
+  h.addEventListener("change", () => { const n = Math.max(-1, Math.min(rows.length - 1, (parseInt(h.value) || 0) - 1)); if (n !== state.header) { useHeader(n); run(); showFile(); } });
+  const width = rows.slice(0, 300).reduce((w, r) => Math.max(w, r.length), 0);
+  const letter = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const sample = i => { for (let k = state.header + 1; k < Math.min(rows.length, state.header + 40); k++) if (clean(rows[k][i])) return clean(rows[k][i]).slice(0, 24); return ""; };
+  const cols = Array.from({ length: width }, (_, i) => letter(i) + ": " + (clean(head[i]) || "без заголовка") + (sample(i) ? " (" + sample(i) + ")" : ""));
+  for (const [f, title] of Object.entries(FIELDS)) {
+    const s = field(title, el("select"));
+    s.id = "col-" + f;
+    s.append(new Option("нет", -1), ...cols.map((c, i) => new Option(c, i)));
+    s.value = state.map[f];
+    s.addEventListener("change", () => { state.map[f] = +s.value; run(); showFile(); });
+  }
+  grid.replaceChildren(...list);
+  const i = state.data?.info, notes = [];
+  if (i) {
+    if (state.map.exp < 0) notes.push(state.map.prod >= 0 && state.map.life >= 0 ? "Срок посчитан от даты производства." : "Даты взяты из названия серии, только записи вида до 05.12.2026.");
+    if (state.map.qty < 0) notes.push("Колонки с количеством нет, каждая строка считается за 1 шт.");
+    if (i.auto) notes.push("Спорные даты прочитаны как " + ORDER[i.auto] + ": так записаны остальные даты колонки.");
+    if (i.conflict) notes.push("Даты в колонке записаны по-разному, спорные вынесены на проверку.");
+    if (i.zero) notes.push("Строк без остатка пропущено: " + fmt.format(i.zero) + ".");
+    if (i.service) notes.push("Служебных строк пропущено: " + fmt.format(i.service) + ".");
+    if (i.carried) notes.push("Товар взят из строки выше: " + fmt.format(i.carried) + ".");
+    if (i.series && state.map.exp >= 0) notes.push("Дата взята из серии: " + fmt.format(i.series) + ".");
+  }
+  $("readinfo").replaceChildren(...notes.map(t => el("li", "", t)));
+}
+
+/* ---------- лист и CSV ---------- */
+function buildSheet() {
+  const s = $("sheet");
+  if (!state.sum) { s.replaceChildren(); return; }
+  const opt = options(), b = state.sum, head = el("div", "head"), left = el("div"), where = [$("place").value, $("group").value].filter(Boolean).join(", ");
+  left.append(el("h2", "", "Лист на открытие"), el("p", "", upper(longDay(opt.today)) + " " + iso(opt.today).slice(0, 4) + (where ? " · " + where : "")));
+  const sign = el("div", "sign");
+  sign.append("Проверил ________________", el("br"), "Время ________");
+  head.append(left, sign);
+  const parts = [head];
+  let room = 1500;
+  const block = (title, list, cls = "") => {
+    if (!list.length) return;
+    const h = el("h3", cls);
+    h.append(el("span", "", title), el("span", "", fmt.format(pieces(list)) + " шт."));
+    const ul = el("ul", cls);
+    for (const r of list.slice(0, Math.max(0, room))) {
+      const li = el("li"), t = el("div"), q = el("div", "q", fmt.format(r.qty));
+      t.append(el("div", "n", r.name), el("div", "m", [r.place, r.series && "серия " + r.series, cls === "tight" ? "" : r.code, r.check || r.note].filter(Boolean).join(" · ")));
+      q.append(el("small", "", " шт."));
+      li.append(el("span", "box"), t, el("span", "d", r.day === undefined ? r.raw : ru(r.day)), q);
+      ul.append(li);
+    }
+    parts.push(h, ul);
+    if (list.length > room) parts.push(el("p", "foot", "Еще " + fmt.format(list.length - Math.max(0, room)) + " строк в CSV."));
+    room -= list.length;
+  };
+  block("Снять с полки сейчас", b.expired, "full");
+  block("Сегодня последний день", b.today);
+  block("Завтра кончится: " + lastDayText(opt, 1), b.tomorrow);
+  block("Еще два дня: " + ru(opt.today + 2).slice(0, 5) + " и " + ru(opt.today + 3).slice(0, 5), [...b.days[2], ...b.days[3]], "tight");
+  block("Проверить дату на упаковке", b.check, "tight");
+  if (parts.length === 1) parts.push(el("p", "foot", "На сегодня, завтра и ближайшие три дня ничего нет."));
+  parts.push(el("p", "foot", "g.a.d. · " + $("tg").href.split("?")[0].replace("https://", "") + " · " + state.name));
+  s.replaceChildren(...parts);
+}
+const csvCell = v => {
+  if (typeof v === "number") return String(v).replace(".", ",");
+  let t = String(v ?? "");
+  if (/^[\s\u0000-\u001f]*[=+@\-−＝＋＠－]/u.test(t)) t = "'" + t;
+  return '"' + t.replaceAll('"', '""') + '"';
+};
+function makeCsv() {
+  const opt = options(), expired = new Set(state.sum.expired), place = $("place").value, group = $("group").value;
+  const status = r => r.state === "check" ? "Проверить дату" : r.state === "nodate" ? "Даты нет" : r.state === "free" ? "Срок не ограничен" : expired.has(r) ? "Просрочено" : r.day === opt.today ? "Сегодня последний день" : r.day === opt.today + 1 ? "Завтра" : r.day <= opt.today + 3 ? "За 3 дня" : r.day <= opt.today + 7 ? "За неделю" : "Дальше";
+  const rows = state.data.rows.filter(r => (!place || r.place === place) && (!group || r.group === group)).sort((x, y) => (x.day ?? -1e9) - (y.day ?? -1e9));
+  const lines = rows.map(r => [status(r), r.day === undefined ? r.raw : ru(r.day), r.day === undefined ? "" : r.day - opt.today, r.name, r.qty, r.code, r.series, r.place, r.group, r.check || r.note, r.line].map(csvCell).join(";"));
+  return "﻿" + [["Статус", "Годен до", "Дней до даты", "Товар", "Количество", "Штрихкод или артикул", "Серия", "Место", "Группа", "Пометка", "Строка файла"].map(csvCell).join(";"), ...lines].join("\r\n") + "\r\n";
+}
+
+/* ---------- события ---------- */
+$("pick").addEventListener("click", () => $("input").click());
+$("input").addEventListener("change", async () => {
+  const f = $("input").files[0];
+  if (f) { const bytes = new Uint8Array(await f.arrayBuffer()); $("input").value = ""; await load(bytes, f.name); }
+});
+const demo = () => load(new TextEncoder().encode(exampleCsv(options().today)), "Учебный пример", true);
+$("demo").addEventListener("click", demo);
+addEventListener("dragover", e => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); $("drop").classList.add("over"); } });
+addEventListener("dragleave", e => { if (!e.relatedTarget) $("drop").classList.remove("over"); });
+addEventListener("drop", async e => {
+  const f = e.dataTransfer.files[0];
+  $("drop").classList.remove("over");
+  if (!f) return;
+  e.preventDefault();
+  await load(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+for (const n of [$("today"), $("month"), ...document.querySelectorAll("input[name=incl]")]) n.addEventListener("change", () => { if (state.sheets) run(); });
+for (const id of ["place", "group"]) $(id).addEventListener("change", render);
+const jump = (...ids) => ids.map(i => $("d-" + i)).find(Boolean)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+$("t-expired").addEventListener("click", () => jump("expired"));
+$("t-tomorrow").addEventListener("click", () => jump("day1"));
+$("t-three").addEventListener("click", () => jump("day1", "day2", "day3"));
+$("t-week").addEventListener("click", () => jump("day1", "day2", "day3", "day4", "day5", "day6", "day7"));
+$("t-check").addEventListener("click", () => jump("check", "nodate"));
+$("law-hide").addEventListener("click", () => { $("law").hidden = true; });
+addEventListener("beforeprint", buildSheet);
+$("print").addEventListener("click", () => { buildSheet(); print(); });
+$("csv").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([makeCsv()], { type: "text/csv;charset=utf-8" })), a = el("a");
+  a.href = url; a.download = "sroki-" + iso(options().today) + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+window.Sroki = { state, load, demo, readDate, readLife, addLife, propose, guessHeader, exampleCsv, makeCsv, buildSheet, iso, dayNo };
+</script>
+<script src="../../metka.js"></script>
+</body>
+</html>
