@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Сверка начислений Ozon — g.a.d.</title>
+<style>
+  :root{color-scheme:light;--bg:#f8f7fb;--paper:#fff;--ink:#221a35;--soft:#665d77;--line:#e4deee;--accent:#5637a9;--focus:#7154c8;--lilac:#ede8fa;--warm:#8b3e26;--peach:#fff1e9;--green:#236247;--mint:#e8f5ed;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+  *,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+  button,input,select,textarea{font:inherit;color:inherit;min-width:0} a{color:var(--accent)}
+  button,summary,.button{cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .wrap{width:min(1060px,calc(100% - 64px));margin-inline:auto}.topbar{display:flex;align-items:center;gap:12px;padding:26px 0 17px;border-bottom:1px solid var(--line);font-size:.875rem;font-weight:650;letter-spacing:.015em}
+  .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lilac);color:var(--accent);flex:none}.mark svg,.upload-icon svg{width:19px;height:19px}
+  .hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(24px,6vw,80px);padding:51px 0 42px}.hero>*{min-width:0}
+  .eyebrow,.receipt-top,.step-no{color:var(--accent);font:700 .73rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.eyebrow{margin:0 0 13px}
+  h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,5.9vw,4.35rem);line-height:1.02;letter-spacing:-.065em;font-weight:730;text-wrap:balance}h1 span{color:var(--accent)}
+  .lede{max-width:49ch;margin-top:18px;color:var(--soft);font-size:clamp(.96rem,1.8vw,1.12rem)}.hero-actions{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;margin-top:19px}.hero-actions .button,.demo{font-size:.875rem}.demo{padding:6px 0;border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}.demo:hover{color:var(--ink)}
+  .receipt{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;box-shadow:0 8px 26px #2b175709}.receipt-top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:11px;border-bottom:1px dashed #c9beda}.receipt-top span:last-child{letter-spacing:0;color:var(--soft);text-transform:none}
+  .receipt dl{margin:9px 0 0}.receipt dl>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:5px 0}.receipt dt{color:var(--soft);font-size:.83rem}.receipt dd{margin:0;font:650 .9rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}.receipt .receipt-gap{margin-top:7px;padding-top:12px;border-top:1px dashed #c9beda}.receipt-gap dt,.receipt-gap dd{color:var(--warm);font-weight:750}.receipt-gap dd{font-size:1.09rem}
+  .panel{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:clamp(16px,3.2vw,32px);min-width:0}.panel+.panel,#results:not([hidden]){margin-top:20px}.section-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}h2{font-size:clamp(1.33rem,2.7vw,1.85rem);line-height:1.16;letter-spacing:-.035em}h3{font-size:1.03rem;line-height:1.3}.section-text{margin-top:7px;color:var(--soft);font-size:.91rem}
+  .uploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.source{border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.source-head{display:flex;align-items:flex-start;gap:10px}.upload-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;flex:none;background:var(--lilac);color:var(--accent)}.optional{font-size:.73rem;font-weight:600;color:var(--soft);white-space:normal}.source p,.hint,.small{font-size:.81rem;color:var(--soft)}.source-head p{margin-top:2px}.file{display:block;width:100%;margin-top:12px;font-size:.81rem}.file::file-selector-button{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-right:8px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.file::file-selector-button:hover{background:var(--lilac)}
+  details{min-width:0}summary{font-size:.85rem;font-weight:650;color:var(--accent)}.paste{margin-top:9px}.paste textarea{margin:8px 0}.paste .button{font-size:.8rem;min-height:36px;padding:6px 10px}.source-message{margin-top:8px;white-space:pre-line}.source-message[data-kind="error"],.message[data-kind="error"]{color:var(--warm)}.source-message[data-kind="ok"]{color:var(--green)}
+  .privacy{display:flex;align-items:center;gap:7px;font-size:.79rem;color:var(--soft);margin-top:13px}.privacy svg{flex:none}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:white;text-decoration:none;font-weight:700;text-align:center}.button:hover{background:#462a94}.button.secondary{color:var(--accent);border-color:#d6c9f0;background:var(--lilac)}.button.secondary:hover{background:#e4dbf8}.button[disabled]{opacity:.64;cursor:wait}.plain{background:none;border:0;color:var(--accent);padding:4px 1px;text-decoration:underline;text-underline-offset:3px;font-size:.79rem}
+  .datasets{display:grid;gap:16px;margin-top:14px}.mapper{padding:12px 0;border-bottom:1px solid var(--line)}.mapper>summary{font-size:1rem;color:var(--ink)}.field-grid,.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 13px;margin-top:13px}.field{display:grid;align-content:start;gap:4px;font-size:.8rem;font-weight:650;min-width:0}.field select,.field input,textarea{width:100%;border:1px solid #d5cde3;border-radius:8px;padding:8px 9px;background:var(--paper);font-size:.86rem;font-weight:400}.field select{height:39px;text-overflow:ellipsis}.field .small{font-weight:400}.wide{grid-column:1/-1}.field.is-missing select{border-color:#b86b51;background:#fffbf8}.mapping-note{margin-top:7px}.settings{margin-top:13px}.settings summary{font-size:.89rem}.settings:focus-within{min-width:0}textarea{display:block;min-height:80px;resize:vertical;font-family:var(--mono)}.check{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;color:var(--soft)}.check input{margin:.25em 0 0;accent-color:var(--accent);flex:none}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.message{font-size:.86rem;color:var(--soft)}
+  .stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px;margin-top:17px}.stat{padding:12px;border-radius:11px;background:var(--bg);min-width:0}.stat:first-child{background:var(--peach);color:var(--warm)}.stat span{display:block;font-size:.77rem}.stat strong{display:block;margin-top:4px;font-size:clamp(1.05rem,3vw,1.63rem);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.result-notes{display:grid;gap:6px;margin-top:13px}.item-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.item-chip{background:var(--peach);color:var(--warm);border-radius:8px;padding:4px 8px;font-size:.77rem}
+  .ledger{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px;font-size:.84rem}.ledger th,.ledger td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px solid var(--line)}.ledger th{color:var(--soft);font-size:.74rem;line-height:1.25;font-weight:650}.ledger th:nth-child(1){width:24%}.ledger th:nth-child(6){width:26%}.ledger td:nth-child(2),.ledger td:nth-child(3),.ledger td:nth-child(4),.ledger td:nth-child(5){font-variant-numeric:tabular-nums}.cell-main{display:block;font-weight:650}.cell-note{display:block;color:var(--soft);font-size:.72rem;margin-top:3px;line-height:1.35}.lack{color:var(--warm)}.tag{display:inline-block;font-size:.72rem;font-weight:700;line-height:1.27;padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--soft)}.tag.ok{background:var(--mint);color:var(--green)}.tag.warn{background:var(--peach);color:var(--warm)}.next{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed #c9beda}.next p{font-size:.9rem;color:var(--soft)}footer{padding:22px 0 28px;color:var(--soft);font:700 .78rem var(--mono);letter-spacing:.12em}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding:30px 0 24px}.receipt{max-width:440px}.ledger,.ledger tbody,.ledger tr,.ledger td{display:block}.ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ledger tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:11px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.ledger td{padding:0;border:0;min-width:0}.ledger td:first-child,.ledger td:last-child{grid-column:1/-1}.ledger td:first-child{padding-bottom:7px;border-bottom:1px solid var(--line)}.ledger td:not(:first-child):not(:last-child)::before{content:attr(data-label);display:block;color:var(--soft);font-size:.72rem}.field-grid,.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:500px){.wrap{width:calc(100% - 28px)}.topbar{padding:14px 0 12px}.uploads{grid-template-columns:1fr;gap:9px}.receipt{padding:13px 15px}.stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:1/-1}.hero h1{max-width:13ch}.next .button{width:100%}}
+  @media(prefers-reduced-motion:no-preference){.button,.demo{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<header class="topbar wrap">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h3.5"/></svg></span>
+  Сверка начислений Ozon
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Отчёт о реализации · Ozon Seller</p>
+      <h1 id="page-title">Почему выплата <span>меньше, чем я ждал?</span></h1>
+      <p class="lede">Сверьте свою цену с отчётом Ozon и проверьте, пришли ли баллы за скидки отдельным начислением.</p>
+      <div class="hero-actions"><a class="button" href="#upload-title">Загрузить отчёт</a><button id="demo" class="demo" type="button">Посмотреть на примере <span aria-hidden="true">↗</span></button></div>
+    </div>
+    <aside class="receipt" aria-label="Пример одной строки сверки">
+      <div class="receipt-top"><span>Пример строки</span><span>за 1 шт.</span></div>
+      <dl>
+        <div><dt>Ваша цена</dt><dd>3&nbsp;884 ₽</dd></div>
+        <div><dt>Ожидалось после комиссии 50%</dt><dd>1&nbsp;942 ₽</dd></div>
+        <div><dt>К начислению в отчёте</dt><dd>865,51 ₽</dd></div>
+        <div class="receipt-gap"><dt>Разница до учёта услуг</dt><dd>1&nbsp;076,49 ₽</dd></div>
+      </dl>
+    </aside>
+  </section>
+  <section class="panel" aria-labelledby="upload-title">
+    <div class="section-title"><span class="step-no">01</span><h2 id="upload-title" tabindex="-1">Добавьте отчёты</h2></div>
+    <p class="section-text">Возьмите отчёт о реализации за месяц и, если есть, выгрузку начислений за тот же период. Подойдут Excel (.xlsx), CSV и вставленная таблица.</p>
+    <div class="uploads">
+      <div class="source">
+        <div class="source-head"><span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5"/></svg></span><div><h3>Отчёт о реализации</h3><p>Документы / Финансы</p></div></div>
+        <input id="sales-file" class="file" type="file" accept=".xlsx,.csv,.tsv,.txt" aria-label="Файл отчёта о реализации">
+        <details class="paste"><summary>Или вставить таблицу</summary><textarea id="sales-text" aria-label="Таблица отчёта о реализации" placeholder="Скопируйте таблицу вместе с заголовками"></textarea><button type="button" class="button secondary use-text" data-source="sales">Использовать таблицу</button></details>
+        <p id="sales-message" class="source-message" role="status" hidden></p><button id="sales-clear" type="button" class="plain" hidden>Убрать отчёт</button>
+      </div>
+      <div class="source">
+        <div class="source-head"><span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M7.5 10h9m-9 4h3m3 0h3"/></svg></span><div><h3>Начисления <span class="optional">необязательно</span></h3><p>Финансы → Начисления</p></div></div>
+        <input id="credits-file" class="file" type="file" accept=".xlsx,.csv,.tsv,.txt" aria-label="Файл начислений">
+        <details class="paste"><summary>Или вставить таблицу</summary><textarea id="credits-text" aria-label="Таблица начислений" placeholder="Скопируйте таблицу вместе с заголовками"></textarea><button type="button" class="button secondary use-text" data-source="credits">Использовать таблицу</button></details>
+        <p id="credits-message" class="source-message" role="status" hidden></p><button id="credits-clear" type="button" class="plain" hidden>Убрать начисления</button>
+      </div>
+    </div>
+    <p class="privacy"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>файл не уходит с вашего компьютера</p>
+    <div id="configuration" hidden>
+      <div id="datasets" class="datasets"></div>
+      <details id="settings" class="settings">
+        <summary>Добавить свои цены или выбрать, как учесть услуги</summary>
+        <div class="settings-grid">
+          <label class="field">Ставка комиссии, если её нет в строке, %<input id="fallback-rate" inputmode="decimal" placeholder="Например, 52"></label>
+          <label class="field wide">Свои цены за штуку по SKU или артикулу<textarea id="prices" placeholder="SKU или артикул;Ваша цена&#10;123456789;3884"></textarea><span class="small">По одной позиции на строку. Колонки можно разделить табуляцией или точкой с запятой. Цена из отчёта имеет приоритет.</span></label>
+          <label class="check wide"><input id="costs-included" type="checkbox"> Логистика и прочие расходы уже вычтены в колонке «Итого к начислению»</label>
+          <label class="check wide"><input id="credits-outside" type="checkbox"> Если в отчёте нет колонки для вида компенсации, считать её отдельным начислением</label>
+        </div>
+      </details>
+      <div class="controls"><button type="button" class="button" id="run">Сверить начисления</button><p class="message" id="run-message" role="status"></p></div>
+    </div>
+  </section>
+  <section class="panel" id="results" aria-labelledby="results-title" hidden>
+    <div class="section-title"><span class="step-no">02</span><h2 id="results-title" tabindex="-1">Что сошлось</h2></div>
+    <p class="section-text" id="result-scope"></p>
+    <div class="stats">
+      <div class="stat"><span>Не хватает по строкам</span><strong id="short-total"></strong></div>
+      <div class="stat"><span>Ожидалось по сравнимым строкам</span><strong id="expected-total"></strong></div>
+      <div class="stat"><span>Начислено по сравнимым строкам</span><strong id="actual-total"></strong></div>
+    </div>
+    <div class="result-notes" id="result-notes"></div>
+    <div id="short-items"></div>
+    <table class="ledger" aria-label="Сверка по товарам и отправлениям">
+      <thead><tr><th scope="col">Товар / отправление</th><th scope="col">Цена реализации</th><th scope="col">Ваша цена</th><th scope="col">Ожидалось</th><th scope="col">Начислено</th><th scope="col">Разница / статус</th></tr></thead>
+      <tbody id="result-rows"></tbody>
+    </table>
+    <div class="next"><p>это первые 20, полная версия — после оплаты, напишите в Telegram</p><a class="button" href="https://t.me/MadGadis" target="_blank" rel="noopener noreferrer">Написать в Telegram <span aria-hidden="true">↗</span></a></div>
+  </section>
+</main>
+<footer class="wrap">g.a.d.</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MAX = 20;
+const currency = new Intl.NumberFormat('ru-RU', {style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2});
+const quantityFormat = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4});
+const money = x => x == null ? '—' : currency.format(x / 100);
+const rateLabel = x => quantityFormat.format(x * 100) + '%';
+const label = v => String(v ?? '').trim();
+const normalized = v => label(v).toLowerCase().replace(/ё/g,'е').replace(/№/g,' номер ').replace(/[^a-zа-я0-9%]+/g,' ').trim().replace(/\s+/g,' ');
+const key = v => label(v).toLowerCase();
+const present = v => label(v) !== '';
+const val = (row,map,id) => map[id] >= 0 ? row[map[id]] : undefined;
+const cents = v => Math.round((v + Math.sign(v) * Number.EPSILON) * 100);
+function amount(v) {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  let t = label(v).replace(/[\s\u00a0\u202f]/g,'').replace(/[−–]/g,'-').replace(/(?:₽|руб\.?|р\.|RUB)$/i,'');
+  if (!t || t === '-') return null;
+  if (/^\(.*\)$/.test(t)) t = '-' + t.slice(1,-1);
+  const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+  if (c >= 0 && d >= 0) t = c > d ? t.replace(/\./g,'').replace(',','.') : t.replace(/,/g,'');
+  else t = t.replace(',','.');
+  return /^[-+]?\d+(?:\.\d+)?$/.test(t) && Number.isFinite(Number(t)) ? Number(t) : null;
+}
+function percentage(v) {
+  const t = label(v), n = amount(t.replace(/%\s*$/,''));
+  if (n == null || n < 0 || n > 100) return null;
+  return n / 100;
+}
+const SALES = [
+  ['item','Товар',['товар','наименование товара','название товара','номенклатура','название','наименование','product name']],
+  ['article','Артикул',['артикул','артикул продавца','ваш артикул','артикул товара','offer id']],
+  ['sku','SKU',['sku','ozon sku','sku ozon','sku товара','id товара ozon']],
+  ['shipment','Номер отправления',['номер отправления','отправление','номер заказа отправления','номер отправления заказа','posting number']],
+  ['saleUnit','Цена реализации за штуку',['цена реализации','цена реализации за штуку','цена реализации руб','цена покупателя','цена продажи','цена товара покупателем','цена реализации за единицу','цена покупателя за единицу','цена реализации покупателем','цена продажи за единицу']],
+  ['qty','Количество',['количество','количество шт','количество единиц','кол во','количество товара','количество реализованных товаров','quantity']],
+  ['saleTotal','Сумма реализации за строку',['сумма реализации','сумма реализации руб','реализовано на сумму','сумма продажи','сумма продаж','стоимость реализованных товаров','сумма реализации всего','сумма реализации за строку']],
+  ['own','Ваша цена за штуку',['ваша цена','ваша цена за штуку','моя цена','цена продавца','цена продавца за штуку','установленная цена','цена до скидки ozon','цена продавца до скидки ozon','цена товара продавца']],
+  ['rate','Ставка комиссии, %',['комиссия %','процент комиссии','ставка комиссии','ставка комиссии %','комиссия в %','комиссия процент','вознаграждение ozon %','процент вознаграждения','% комиссии']],
+  ['fee','Комиссия за строку, ₽',['комиссия','комиссия руб','сумма комиссии','вознаграждение ozon','сумма вознаграждения','вознаграждение маркетплейса','вознаграждение за продажу','комиссия за продажу','комиссия за строку']],
+  ['points','Баллы за скидки',['баллы за скидки','баллы за скидку','баллы за скидки руб','сумма баллов за скидки']],
+  ['partners','Партнёрские программы',['партнерские программы','партнерская программа','партнерские программы руб','начисления по партнерским программам','выплаты по партнерским программам','вознаграждение по партнерским программам','компенсация по партнерским программам']],
+  ['actual','Итого к начислению',['итого к начислению','итого к начислению руб','итого к выплате','сумма к начислению','к начислению','начислено за товар','итого к перечислению','к выплате','итого сумма к начислению']],
+  ['logistics','Логистика за строку, ₽',['логистика','расходы на логистику','стоимость логистики','логистика за строку','расходы на доставку']],
+  ['other','Прочие расходы за строку, ₽',['прочие расходы','прочие удержания','сумма прочих удержаний','прочие услуги','прочие расходы за строку']],
+  ['operation','Операция (чтобы исключить возвраты)',['операция','тип операции','вид операции','тип строки','тип начисления']]
+];
+const CREDITS = [
+  ['date','Дата (для справки)',['дата','дата начисления','дата операции','дата начисления услуги']],
+  ['type','Тип начисления',['тип начисления','тип операции','операция','вид операции','наименование начисления','услуга','тип услуги','группа услуг','вид начисления']],
+  SALES[3],SALES[2],
+  ['sum','Сумма начисления',['сумма','сумма руб','сумма начисления','сумма начисления руб','сумма операции','итого','итого руб','размер начисления']]
+];
+const sources = {sales:{defs:SALES, data:null, version:0, busy:false, bad:false},credits:{defs:CREDITS, data:null, version:0, busy:false, bad:false}};
+
+function parseDelimited(text, delimiter) {
+  const rows=[]; let row=[], field='', quoted=false, closed=false;
+  const finish = () => { row.push(field); field=''; closed=false; };
+  for (let i=0;i<text.length;i++) {
+    const ch=text[i];
+    if (quoted) {
+      if (ch === '"' && text[i+1] === '"') { field+='"'; i++; }
+      else if (ch === '"') { quoted=false; closed=true; }
+      else field+=ch;
+    } else if (ch === delimiter) finish();
+    else if (ch==='\n' || ch==='\r') { finish(); rows.push(row); row=[]; if(ch==='\r' && text[i+1]==='\n') i++; }
+    else if (ch==='"' && !field.trim() && !closed) { field=''; quoted=true; }
+    else if (closed && !/\s/.test(ch)) throw Error('Проверьте кавычки в ячейках таблицы.');
+    else if (!closed) field+=ch;
+  }
+  if (quoted) throw Error('В таблице есть незакрытая кавычка.');
+  if (row.length || field || closed) { finish(); rows.push(row); }
+  return rows;
+}
+function scoreHeaders(row,kind) {
+  const map = autoMap(row,kind), found = id => map[id] >= 0;
+  const n = Object.values(map).filter(x=>x>=0).length;
+  return n + (kind==='sales' ? 5*found('actual') + 3*(found('saleUnit')||found('saleTotal')) + 2*(found('item')||found('article')||found('sku')||found('shipment')) : 5*found('type') + 4*found('sum') + 3*(found('sku')||found('shipment')));
+}
+function returnBlock(row) {
+  const first = row.filter(present).slice(0,3).map(normalized);
+  return first.some(x => /^(?:\d+\s+)?(?:возвраты|возвращенные товары|возврат товаров|возвраты товаров|возврат клиентом|информация о возвратах|сведения о возвратах|отчет о возвратах|товары возвращенные)/.test(x));
+}
+function bestHeader(rows,kind) {
+  let best={index:0,score:-1};
+  for(let i=0;i<Math.min(rows.length,100);i++) {
+    if(kind==='sales' && returnBlock(rows[i]) && best.score>=7) break;
+    const score=scoreHeaders(rows[i],kind);
+    if(score>best.score) best={index:i,score};
+  }
+  if(best.score===0) {
+    const i=rows.findIndex(r=>r.filter(present).length>=2);
+    if(i>=0) best.index=i;
+  }
+  return best;
+}
+function textRows(input,kind) {
+  const t=String(input ?? '').replace(/^\uFEFF/,'');
+  if (!t.trim()) throw Error('Здесь нет данных. Добавьте таблицу с заголовками и хотя бы одной строкой.');
+  let best=null, reason='Не получилось прочитать таблицу. Скопируйте её из Excel или сохраните в CSV.';
+  for(const delim of ['\t',';',',']) {
+    try {
+      const rows=parseDelimited(t,delim), head=bestHeader(rows,kind);
+      const wide=rows.slice(0,100).filter(r=>r.length>=2).length;
+      const strength=kind==='prices' ? wide : head.score*1000 + Math.min(wide,100);
+      if(wide && (!best || strength>best.strength)) best={rows,strength};
+    } catch(e) {reason=e.message;}
+  }
+  if(!best) throw Error(reason);
+  return best.rows;
+}
+let xlsxLoading;
+function getXlsx() {
+  if(globalThis.XLSX) return Promise.resolve(globalThis.XLSX);
+  if(!xlsxLoading) {
+    xlsxLoading=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      script.crossOrigin='anonymous'; script.referrerPolicy='no-referrer';
+      let timeout;
+      const fail=()=>{clearTimeout(timeout);script.remove();reject(Error('Не удалось подключить чтение Excel. Проверьте подключение или вставьте таблицу из Excel.'));};
+      script.onload=()=>{clearTimeout(timeout);globalThis.XLSX?resolve(globalThis.XLSX):fail();};
+      script.onerror=fail;
+      timeout=setTimeout(fail,12000);
+      document.head.append(script);
+    }).catch(e=>{xlsxLoading=null;throw e;});
+  }
+  return xlsxLoading;
+}
+function decodeText(buffer) {
+  const b=new Uint8Array(buffer);
+  if(b[0]===255 && b[1]===254) return new TextDecoder('utf-16le').decode(b);
+  if(b[0]===254 && b[1]===255) return new TextDecoder('utf-16be').decode(b);
+  if(b.includes(0)) throw Error('Этот файл не похож на текстовую таблицу. Сохраните его как XLSX или CSV.');
+  try {return new TextDecoder('utf-8',{fatal:true}).decode(b);} catch {return new TextDecoder('windows-1251').decode(b);}
+}
+async function fileTables(file,kind) {
+  if(!file.size) throw Error('Файл пустой. Выберите выгрузку со строками данных.');
+  if(file.size>35*1024*1024) throw Error('Файл больше 35 МБ. Для пробы сохраните нужный месяц отдельно или вставьте таблицу.');
+  const buffer=await file.arrayBuffer();
+  if(/\.xlsx$/i.test(file.name)) {
+    const sig=new Uint8Array(buffer,0,Math.min(buffer.byteLength,4));
+    if(sig[0]!==80 || sig[1]!==75 || sig[2]!==3 || sig[3]!==4) throw Error('Файл не похож на XLSX или повреждён. Скачайте его заново или вставьте таблицу из Excel.');
+    const X=await getXlsx();
+    try {
+      const wb=X.read(buffer,{type:'array',cellText:true,cellFormula:false});
+      return wb.SheetNames.map(name=>{
+        const ws=wb.Sheets[name];
+        if(!ws['!ref']) return {name,rows:[]};
+        const range=X.utils.decode_range(ws['!ref']);
+        if((range.e.r+1)*(range.e.c+1)>6000000) throw Error('range');
+        range.s.r=0; range.s.c=0;
+        return {name,rows:X.utils.sheet_to_json(ws,{header:1,range,raw:false,defval:'',blankrows:true})};
+      });
+    } catch(e) {
+      if(e.message==='range') throw Error('Слишком много ячеек для пробы. Сохраните нужный лист отдельно или вставьте таблицу.');
+      throw Error('Не удалось открыть XLSX. Скачайте файл заново или вставьте таблицу из Excel.');
+    }
+  }
+  if(!/\.(csv|tsv|txt)$/i.test(file.name)) throw Error('Поддерживаются XLSX, CSV и текстовые таблицы (TSV, TXT).');
+  return [{name:'Таблица',rows:textRows(decodeText(buffer),kind)}];
+}
+
+function autoMap(row,kind) {
+  const defs=sources[kind]?.defs || [], normalizedRow=row.map(normalized), used=new Set();
+  const out=Object.fromEntries(defs.map(d=>[d[0],-1]));
+  for(const [id,,aliases] of defs) {
+    const idx=normalizedRow.findIndex((s,i)=>s && !used.has(i) && aliases.includes(s));
+    if(idx>=0){out[id]=idx;used.add(idx);}
+  }
+  for(const [id,,aliases] of defs) if(out[id]<0) {
+    const idx=normalizedRow.findIndex((s,i)=>!used.has(i) && aliases.some(a=>a.length>4 && [' руб',' шт',' р',' за единицу',' за строку',' в рублях',' без ндс',' с ндс'].some(end=>s===a+end)));
+    if(idx>=0){out[id]=idx;used.add(idx);}
+  }
+  return out;
+}
+function part(tag,cls='',str='') {
+  const node=document.createElement(tag); if(cls) node.className=cls; if(str) node.textContent=str; return node;
+}
+function settingField(title,control) {const l=part('label','field');l.append(part('span','',title),control);return l;}
+function newOption(str,value) {const e=part('option','',str);e.value=value;return e;}
+function message(kind,value,status='') {
+  const p=$(kind+'-message');p.textContent=value;p.dataset.kind=status;p.hidden=!value;
+}
+function runMessage(value='',status='') {const p=$('run-message');p.textContent=value;p.dataset.kind=status;}
+let demoActive=false;
+function clearResult() {$('results').hidden=true;runMessage();}
+function configure(kind,tables,name,autoOpen=false) {
+  const found=tables.map(t=>({...t,head:bestHeader(t.rows,kind)}));
+  let sheet=-1,score=-Infinity;
+  found.forEach((t,i)=>{
+    if(!t.rows.some(r=>r.some(present))) return;
+    const ranked=t.head.score+(kind==='sales' && /возврат/i.test(t.name)?-30:0);
+    if(ranked>score) {sheet=i;score=ranked;}
+  });
+  if(sheet<0) throw Error('В файле нет заполненных ячеек. Добавьте выгрузку со строками данных.');
+  const chosen=found[sheet];
+  sources[kind].data={tables:found,sheet,header:chosen.head.index,map:autoMap(chosen.rows[chosen.head.index]||[],kind),name,open:autoOpen};
+  sources[kind].bad=false;
+  message(kind,name+' · добавлено','ok');
+}
+function renderConfigs() {
+  const area=$('datasets');area.replaceChildren();
+  for(const kind of ['sales','credits']) {
+    const src=sources[kind], data=src.data; $(kind+'-clear').hidden=!(data||src.bad); if(!data) continue;
+    const t=data.tables[data.sheet], row=t.rows[data.header]||[];
+    const mandatory=kind==='sales' ? data.map.actual<0 || (data.map.saleUnit<0 && data.map.saleTotal<0) || ['item','article','sku','shipment'].every(k=>data.map[k]<0) : data.map.type<0 || data.map.sum<0 || (data.map.sku<0 && data.map.shipment<0);
+    const box=part('details','mapper');box.id=kind+'-mapper';box.open=data.open||mandatory;
+    box.addEventListener('toggle',()=>{data.open=box.open;});
+    box.append(part('summary','', kind==='sales'?'Колонки отчёта о реализации':'Колонки начислений'));
+    const note=kind==='sales' ? 'Нужны товар, SKU, артикул или отправление, цена или сумма реализации и итог к начислению. Если нет вашей цены или комиссии, добавьте их ниже.' : 'Нужны тип, сумма и SKU или номер отправления. Загружайте начисления за тот же период, что и продажи.';
+    box.append(part('p','hint mapping-note',note));
+    if(kind==='sales') box.append(part('p','hint mapping-note','Если количество не указано, считаем по одной штуке в строке. Комиссия в рублях и расходы должны быть за всю строку.'));
+    const grid=part('div','field-grid');
+    if(data.tables.length>1) {
+      const s=part('select');data.tables.forEach((tab,i)=>s.append(newOption(tab.name,String(i))));s.value=String(data.sheet);
+      s.addEventListener('change',()=>{data.sheet=Number(s.value);const next=data.tables[data.sheet];data.header=next.head.index;data.map=autoMap(next.rows[data.header]||[],kind);data.open=true;clearResult();renderConfigs();boxFocus(kind,'select');});grid.append(settingField('Лист Excel',s));
+    }
+    const h=part('input');h.type='number';h.min='1';h.max=String(Math.max(1,t.rows.length));h.value=String(data.header+1);h.id=kind+'-header';
+    h.addEventListener('change',()=>{const i=Number(h.value)-1;if(h.value.trim() && Number.isInteger(i) && i>=0 && i<t.rows.length){data.header=i;data.map=autoMap(t.rows[i],kind);data.open=true;clearResult();renderConfigs();$(kind+'-header').focus();}else h.value=String(data.header+1);});
+    grid.append(settingField('Строка заголовков в файле',h));
+    let columns=row.length;for(const entry of t.rows.slice(data.header+1,data.header+31)) columns=Math.max(columns,entry.length);
+    for(const [id,title] of src.defs) {
+      const s=part('select');s.id=kind+'-map-'+id;s.append(newOption('— Не выбрана —','-1'));
+      for(let index=0;index<columns;index++) s.append(newOption(label(row[index])||'Колонка '+(index+1),String(index)));
+      s.value=String(data.map[id]);s.addEventListener('change',()=>{data.map[id]=Number(s.value);clearResult();});
+      const f=settingField(title,s);
+      if(data.map[id]<0 && (kind==='sales' ? id==='actual' || id==='saleUnit' && data.map.saleTotal<0 : ['type','sum'].includes(id))) f.classList.add('is-missing');
+      s.addEventListener('change',()=>{if(s.value!=='-1')f.classList.remove('is-missing');});grid.append(f);
+    }
+    box.append(grid);area.append(box);
+  }
+  $('configuration').hidden=!sources.sales.data;
+  $('run').disabled=sources.sales.busy||sources.credits.busy;
+}
+function boxFocus(kind,selector) {$(kind+'-mapper')?.querySelector(selector)?.focus();}
+
+function parsePrices(input) {
+  const prices=new Map(); if(!input.trim()) return prices;
+  const rows=textRows(input,'prices').filter(r=>r.some(present));
+  rows.forEach((row,i)=>{
+    const header=['sku','sku или артикул','артикул','товар','код'].includes(normalized(row[0])) && /цен[аы]|price/.test(normalized(row[1]));
+    if(i===0 && header) return;
+    const k=key(row[0]), p=amount(row[1]);
+    if(!k || p==null || p<0 || row.slice(2).some(present)) throw Error('Свои цены: проверьте строку '+(i+1)+'. Нужны SKU или артикул и цена за штуку.');
+    if(prices.has(k) && prices.get(k)!==p) throw Error('Свои цены: для «'+label(row[0])+'» указаны две разные цены.');
+    prices.set(k,p);
+  });
+  return prices;
+}
+const isReturn = x => /возврат|возвращ|return|сторно продаж|отмен/.test(normalized(x));
+function readSales(data) {
+  const {map:m,header}=data, t=data.tables[data.sheet];
+  if(m.actual<0 || (m.saleUnit<0 && m.saleTotal<0) || ['item','article','sku','shipment'].every(k=>m[k]<0)) throw Error('Выберите колонки отчёта. Нужны товар, SKU, артикул или отправление, цена или сумма реализации и итог к начислению.');
+  if(/^(?:лист\s+)?(?:возвраты|отчет о возвратах|возвращенные товары)/.test(normalized(t.name))) throw Error('Выбран лист возвратов. Переключитесь на лист с продажами.');
+  const sales=[]; let removed=0, hasReturnBlock=false;
+  for(let i=header+1;i<t.rows.length;i++) {
+    const r=t.rows[i], get=id=>val(r,m,id), sku=label(get('sku')), shipment=label(get('shipment')), item=label(get('item')), article=label(get('article'));
+    const identifiers=[sku,shipment,item,article];
+    const headValue=normalized(r.find(present));
+    if(/^(?:(?:под\s*)?итого|всего|сумма по)/.test(headValue) && !sku && !shipment && !article) continue;
+    const saleData=['saleUnit','saleTotal','actual'].some(k=>present(get(k)));
+    const q=amount(get('qty'));
+    if(returnBlock(r) && !sku && !shipment && !article && ['saleUnit','saleTotal','actual'].every(k=>amount(get(k))==null)) {hasReturnBlock=true;break;}
+    if(!identifiers.some(Boolean) || !saleData) continue;
+    const sameHeaders=[m.actual,m.saleUnit,m.saleTotal,m.item,m.sku,m.article,m.shipment].filter(j=>j>=0 && present(t.rows[header]?.[j])).filter(j=>normalized(t.rows[header][j])===normalized(r[j]));
+    if(sameHeaders.length>=2) continue;
+    if(isReturn(get('operation')) || (q!=null && q<0) || ['saleUnit','saleTotal'].some(k=>(amount(get(k))??0)<0)) {removed++;continue;}
+    const defaultQty=!present(get('qty')) || ['-','—'].includes(label(get('qty')));
+    const qty=defaultQty ? 1 : q!=null && q>0 ? q : null;
+    const givenPrice=amount(get('saleUnit')), givenTotal=amount(get('saleTotal'));
+    const saleUnit=givenPrice??(givenTotal!=null && qty!=null ? givenTotal/qty : null);
+    const saleTotal=givenTotal??(givenPrice!=null && qty!=null ? givenPrice*qty : null);
+    sales.push({number:i+1,sku,shipment,item,article,qty,defaultQty,saleUnit,saleTotal,get,credits:{points:0,partners:0,other:0},matched:false, matchWeak:false});
+  }
+  if(!sales.length) throw Error('Не нашлось строк продаж. Проверьте лист, номер строки заголовков и выбранные колонки. Возвраты не входят в сверку.');
+  return {sales,removed,hasReturnBlock};
+}
+function creditFamily(type) {
+  const t=normalized(type), p=/балл[а-я]* за скид/.test(t), b=/партнерск[а-я]* программ/.test(t);
+  if(p && !b) return 'points';
+  if(b && !p) return 'partners';
+  if(p || b || /компенсаци[а-я]* (?:за |по )?скид|возмещени[а-я]* скид/.test(t)) return 'other';
+  return '';
+}
+function addTo(index,id,item) {if(id) {const group=index.get(id);if(group)group.push(item);else index.set(id,[item]);}}
+function pair(shipment,sku) {return JSON.stringify([key(shipment),key(sku)]);}
+function linkCredits(data,sales) {
+  const stats={found:0,linked:0,unlinked:0,bad:0};
+  if(!data) return stats;
+  const {map:m,header}=data,t=data.tables[data.sheet];
+  if(m.type<0 || m.sum<0 || (m.shipment<0 && m.sku<0)) throw Error('Выберите колонки начислений. Нужны тип, сумма и SKU или номер отправления.');
+  const pairs=new Map(), skus=new Map(), shipments=new Map();
+  for(const s of sales) {
+    if(s.shipment && s.sku) addTo(pairs,pair(s.shipment,s.sku),s);
+    addTo(skus,key(s.sku),s);addTo(shipments,key(s.shipment),s);
+  }
+  let usable=0;
+  for(const r of t.rows.slice(header+1)) {
+    const type=val(r,m,'type'), price=amount(val(r,m,'sum')), family=creditFamily(type);
+    if(present(type) && price!=null) usable++;
+    if(!family)continue;
+    stats.found++;
+    if(price==null) {stats.bad++;continue;}
+    const lot=key(val(r,m,'shipment')), sku=key(val(r,m,'sku'));
+    let candidates=lot && sku ? pairs.get(pair(lot,sku))||[] : [];
+    let weak=false;
+    if(!candidates.length && lot) {
+      const byLot=shipments.get(lot)||[];
+      if(byLot.length===1 && (!sku || !byLot[0].sku)) {candidates=byLot;weak=true;}
+    }
+    if(!candidates.length && sku) {
+      const bySku=skus.get(sku)||[];
+      if(bySku.length===1 && (!lot || !bySku[0].shipment)) {candidates=bySku;weak=true;}
+    }
+    if(candidates.length!==1) {stats.unlinked++;continue;}
+    const sale=candidates[0];sale.credits[family]+=cents(price);sale.matched=true;sale.matchWeak ||= weak;stats.linked++;
+  }
+  if(!usable) throw Error('В таблице начислений не нашлось строк с типом и числом в колонке суммы. Проверьте выбранные колонки или уберите выгрузку.');
+  return stats;
+}
+function calculate(s,map,settings) {
+  const v=s.get, r=amount(v('actual')), ownCell=amount(v('own'));
+  const lookup=settings.prices.get(key(s.sku))??settings.prices.get(key(s.article));
+  const own=ownCell!=null && ownCell>=0 ? ownCell : lookup??null;
+  const rateCell=v('rate'), feeCell=v('fee'), fee=amount(feeCell);
+  let rate=percentage(rateCell), rateSource='ставка из строки';
+  if(rate==null && /%\s*$/.test(label(feeCell))) {rate=percentage(feeCell);rateSource='ставка из строки';}
+  if(rate==null && fee!=null && s.saleTotal>0 && Math.abs(fee)<=s.saleTotal) {rate=Math.abs(fee)/s.saleTotal;rateSource='по сумме реализации';}
+  if(rate==null && settings.rate!=null) {rate=settings.rate;rateSource='введённая ставка';}
+  const expenses=['logistics','other'].map(k=>amount(v(k))).filter(x=>x!=null).reduce((sum,x)=>sum+cents(Math.abs(x)),0);
+  const report=r==null ? null : cents(r);
+  let added=0, presentComp=0, overlap=0, undecided=0;
+  for(const family of ['points','partners']) {
+    const raw=v(family), cv=amount(raw), extra=s.credits[family];
+    const empty=!present(raw) || ['-','—'].includes(label(raw));
+    const base=map[family]>=0 ? (cv!=null ? cents(cv) : empty ? 0 : null) : settings.outside ? 0 : null;
+    if(base!=null) {
+      presentComp+=Math.max(0,base);
+      if(extra>0) {overlap+=Math.min(extra,Math.max(0,base));added+=Math.max(0,extra-Math.max(0,base));}
+      else if(extra<0 && base===0) added+=extra;
+      else if(extra<0) undecided+=Math.abs(extra);
+    } else if(extra) undecided+=Math.abs(extra);
+  }
+  undecided+=Math.abs(s.credits.other);
+  const expected=own!=null && s.qty!=null && rate!=null ? cents(own*s.qty)-cents(own*s.qty*rate)-expenses : null;
+  const actual=report==null ? null : report+added-(settings.costsIncluded?0:expenses);
+  const delta=expected!=null && actual!=null ? expected-actual : null;
+  const missing=[];
+  if(own==null) missing.push('свою цену');
+  if(rate==null) missing.push('ставку комиссии');
+  if(s.qty==null) missing.push('количество');
+  if(report==null) missing.push('итог к начислению');
+  let status='Сошлось', style='ok';
+  if(delta==null) {status='Не хватает данных';style='';}
+  else if(delta>0) {status=added>0||presentComp>0 ? 'Компенсация учтена частично' : 'Есть разница';style='warn';}
+  else if(added>0) status='ОК · компенсация отдельно';
+  else if(presentComp>0) status='ОК · компенсация в отчёте';
+  else if(delta<0) {status='Начислено больше';style='';}
+  if(undecided && delta!=null && delta<=0 && !added && !presentComp) {status='Проверьте компенсацию';style='';}
+  return {...s, own,rate,rateSource,expenses,expected,actual,delta,report,added,presentComp,overlap,undecided,missing,status,style};
+}
+function appendLine(node,txt) {if(txt)node.append(part('span','cell-note',txt));}
+function renderResults(calc,info,match,settings) {
+  const comparable=calc.filter(s=>s.delta!=null), gaps=comparable.filter(s=>s.delta>0);
+  const sum=(xs,field)=>xs.reduce((a,b)=>a+b[field],0);
+  const scope=demoActive?'Условный пример. ':'';
+  $('result-scope').textContent=scope+'Показано '+calc.length+' из '+info.sales.length+' строк продаж. Можно сравнить '+comparable.length+' из '+calc.length+'.';
+  $('short-total').textContent=comparable.length?money(sum(gaps,'delta')):'—';
+  $('expected-total').textContent=comparable.length?money(sum(comparable,'expected')):'—';
+  $('actual-total').textContent=comparable.length?money(sum(comparable,'actual')):'—';
+  const notes=$('result-notes');notes.replaceChildren();
+  const explain=txt=>notes.append(part('p','hint',txt));
+  explain('Недостача — сумма положительных разниц без зачёта переплат. «Начислено» показывает данные отчётов, а не перевод на счёт.');
+  if(info.hasReturnBlock || info.removed) explain('Возвраты исключены из сверки.');
+  if(calc.some(s=>s.defaultQty)) explain('В строках без количества принято 1 шт.');
+  if(calc.some(s=>s.expenses)) explain(settings.costsIncluded?'Указанные услуги вычтены из ожидания. Сумма из отчёта уже с услугами.':'Указанные услуги вычтены из обеих сумм для сравнения.');
+  else explain('Логистика и прочие услуги отдельно не вычитались.');
+  if(comparable.length<calc.length) explain('Строки без цены продавца, комиссии, количества или итога не входят в суммы. Недостающие цены можно добавить в настройках по SKU или артикулу.');
+  if(!sources.credits.data) explain('Выгрузка начислений не добавлена. Отдельные компенсации пока не проверены.');
+  else {
+    if(!match.found) explain('В выгрузке не найдено начислений, похожих на баллы за скидки или партнёрские компенсации.');
+    if(match.unlinked || match.bad) explain('По всей выгрузке не сопоставлено строк компенсаций: '+(match.unlinked+match.bad)+'. Причина — нет однозначной пары, подходящей продажи или суммы.');
+    if(calc.some(s=>s.undecided)) explain('Некоторые компенсации показаны справочно и не добавлены к итогу: неизвестно, включены ли они в отчёт, или вид начисления неясен.');
+  }
+  if(demoActive) explain('В примере 1 942 ₽ — ровно 50% от 3 884 ₽. При вычете 93 ₽ и 26 ₽ ожидание составило бы 1 823 ₽. Сведений, что эти услуги уже вычтены в отчёте, нет.');
+  const groups=new Map();
+  for(const s of gaps) {
+    const k=s.sku?'sku:'+key(s.sku):s.article?'article:'+key(s.article):s.item?'item:'+key(s.item):'row:'+s.number;
+    if(!groups.has(k))groups.set(k,{name:s.item||s.article||s.sku||s.shipment,sku:s.sku,amount:0});
+    groups.get(k).amount+=s.delta;
+  }
+  const gapArea=$('short-items');gapArea.replaceChildren();
+  if(groups.size){const list=part('div','item-list');for(const g of [...groups.values()].sort((a,b)=>b.amount-a.amount))list.append(part('span','item-chip',g.name+(g.sku&&g.sku!==g.name?' · SKU '+g.sku:'')+' · '+money(g.amount)));gapArea.append(list);}
+  const body=$('result-rows');body.replaceChildren();
+  for(const s of calc){
+    const tr=part('tr');
+    const cell=(title,main,extra='',cls='')=>{const td=part('td');td.dataset.label=title;if(main)td.append(part('span','cell-main '+cls,main));appendLine(td,extra);tr.append(td);return td;};
+    const product=s.item||s.article||(s.sku?'SKU '+s.sku:'Отправление '+s.shipment);
+    const id=[s.article && s.article!==product?'Арт. '+s.article:'',s.sku && product!=='SKU '+s.sku?'SKU '+s.sku:'',s.shipment && product!=='Отправление '+s.shipment?'Отпр. '+s.shipment:''].filter(Boolean).join(' · ');
+    cell('Товар / отправление',product,(id?id+' · ':'')+'стр. '+s.number+(s.qty!=null?' · '+quantityFormat.format(s.qty)+' шт.':''));
+    cell('Цена реализации',money(s.saleUnit==null?null:cents(s.saleUnit)),s.qty>1 && s.saleTotal!=null?'За штуку · '+money(cents(s.saleTotal))+' за строку':'за штуку');
+    cell('Ваша цена',money(s.own==null?null:cents(s.own)),'за штуку');
+    cell('Ожидалось',money(s.expected),s.rate!=null?'Комиссия '+rateLabel(s.rate)+' · '+s.rateSource:'');
+    const actualCell=cell('Начислено',money(s.actual),'В отчёте: '+money(s.report));
+    if(s.added)appendLine(actualCell,'Отдельно: '+(s.added>0?'+':'')+money(s.added));
+    if(s.expenses)appendLine(actualCell,'Услуги: '+money(s.expenses));
+    if(s.overlap)appendLine(actualCell,'Уже в отчёте: '+money(s.overlap));
+    if(s.undecided)appendLine(actualCell,'Отдельная запись, не учтена: '+money(s.undecided));
+    const diff=cell('Разница / статус',s.delta==null?'—':s.delta>0?'Не хватает '+money(s.delta):s.delta<0?'Сверх ожидания '+money(-s.delta):money(0),'',s.delta>0?'lack':'');
+    diff.append(part('span','tag '+s.style,s.status));
+    if(s.missing.length)appendLine(diff,'Проверьте '+s.missing.join(', ')+'.');
+    if(s.matchWeak)appendLine(diff,'Совпадение по одному идентификатору.');
+    body.append(tr);
+  }
+  $('results').hidden=false;
+  $('results-title').focus({preventScroll:true});
+  $('results').scrollIntoView({block:'start'});
+}
+function perform() {
+  clearResult();
+  try {
+    const sales=sources.sales.data, credits=sources.credits.data;
+    if(!sales)throw Error('Сначала добавьте отчёт о реализации.');
+    if(sources.credits.bad)throw Error('Добавьте исправленную выгрузку начислений или нажмите «Убрать начисления».');
+    if(sources.credits.busy || sources.sales.busy) return;
+    const options={prices:parsePrices($('prices').value),rate:percentage($('fallback-rate').value),costsIncluded:$('costs-included').checked,outside:$('credits-outside').checked};
+    if(present($('fallback-rate').value) && options.rate==null)throw Error('Укажите ставку комиссии числом от 0 до 100.');
+    const info=readSales(sales), matched=linkCredits(credits,info.sales);
+    const calc=info.sales.slice(0,MAX).map(s=>calculate(s,sales.map,options));
+    renderResults(calc,info,matched,options);
+  } catch(e) {runMessage(e.message,'error');}
+}
+function resetSource(kind,keepInput=false) {
+  const src=sources[kind];src.version++;src.data=null;src.bad=false;src.busy=false;if(!keepInput)$(kind+'-file').value='';message(kind,'');
+}
+function leaveDemo(kind) {
+  if(!demoActive)return;
+  demoActive=false;resetSource('sales',kind==='sales');resetSource('credits',kind==='credits');
+}
+async function load(kind,loader,name) {
+  leaveDemo(kind);clearResult();
+  const src=sources[kind], version=++src.version;
+  src.busy=true;src.data=null;src.bad=false;message(kind,'Читаем таблицу…');renderConfigs();
+  try {
+    const tables=await loader();
+    if(version!==src.version)return;
+    configure(kind,tables,name);
+  } catch(e) {
+    if(version!==src.version)return;
+    src.bad=true;message(kind,e.message,'error');
+  } finally {
+    if(version===src.version){src.busy=false;renderConfigs();}
+  }
+}
+for(const kind of ['sales','credits']) {
+  $(kind+'-file').addEventListener('change',ev=>{const f=ev.target.files[0];if(f)load(kind,()=>fileTables(f,kind),f.name);});
+  $(kind+'-clear').addEventListener('click',()=>{resetSource(kind);clearResult();renderConfigs();});
+}
+for(const button of document.querySelectorAll('.use-text'))button.addEventListener('click',()=>{
+  const kind=button.dataset.source;
+  $(kind+'-file').value='';
+  load(kind,()=>[{name:'Таблица',rows:textRows($(kind+'-text').value,kind)}],'Вставленная таблица');
+});
+for(const id of ['fallback-rate','prices','costs-included','credits-outside'])$(id).addEventListener('input',clearResult);
+$('run').addEventListener('click',perform);
+$('demo').addEventListener('click',()=>{
+  if(!demoActive && Object.values(sources).some(s=>s.data||s.busy||s.bad) || !demoActive && ['prices','fallback-rate','sales-text','credits-text'].some(id=>present($(id).value))) {
+    clearResult(); if(sources.sales.data)runMessage('Чтобы открыть пример, сначала уберите загруженные таблицы и свои настройки.');else message('sales','Чтобы открыть пример, сначала уберите загруженные или вставленные данные.','error');
+    $('upload-title').scrollIntoView({block:'start'});return;
+  }
+  resetSource('sales');resetSource('credits');
+  $('costs-included').checked=false;$('credits-outside').checked=false;
+  demoActive=true;
+  configure('sales',[{name:'Пример',rows:[
+    ['Товар','Артикул','SKU','Номер отправления','Цена реализации','Количество','Сумма реализации','Ваша цена','Ставка комиссии','Баллы за скидки','Партнёрские программы','Итого к начислению'],
+    ['Товар из примера','PR-001','100001','1000-1-1','1 731,02',1,'1 731,02',3884,'50%',0,0,'865,51'],
+    ['Органайзер','PR-002','100002','1000-2-1',800,1,800,1000,'50%',0,0,400]
+  ]}],'Пример отчёта');
+  configure('credits',[{name:'Пример',rows:[['Дата','Тип начисления','Номер отправления','SKU','Сумма'],['15.11.2026','Баллы за скидки','1000-2-1','100002',100]]}],'Пример начислений');
+  renderConfigs();perform();
+});
+</script>
+</body>
+</html>
