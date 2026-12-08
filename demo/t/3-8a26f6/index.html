@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Короба и штучные коды — g.a.d.</title>
+<style>
+  :root{--ink:#172a3d;--muted:#516479;--paper:#f3f6f9;--line:#d8e2eb;--blue:#2455bd;--tint:#eaf1fb;--tag:#e9f1bd;--mono:ui-monospace,Consolas,monospace}
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button,a,input,select,textarea,summary{outline-offset:3px}
+  :focus-visible{outline:2px solid var(--blue)}
+  a{color:inherit}
+  button,summary{cursor:pointer}
+  button:disabled{cursor:default;opacity:.5}
+  .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .wrap,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top .wrap{min-height:62px}
+  .identity{display:flex;gap:10px;align-items:center;font-weight:700}
+  .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--ink);color:#fff}
+  .mark svg,.ico{width:17px;height:17px;flex:none}
+  .tag,.eyebrow,.step,.measure,.boxnum,.stat-name,.smallmono{font:600 11px/1.4 var(--mono);letter-spacing:.045em}
+  .tag{background:var(--tint);color:#244581;border-radius:4px;padding:5px 8px;white-space:nowrap}
+  .hero{display:grid;grid-template-columns:1.26fr 1fr;gap:34px;align-items:center;padding:45px 0 34px}
+  .eyebrow{display:flex;align-items:center;gap:9px;color:#395578;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";width:21px;height:2px;background:var(--blue)}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(35px,5.25vw,72px);line-height:1.01;letter-spacing:-.064em;font-weight:750}
+  h1 span{display:block;color:var(--blue)}
+  .intro{color:var(--muted);max-width:530px;margin-top:17px;font-size:clamp(15px,1.65vw,18px)}
+  .sequence{margin:0;border-radius:10px;padding:18px 17px 15px;background:#1a314a;color:#fff;min-width:0}
+  .sequence figcaption{font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .sequence figcaption::before{content:"";width:8px;height:8px;background:var(--tag);border-radius:50%}
+  .sequence svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:12px 19px;flex-wrap:wrap;margin-top:10px;color:#dce7f3;font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:8px;height:8px;background:var(--tag);border-radius:2px}
+  .legend span+span i{background:#f8fbff}
+  .workspace{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.14fr);gap:16px;align-items:start}
+  .panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #17314b06}
+  .panel-inner{padding:21px}
+  .heading{display:flex;align-items:start;gap:10px;margin-bottom:15px}
+  .step{color:var(--blue);background:var(--tint);padding:4px 5px;border-radius:4px;margin-top:3px}
+  h2{font-size:23px;letter-spacing:-.035em;line-height:1.2}
+  .section-text,.hint,.meta{color:var(--muted);font-size:13px}
+  .section-text{margin-top:4px}
+  .switch{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);padding:3px;border-radius:7px;gap:3px;margin-bottom:9px}
+  .switch button{min-width:0;border:0;border-radius:4px;background:transparent;min-height:35px;font-size:13px;color:var(--muted);font-weight:650;padding:4px 6px}
+  .switch button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 3px #162b4624}
+  .drop{min-height:108px;padding:13px;border:1px dashed #93a9c5;border-radius:8px;background:#f8fbff;display:grid;gap:3px;place-items:center;align-content:center;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+  .drop:hover,.drop.over{border-color:var(--blue);background:var(--tint)}
+  .drop .ico{color:var(--blue);width:22px;height:22px;margin-bottom:2px}
+  .drop strong{font-size:14px;color:#204a9e}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .drop:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+  .privacy{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:12px}
+  .privacy .ico{width:14px;height:14px}
+  .field{display:grid;gap:5px;min-width:0}
+  .field>span,.field>label{font-weight:660;font-size:13px}
+  input:not([type=checkbox],[type=file]),select,textarea{padding:8px 9px;width:100%;min-width:0;border:1px solid #aebed0;border-radius:6px;background:#fff}
+  textarea{min-height:109px;resize:vertical;font:13px/1.5 var(--mono);display:block}
+  .config{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr);gap:10px;margin-top:15px}
+  .settings{margin-top:10px}
+  .tri{display:grid;grid-template-columns:1.15fr .55fr 1fr;gap:8px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .settings .hint{margin-top:7px}
+  input[type=file]:not(.visually-hidden){max-width:100%;font-size:12px}
+  input::placeholder,textarea::placeholder{color:#60748b;opacity:1}
+  .textarea-small{min-height:72px;margin:6px 0}
+  .check{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--muted);font-weight:500;cursor:pointer}
+  .check input{accent-color:var(--blue);margin-top:4px}
+  .mapping{margin-top:10px;border:1px solid var(--line);background:#f9fbfd;border-radius:6px;padding:8px 10px}
+  summary{font-size:13px;font-weight:650;color:#284f94}
+  .mapping-body{display:grid;gap:8px;margin-top:9px}
+  .kit{margin-top:12px}
+  .kit .hint{margin-top:5px}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border:1px solid transparent;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2;text-align:center}
+  .primary{color:white;background:var(--blue)}
+  .primary:hover{background:#1b449f}
+  .secondary{background:white;border-color:#aec1d9;color:#204a95}
+  .secondary:hover{background:var(--tint)}
+  .quiet{color:#234e9e;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;font-size:13px;font-weight:600}
+  .error,.notice{border-radius:6px;padding:8px 10px;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+  .error{background:#fff0ee;color:#8b2a1c;border:1px solid #f5beb4}
+  .notice{background:#fcf5dd;color:#624a13;border:1px solid #ebd8a1}
+  .result-head{justify-content:space-between;align-items:start}
+  .result-title{display:flex;align-items:flex-start;gap:10px}
+  .result-head .tag{margin-top:3px;letter-spacing:0}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:7px;background:#f8fafc;margin-bottom:12px}
+  .stat{padding:8px 10px;min-width:0}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font:700 19px/1.25 var(--mono);letter-spacing:-.04em}
+  .stat-name{font-size:10px;color:var(--muted);letter-spacing:0}
+  .boxes{display:grid;gap:6px}
+  .box{min-width:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .box summary{list-style:none;padding:8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;color:var(--ink)}
+  .box summary::-webkit-details-marker{display:none}
+  .box summary:hover{background:#f8fafc}
+  .box summary:focus-visible{outline-offset:-3px}
+  .box-tile{background:var(--tag);height:32px;width:41px;border-radius:4px;display:grid;place-items:center}
+  .box-tile svg{width:27px;height:16px}
+  .boxname{font-size:13px;display:block}
+  .boxcode{font:12px/1.35 var(--mono);color:var(--muted);overflow-wrap:anywhere;display:block}
+  .boxcount{display:flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap;font-size:12px}
+  .boxcount::after{content:"";border-right:1.5px solid;border-bottom:1.5px solid;width:6px;height:6px;transform:rotate(45deg);margin:0 3px 4px 0}
+  .box[open] .boxcount::after{transform:rotate(225deg);margin-bottom:0}
+  .box-child{background:#fbfdff;border-top:1px solid var(--line);padding:8px 9px}
+  .box-child .meta{font-size:12px;margin:0 0 5px}
+  .items,.kit-items{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+  .item{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:22px}
+  .idx{color:#5d7188;font:11px/1.3 var(--mono)}
+  .item code,.kit-head code{font:12px/1.4 var(--mono);overflow-wrap:anywhere}
+  .item .measure{color:#516479;white-space:nowrap;font-size:10px}
+  .kit-head{padding:4px 0;font-size:12px;font-weight:700;color:#284f94}
+  .kit-items{border-left:2px solid var(--line);margin-left:3px;padding-left:9px}
+  .downloads{border-top:1px solid var(--line);padding:13px 21px 15px;background:#f9fbfd;border-radius:0 0 12px 12px}
+  .downloads .actions{margin:0 0 7px}
+  .empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:7px;font-size:13px}
+  .closing{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 0;padding:12px 15px;border:1px solid var(--line);border-radius:8px;background:#edf3fa;color:#34516f;font-size:13px}
+  .closing .btn{white-space:nowrap;min-height:36px}
+  .foot{font-size:12px;color:var(--muted);padding:16px 0 20px}
+  .foot b{font:700 13px/1 var(--mono);letter-spacing:.1em;color:var(--ink)}
+  @media(max-width:850px){.hero{gap:20px}.panel-inner{padding:15px}.downloads{padding:12px 15px}.workspace{gap:10px}.tri{grid-template-columns:1fr 1fr}.tri .field:first-child{grid-column:span 2}}
+  @media(max-width:690px){.wrap{width:calc(100% - 28px)}.top .wrap{min-height:51px}.hero,.workspace{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 0 18px;gap:15px}.intro{margin-top:11px}.eyebrow{margin-bottom:9px}.sequence{padding:11px 12px;max-width:520px}.sequence figcaption{margin-bottom:7px}.legend{margin-top:6px}.closing{align-items:flex-start;flex-direction:column}.stat{padding:7px}.stat b{font-size:17px}}
+  @media(max-width:385px){.identity{font-size:13px}.top .tag{font-size:10px}.panel-inner{padding:13px}.downloads{padding:11px 13px}.boxcount{font-size:11px}.result-head .tag{padding:4px 5px;font-size:10px}.item .measure{font-size:9px}}
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/bwip-js/4.5.0/bwip-js-min.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-stack" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M5 14v5h14v-5M12 16V4m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="M5 18v2h14v-2M12 4v11m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="symbol-bars" viewBox="0 0 58 26"><path d="M1 1h2v24H1zm4 0h1v24H5zm3 0h4v24H8zm6 0h1v24h-1zm3 0h2v24h-2zm4 0h3v24h-3zm5 0h1v24h-1zm3 0h4v24h-4zm6 0h2v24h-2zm4 0h1v24h-1zm3 0h3v24h-3zm5 0h1v24h-1zm3 0h2v24h-2zm4 0h2v24h-2z" fill="currentColor"/></symbol>
+  <symbol id="symbol-matrix" viewBox="0 0 18 18"><path fill="currentColor" d="M0 0h2v18H0zm0 16h18v2H0zm4-16h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 4h4v4H4zm6 0h2v6h-2zm4 0h4v2h-4zm2 4h2v2h-2zM4 10h2v4H4zm4 2h4v4H8zm6 0h4v2h-4z"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap"><div class="identity"><span class="mark"><svg aria-hidden="true"><use href="#icon-stack"/></svg></span> Маркировка коробов</div><span class="tag">ДЕМО ДЛЯ ИМПОРТА</span></div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div><p class="eyebrow">Радиоэлектроника · маркировка</p><h1 id="title">Сначала короб,<span>потом его штуки.</span></h1>
+    <p class="intro">Загрузите коды из СУЗ. Разложим их по коробам и соберём этикетки в порядке, в котором их клеят на фабрике.</p></div>
+    <figure class="sequence">
+      <figcaption>Как этикетки идут в печать</figcaption>
+      <svg viewBox="0 0 430 84" role="img" aria-label="Сначала короб 01, затем его штучные коды, потом короб 02 и его коды">
+        <path d="M0 56h430" fill="none" stroke="#69849e" stroke-dasharray="3 4"/>
+        <g fill="#e9f1bd" stroke="#152536"><rect x="1" y="5" width="84" height="63" rx="4"/><rect x="237" y="5" width="84" height="63" rx="4"/></g>
+        <g fill="#f8fbff" stroke="#152536"><rect x="101" y="31" width="34" height="34" rx="3"/><rect x="141" y="31" width="34" height="34" rx="3"/><rect x="181" y="31" width="34" height="34" rx="3"/><rect x="337" y="31" width="34" height="34" rx="3"/><rect x="377" y="31" width="34" height="34" rx="3"/></g>
+        <g style="color:#172a3d"><use href="#symbol-bars" x="12" y="26" width="62" height="26"/><use href="#symbol-bars" x="248" y="26" width="62" height="26"/><use href="#symbol-matrix" x="109" y="39" width="18" height="18"/><use href="#symbol-matrix" x="149" y="39" width="18" height="18"/><use href="#symbol-matrix" x="189" y="39" width="18" height="18"/><use href="#symbol-matrix" x="345" y="39" width="18" height="18"/><use href="#symbol-matrix" x="385" y="39" width="18" height="18"/></g>
+        <g fill="#172a3d" font-family="monospace" font-size="9" font-weight="700"><text x="12" y="19">КОРОБ 01</text><text x="248" y="19">КОРОБ 02</text></g>
+        <g fill="#c6d6e6" font-family="monospace" font-size="9" text-anchor="middle"><text x="118" y="80">01</text><text x="158" y="80">02</text><text x="198" y="80">03</text><text x="354" y="80">01</text><text x="394" y="80">02</text></g>
+        <path d="m222 44 5 5-5 5" fill="none" stroke="#e9f1bd" stroke-width="1.6"/>
+      </svg>
+      <div class="legend"><span><i></i> Короб 58 × 40 мм</span><span><i></i> Data Matrix 15 × 15 мм</span></div>
+    </figure>
+  </section>
+  <div class="workspace">
+    <section class="panel panel-inner" aria-labelledby="source-title">
+      <div class="heading"><span class="step">01</span><div><h2 id="source-title">Коды и упаковка</h2><p class="section-text">Сохраняем порядок строк из выгрузки.</p></div></div>
+      <form id="form" novalidate>
+        <div class="switch" aria-label="Способ ввода"><button type="button" id="file-tab" aria-pressed="true" aria-controls="file-mode">Из файла</button><button type="button" id="paste-tab" aria-pressed="false" aria-controls="paste-mode">Вставить коды</button></div>
+        <div id="file-mode"><label class="drop" id="drop"><input class="visually-hidden" type="file" id="unit-file" accept=".csv,.txt,.tsv,.xls,.xlsx"><svg class="ico" aria-hidden="true"><use href="#icon-upload"/></svg><strong id="file-name">Выбрать файл с кодами</strong><span class="hint">CSV, TXT или Excel · можно перетащить</span></label></div>
+        <div id="paste-mode" hidden><label class="visually-hidden" for="paste">Коды маркировки, по одному на строку</label><textarea id="paste" spellcheck="false" placeholder="По одному полному коду на строку или вставьте таблицу"></textarea></div>
+        <p class="privacy"><svg class="ico" aria-hidden="true"><use href="#icon-lock"/></svg>файл не уходит с вашего компьютера</p>
+        <details class="mapping" id="unit-map" hidden><summary>Колонки выгрузки</summary><div class="mapping-body">
+          <label class="field" id="unit-sheet-field" hidden><span>Лист Excel</span><select id="unit-sheet"></select></label>
+          <label class="field" id="unit-delimiter-field" hidden><span>Разделение строк на колонки</span><select id="unit-delimiter"><option value="auto">Автоматически</option><option value="lines">Одна строка — один код</option><option value=";">Точка с запятой</option><option value=",">Запятая</option><option value="tab">Табуляция</option><option value="|">Вертикальная черта</option></select></label>
+          <label class="field"><span>Полный код маркировки</span><select id="unit-col"></select></label>
+          <label class="check"><input type="checkbox" id="unit-header">Первая строка — заголовки</label>
+        </div></details>
+        <div class="config">
+          <label class="field"><span id="qty-label">Штук в коробе</span><input id="qty" type="number" inputmode="numeric" min="1" max="50000" step="1" value="34"></label>
+          <label class="field"><span>Коды коробов</span><select id="mode"><option value="custom">Свой формат</option><option value="sscc">Создать SSCC</option><option value="provided">Загрузить готовые</option></select></label>
+        </div>
+        <div class="settings" id="custom-fields">
+          <div class="duo"><label class="field"><span>Префикс</span><input id="prefix" value="BOX-" maxlength="20" spellcheck="false"></label><label class="field"><span>Начальный номер</span><input id="custom-start" value="0001" inputmode="numeric" maxlength="12"></label></div>
+          <p class="hint">Например, BOX-0001. Можно оставить только номер.</p>
+        </div>
+        <div class="settings" id="sscc-fields" hidden>
+          <div class="tri"><label class="field"><span>Префикс GS1</span><input id="gs1-prefix" inputmode="numeric" placeholder="9 цифр" maxlength="9"></label><label class="field"><span>Расширение</span><input id="extension" value="0" inputmode="numeric" maxlength="1"></label><label class="field"><span>Первый номер</span><input id="sscc-start" value="1" inputmode="numeric" maxlength="7"></label></div>
+          <p class="hint">Подставим AI (00) и посчитаем контрольную цифру. Используйте свой префикс и свободные номера.</p>
+        </div>
+        <div class="settings" id="provided-fields" hidden>
+          <label class="field"><span>Файл с кодами коробов</span><input id="box-file" type="file" accept=".csv,.txt,.tsv,.xls,.xlsx"></label>
+          <label class="visually-hidden" for="box-paste">Вставить коды коробов</label>
+          <textarea id="box-paste" class="textarea-small" placeholder="Или вставьте коды коробов по одному на строку" spellcheck="false"></textarea>
+          <p class="hint">SSCC из 18 цифр или 20 с AI (00), либо свои коды. Порядок строк = порядок коробов.</p>
+          <label class="field" style="margin-top:8px"><span>Формат готовых кодов</span><select id="provided-format"><option value="auto">Распознать автоматически</option><option value="custom">Все коды — свой формат (Code 128)</option><option value="sscc">Все коды — SSCC (GS1-128)</option></select></label>
+          <details class="mapping" id="box-map" hidden><summary>Колонка кодов коробов</summary><div class="mapping-body">
+            <label class="field" id="box-sheet-field" hidden><span>Лист Excel</span><select id="box-sheet"></select></label>
+            <label class="field"><span>Код короба</span><select id="box-col"></select></label>
+            <label class="check"><input type="checkbox" id="box-header">Первая строка — заголовки</label>
+          </div></details>
+        </div>
+        <div class="kit"><label class="check"><input type="checkbox" id="kits"> Группировать штуки в наборы</label>
+          <div id="kit-fields" hidden><p class="hint">В соседней колонке укажите полный код набора из СУЗ и повторите его для каждой вложенной штуки. Строки одного набора должны идти подряд.</p><label class="field"><span>Колонка кода набора</span><select id="kit-col"></select></label></div>
+        </div>
+        <p id="input-error" class="error" role="alert" hidden></p>
+        <div class="actions"><button type="submit" class="btn primary" id="build">Разложить по коробам</button><button type="button" class="quiet" id="example">Показать пример</button></div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="result-title">
+      <div class="panel-inner">
+        <div class="heading result-head"><div class="result-title"><span class="step">02</span><div><h2 id="result-title">Порядок этикеток</h2><p class="section-text" id="result-copy" aria-live="polite">Первые 20 штучных кодов из файла.</p></div></div><span class="tag" id="badge">ПРИМЕР</span></div>
+        <div id="empty" class="empty" hidden>Загрузите коды и нажмите «Разложить по коробам».</div>
+        <div id="results">
+          <div class="stats" aria-label="Итоги раскладки">
+            <div class="stat"><b id="total">—</b><span class="stat-name">Штук в файле</span></div>
+            <div class="stat"><b id="needed">—</b><span class="stat-name">Коробов всего</span></div>
+            <div class="stat"><b id="shown">—</b><span class="stat-name">Штук в демо</span></div>
+          </div>
+          <div class="boxes" id="boxes"></div>
+          <p class="notice" id="cut-note" hidden></p>
+        </div>
+      </div>
+      <div class="downloads" id="downloads">
+        <div class="actions"><button class="btn primary" id="pdf" type="button"><svg class="ico" aria-hidden="true"><use href="#icon-down"/></svg> Скачать PDF</button><button class="btn secondary" id="composition" type="button">Состав упаковок · XLSX</button></div>
+          <p class="hint">PDF — одна этикетка на страницу. Перед партией напечатайте в масштабе 100% и проверьте сканером оба размера.</p>
+        <p class="hint" id="export-hint" style="margin-top:4px">В XLSX — связи КИТУ и КИ. Для мастера ЧЗ код короба вводится отдельно от списка вложений.</p>
+        <p class="error" id="export-error" role="alert" hidden></p>
+      </div>
+    </section>
+  </div>
+  <div class="closing"><span>это первые 20, полная версия — после оплаты, напишите в Telegram</span><a class="btn secondary" href="https://t.me/gad_artur" rel="noreferrer">Написать в Telegram ↗</a></div>
+  <footer class="foot"><b>g.a.d.</b><span>Маркировка и упаковка</span></footer>
+</main>
+<noscript><p class="wrap error">Включите JavaScript в браузере, чтобы обработать коды.</p></noscript>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LIMIT = 20, GS = '\x1d', SIZE_LIMIT = 25 * 1024 * 1024;
+  const number = new Intl.NumberFormat('ru-RU');
+  const pad = (n, width = 2) => String(n).padStart(width, '0');
+  const sources = {unit: null, box: null};
+  let inputMode = 'file', result = null, pasteUnit = '', pasteBox = '', busy = false;
+  let revision = 0, pending = {unit: 0, box: 0};
+  const headerNames = {
+    unit:['кодмаркировки','полныйкодмаркировки','кодмаркировкичестныйзнак','кодсуз','кодчз','киз','км','кодидентификации','ки','код','datamatrix','markingcode','cis','uit','code','sgtin'],
+    box:['кодкороба','кодкоробки','кодупаковки','кодтранспортнойупаковки','киту','sscc','короб','barcode','packcode','boxcode','code','код'],
+    kit:['коднабора','полныйкоднабора','кодмаркировкинабора','кин','набор','kitcode','setcode','groupcode']
+  };
+  const key = value => String(value ?? '').toLowerCase().replace(/[^a-zа-яё\d]/g,'');
+  const edge = value => String(value ?? '').replace(/^[ \t\r\n\uFEFF]+|[ \t\r\n]+$/g,'');
+  const cell = value => edge(value);
+  const val = id => edge($(id).value);
+  const nice = n => number.format(n);
+  const show = (id, yes) => { $(id).hidden = !yes; };
+  const message = (id, value) => { $(id).textContent = value; show(id, !!value); };
+  const fail = value => { throw new Error(value); };
+
+  function parseUnit(value) {
+    if (typeof value !== 'string') return null;
+    let raw = edge(value).replace(/^\]d2/i,'').replace(/^(?:\x1d)/,'');
+    const hri = /^\(01\)(\d{14})\(21\)([!-~]{1,20})\(91\)([!-~]{4})\(92\)([!-~]{1,90})$/.exec(raw);
+    if (hri) raw = '01'+hri[1]+'21'+hri[2]+GS+'91'+hri[3]+GS+'92'+hri[4];
+    raw = raw.replace(/(?:\\u001d|\\x1d|<GS>|<FNC1>|␝)(?=9[12])/gi, GS);
+    const m = /^(01\d{14}21[!-~]{1,20})\x1d91[!-~]{4}\x1d92[!-~]{1,90}$/.exec(raw);
+    return m ? {raw, ki:m[1]} : null;
+  }
+
+  function boxShape(value) {
+    return typeof value === 'string' && /^[!-~]{1,28}$/.test(cell(value));
+  }
+  function checkDigit(value) {
+    let sum = 0;
+    for (let i=value.length-1, weight=3; i>=0; i--, weight=4-weight) sum += Number(value[i])*weight;
+    return String((10-sum%10)%10);
+  }
+  function boxCode(value, format, row) {
+    if (typeof value !== 'string') fail('Строка '+row+' в кодах коробов: храните код в Excel как текст, иначе ведущие нули или цифры могут потеряться.');
+    const raw = cell(value).replace(/^\]C1/i,'');
+    const m = /^(?:(?:00|\(00\)))?(\d{18})$/.exec(raw);
+    if (format==='sscc' || (format==='auto' && m)) {
+      if (!m) fail('Строка '+row+' в кодах коробов: SSCC ожидается из 18 цифр или 20 с AI (00).');
+      if (checkDigit(m[1].slice(0,-1))!==m[1].slice(-1)) fail('Строка '+row+' в кодах коробов: неверная контрольная цифра SSCC. Если это свой цифровой код, укажите формат Code 128.');
+      return {code:'00'+m[1], sscc:true};
+    }
+    if (!boxShape(raw)) fail('Строка '+row+' в кодах коробов: укажите 1–28 латинских, цифровых или печатных ASCII-символов без пробелов.');
+    return {code:raw, sscc:false};
+  }
+
+  function parseDelimited(text, delimiter, max = Infinity) {
+    const rows=[];
+    let row=[], value='', quote=false, ended=false, line=1, start=1;
+    for (let i=0; i<text.length; i++) {
+      const ch=text[i];
+      if (quote) {
+        if (ch==='"') {
+          if (text[i+1]==='"') { value+='"'; i++; }
+          else { quote=false; ended=true; }
+        } else {
+          value+=ch;
+          if (ch==='\n' || (ch==='\r' && text[i+1]!=='\n')) line++;
+        }
+      } else if (ch===delimiter) {
+        row.push(value); value=''; ended=false;
+      } else if (ch==='\n' || ch==='\r') {
+        if (ch==='\r' && text[i+1]==='\n') i++;
+        row.push(value);
+        if (row.some(v=>cell(v))) rows.push({row, line:start});
+        if (rows.length>=max) return rows;
+        value=''; row=[]; ended=false; start=++line;
+      } else if (ch==='"' && !value && !ended) {
+        quote=true;
+      } else {
+        if (ended && ch!==' ') fail('Строка '+line+': проверьте кавычки и разделитель CSV.');
+        value+=ch;
+      }
+    }
+    if (quote) fail('Строка '+start+': в CSV не закрыта кавычка.');
+    row.push(value);
+    if (row.some(v=>cell(v))) rows.push({row,line:start});
+    return rows;
+  }
+  function readLines(text, kind, extension, format='auto') {
+    text=text.replace(/^\uFEFF/,'');
+    const raw = text.split(/\r\n|\n|\r/).map((value,index) => ({row:[value],line:index+1})).filter(x=>cell(x.row[0]));
+    if (format!=='auto' && format!=='lines') return parseDelimited(text,format==='tab'?'\t':format);
+    const rawSample=raw.slice(0,18);
+    const rawCodes=kind==='unit' && rawSample.length>0 && rawSample.every(x=>parseUnit(x.row[0]));
+    const candidates=format==='lines'?[]:[',',';','\t','|'].map(delimiter=>{
+      let sample;
+      try {sample=parseDelimited(text,delimiter,18);} catch {return null;}
+      const multiple=sample.filter(x=>x.row.length>1);
+      if (!multiple.length || multiple.length<sample.length-1) return null;
+      const headers=sample[0].row.some(v=>headerNames[kind].includes(key(v)));
+      const matches=kind==='unit' ? multiple.filter(x=>x.row.some(v=>parseUnit(v))).length : 0;
+      const stable=multiple.every(x=>x.row.length===multiple[0].row.length);
+      if (!headers && (kind==='unit' && !matches || !stable && delimiter!=='\t')) return null;
+      if (!headers && rawCodes && delimiter!=='\t') return null;
+      if (!headers && kind==='box' && delimiter!=='\t' && extension!=='csv') return null;
+      return {delimiter, score:100*headers+10*matches+3*stable+2*(delimiter==='\t')+multiple[0].row.length/100};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score);
+    if (candidates.length) return parseDelimited(text,candidates[0].delimiter);
+    if (format==='auto' && kind==='unit' && !rawCodes && (extension==='csv'||extension==='paste'||extension==='tsv')) {
+      // Even if no code is valid yet, a consistent table must expose its columns.
+      for (const delimiter of ['\t',';',',','|']) {
+        const probe=raw.slice(0,12);
+        if (probe.length && probe.every(x=>x.row[0].includes(delimiter)) &&
+            !probe.some(x=>/^\s*"?01\d{14}21/.test(x.row[0]))) return parseDelimited(text,delimiter);
+      }
+    }
+    return raw.map(x=>{
+      const value=cell(x.row[0]);
+      if (value.startsWith('"') && value.endsWith('"')) x.row[0]=value.slice(1,-1).replace(/""/g,'"');
+      return x;
+    });
+  }
+  function decodeText(buffer) {
+    const bytes=new Uint8Array(buffer);
+    if (bytes[0]===255 && bytes[1]===254) return new TextDecoder('utf-16le').decode(bytes);
+    if (bytes[0]===254 && bytes[1]===255) return new TextDecoder('utf-16be').decode(bytes);
+    try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+    catch { return new TextDecoder('windows-1251').decode(bytes); }
+  }
+  function rowData(wb, name) {
+    const sheet=wb.Sheets[name];
+    if (!sheet || !sheet['!ref']) return [];
+    const range=XLSX.utils.decode_range(sheet['!ref']);
+    if (range.e.r-range.s.r>200000 || range.e.c-range.s.c>=256) fail('Лист слишком большой. Оставьте только таблицу с кодами, затем загрузите файл снова.');
+    const rows=XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:'',blankrows:true});
+    return rows.map((row,index)=>({row,line:range.s.r+index+1})).filter(x=>x.row.some(v=>cell(v)));
+  }
+  async function fileData(file, kind) {
+    if (!file || !file.size) fail(kind==='unit'?'Файл пуст. Выберите выгрузку из СУЗ с кодами.':'Файл с кодами коробов пуст.');
+    if (file.size>SIZE_LIMIT) fail('Файл больше 25 МБ. Выберите лист с кодами или выгрузите его отдельно в CSV.');
+    const ext=file.name.split('.').pop().toLowerCase(), buffer=await file.arrayBuffer();
+    if (ext==='xls' || ext==='xlsx') {
+      if (!window.XLSX) fail('Модуль Excel не загрузился. Перезагрузите страницу или сохраните таблицу в CSV.');
+      const bytes=new Uint8Array(buffer);
+      if (!(bytes[0]===0x50 && bytes[1]===0x4b) && !(bytes[0]===0xd0 && bytes[1]===0xcf)) fail('Это не похоже на файл Excel. Откройте его и сохраните заново в XLSX или CSV.');
+      let wb;
+      try {wb=XLSX.read(buffer,{type:'array',dense:true});} catch {fail('Excel не читается. Сохраните файл заново в XLSX или CSV.');}
+      const sheet=wb.SheetNames[0];
+      if (!sheet) fail('В книге Excel нет листов с кодами.');
+      return {rows:rowData(wb,sheet),wb,sheet};
+    }
+    if (!['csv','txt','tsv'].includes(ext)) fail('Выберите CSV, TXT, TSV, XLS или XLSX.');
+    const decoded=decodeText(buffer);
+    if (decoded.includes('\0')) fail('Файл похож на двоичный. Сохраните выгрузку в CSV или TXT с кодировкой UTF-8.');
+    return {rows:readLines(decoded,kind,ext),text:decoded,ext};
+  }
+  function namesIn(row, kind) {
+    const names=headerNames[kind];
+    return names.map(name=>row.findIndex(v=>key(v)===name)).find(i=>i>=0) ?? -1;
+  }
+  function widthOf(rows) {
+    let width=1;
+    for (const x of rows) width=Math.max(width,x.row.length);
+    if (width>256) fail('Слишком много колонок. Оставьте только столбцы с кодами.');
+    return width;
+  }
+  function autoMap(source, kind) {
+    const {rows}=source;
+    const width=widthOf(rows), first=rows[0]?.row||[], next=rows.slice(1,12);
+    const named=namesIn(first,kind);
+    const looks=kind==='unit'?parseUnit:boxShape;
+    const looksLikeUnitData=first.some(v=>/^\s*(?:\]d2)?(?:01\d|\(01\))/.test(String(v)));
+    const header=named>=0 && !(kind==='box' && width===1 && /^[A-Z0-9-]+$/.test(first[0]) && !next.length)
+      || (kind==='unit' && width>1 && !looksLikeUnitData && !first.some(looks) && next.some(x=>x.row.some(looks)));
+    const samples=rows.slice(header?1:0,12);
+    const viable=[];
+    if (kind==='unit') {
+      for (let c=0;c<width;c++) if (samples.length && samples.every(x=>parseUnit(x.row[c]))) viable.push(c);
+    }
+    source.width=width;
+    source.header=!!header;
+    source.col=named>=0 && header ? named : width===1 ? 0 : viable.length===1 ? viable[0] : -1;
+    source.kit=kind==='unit' && header ? namesIn(first,'kit') : -1;
+    source.needsMap=source.col<0 || (width>1 && named<0);
+    return source;
+  }
+  function options(select, choices, selected) {
+    select.replaceChildren(...choices.map(([value,name])=>new Option(name,String(value),false,String(selected)===String(value))));
+    select.value=String(selected);
+  }
+  function columns(source) {
+    return Array.from({length:source.width},(_,index)=>{
+      const label=source.header ? cell(source.rows[0]?.row[index]) : '';
+      return [index,'Колонка '+(index+1)+(label?' · '+label.slice(0,85):'')];
+    });
+  }
+  function updateMapping(kind, open=false) {
+    const source=sources[kind];
+    const detail=$(kind+'-map');
+    const multiSheet=!!source?.wb && source.wb.SheetNames.length>1;
+    show(kind+'-map',!!source?.rows.length || multiSheet);
+    show(kind+'-sheet-field',multiSheet);
+    if (multiSheet) options($(kind+'-sheet'),source.wb.SheetNames.map(name=>[name,name]),source.sheet);
+    if (kind==='unit') {
+      show('unit-delimiter-field',source?.text!==undefined);
+      $('unit-delimiter').value=source?.format||'auto';
+    }
+    if (!source?.rows.length) {
+      if (multiSheet) {
+        detail.open=true;
+        $(kind+'-header').checked=false;
+        options($(kind+'-col'),[[-1,'Лист пуст']],-1);
+      }
+      if (kind==='unit') options($('kit-col'),[[-1,'Сначала добавьте коды']],-1);
+      return;
+    }
+    $(kind+'-header').checked=source.header;
+    const cols=columns(source);
+    options($(kind+'-col'),[[-1,'Выберите колонку'],...cols],source.col);
+    if (kind==='unit') options($('kit-col'),[[-1,'Выберите колонку'],...cols],source.kit);
+    if (open || source.needsMap) detail.open=true;
+  }
+  function assign(kind, data) {
+    sources[kind]=autoMap(data,kind);
+    updateMapping(kind);
+  }
+  function clearResult(force=false) {
+    if (!result || (result.sample && !force)) return;
+    result=null;
+    show('results',false); show('downloads',false); show('empty',true); show('badge',false);
+    $('result-copy').textContent='Раскладка по вашим данным.';
+    $('boxes').replaceChildren(); message('cut-note',''); message('export-error','');
+  }
+  function changed() {
+    revision++;
+    message('input-error','');
+    clearResult();
+  }
+  function fileSelected(kind,file) {
+    changed();
+    if (kind==='unit') $('file-name').textContent=file?.name||'Выбрать файл с кодами';
+    const marker=++pending[kind];
+    if (kind==='box' && file) {$('box-paste').value=''; pasteBox='';}
+    sources[kind]=null; updateMapping(kind);
+    if (!file) return;
+    const task=fileData(file,kind).then(data=>{
+      if (pending[kind]!==marker) return;
+      assign(kind,data);
+      if (!data.rows.length) fail('В файле нет строк с кодами. Для книги Excel проверьте выбранный лист.');
+    }).catch(error=>{
+      if (pending[kind]===marker) {
+        clearResult(true);
+        message('input-error',error.message||'Не удалось прочитать файл.');
+      }
+    }).finally(()=>{
+      if (loads[kind]===task) loads[kind]=null;
+    });
+    loads[kind]=task;
+  }
+  const loads={unit:null,box:null};
+  function switchMode(mode) {
+    if (inputMode===mode) return;
+    changed(); inputMode=mode;
+    $('file-tab').setAttribute('aria-pressed',mode==='file');
+    $('paste-tab').setAttribute('aria-pressed',mode==='paste');
+    show('file-mode',mode==='file'); show('paste-mode',mode==='paste');
+    if (mode==='file') fileSelected('unit',selectedUnitFile);
+    else {
+      pending.unit++; loads.unit=null;
+      sources.unit=null; pasteUnit=''; updateMapping('unit');
+    }
+  }
+  function syncPasted(kind, text) {
+    if (!edge(text)) fail(kind==='unit'?'Вставьте полные коды из СУЗ, по одному на строку.':'Добавьте файл с кодами коробов или вставьте их.');
+    if (text.length>SIZE_LIMIT) fail('Вставка слишком большая. Загрузите выгрузку файлом.');
+    if (kind==='unit' ? text!==pasteUnit || !sources.unit : text!==pasteBox || !sources.box) {
+      assign(kind,{rows:readLines(text,kind,'paste'),text,ext:'paste'});
+      if (kind==='unit') pasteUnit=text; else pasteBox=text;
+    }
+  }
+  function tableRows(kind) {
+    const source=sources[kind];
+    if (!source?.rows.length) fail(kind==='unit'?'Добавьте выгрузку СУЗ с полными штучными кодами.':'Добавьте список готовых кодов коробов.');
+    const rows=source.rows.slice(source.header?1:0);
+    if (!rows.length) fail('Под заголовками нет строк с кодами.');
+    if (source.col<0) {
+      updateMapping(kind,true); $(kind+'-col').focus();
+      fail(kind==='unit'?'Выберите колонку с полным кодом маркировки.':'Выберите колонку с кодом короба.');
+    }
+    return rows;
+  }
+  function loadUnits() {
+    const rows=tableRows('unit'), {col,kit}=sources.unit, withKits=$('kits').checked;
+    if (withKits && (kit<0 || kit===col)) {
+      $('kit-col').focus();
+      fail('Выберите отдельную колонку с полными кодами наборов.');
+    }
+    const groups=[], seen=new Map(), kitSeen=new Set();
+    let previous=null;
+    for (const entry of rows) {
+      const unit=parseUnit(entry.row[col]);
+      if (!unit) {
+        updateMapping('unit',true);
+        fail('Строка '+entry.line+': не найден полный код 01/21 + GS + 91 + GS + 92. Проверьте колонку и разделители GS в выгрузке СУЗ.');
+      }
+      if (seen.has(unit.ki)) fail('В строках '+seen.get(unit.ki)+' и '+entry.line+' один и тот же КИ. Уберите повтор, чтобы не напечатать одну марку дважды.');
+      seen.set(unit.ki,entry.line);
+      const item={...unit,index:seen.size,line:entry.line};
+      if (!withKits) {groups.push({kit:null,items:[item]}); continue;}
+      const parent=parseUnit(entry.row[kit]);
+      if (!parent) fail('Строка '+entry.line+': нужен полный код набора из СУЗ в отдельной колонке.');
+      if (previous?.kit.ki===parent.ki) {
+        if (previous.kit.raw!==parent.raw) fail('Строка '+entry.line+': у одного набора разные полные коды.');
+      } else {
+        if (kitSeen.has(parent.ki)) fail('Строка '+entry.line+': строки одного набора должны идти подряд.');
+        kitSeen.add(parent.ki);
+        previous={kit:{...parent,line:entry.line},items:[]}; groups.push(previous);
+      }
+      previous.items.push(item);
+    }
+    for (const id of kitSeen) if (seen.has(id)) fail('Один и тот же КИ указан и как набор, и как вложенная штука.');
+    return {groups,total:rows.length,withKits};
+  }
+  function getBoxCodes(needed, shown) {
+    const mode=val('mode');
+    if (mode==='provided') {
+      if (edge($('box-paste').value)) syncPasted('box',$('box-paste').value);
+      const rows=tableRows('box'), found=new Map(), codes=[];
+      if (rows.length<shown) fail('Для первых 20 штук не хватает кодов коробов. Нужно '+shown+', добавлено '+rows.length+'.');
+      for (const x of rows) {
+        const code=boxCode(x.row[sources.box.col],val('provided-format'),x.line);
+        if (found.has(code.code)) fail('Код короба повторяется в строках '+found.get(code.code)+' и '+x.line+'.');
+        found.set(code.code,x.line);
+        if (codes.length<shown) codes.push(code);
+      }
+      return {codes,coverage:rows.length};
+    }
+    if (mode==='sscc') {
+      const prefix=val('gs1-prefix'), extension=val('extension'), start=val('sscc-start');
+      if (!/^\d{9}$/.test(prefix) || !/^\d$/.test(extension) || !/^\d{1,7}$/.test(start)) fail('Для SSCC укажите 9 цифр префикса GS1, одну цифру расширения и начальный номер до 7 цифр.');
+      if (Number(start)+needed-1>9999999) fail('Номера SSCC не помещаются в 7 разрядов. Укажите меньший начальный номер.');
+      return {codes:Array.from({length:shown},(_,i)=>{
+        const body=extension+prefix+pad(Number(start)+i,7);
+        return {code:'00'+body+checkDigit(body),sscc:true};
+      })};
+    }
+    const p=val('prefix'), start=val('custom-start');
+    if (!/^[!-~]{0,20}$/.test(p) || !/^\d{1,12}$/.test(start)) fail('Для своего формата укажите префикс печатными ASCII-символами без пробелов и начальный номер из 1–12 цифр.');
+    if ((p+pad(Number(start)+needed-1,start.length)).length>28) fail('Код короба получается длиннее 28 символов. Сократите префикс или номер.');
+    return {codes:Array.from({length:shown},(_,i)=>({code:p+pad(Number(start)+i,start.length),sscc:false}))};
+  }
+  function pack({groups,total,withKits}, qty, sample=false) {
+    const needed=Math.ceil(groups.length/qty), boxes=[];
+    let shown=0;
+    for (let b=0;b<needed && shown<LIMIT;b++) {
+      const start=b*qty, end=Math.min(start+qty,groups.length);
+      let fullCount=0, count=0;
+      const contents=[];
+      for (let i=start;i<end;i++) {
+        const g=groups[i], display=g.items.slice(0,LIMIT-shown);
+        fullCount+=g.items.length; shown+=display.length; count+=display.length;
+        if (display.length) contents.push({...g,items:display,full:g.items.length});
+      }
+      boxes.push({n:b+1,contents,fullCount,count});
+    }
+    const {codes,coverage}=sample
+      ? {codes:boxes.map(box=>({code:'DEMO-'+pad(box.n,4),sscc:false}))}
+      : getBoxCodes(needed,boxes.length);
+    boxes.forEach((box,i)=>Object.assign(box,codes[i]));
+    return {sample,withKits,needed,total,shown,boxes,coverage};
+  }
+
+  function el(tag,cl,content) {
+    const node=document.createElement(tag);
+    if (cl) node.className=cl;
+    if (content!==undefined) node.textContent=content;
+    return node;
+  }
+  function icon(id) {
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), use=document.createElementNS(ns,'use');
+    svg.setAttribute('aria-hidden','true'); use.setAttribute('href','#'+id); svg.append(use);
+    return svg;
+  }
+  function itemRow(item) {
+    const row=el('li','item');
+    row.append(el('span','idx',pad(item.index)),el('code','',item.ki),el('span','measure','15 × 15'));
+    return row;
+  }
+  function render(value) {
+    result=value;
+    const {sample,withKits,total,needed,shown,boxes,coverage}=value;
+    $('badge').textContent=sample?'ПРИМЕР':'ВАШИ ДАННЫЕ';
+    $('result-copy').textContent=sample?'Пример на тестовых кодах, по 8 штук в коробе.':'В том же порядке, что и PDF.';
+    for (const [id,n] of Object.entries({total,needed,shown})) $(id).textContent=nice(n);
+    const fragment=document.createDocumentFragment();
+    for (const box of boxes) {
+      const detail=el('details','box'); detail.open=box.n===1;
+      const summary=el('summary'), tile=el('span','box-tile'), main=el('span');
+      tile.append(icon('symbol-bars'));
+      main.append(el('b','boxname','Короб '+pad(box.n)),el('span','boxcode',box.code));
+      summary.append(tile,main,el('span','boxcount',(box.count===box.fullCount?box.count:box.count+' из '+nice(box.fullCount))+' шт.'));
+      const body=el('div','box-child'), items=el('ol','items');
+      body.append(el('p','meta','Этикетка короба 58 × 40 мм, затем вложения ↓'));
+      for (const group of box.contents) {
+        if (!group.kit) {items.append(itemRow(group.items[0])); continue;}
+        const kit=el('li'), title=el('div','kit-head'), list=el('ol','kit-items');
+        title.append(document.createTextNode('Набор '),el('code','',group.kit.ki));
+        if (group.items.length!==group.full) title.append(document.createTextNode(' · '+group.items.length+' из '+group.full));
+        list.append(...group.items.map(itemRow)); kit.append(title,list); items.append(kit);
+      }
+      body.append(items);
+      if (!sample && box.count===box.fullCount) {
+        const save=el('button','quiet','Список вложений для ЧЗ · XLSX');
+        save.type='button';
+        save.addEventListener('click',()=>withDownload(()=>saveForBox(box),'Список вложений не удалось сохранить.'));
+        body.append(save);
+      }
+      detail.append(summary,body); fragment.append(detail);
+    }
+    $('boxes').replaceChildren(fragment);
+    const notes=[];
+    if (boxes.some(b=>b.count<b.fullCount)) notes.push('Лимит демо обрывает последний показанный короб. Не используйте его неполный состав для агрегации.');
+    if (coverage!==undefined && coverage<needed) notes.push('Для всей партии нужно '+nice(needed)+' кодов коробов, загружено '+nice(coverage)+'.');
+    if (sample) notes.push('Коды в примере условные. Для своей партии загрузите выгрузку из СУЗ.');
+    message('cut-note',notes.join(' '));
+    $('export-hint').textContent=withKits
+      ? 'В XLSX — КИТУ, код набора и КИ вложенной штуки. В PDF этикетка набора идёт перед его штуками.'
+      : 'В XLSX — связи КИТУ и КИ. Для мастера ЧЗ код короба вводится отдельно от списка вложений.';
+    message('export-error','');
+    show('empty',false); show('results',true); show('downloads',true); show('badge',true);
+  }
+  function demo() {
+    const gtinBase='0460000000000';
+    const gtin=gtinBase+checkDigit(gtinBase);
+    const groups=Array.from({length:27},(_,i)=>{
+      const ki='01'+gtin+'21DEMO'+pad(i+1,5);
+      return {kit:null,items:[{ki,raw:ki+GS+'91DEMO'+GS+'92DEMO0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZab=',index:i+1,line:i+1}]};
+    });
+    render(pack({groups,total:groups.length,withKits:false},8,true));
+  }
+
+  const MM=72/25.4, pt=mm=>+(MM*mm).toFixed(4), f=n=>(+n.toFixed(5)).toString();
+  const rect=(x,y,w,h)=>[x,y,w,h].map(f).join(' ')+' re\n';
+  const pdfSafe=s=>s.replace(/[\\()]/g,'\\$&');
+  function pdfText(value,cx,y,size) {
+    return 'BT /F1 '+f(size)+' Tf 1 0 0 1 '+f(cx-value.length*size*.3)+' '+f(y)+' Tm ('+pdfSafe(value)+') Tj ET\n';
+  }
+  function barcode(options) {
+    if (!window.bwipjs || typeof bwipjs.raw!=='function') fail('Модуль штрихкодов не загрузился. Перезагрузите страницу с доступом к cdnjs.cloudflare.com.');
+    return bwipjs.raw(options)[0];
+  }
+  function boxPage(box) {
+    const code=box.sscc?'(00)'+box.code.slice(2):box.code;
+    const widths=barcode({bcid:box.sscc?'gs1-128':'code128',text:code}).sbs;
+    const width=pt(58), height=pt(40), modules=widths.reduce((sum,n)=>sum+n,0);
+    const step=pt(54)/(modules+20);
+    let layout='0 g\n', x=(width-modules*step)/2;
+    for (let i=0;i<widths.length;i++) {
+      if (i%2===0) layout+=rect(x,pt(11),widths[i]*step,pt(19));
+      x+=widths[i]*step;
+    }
+    layout+='f\n'+pdfText('BOX '+pad(box.n,3),width/2,pt(33),11);
+    layout+=pdfText(code,width/2,pt(6),Math.min(9,pt(52)/(code.length*.6)));
+    return {width,height,layout};
+  }
+  function matrixPage(item) {
+    // BWIPP receives FNC1 at the start and between the variable-length AIs.
+    const result=barcode({bcid:'datamatrix',text:'^FNC1'+item.raw.replace(/\^/g,'^^').replace(/\x1d/g,'^FNC1'),
+      parsefnc:true,format:'square'});
+    const {pixx:w,pixy:h,pixs}=result, side=pt(15), step=pt(13)/Math.max(w,h);
+    const x0=(side-w*step)/2, y0=(side-h*step)/2;
+    let layout='0 g\n';
+    for (let row=0;row<h;row++) {
+      for (let c=0;c<w;) {
+        if (!pixs[row*w+c]) {c++; continue;}
+        let next=c+1;
+        while (next<w && pixs[row*w+next]) next++;
+        layout+=rect(x0+c*step,y0+(h-1-row)*step,(next-c)*step,step);
+        c=next;
+      }
+    }
+    return {width:side,height:side,layout:layout+'f\n'};
+  }
+  function pdfDocument(pages) {
+    // PDF commands and identifiers below use ASCII, so lengths and xref offsets are byte offsets.
+    const refs=pages.map((_,i)=>(4+2*i)+' 0 R').join(' ');
+    const objects=['<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>',
+      '<< /Type /Pages /Count '+pages.length+' /Kids ['+refs+'] >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>'];
+    pages.forEach(({width,height,layout},i)=>{
+      objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /Font << /F1 3 0 R >> >> /Contents '+(5+2*i)+' 0 R >>');
+      objects.push('<< /Length '+layout.length+' >>\nstream\n'+layout+'endstream');
+    });
+    let pdf='%PDF-1.6\n';
+    const offsets=[0];
+    objects.forEach((object,i)=>{
+      offsets.push(pdf.length); pdf+=(i+1)+' 0 obj\n'+object+'\nendobj\n';
+    });
+    const xref=pdf.length;
+    pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';
+    for (const offset of offsets.slice(1)) pdf+=pad(offset,10)+' 00000 n \n';
+    return new Blob([pdf+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n'],{type:'application/pdf'});
+  }
+  function download(blob,name) {
+    const url=URL.createObjectURL(blob);
+    const a=el('a'); a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),20000);
+  }
+  function savePdf() {
+    if (!result) return;
+    if (!window.bwipjs || typeof bwipjs.raw!=='function') fail('Модуль штрихкодов не загрузился. Перезагрузите страницу с доступом к cdnjs.cloudflare.com.');
+    const pages=[];
+    for (const box of result.boxes) {
+      try {pages.push(boxPage(box));} catch {fail('Не удалось построить штрихкод короба '+pad(box.n)+'. Проверьте его формат.');}
+      for (const group of box.contents) {
+        if (group.kit) {
+          try {pages.push(matrixPage(group.kit));} catch {fail('Не удалось построить Data Matrix набора из строки '+group.kit.line+'.');}
+        }
+        for (const item of group.items) {
+          try {pages.push(matrixPage(item));} catch {fail('Не удалось построить Data Matrix из строки '+item.line+'. Проверьте полный код.');}
+        }
+      }
+    }
+    download(pdfDocument(pages),result.sample?'demo-labels-example.pdf':'demo-labels-first-20.pdf');
+  }
+  function downloadWorkbook(rows,sheetName,fileName,widths) {
+    if (!window.XLSX) fail('Модуль Excel не загрузился. Перезагрузите страницу с доступом к cdnjs.cloudflare.com.');
+    const sheet=XLSX.utils.aoa_to_sheet(rows), wb=XLSX.utils.book_new();
+    sheet['!cols']=widths.map(wch=>({wch}));
+    XLSX.utils.book_append_sheet(wb,sheet,sheetName);
+    const bytes=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+    download(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fileName);
+  }
+  function saveComposition() {
+    if (!result) return;
+    const rows=[['Код короба (КИТУ)','Код набора (КИН)','Код идентификации (КИ)','Позиция в выгрузке','Состав короба в демо']];
+    for (const box of result.boxes) {
+      for (const group of box.contents) {
+        for (const item of group.items) rows.push([box.code,group.kit?.ki||'',item.ki,item.index,box.count===box.fullCount?'Полный':box.count+' из '+box.fullCount]);
+      }
+    }
+    downloadWorkbook(rows,'Состав упаковок',result.sample?'demo-composition-example.xlsx':'demo-composition-first-20.xlsx',[30,41,41,23,26]);
+  }
+  function saveForBox(box) {
+    if (!result || result.sample || box.count!==box.fullCount) return;
+    const rows=box.contents.map(group=>[group.kit?.ki||group.items[0].ki]);
+    downloadWorkbook(rows,'Коды идентификации','box-'+pad(box.n,3)+'-codes.xlsx',[43]);
+  }
+  function withDownload(fn,fallback) {
+    message('export-error','');
+    try {fn();} catch (error) {message('export-error',error.message||fallback);}
+  }
+
+  let selectedUnitFile=null;
+  $('unit-file').addEventListener('change',event=>{
+    selectedUnitFile=event.target.files[0]; fileSelected('unit',selectedUnitFile);
+  });
+  $('box-file').addEventListener('change',event=>fileSelected('box',event.target.files[0]));
+  for (const ev of ['dragenter','dragover']) $('drop').addEventListener(ev,event=>{event.preventDefault(); $('drop').classList.add('over');});
+  for (const ev of ['dragleave','drop']) $('drop').addEventListener(ev,event=>{event.preventDefault(); $('drop').classList.remove('over');});
+  $('drop').addEventListener('drop',event=>{
+    if (event.dataTransfer.files.length>1) {message('input-error','Выберите один файл с полными кодами маркировки.');return;}
+    selectedUnitFile=event.dataTransfer.files[0];
+    $('unit-file').value='';
+    if (selectedUnitFile) fileSelected('unit',selectedUnitFile);
+  });
+  $('file-tab').addEventListener('click',()=>switchMode('file'));
+  $('paste-tab').addEventListener('click',()=>{switchMode('paste'); $('paste').focus();});
+  $('paste').addEventListener('input',()=>{
+    changed();
+    sources.unit=null; pasteUnit=''; updateMapping('unit');
+  });
+  $('box-paste').addEventListener('input',()=>{
+    changed();
+    pending.box++; loads.box=null;
+    $('box-file').value=''; sources.box=null; pasteBox=''; updateMapping('box');
+  });
+  $('mode').addEventListener('change',()=>{
+    changed();
+    for (const mode of ['custom','sscc','provided']) show(mode+'-fields',val('mode')===mode);
+  });
+  $('kits').addEventListener('change',()=>{
+    changed(); show('kit-fields',$('kits').checked);
+    $('qty-label').textContent=$('kits').checked?'Наборов в коробе':'Штук в коробе';
+  });
+  $('unit-delimiter').addEventListener('change',()=>{
+    const source=sources.unit;
+    if (source?.text===undefined) return;
+    const format=val('unit-delimiter');
+    changed();
+    try {assign('unit',{text:source.text,ext:source.ext,format,rows:readLines(source.text,'unit',source.ext,format)});}
+    catch (error) {$('unit-delimiter').value=source.format||'auto'; message('input-error',error.message);}
+  });
+  for (const id of ['qty','prefix','custom-start','gs1-prefix','extension','sscc-start','provided-format']) $(id).addEventListener('input',changed);
+  for (const kind of ['unit','box']) {
+    $(kind+'-col').addEventListener('change',()=>{
+      if (sources[kind]) {changed(); sources[kind].col=Number(val(kind+'-col'));}
+    });
+    $(kind+'-header').addEventListener('change',()=>{
+      if (sources[kind]) {changed(); sources[kind].header=$(kind+'-header').checked; updateMapping(kind,true);}
+    });
+    $(kind+'-sheet').addEventListener('change',()=>{
+      changed(); const wb=sources[kind].wb,sheet=val(kind+'-sheet');
+      try {
+        assign(kind,{wb,sheet,rows:rowData(wb,sheet)});
+        if (!sources[kind].rows.length) {
+          show(kind+'-map',true);
+          message('input-error','Лист пуст. Выберите другой лист Excel.');
+        }
+      } catch (error) {message('input-error',error.message);}
+    });
+  }
+  $('kit-col').addEventListener('change',()=>{if (sources.unit) {changed(); sources.unit.kit=Number(val('kit-col'));}});
+  $('example').addEventListener('click',()=>{
+    message('input-error',''); demo();
+    if (matchMedia('(max-width: 690px)').matches) $('result-title').scrollIntoView({block:'start'});
+  });
+  $('pdf').addEventListener('click',()=>withDownload(savePdf,'PDF не удалось сохранить.'));
+  $('composition').addEventListener('click',()=>withDownload(saveComposition,'Состав упаковок не удалось сохранить.'));
+  $('form').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if (busy) return;
+    const mark=revision;
+    busy=true; $('build').disabled=true; message('input-error','');
+    try {
+      await Promise.all([loads.unit,loads.box]);
+      if (mark!==revision) return;
+      if ($('input-error').textContent) return;
+      if (inputMode==='paste') syncPasted('unit',$('paste').value);
+      const qty=Number(val('qty'));
+      if (!Number.isInteger(qty)||qty<1||qty>50000) fail('Укажите целое число от 1 до 50 000 '+($('kits').checked?'наборов':'штук')+' в коробе.');
+      render(pack(loadUnits(),qty));
+      if (matchMedia('(max-width: 690px)').matches) $('result-title').scrollIntoView({block:'start'});
+    } catch (error) {
+      clearResult(true);
+      message('input-error',error.message||'Не удалось обработать коды.');
+    } finally {busy=false; $('build').disabled=false;}
+  });
+  demo();
+})();
+</script>
+</body>
+</html>
